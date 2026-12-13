@@ -1,0 +1,29 @@
+$ python3 -u paired.py 7 2 4 --trace
+Shape(a=1, base=2, digits=2)
+center=0, rank=1, radius2=1, target=4, matches=1
+{'auxiliary_primes': 6, 'frequencies': 58, 'frequency_calls': 62, 'largest_precision': 3298, 'nodes': 116, 'queries': 2, 'short_boxes': 58, 'theta': 348, 'weighted': 12}
+least x: 2
+
+$ python3 -u paired.py 11 2 7 --trace
+Shape(a=2, base=2, digits=4)
+center=0, rank=2, radius2=2, target=7, matches=1
+center=-2, rank=1, radius2=1, target=7, matches=1
+{'auxiliary_primes': 16, 'frequencies': 348, 'frequency_calls': 352, 'largest_precision': 6274, 'nodes': 944, 'queries': 3, 'short_boxes': 348, 'theta': 4720, 'weighted': 32}
+least x: 7
+
+$ python3 -u audit_plackett.py --lattice-pair
+Finite four-coordinate local sum: [0.011868700943107 +/- 9.72e-17] + [0.011821022911954 +/- 4.30e-16]j
+Tau at epsilon=2, measured and bounded: [2.44329e-47 +/- 5.18e-54] [1.84659e-38 +/- 2.80e-44]
+Two continuations, measured and bounded: [5.39987e-28 +/- 3.52e-34] [4.39725e-26 +/- 3.41e-32]
+Epsilon only, measured and bounded: [5.39987e-28 +/- 3.52e-34] [4.39725e-26 +/- 3.41e-32]
+Finite quadrature versus erf: [3.82618e-13 +/- 3.22e-20]
+Two-node ball, interval and direct: [-0.08416222923738 +/- 2.82e-15] + [0.08891787618657 +/- 4.23e-15]j [-0.084162229237381 +/- 2.17e-16] + [0.088917876186568 +/- 1.76e-16]j
+Damped lattice pair and explicit series: [-0.015170636333 +/- 7.75e-13] + [0.059189443652 +/- 8.27e-13]j [-0.015170636333 +/- 4.39e-13] + [0.059189443652 +/- 4.91e-13]j
+Single-node tau remainder bound: [3.35576e-13 +/- 2.36e-19]
+Common epsilon and direct coarse sum: [0.69667485442 +/- 3.96e-12] + [0.16661755248 +/- 4.06e-12]j [0.69667485442 +/- 3.96e-12] + [0.16661755248 +/- 4.06e-12]j
+Epsilon residual and propagated node tail: [1.67551e-15 +/- 4.72e-21] [1.40024e-676 +/- 1.51e-682]
+
+$ python3 -u test_paired.py --composed
+Scaled two-coordinate expression: [-0.12653706171199906079178683315712 +/- 4.59e-33] + [0.15402337133054867811621616050787 +/- 3.92e-33]j
+Direct comparison: [-0.12653706171199906079178683746683 +/- 1.50e-33] + [0.15402337133054867811621616759558 +/- 2.39e-33]j
+Difference: [8.2951376e-27 +/- 2.75e-35] {'theta': 576, 'nodes': 576, 'real_balls': 288, 'sine_terms': 144, 'groups': 9}

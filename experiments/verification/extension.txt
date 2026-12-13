@@ -1,0 +1,56 @@
+$ python3 extension.py
+field 4 rule (1, 1) g (0, 1) h (1, 1) least 2
+prefix, coefficient modulo q, count [(3, 3, 1), (1, 0, 0), (2, 0, 0)]
+{'crt_primes': 12, 'interpolation_nodes': 33, 'scalar_evaluations': 30, 'auxiliary_primes': 30, 'multi_indices': 674, 'points': 1614, 'theta': 1614, 'k=2': 1614, 'coupled': 1578, 'weighted': 90}
+field 4 rule (1, 1) g (1, 0) h (1, 0) least 0
+prefix, coefficient modulo q, count [(3, 1, 3), (1, 3, 1)]
+{'crt_primes': 7, 'interpolation_nodes': 7, 'scalar_evaluations': 7, 'auxiliary_primes': 7, 'multi_indices': 56, 'points': 117, 'theta': 117, 'k=2': 117, 'weighted': 22}
+field 4 rule (1, 1) g (1, 0) h (0, 1) least None
+prefix, coefficient modulo q, count [(3, 0, 0)]
+{'crt_primes': 5, 'interpolation_nodes': 10, 'scalar_evaluations': 5, 'auxiliary_primes': 5, 'multi_indices': 96, 'points': 216, 'theta': 216, 'k=2': 216, 'weighted': 20}
+field 9 rule (2, 0) g (0, 1) h (2, 0) least 2
+prefix, coefficient modulo q, count [(8, 7, 2), (4, 8, 1), (2, 0, 0), (3, 8, 1)]
+{'crt_primes': 44, 'interpolation_nodes': 362, 'scalar_evaluations': 350, 'auxiliary_primes': 350, 'multi_indices': 5106, 'points': 215096, 'theta': 215096, 'k=3': 215096, 'coupled': 192936, 'weighted': 350}
+
+$ python3 test_extension.py
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.707s
+
+OK
+
+$ python3 test_extension.py --fields
+q 4 literal point values {'cases': 9, 'crt_primes': 186, 'interpolation_nodes': 414, 'positive_multiple_of_p': 1, 'prefixes': 27, 'scalar_evaluations': 330, 'soluble': 7}
+q 8 literal point values {'cases': 49, 'crt_primes': 5389, 'interpolation_nodes': 103367, 'positive_multiple_of_p': 3, 'prefixes': 343, 'scalar_evaluations': 101216, 'soluble': 43}
+q 9 literal point values {'cases': 64, 'crt_primes': 8144, 'interpolation_nodes': 78962, 'positive_multiple_of_p': 6, 'prefixes': 512, 'scalar_evaluations': 75201, 'soluble': 43}
+
+$ python3 test_extension.py --gaussian
+q 4 fixed Gaussian {'auxiliary_primes': 330, 'cases': 9, 'coupled': 13692, 'crt_primes': 186, 'interpolation_nodes': 414, 'k=2': 15540, 'multi_indices': 6558, 'points': 15540, 'positive_multiple_of_p': 1, 'prefixes': 27, 'scalar_evaluations': 330, 'soluble': 7, 'theta': 15540, 'weighted': 988}
+q 8 fixed Gaussian {'auxiliary_primes': 2774, 'cases': 1, 'coupled': 2959607, 'crt_primes': 126, 'interpolation_nodes': 2832, 'k=2': 2974475, 'multi_indices': 278812, 'points': 2974475, 'positive_multiple_of_p': 0, 'prefixes': 7, 'scalar_evaluations': 2774, 'soluble': 1, 'theta': 2974475, 'weighted': 9376}
+
+$ python3 extension_pair.py
+field 4 rule (1, 1) g (0, 1) h (1, 1) least 2
+nontrivial ball queries [(0, 1, 1, (1, 1), 1)]
+{'queries': 2, 'crt_primes': 6, 'interpolation_nodes': 18, 'scalar_evaluations': 18, 'auxiliary_primes': 18, 'short_boxes': 178, 'theta': 534, 'nodes': 356, 'largest_precision': 2832, 'frequencies': 178, 'frequency_calls': 198, 'weighted': 36, 'negative_witness': 1}
+field 4 rule (1, 1) g (1, 0) h (0, 1) least None
+nontrivial ball queries [(0, 1, 1, (0, 1), 0), (2, 1, 1, (0, 1), 0)]
+{'queries': 2, 'crt_primes': 10, 'interpolation_nodes': 20, 'scalar_evaluations': 10, 'auxiliary_primes': 10, 'short_boxes': 46, 'theta': 138, 'nodes': 92, 'largest_precision': 2832, 'frequencies': 46, 'frequency_calls': 96, 'weighted': 20}
+field 9 rule (2, 0) g (0, 1) h (2, 0) least 2
+nontrivial ball queries [(0, 1, 1, (2, 0), 0), (2, 1, 1, (2, 0), 1)]
+{'queries': 4, 'crt_primes': 16, 'interpolation_nodes': 64, 'scalar_evaluations': 62, 'auxiliary_primes': 62, 'short_boxes': 574, 'theta': 9184, 'nodes': 1148, 'largest_precision': 4006, 'frequencies': 574, 'frequency_calls': 678, 'weighted': 62, 'negative_witness': 0}
+
+$ python3 test_extension_pair.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.323s
+
+OK
+
+$ python3 test_extension_pair.py --field 4
+q 4 paired solver, short filter {'auxiliary_primes': 148, 'cases': 9, 'checked_balls': 11, 'crt_primes': 58, 'frequencies': 1770, 'frequency_calls': 2082, 'interpolation_nodes': 168, 'largest_precision': 2832, 'negative_witness': 3, 'nodes': 3540, 'queries': 24, 'scalar_evaluations': 148, 'short_boxes': 1770, 'soluble': 7, 'theta': 5310, 'weighted': 296}
+
+$ python3 test_extension_pair.py --field 8
+q 8 paired solver, short filter {'auxiliary_primes': 15982, 'cases': 49, 'checked_balls': 103, 'crt_primes': 1033, 'frequencies': 680241, 'frequency_calls': 728622, 'interpolation_nodes': 16394, 'largest_precision': 3830, 'negative_witness': 7, 'nodes': 1360482, 'queries': 200, 'scalar_evaluations': 15982, 'short_boxes': 680241, 'soluble': 43, 'theta': 4761694, 'weighted': 31964}
+
+$ python3 test_extension_pair.py --field 9
+q 9 paired solver, short filter {'auxiliary_primes': 6441, 'cases': 64, 'checked_balls': 165, 'crt_primes': 1354, 'frequencies': 62926, 'frequency_calls': 74209, 'interpolation_nodes': 6751, 'largest_precision': 4006, 'negative_witness': 8, 'nodes': 125852, 'queries': 257, 'scalar_evaluations': 6441, 'short_boxes': 62926, 'soluble': 43, 'theta': 1006816, 'weighted': 6441}

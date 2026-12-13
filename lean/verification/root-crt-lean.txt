@@ -1,0 +1,22 @@
+$ lake env lean -DwarningAsError=true ../verification/RootCRT.lean
+'RootCRT.abs_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.resultant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.root_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.Supply.shift_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.Supply.occurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.Supply.one_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.Supply.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.Rounding.last_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.Rounding.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.Rounding.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.Rounding.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootCRT.decode_from_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Separate replay of this module
+replaying RootCRT

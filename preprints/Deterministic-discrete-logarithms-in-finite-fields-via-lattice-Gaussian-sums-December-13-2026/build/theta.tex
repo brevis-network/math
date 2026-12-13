@@ -1,0 +1,165 @@
+\section{Normalized duplication for lattice Gaussian sums}\label{sec:theta}
+
+The rank and the requested accuracy both grow. A direct truncation with
+a number of points polynomial in the precision \emph{per coordinate}
+would be too expensive. The following result separates the two costs.
+
+\begin{theorem}\label{thm:theta}
+Let $G$ be a rational symmetric positive definite $D\times D$ matrix,
+$u,\xi\in\Q^D$, and write $\norm z_G^2=z\tpose Gz$. Given these data
+of total binary length $l$ and an integer $t\ge1$, one can compute
+\begin{equation}\label{eq:theta}
+ \Theta=\sum_{z\in\Z^D+u}e^{-\pi\norm z_G^2}\ee(\xi\tpose z)
+\end{equation}
+to absolute error $2^{-t}$ deterministically in
+$2^{O(D)}\poly(l,t)$ bit time and space.
+\end{theorem}
+
+Duplication formulas for theta functions are classical. For a modern
+algorithmic treatment, see Elkies and Kieffer~\cite[Proposition~4.2]{ek}.
+We use a mixed product of a twisted and an untwisted sum. Normalizing
+each translate separately prevents a small denominator when the lattice
+has a large hole near the origin.
+
+\subsection{Half translates}
+
+Let $\Lambda=\Z^D$ with the indicated metric. For $s=0,u$,
+$a\in\{0,1\}^D$ and $\rho\ge1$ set
+\begin{align*}
+ L_{s,a}&=\Lambda+s+a/2,\qquad
+ \delta_{s,a}=\min_{z\in L_{s,a}}\norm z_G^2,\\
+ Z_\rho(s,a)&=\sum_{z\in L_{s,a}}
+ e^{-\pi\rho(\norm z_G^2-\delta_{s,a})}\ee(\xi\tpose z).
+\end{align*}
+Let $M_\rho(s,a)$ denote the same sum with frequency zero. Thus
+$|Z_\rho|\le M_\rho$ and $M_\rho\ge1$. The two labels for $s$
+can be kept even when their values agree.
+
+For two points of $L_{s,a}$ take their half-sum and half-difference.
+The parity $v$ of the difference of the integral coefficients gives
+a bijection
+\[
+ L_{s,a}\times L_{s,a}
+ \longleftrightarrow
+ \coprod_{v\in\{0,1\}^D} L_{s,a\oplus v}\times L_{0,v},
+\]
+where $\oplus$ is coordinatewise addition modulo two. The inverse
+takes the sum and difference. By applying the parallelogram law to
+minimizers in the two factors on the right, we get
+$\Delta_v=\delta_{s,a\oplus v}+\delta_{0,v}-\delta_{s,a}\ge0$.
+For $V=M$ or $Z$, absolute convergence gives
+\begin{equation}\label{eq:duplication}
+ M_\rho(s,a)V_\rho(s,a)
+ =\sum_v e^{-2\pi\rho\Delta_v}
+ V_{2\rho}(s,a\oplus v)V_{2\rho}(0,v).
+\end{equation}
+For $V=Z$ place the phase on the first of the two original points.
+It is the sum of the two transformed points, so both new phases have
+the same sign. At each step take the positive square root for $M$
+first. Divide the right side for $Z$ by that mass, which remains at
+least one even when a twisted value is zero.
+
+\subsection{Finding the starting values}
+
+Choose a positive integer $q_0$ of polynomial bit length such that
+$q_0\norm{z}_G^2$ is integral on all the translates. For example,
+multiply a common denominator of $G$ by the square of twice a common
+denominator of $u$. Distinct points of any translate have separation
+at least $1/\sqrt{q_0}$ in the $G$ metric.
+
+On the shell $\norm z_G^2=\delta_{s,a}+j/q_0$, any two points in
+the same coefficient parity class have midpoint in $L_{s,a}$. Their
+distance is therefore at most $2\sqrt{j/q_0}$ by the parallelogram
+law. Packing disjoint balls of radius $1/(2\sqrt{q_0})$ about these
+points in the $D$-dimensional metric space gives at most
+\begin{equation}\label{eq:packing}
+ 2^D(1+4\sqrt j)^D\le 10^D(1+j)^D
+\end{equation}
+points on the entire shell. In particular each parity contains at
+most one global minimizer. Solve one closest-vector problem on each
+translate of $2\Lambda$ inside $L_{s,a}$ and keep the answers of
+least norm. This gives all ties, and exact rational values of every
+$\delta_{s,a}$. The deterministic bound for this step is
+$2^{O(D)}\poly(l)$ by the Voronoi method of Micciancio and
+Voulgaris~\cite{mv}. Appendix~\ref{sec:cvp} proves the version for
+rational metrics and includes bit-length bounds.
+
+Take the least integer $u_0$ with
+\[
+ U=2^{u_0}>10^D D!(1+q_0)^{D+1}.
+\]
+For $\rho\ge1$, \eqref{eq:packing} gives
+\begin{equation}\label{eq:thetamass}
+ 1\le M_\rho<U,\qquad
+ \sum_{\norm z_G^2>\delta_{s,a}}
+      e^{-\pi\rho(\norm z_G^2-\delta_{s,a})}
+ \le U e^{-\pi(\rho-1)/q_0},
+\end{equation}
+where the sum is over $L_{s,a}$. For the first bound, use
+$(1+j)^D\le D!\binom{j+D}{D}$ in the generating function and
+$(1-e^{-\pi/q_0})^{-1}\le1+q_0$. For the second, factor the extra
+decay out of each nonzero shell. Both estimates are independent of
+the size of the minimum itself.
+
+\subsection{Absolute error and bit cost}
+
+\begin{proof}[Completion of the proof of \tref{thm:theta}]
+Take $v=D+3u_0+12$ and choose the least $J\ge0$ for which
+\begin{equation}\label{eq:workprecision}
+ 2^J\ge 1+q_0(P+u_0),\qquad P=t+(J+4)v.
+\end{equation}
+Both $J$ and $P$ are polynomially bounded in $l,t$. Indeed, with
+$H_0=1+q_0(t+u_0+4v)$ the right side is at most $(1+J)H_0$, and
+$1+J\le 2^{J/2}$ for $J\ge6$. It suffices to try
+$J\le\max(6,2\ceil{\log_2 H_0})$.
+
+In this algorithm round componentwise to the nearest multiple of
+$2^{-P}$, including the last multiplication. At $\rho=2^J$ keep only
+minimizers. For $M$ count them, and for $Z$
+evaluate each phase with error at most $2^{-P-D-4}$, sum and round
+to $P$ fractional bits. There are at most $2^D$ minimizers.
+By~\eqref{eq:thetamass} and~\eqref{eq:workprecision} the discarded
+mass is less than $2^{-P-3}$. Since $1/8+1/16+1/\sqrt2<1$, the initial errors are below $2^{-P}$.
+
+In each halving step approximate the real weights of~\eqref{eq:duplication}
+with absolute error at most $2^{-P}$, projecting them to $[0,1]$.
+Use exact dyadic products and sums. Suppose the child entries have
+errors at most $E'\in[2^{-P},1]$. Replacing the weight and the two
+factors one at a time, using $U+1$ for the approximate magnitudes,
+bounds the error on the right by
+$A E'$ with $A=4\cdot2^D U^2$.
+Take the positive square root for the mass, project to $[1,U]$ and
+round. The resulting error is at most $(A+1)E'$, since the true
+root is at least one. Divide the approximate twisted numerator by
+this approximate mass and round. Because the divisor is at least
+one and the true quotient has modulus at most $U$, the new error
+is at most
+\[
+ (1+U)(A+1)E'\le 2^v E'.
+\]
+Rounding a square root of a rational on a dyadic grid can be done
+by integer comparisons. The stated projection interval has grid
+endpoints. Thus after $J$ steps the errors are at most $2^{-t-4v}$,
+justifying $E'\le1$ throughout. Multiply $Z_1(u,0)$ by
+$e^{-\pi\delta_{u,0}}$, evaluated to error $2^{-P}$ in $[0,1]$,
+and round. The final error is at most $(U+3)2^{-t-4v}<2^{-t}$.
+
+All phase arguments are first reduced modulo one exactly. To evaluate
+$e^{-\pi w}$ at nonnegative rational $w$ to $P$ bits, use zero for
+$w\ge P$. Otherwise a rational approximation to $\pi$ and a Taylor
+polynomial of degree $O(P+1)$ suffice, with a sufficiently large
+absolute constant in the degree. For instance, after truncating at
+degree $j-1$ the real exponential remainder for a negative argument
+of magnitude at most $4P$ is bounded by $(4P)^j/j!$.
+One may use Machin's arctangent formula for $\pi$. Sines and cosines
+on a bounded interval are handled by the same factorial bound.
+All these computations, including the necessary guard bits, require
+only a fixed polynomial in the input length and precision.
+
+Each level has at most $2^{D+1}$ entries and each right side at most
+$2^D$ terms. Exact summation with a common dyadic grid adds $O(D)$
+integer bits. The two current levels can be kept on sequential tapes.
+Even a full scan for each lookup costs only a further $2^{O(D)}$
+factor. The initial closest-vector work and all subsequent levels
+therefore have the asserted bit and space bounds.
+\end{proof}

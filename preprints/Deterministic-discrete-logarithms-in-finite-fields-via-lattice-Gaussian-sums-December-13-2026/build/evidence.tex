@@ -1,0 +1,138 @@
+\section{Formal results and computational checks}\label{sec:evidence}
+
+The accompanying repository~\cite{code} contains the Lean sources,
+experiment programs, raw timing records and reproduction instructions.
+We distinguish mathematical guarantees from observations on small inputs.
+
+\subsection{Scope of the Lean development}
+
+In the prime-field case the natural-number interface is
+\href{https://github.com/kzoacn/math/blob/dlog-v1/lean/verification/PrimeField.lean}{\code{PrimeFieldAnswer.solve}}.
+For every prime $p$ and $0<g,h<p$, the declaration
+\code{PrimeFieldAnswer.correct} proves that the result is either
+the least nonnegative solution of $g^x\bmod p=h$ or a negative answer
+excluding every exponent. Its main quantitative result is
+\code{PrimeFieldAnswer.main}, based on
+\href{https://github.com/kzoacn/math/blob/dlog-v1/lean/DLog/FastPair.lean}{\code{DLog.FastPair.main}}.
+For any fixed natural weight parameters $A,c,v$ and any
+$\varepsilon>0$, for all sufficiently large primes $p$ and every
+admissible input it proves
+\[
+ \mathsf{charge}(p,g,h,A,c,v)\le
+ \exp\big((\sqrt6+\varepsilon)\sqrt{\ln p\,\ln\ln p}\big).
+\]
+The charge sums weights over the arithmetic events of the search,
+including lattice requests, parity scans, duplication pairs, input
+lengths and working precision. Correctness has no size threshold.
+
+The formal evaluator supplies its own closest-vector and theta routines.
+It represents positive forms using rectangular rational bases and then
+square rational approximations of the same rank with a proved error
+bound. The proof here works directly in the rational metric. Some Lean
+definitions specify finite sums by filtering a full index set. The
+bit algorithm traverses the same retained terms successively.
+The bit costs, the explicit remainder in~\eqref{eq:main} and peak
+storage in this paper rely on the preceding mathematical analysis.
+The weighted theorem does not model a Turing machine or a runtime system.
+
+The main library uses Lean 4.33.1 and pinned Mathlib dependencies.
+Its axiom audit covers 235 modules, 11,471 declarations and
+7,918 theorems, allowing only propositional extensionality, classical
+choice and quotient soundness. Separate supplementary files check
+the lift and digit identities, coefficient bounds and parts of the
+reconstruction. In particular,
+\href{https://github.com/kzoacn/math/blob/dlog-v1/lean/verification/Blocks.lean}{\code{Blocks.count\_of\_blocks}}
+derives the coordinate bound and exact recovery from local reduced-basis
+certificates, the lifted identity, the initial height bound, the
+modulus thresholds and scalar samples. The complete extension-field solver and its complexity
+remain outside the formal theorem.
+
+\subsection{Small inputs and the size of the constants}
+
+The experiment programs serve two purposes. The first is to check
+interfaces where exact and approximate computations meet.
+
+\begin{itemize}
+\item In a separate calculation over $\F_{13}$, we wrote
+$j=y_0+4y_1$ with $(y_0,y_1)\in[0,4)\times[0,3)$. We formed a
+common finite array of window weights, commuting the finite sums with
+Newton interpolation and checking its $\ell^1$ distance from the box
+indicator directly. All 144 pairs of units agreed with power tables,
+including 77 solvable pairs. The maximum error bound among 9,844
+integer recoveries was below $3.913\cdot10^{-10}$. This test used
+420-bit arithmetic, 64 panels with 24 nodes each and extrapolation
+degrees 308 and 256. It checks a reordered finite calculation.
+\item For the block method, a direct coefficient calculation checked
+48 queries in eight fields of orders between 4 and 32. The test used
+437 blocks and 6,268 prime evaluations, including 21 repeated roots.
+In 24 queries the selected coordinate was negative. A separate streaming
+test of 16 queries regenerated the blocks, and both search variants
+agreed with power tables on 49 input pairs. Those comparisons used
+literal scalar evaluations to isolate the reconstruction. A solve in
+$\F_4$ using the outer Gaussian routine also recovered the expected
+least exponent two with 14 scalar evaluations.
+\end{itemize}
+
+The second purpose is to measure the cost of small instances.
+Table~\ref{tab:timing} gives Python timings on an AMD Ryzen 7 7800X3D
+with CPython 3.12.12 and python-flint 0.9.0. The paired solver used
+its short-interval branch in every timed run. It enumerated the inner
+digits and used lattice Gaussian sums for the outer ball. The generic
+Lean solver instead uses a direct prefix calculation for $n<58$.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Median times on identical inputs. The paired solver is measured
+in seconds and the controls in microseconds. The two $\rho$ columns
+supply the order $o$ or first find it by scanning successive powers.}
+\label{tab:timing}
+\smallskip
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}rrrrr r rrr@{}}
+\toprule
+$p$ & $g$ & $h$ & $o$ & $x$ & Paired (s) & BSGS ($\mu$s) &
+ $\rho$, given ($\mu$s) & $\rho$, scan ($\mu$s)\\
+\midrule
+5  & 2 & 4  & 4  & 2      & 0.248   & 0.421 & 4.389 & 4.474\\
+7  & 2 & 4  & 3  & 2      & 0.168   & 0.422 & 2.496 & 2.635\\
+7  & 2 & 3  & 3  & $\bot$ & 0.797   & 0.450 & 0.210 & 0.325\\
+11 & 2 & 7  & 10 & 7      & 9.787   & 0.509 & 9.168 & 9.731\\
+11 & 3 & 5  & 5  & 3      & 16.567  & 0.477 & 2.684 & 2.850\\
+13 & 2 & 7  & 12 & 11     & 18.952  & 0.534 & 3.818 & 4.267\\
+13 & 3 & 2  & 3  & $\bot$ & 59.725  & 0.532 & 0.214 & 0.327\\
+23 & 2 & 12 & 11 & 10     & 94.011  & 0.596 & 2.584 & 2.878\\
+23 & 2 & 9  & 11 & 5      & 180.831 & 0.565 & 2.941 & 3.270\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each solver time is the median of three fresh runs, including
+initialization and excluding interpreter startup and imports.
+For each control we took the median of 21 batch averages over
+4,096 calls. Baby-step giant-step (BSGS) rebuilt its table on every
+call with bound $p-1$. The two Pollard $\rho$ variants used identical
+seeds, tested membership first, and restarted on noninvertible
+collisions. The nonsolvable cases therefore required no walk.
+The controls follow the standard algorithms in~\cite[Algorithms
+3.56 and 3.60]{hac} with these adjustments.
+
+A direct count illustrates the size of the full quadrature schedule. For instance, setting $n=58$, $b=60$, $d=6$
+in~\eqref{eq:precisions}, even the first triple of quadrature levels
+in a single group specifies
+\[
+ (8\cdot 2^{14}\cdot64)^3(L_\epsilon+1)(L_\tau+1)
+ \ \simeq\ 5.15\cdot10^{36}
+\]
+real ball evaluations before any reuse or cancellation. This is a
+count of prescribed calls. We have no full run of the conservative
+long-interval schedule or empirical estimate of a crossover point.
+
+\subsection*{Provenance and availability}
+The author proposed the research objective. OpenAI Codex contributed
+substantially to the algorithm design, mathematical derivations,
+Lean formalization, experiment code, computational checks and drafting
+of this manuscript. The versioned materials are available in~\cite{code}.
+This preprint and its LaTeX sources are distributed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The Lean development and software use the MIT License.

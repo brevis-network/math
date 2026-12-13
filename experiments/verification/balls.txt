@@ -1,0 +1,71 @@
+$ python3 -u ball.py 5 2 3 --integer --trace
+Shape(a=1, base=2, digits=2)
+center=0, rank=1, radius2=1, target=3, matches=1
+{'auxiliary_primes': 5, 'frequencies': 22, 'frequency_calls': 23, 'largest_precision': 3298, 'nodes': 44, 'queries': 2, 'theta': 176, 'weighted': 5}
+least x: 3
+
+$ python3 -u ball.py 7 2 4 --trace
+Shape(a=1, base=2, digits=2)
+center=0, rank=1, radius2=1, target=4, matches=1
+{'auxiliary_primes': 6, 'frequencies': 58, 'frequency_calls': 62, 'largest_precision': 3298, 'nodes': 116, 'queries': 2, 'theta': 348, 'weighted': 12}
+least x: 2
+
+$ python3 -u ball.py 7 2 3 --trace
+Shape(a=1, base=2, digits=2)
+center=0, rank=1, radius2=1, target=3, matches=0
+center=2, rank=1, radius2=1, target=3, matches=0
+center=4, rank=1, radius2=1, target=3, matches=0
+{'auxiliary_primes': 20, 'frequencies': 284, 'frequency_calls': 300, 'largest_precision': 3298, 'nodes': 568, 'queries': 3, 'theta': 1704, 'weighted': 40}
+least x: no solution
+
+$ python3 -u ball.py 11 2 7 --trace
+Shape(a=2, base=2, digits=2)
+center=0, rank=2, radius2=2, target=7, matches=1
+center=-2, rank=1, radius2=1, target=7, matches=1
+{'auxiliary_primes': 17, 'frequencies': 348, 'frequency_calls': 354, 'largest_precision': 6098, 'nodes': 944, 'queries': 3, 'theta': 4720, 'weighted': 34}
+least x: 7
+
+$ python3 -u ball.py 11 2 7 --integer --trace
+Shape(a=2, base=2, digits=2)
+center=0, rank=2, radius2=2, target=7, matches=1
+center=-2, rank=1, radius2=1, target=7, matches=1
+{'auxiliary_primes': 17, 'frequencies': 348, 'frequency_calls': 354, 'largest_precision': 6098, 'nodes': 944, 'queries': 3, 'theta': 4720, 'weighted': 34}
+least x: 7
+
+$ python3 -u ball.py 7 2 4 --gaussian-short --trace
+Shape(a=1, base=2, digits=2)
+center=0, rank=1, radius2=1, target=4, matches=1
+{'auxiliary_primes': 6, 'frequencies': 58, 'frequency_calls': 62, 'largest_precision': 3298, 'nodes': 116, 'queries': 2, 'theta': 348, 'transformed': 348, 'weighted': 12}
+least x: 2
+
+$ python3 -u audit_ball.py --through 13 --workers 5
+2 {'cases': 1, 'checked_balls': 0, 'soluble': 1}
+3 {'cases': 4, 'checked_balls': 0, 'soluble': 3}
+5 {'auxiliary_primes': 147, 'cases': 16, 'checked_balls': 23, 'frequencies': 708, 'frequency_calls': 1003, 'nodes': 1416, 'queries': 43, 'soluble': 11, 'theta': 5664, 'weighted': 147}
+7 {'auxiliary_primes': 564, 'cases': 36, 'checked_balls': 74, 'frequencies': 7242, 'frequency_calls': 9918, 'nodes': 14484, 'queries': 116, 'soluble': 21, 'theta': 43452, 'weighted': 1128}
+11 {'auxiliary_primes': 3640, 'cases': 100, 'checked_balls': 297, 'frequencies': 103164, 'frequency_calls': 113092, 'nodes': 290962, 'queries': 437, 'soluble': 63, 'theta': 1454798, 'weighted': 7280}
+13 {'auxiliary_primes': 6589, 'cases': 144, 'checked_balls': 441, 'frequencies': 99925, 'frequency_calls': 118700, 'nodes': 284015, 'queries': 611, 'soluble': 77, 'theta': 3408180, 'weighted': 6589}
+full fields: {'auxiliary_primes': 10940, 'cases': 301, 'checked_balls': 835, 'frequencies': 211039, 'frequency_calls': 242713, 'nodes': 590877, 'queries': 1207, 'soluble': 176, 'theta': 4912094, 'weighted': 15144}
+order example: 9 [(0, 1, 1, 6, 1), (8, 1, 1, 1, 0), (10, 1, 1, 1, 1), (12, 1, 1, 1, 0), (14, 1, 1, 1, 0), (16, 1, 1, 1, 0)] {'auxiliary_primes': 52, 'cases': 1, 'checked_balls': 6, 'frequencies': 1008, 'frequency_calls': 1064, 'nodes': 2016, 'queries': 9, 'soluble': 1, 'theta': 10080, 'weighted': 104}
+all signed-ball checks passed
+
+$ python3 -u audit_witness.py
+p=67, a=2, B=3, size=61 {'cases': 4356, 'lifts': 66, 'soluble': 2331, 'negative': 781, 'calls': 334296}
+p=101, a=2, B=3, size=61 {'cases': 10000, 'lifts': 100, 'soluble': 5731, 'negative': 1215, 'calls': 807002}
+p=113, a=2, B=4, size=101 {'cases': 12544, 'lifts': 112, 'soluble': 7353, 'negative': 2145, 'calls': 1650101}
+p=181, a=3, B=2, size=179 {'cases': 32400, 'lifts': 180, 'soluble': 14091, 'negative': 2501, 'calls': 2237630}
+p=257, a=3, B=2, size=179 {'cases': 65536, 'lifts': 256, 'soluble': 43691, 'negative': 3763, 'calls': 6790603}
+All literal search checks passed {'cases': 124836, 'lifts': 714, 'soluble': 73197, 'negative': 10405, 'calls': 11819632}
+
+$ python3 -u linear_shell.py 11 2 7 --trace --integer
+Shape(a=2, base=2, digits=2)
+center=0, rank=2, radius2=2, target=7, matches=1
+center=-2, rank=1, radius2=1, target=7, matches=1
+{'auxiliary_primes': 17, 'frequencies': 348, 'frequency_calls': 354, 'largest_precision': 2004, 'nodes': 944, 'queries': 3, 'theta': 4720, 'weighted': 34}
+least x: 7
+
+$ python3 -u test_linear_shell.py --radius2 64 --bits 10
+k=1, radius squared 64 points 17 b 10
+Old sampling precision 4119602
+Linear sampling precision 37700
+Distance to direct summation [8.3830147e-74 +/- 4.96e-82] {'theta': 65, 'nodes': 65, 'largest_precision': 37876, 'frequencies': 1}

@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# All paths are relative to the directory containing this file.
+version: "v0.4"
+
+project:
+  name: "Finite-field discrete logarithms"
+  authors: ["Kaiyi Zhang"]
+  license: "MIT"
+  description: >-
+    In prime fields the paired solver returns the least nonnegative exponent
+    or determines that the target lies outside the generated subgroup.
+    A weighted arithmetic count for this solver has an eventual upper bound
+    of L_p[1/2, sqrt(6)]. Separate files handle algebraic steps over extension
+    fields.
+
+sources:
+  - title: "Deterministic discrete logarithms in finite fields via lattice Gaussian sums"
+    authors: ["Kaiyi Zhang"]
+    type: article
+    id: ../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf
+    license: "CC-BY-4.0"
+    relationship: formalizes
+    note: "The scope of the formal proof is described in status and fidelity below."
+
+classification:
+  arxiv: ["math.NT", "cs.CC"]
+
+status:
+  scope: >-
+    The library proves prime-field correctness and bounds a weighted sum over
+    the search and lattice computations. PrimeFieldAnswer restates the result
+    on natural-number inputs. Supplementary declarations cover lifting,
+    coefficient bounds, interpolation and reconstruction from one root
+    per auxiliary prime given reduced-basis certificates for the blocks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: DLog.FastPair.main
+      file: DLog/FastPair.lean
+    - declaration: DLog.FastPair.solve_correct
+      file: DLog/FastPair.lean
+    - declaration: DLog.FastPair.evaluator_correct
+      file: DLog/FastPair.lean
+    - declaration: PrimeFieldAnswer.main
+      file: verification/PrimeField.lean
+    - declaration: PrimeFieldAnswer.correct
+      file: verification/PrimeField.lean
+    - declaration: DLog.PairCost.price_eventually
+      file: DLog/PairCost.lean
+    - declaration: DLog.TableCost.local_bounds
+      file: DLog/TableCost.lean
+    - declaration: DLog.PairShellStream.task_count
+      file: DLog/PairShellStream.lean
+    - declaration: DLog.FastBall.main
+      file: DLog/FastBall.lean
+    - declaration: DLog.FastLinear.solve_correct
+      file: DLog/FastLinear.lean
+    - declaration: DLog.Measured.main
+      file: DLog/Measured.lean
+    - declaration: DLog.Stream.solve_correct
+      file: DLog/Stream.lean
+    - declaration: DLog.SmallField.solve_correct
+      file: DLog/SmallField.lean
+    - declaration: LiftedFilter.Digits.count_exponents
+      file: verification/Extension.lean
+    - declaration: LiftedFilter.Height.vector_bits
+      file: verification/Extension.lean
+    - declaration: LiftedFilter.Nodes.count
+      file: verification/Extension.lean
+    - declaration: RootCRT.Supply.average
+      file: verification/RootCRT.lean
+    - declaration: RootCRT.decode_from_roots
+      file: verification/RootCRT.lean
+    - declaration: SingleRoot.count
+      file: verification/SingleRoot.lean
+    - declaration: Blocks.count_of_blocks
+      file: verification/Blocks.lean
+    - declaration: Blocks.Centered.stream_eq
+      file: verification/Blocks.lean
+    - declaration: Blocks.Supply.average
+      file: verification/Blocks.lean
+
+fidelity:
+  divergences: >-
+    The formal cost function assigns size-dependent weights to arithmetic
+    events. Its asymptotic bound uses an arbitrary positive epsilon. The
+    paper gives the explicit remainder term, bit time and peak memory.
+    The Lean evaluator converts rectangular lattice inputs to square rational
+    approximations with controlled error. The extension-field material is
+    partial and does not establish an end-to-end solver or its complexity.
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4, Lake, Mathlib and leanchecker."
+  notes: >-
+    The author supplied the research objective. Codex contributed substantially
+    to the algorithm, proofs, Lean development, experiments and writing.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The verification directory contains the recorded axiom audits, kernel
+    replay and other checks. Independent human review is unconfirmed.

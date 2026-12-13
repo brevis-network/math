@@ -1,0 +1,29 @@
+$ python3 audit_paired_search.py
+Newton vs. rational Lagrange, 6 sample differences < 2^-150
+weight array {'window_points': 8028, 'xy_pairs': 1118, 'positive_products': 429, 'quadrature_nodes': 411840, 'support': 948}
+box L1 error <= [7.82806509382e-9 +/- 1.20e-21]
+p=13 g 2 h 7 least 11
+center, target, signed witness [(0, 7, -1), (8, 1, None), (10, 1, None), (12, 1, 12), (14, 1, None), (16, 1, None)]
+weighted sum max absolute error <= [1.19577861824e-6 +/- 4.17e-18]
+{'closest_points': 996, 'frequencies': 569, 'largest_working_bits': 136, 'levels': 1992, 'orbit_cells': 664, 'queries': 9, 'theta': 166, 'weighted': 54}
+p=13 g 3 h 2 least None
+center, target, signed witness [(0, 2, None), (2, 2, None), (4, 2, None), (6, 2, None), (8, 2, None), (10, 2, None)]
+weighted sum max absolute error <= [1.64945125326e-6 +/- 3.48e-18]
+{'closest_points': 1548, 'frequencies': 936, 'largest_working_bits': 136, 'levels': 3096, 'orbit_cells': 1032, 'queries': 6, 'theta': 258, 'weighted': 70}
+aggregate {'cases': 2, 'frequencies': 1505, 'negative_witness': 1, 'nontrivial_balls': 12, 'queries': 15, 'soluble': 1, 'theta': 424, 'weighted': 124}
+maximum error bound [1.64945125326e-6 +/- 3.48e-18]
+
+$ python3 audit_paired_search.py --tight --all
+Newton vs. rational Lagrange, 6 sample differences < 2^-150
+weight array {'window_points': 11644, 'xy_pairs': 1557, 'positive_products': 568, 'quadrature_nodes': 872448, 'support': 1360}
+box L1 error <= [1.19462916230e-12 +/- 3.10e-24]
+p=13 g 2 h 7 least 11
+center, target, signed witness [(0, 7, -1), (8, 1, None), (10, 1, None), (12, 1, 12), (14, 1, None), (16, 1, None)]
+weighted sum max absolute error <= [1.84172913379e-10 +/- 1.06e-22]
+{'closest_points': 996, 'frequencies': 569, 'largest_working_bits': 136, 'levels': 1992, 'orbit_cells': 664, 'queries': 9, 'theta': 166, 'weighted': 54}
+p=13 g 3 h 2 least None
+center, target, signed witness [(0, 2, None), (2, 2, None), (4, 2, None), (6, 2, None), (8, 2, None), (10, 2, None)]
+weighted sum max absolute error <= [2.52103196551e-10 +/- 1.75e-23]
+{'closest_points': 1548, 'frequencies': 936, 'largest_working_bits': 136, 'levels': 3096, 'orbit_cells': 1032, 'queries': 6, 'theta': 258, 'weighted': 70}
+aggregate {'cases': 144, 'frequencies': 139444, 'negative_witness': 12, 'nontrivial_balls': 829, 'queries': 1095, 'soluble': 77, 'theta': 37384, 'weighted': 9844}
+maximum error bound [3.91254572087e-10 +/- 1.87e-22]

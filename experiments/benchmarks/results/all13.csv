@@ -1,0 +1,2 @@
+cases,weight_setup_s,solve_total_s,combined_s,solve_mean_s,solve_median_s,amortized_mean_s,compare_s,bsgs_batch_mean_us,rho-known_batch_mean_us,rho-scan_batch_mean_us
+144,101.728625669,160.054500003,261.783125672,1.1114895833541667,1.0983739565000001,1.817938372722222,0.093428734,0.5300941091954023,11.187398706896552,11.671687021072797

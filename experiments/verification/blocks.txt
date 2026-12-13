@@ -1,0 +1,44 @@
+Block reconstruction checks
+Run from the experiments directory with assertions enabled.
+
+Python 3.12.12 python-flint 0.9.0
+
+$ python3 -B -m unittest -v test_extension_block
+test_all_nonzero_pairs_in_four (test_extension_block.BlockTests.test_all_nonzero_pairs_in_four) ... ok
+test_no_scalar_calls_for_incomplete_schedule (test_extension_block.BlockTests.test_no_scalar_calls_for_incomplete_schedule) ... ok
+test_paired_scalar_and_signed_witness (test_extension_block.BlockTests.test_paired_scalar_and_signed_witness) ... ok
+test_prefix_wrap_and_nonzero_shift (test_extension_block.BlockTests.test_prefix_wrap_and_nonzero_shift) ... ok
+test_repeated_root_and_negative_nonconstant_coordinate (test_extension_block.BlockTests.test_repeated_root_and_negative_nonconstant_coordinate) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.639s
+
+OK
+Elapsed 1.83 s
+
+$ python3 -B extension_block.py
+BlockLog field 4 least 2
+{'auxiliary_primes': 14, 'blocks': 3, 'frequencies': 662, 'frequency_calls': 822, 'largest_precision': 3830, 'lll_calls': 45, 'max_block_bits': 27, 'max_cap': 256, 'negative_witness': 1, 'nodes': 1324, 'nonconstant_coordinates': 0, 'queries': 2, 'root_evaluations': 14, 'shifted': 0, 'short_boxes': 662, 'theta': 1986, 'weighted': 28}
+BlockPrefixLog field 4 least 2
+{'auxiliary_primes': 38, 'blocks': 7, 'coupled': 6741, 'k=2': 6963, 'lll_calls': 97, 'max_block_bits': 40, 'max_cap': 256, 'multi_indices': 2930, 'nonconstant_coordinates': 1, 'points': 6963, 'root_evaluations': 38, 'shifted': 1, 'theta': 6963, 'weighted': 104}
+Elapsed 10.19 s
+
+$ python3 -B audit_block.py
+check_vectors fields [7, 4, 8, 9, 16, 25, 27, 32] shifts (0, 1, 3) {'blocks': 437, 'max_block_bits': 695, 'max_product_bits': 6796, 'negative_coordinates': 24, 'nonconstant_coordinates': 17, 'primes': 6268, 'queries': 48, 'repeated_roots': 21}
+check_stream fields [7, 4, 8, 9] shifts (0, 1) {'blocks': 116, 'lll_calls': 3777, 'nonconstant_coordinates': 6, 'queries': 16, 'root_evaluations': 555}
+check_logs fields [7, 4, 8, 9] {'ball_evaluations': 1288, 'pairs': 49, 'prefix_evaluations': 2054, 'soluble': 31}
+Elapsed 48.43 s
+
+The paired example uses direct short inner digits and outer lattice sums.
+
+Both examples use extension.limits to tighten the height before root selection.
+
+The audit uses direct scalar products and fixes shifts only in the first two checks.
+
+check_vectors retains full integers for an independent coefficient comparison.
+
+check_stream regenerates the blocks and also compares the result with the original root solver.
+
+The check_stream counters cover only the streamed reconstruction.
+
+check_logs compares both searches with field power tables on all nonzero pairs in F4 and F7 and two pairs each in F8 and F9.

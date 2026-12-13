@@ -1,0 +1,6 @@
+$ lake env lean -DwarningAsError=true ../verification/PrimeField.lean
+'PrimeFieldAnswer.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFieldAnswer.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Separate replay of this module
+replaying PrimeField

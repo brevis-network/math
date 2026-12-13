@@ -1,0 +1,319 @@
+\section{Two digit windows from one integral}\label{sec:windows}
+
+The cost of a direct product of high-accuracy interval approximations
+depends exponentially on the number of coordinates. To control this
+cost we first localize each endpoint, then combine the two window
+functions of a pair under one integral sign. A sparse product of
+quadrature increments will let us share a total order budget across
+all pairs. Two scalar extrapolations suffice regardless of the number
+of digits.
+
+\subsection{Localizing the endpoints}\label{sec:local}
+
+Use the integer parameters
+\begin{equation}\label{eq:precisions}
+ m_0=32(b+1),\qquad \lambda=b+d\ceil{\log_2 m_0},\qquad
+ C_0=2^{20}\lambda,\qquad h=d/2 .
+\end{equation}
+In this section $h$ counts pairs. Define
+\[
+ \Phi(u)=\int_{-\infty}^u e^{-\pi w^2}\,dw,\qquad F(u)=\Phi(u)-1/2 .
+\]
+Write a nonempty digit interval as
+$I=\Z\cap(\alpha,\alpha+L)$ with $\alpha\in\Z+1/2$ and
+$1\le L\le B_y$ integral. For $s>0$ put
+\[
+ E_s(y)=\Phi((y-\alpha)/s)-\Phi((y-\alpha-L)/s).
+\]
+Let $A_0$ be the least power of two with $A_0^2\ge m_0$,
+$J=\ceil{\log_2(2A_0 L)}$, and $s_j=L/2^j$. In particular
+$1/(4A_0)<s_J\le1/(2A_0)$. The inequality
+$\Phi(-t)\le e^{-\pi t^2}/2$ for $t\ge0$ follows by translating the
+tail integral. Since endpoints are half-integral,
+\begin{equation}\label{eq:windowerror}
+ \norm{E_{s_J}-\mathbf1_I}_{\ell^1(\Z)}
+ \le2\sum_{u\ge0}\exp\big(-\pi(u+1/2)^2/s_J^2\big)
+ \le8e^{-\pi A_0^2}<2^{-m_0}.
+\end{equation}
+Replacing all indicators in~\eqref{eq:target} changes $S$ by at most
+\[
+ 2^n d(B_y+1)^{d-1}2^{-m_0}<2^{-26b},
+\]
+by telescoping the product and using $d\log_2 B_y\le n+d\le2n$.
+
+Now expand
+$E_{s_J}=E_L+\sum_{j=1}^J(E_{s_j}-E_{2s_j})$.
+The coarse term uses the left endpoint. Each finer term gives one
+contribution at each endpoint, with opposite signs. A choice in every
+coordinate gives a group with an overall sign, endpoints $e_i$,
+widths $s_i$ and variables $z_i=(y_i-e_i)/s_i$. The individual
+factors are
+\begin{equation}\label{eq:groups}
+ f_i(z)=F(z)-F(z-1)\quad\text{or}\quad f_i(z)=F(z)-F(z/2).
+\end{equation}
+The number of groups is at most
+$[O(\log B_y+\log m_0)]^d\le(3m_0)^d\le2^{2\lambda}$,
+where the crude bound follows from $1+2J\le3m_0$ on every axis.
+For either choice,
+\begin{equation}\label{eq:decay}
+ |f_i(z)|\le e^\pi e^{-\pi z^2/8}.
+\end{equation}
+For the first, integrate over a unit interval using
+$(z-u)^2\ge z^2/2-1$ for $0\le u\le1$. For the second use
+$\Phi(-|z|/2)\le e^{-\pi z^2/4}/2$.
+
+\subsection{The first common parameter}\label{sec:damping}
+
+For a fixed group define
+\begin{equation}\label{eq:damp}
+ H(\epsilon)=\sum_{x\in\cX_{k,N}}\sum_{y\in\Z^d}
+   \chi(x,y)\exp\!\left(-\pi\epsilon\sum_i z_i^2\right)\prod_i f_i(z_i).
+\end{equation}
+We need $H(0)$ but will sample only $\epsilon\ge2$. The decay
+in~\eqref{eq:decay} gives absolute uniform convergence on
+$\operatorname{Re}\epsilon\ge-3/32$. In particular $H$ is analytic on
+a neighborhood of the closed disk $|\epsilon-2|\le2+1/16$. On this disk $\operatorname{Re}\epsilon\ge-1/16$, so
+\begin{equation}\label{eq:Hbound}
+ |H|\le2^n[e^\pi(1+4B_y)]^d\le 2^{10b}.
+\end{equation}
+The difference in each factor of~\eqref{eq:groups} is essential to
+this estimate.
+
+We record the interpolation bound used twice below. If a function is
+analytic on a neighborhood of $|z-z_*|\le R$ and bounded there by $M_0$,
+interpolate it at $l+1$ distinct nodes $z_j$ within radius $r_0<R$
+of $z_*$. At an interior target $z$, put $D_z=\max_j |z-z_j|$.
+The absolute error is at most
+\begin{equation}\label{eq:cauchy}
+ \frac{RM_0}{R-|z-z_*|}\left(\frac{D_z}{R-r_0}\right)^{l+1}.
+\end{equation}
+Indeed, multiply the Cauchy integrand by
+$\prod_j\frac{z-z_j}{w-z_j}$ on the circle in $w$ and take residues.
+For equally spaced real nodes of spacing $s$ the sum of absolute
+interpolation weights is at most $(2D_z/s)^l/l!$, since the absolute
+denominators are $s^l j!(l-j)!$.
+
+Take $L_\epsilon=8192\lambda$ and nodes
+$\epsilon_j=2+j/(64L_\epsilon)$ for $0\le j\le L_\epsilon$.
+With center $2$, radius $2+1/16$ and target zero, the error for exact
+samples is at most
+\[
+ 33\cdot 2^{10b}(129/131)^{L_\epsilon+1}<2^{-110\lambda}.
+\]
+Here $129/131<2^{-1/64}$. The weight sum is at most
+$(258\exp(1))^{L_\epsilon}\le2^{10L_\epsilon}$. Thus it suffices to compute each
+$H(\epsilon_j)$ with absolute error $2^{-C_0/8}$. Even after
+amplification the sample error is less than $2^{-40000\lambda}$.
+
+\subsection{A paired Gaussian identity}\label{sec:pair}
+
+\begin{lemma}\label{lem:pair}
+Let $A(v)=2v/(1+v^2)$ and $B(v)=(1-v^2)/(1+v^2)$. For all real
+$u,w$,
+\begin{equation}\label{eq:plackett}
+ F(u)F(w)=\frac1{2\pi}\int_0^1
+ e^{-\pi A(v)^2(u^2+w^2)}
+ \sin(2\pi A(v)B(v)uw)\,\frac{dv}{v}.
+\end{equation}
+The integrand, including the leading factor, extends to $2uw$ at zero.
+\end{lemma}
+\begin{proof}
+This is a form of the differentiation argument for bivariate normal
+probabilities due to Plackett~\cite{plackett}. We give a real-variable
+verification. Denote the integrand including $1/(2\pi v)$ by
+$K(v,u,w)$, and set
+\[
+ P(v,u,w)=A(v)e^{-\pi A(v)^2(u^2+w^2)}
+             \cos(2\pi A(v)B(v)uw).
+\]
+The singularity in $K$ is removable since $A(v)/v=2/(1+v^2)$.
+Using $A'=2B/(1+v^2)$ and $B'=-2A/(1+v^2)$ gives
+$\partial_v P=\partial_u\partial_w K$.
+In fact both derivatives equal
+\[
+ \frac{2 e^{-\pi A^2(u^2+w^2)}}{1+v^2}
+ \left[B(1-2\pi A^2(u^2+w^2))\cos\theta
+       +2\pi A(A^2-B^2)uw\sin\theta\right],
+ \qquad \theta=2\pi ABuw .
+\]
+Integrate over $v\in[0,1]$ and the two oriented intervals from zero
+to $u,w$. The boundary values of $P$ are zero and
+$e^{-\pi(u^2+w^2)}$, respectively, and $K$ vanishes on both axes.
+This gives~\eqref{eq:plackett}.
+\end{proof}
+
+\subsection{Uniform quadrature error}
+
+Pair the coordinates in any fixed order. Write
+$f_i(z_i)=F(u_i^+)-F(u_i^-)$ with
+$u_i^+=z_i$ and $u_i^-=z_i-1$ or $z_i/2$.
+For each pair $(i,j)$ the four signed terms in the product use the
+\emph{same} variable $v$ in~\eqref{eq:plackett}. At a sample
+$\epsilon\ge2$, include $e^{-\pi\epsilon R_{ij}^2}$ in the
+integrand, where $R_{ij}^2=z_i^2+z_j^2$.
+
+For $v_0\in[0,1]$ and $|v-v_0|\le2^{-12}$ the rational functions
+satisfy
+\[
+ |1+v^2|>0.99,\qquad |A|,|B|,|A/v|\le3,\qquad |A'|,|B'|\le6 .
+\]
+These follow from $|v^2-v_0^2|\le 2^{-12}(2+2^{-12})$ and the
+derivative formulas above. The derivatives of $A^2$ and $AB$ have
+modulus at most $36$. Comparing with their real values at $v_0$
+gives $\operatorname{Re}(A^2)\ge-1/64$ and
+$|\operatorname{Im}(AB)|\le1/64$. For any choice of $u_i,u_j$,
+use $|\sin w|\le|w|\exp(|\operatorname{Im}w|)$ and
+$u_i^2+u_j^2\le2R_{ij}^2+4$. Each damped integrand has modulus at most
+\[
+ 9|u_i u_j|
+ \exp\!\left(\pi(u_i^2+u_j^2)/32-2\pi R_{ij}^2\right)
+ \le 2^7 e^{-\pi R_{ij}^2}.
+\]
+For the last step one can use
+$|u_i u_j|\le R_{ij}^2+2$. Thus the sum of four integrands is
+bounded by $2^{12}e^{-\pi R_{ij}^2}$ on every such disk.
+
+Divide $[0,1]$ into $2^{14}$ subintervals of equal length. On each,
+interpolate at the midpoints of $l$ equal cells and integrate the
+polynomial of degree at most $l-1$ exactly. Write $\mathcal Q_l$ for this
+linear quadrature rule. The Cauchy derivative estimate with radius
+$2^{-12}$, followed by the real interpolation remainder, bounds its
+absolute error on the damped pair by
+\begin{equation}\label{eq:quadrature}
+ 2^{12}(2^{12}2^{-14})^l e^{-\pi R_{ij}^2}
+ =2^{12-2l}e^{-\pi R_{ij}^2}.
+\end{equation}
+The interpolation remainder applies to a real function on the real
+interval. All nodes are nonzero rationals. On a subinterval scaled
+to $[0,1]$, the $j$th Lagrange polynomial has numerator bounded by one
+and absolute denominator $j!(l-1-j)!/l^{l-1}$. After summing the
+subinterval lengths the absolute weight sum is at most
+$(2l)^{l-1}/(l-1)!\le2^{3l}$. The weights are computable in
+$\poly(l)$ bit operations by multiplying the linear factors and
+integrating monomials. For example, scaling a subinterval to $[0,2l]$
+gives odd integer nodes, and the coefficients and factorial denominators
+have $O(l\log(l+1))$ bits.
+
+\subsection{A budget shared across pairs}\label{sec:sparse}
+
+Use a sparse tensor rule in the spirit of Smolyak~\cite{smolyak}.
+Set $l_s=64\cdot 2^s$, $\Delta_0=\mathcal Q_{l_0}$ and
+$\Delta_s=\mathcal Q_{l_s}-\mathcal Q_{l_{s-1}}$ for $s>0$.
+The sum through level $s$ telescopes to $\mathcal Q_{l_s}$ and
+converges to the integral by~\eqref{eq:quadrature}. Give the first
+level cost $c_0=0$ and all subsequent levels cost $c_s=l_s$.
+For pair $(i,j)$ the magnitude of the increment at level $s$ is
+bounded by $2^{13-c_s}e^{-\pi R_{ij}^2}$, by~\eqref{eq:quadrature}
+and the bound $e^{-2\pi R_{ij}^2}$ on the exact damped product.
+In a product of $h$ such expansions retain the indices with
+$\sum_{\ell=1}^h c_{s_\ell}\le C_0$. Since
+$\sum_s2^{-c_s/2}\le2$,
+\[
+ \sum_{\sum c_{s_\ell}>C_0}\prod_{\ell=1}^h 2^{13-c_{s_\ell}}
+ \le 2^{14h-C_0/2}.
+\]
+The sum over $x$ costs at most $2^n$ in absolute value and the sum
+of the Gaussian envelope over $y$ is at most $(1+B_y)^d$. The total
+discarded error in one $H(\epsilon)$ is therefore at most
+\begin{equation}\label{eq:sparseerror}
+ 2^{14h+4n-C_0/2}<2^{-C_0/4}.
+\end{equation}
+The same majorant justifies exchanging the infinite sum of
+\emph{grouped increments} with the lattice sums. We expand the increments
+into their signed nodes and exponentials only after the finite cutoff.
+
+Each retained index satisfies $\sum_\ell l_{s_\ell}\le C_0+64h$.
+At a node $v$ of weight $w$, the four choices of arguments and two
+signs of the sine exponential give eight terms, with coefficients
+\begin{equation}\label{eq:weights}
+ \eta_i\eta_j\sigma\,\frac{w}{4\pi\ii v},\qquad
+ u_i=u_i^{\eta_i},\quad u_j=u_j^{\eta_j},\qquad
+ \eta_i,\eta_j,\sigma\in\{+1,-1\}.
+\end{equation}
+The sign of the increment is included in $w$. With $O(l_s)$ terms
+per increment the arithmetic-geometric mean inequality bounds the
+number of terms for one group and damping sample by
+\begin{equation}\label{eq:productcount}
+ (1+\log_2 C_0)^h [O(1+C_0/h)]^h .
+\end{equation}
+For an absolute error budget, factor out the common $\pi^{-h}$.
+Since $1/v\le 2^{15}l_s$, an increment contains at most $2^{18}l_s$
+terms and has remaining coefficient mass at most
+$2^{17}l_s\,2^{3l_s}$, including both rules in a difference.
+Each bound is at most $2^{5l_s}$ since $l_s\ge64$. Both the number of retained
+terms and the sum of the absolute values of the remaining product
+coefficients are bounded by
+\begin{equation}\label{eq:mass}
+ (1+\log_2 C_0)^h 2^{5(C_0+64h)}\le2^{7C_0}.
+\end{equation}
+For the last inequality put $s_*=\ceil{\log_2 m_0}\ge6$.
+Then $\lambda\le b(1+s_*)$, $\log_2\lambda\le2s_*$ and
+$2hs_*\le\lambda$. In particular
+$h\log_2(1+\log_2 C_0)+320h\le(341+2s_*)h<30\lambda<2C_0$.
+
+\subsection{The second common parameter}\label{sec:tau}
+
+Fix a retained term. For each pair write $a_{ij}=A(v)$,
+$b_{ij}=B(v)$ and let $\sigma_{ij}$ be its exponential sign.
+Use one complex variable $\tau$ simultaneously for every pair,
+and put
+\begin{align}
+ Q_\tau(y)
+  &=\epsilon\sum_i z_i^2+
+    \sum_{(i,j)}\big[a_{ij}^2(u_i^2+u_j^2)
+        -2\tau\sigma_{ij}a_{ij}b_{ij}u_i u_j\big],\label{eq:Q}\\
+ \Psi(\tau)&=\sum_{x\in\cX_{k,N}}\sum_{y\in\Z^d}
+            \chi(x,y)e^{-\pi Q_\tau(y)}.\label{eq:Psi}
+\end{align}
+The desired exponential sum is $\Psi(\ii)$. Since
+$2|a_{ij}b_{ij}|\le a_{ij}^2+b_{ij}^2=1$ and
+$u_i^2\le 3z_i^2/2+3$, on $|\tau|\le2$ we have
+\begin{equation}\label{eq:coercive}
+ \operatorname{Re}Q_\tau(y)\ge2\sum_i z_i^2-\sum_i u_i^2
+ \ge\tfrac12\sum_i z_i^2-3d .
+\end{equation}
+On $|\tau|\le9/4$ the corresponding lower bound is
+$(5/16)\sum_i z_i^2-27d/8$. Thus $\Psi$ is analytic on a
+neighborhood of the disk $|\tau|\le2$. On that closed disk,
+\begin{equation}\label{eq:psimass}
+ |\Psi(\tau)|\le2^n e^{3\pi d}(1+\sqrt2 B_y)^d\le2^{20b}.
+\end{equation}
+
+Take $L_\tau=64 C_0$ and $\tau_j=j/(4L_\tau)$ for $0\le j\le L_\tau$.
+With center zero, radius two and target $\ii$, the error for exact
+samples in~\eqref{eq:cauchy} is at most
+\[
+ 2^{20b+1}(5/7)^{L_\tau+1}<2^{-20C_0}.
+\]
+The weight sum is at most $(10\exp(1))^{L_\tau}\le 2^{320C_0}$.
+It follows that samples at these \emph{real} nodes with errors at most
+$2^{-384C_0}$ suffice for total error below $2^{-19C_0}$ in
+$\Psi(\ii)$. This is the only accuracy required of the lattice
+calculation, including the extraction of the ball.
+
+\subsection{Combining the errors}\label{sec:ledger}
+
+Assume for now that we have the real samples with this accuracy.
+Compute the extrapolation weights exactly in $\Q(\ii)$. Approximate
+$\pi^{-h}$ to absolute error $2^{-30C_0}$, multiply by each exact
+rational complex coefficient and the extrapolated value, and round
+each product to $30C_0$ fractional bits. Sum these dyadics exactly.
+By~\eqref{eq:psimass} the error before multiplication by the rational
+coefficient is at most $2^{-18C_0}$. By~\eqref{eq:mass}, the error
+including the product roundings is below $2^{-10C_0}$. Adding the
+sparse truncation error~\eqref{eq:sparseerror} gives less than
+$2^{-C_0/8}$ at each damping sample.
+
+Now extrapolate each complete group to $\epsilon=0$ as in
+\sref{sec:damping}. Its error is less than $2^{-109\lambda}$.
+Round each group to $100\lambda$ fractional bits and sum the signed
+results exactly. There are at most $2^{2\lambda}$ groups, so the
+accumulated error is below $2^{-95\lambda}$. Finally, add the window
+replacement error and allow one last rounding to $24b+2$ fractional
+bits. We obtain
+\begin{equation}\label{eq:finalerror}
+ |\widetilde S-S|\le 2^{-95\lambda}+2^{-26b}+2^{-24b-1}<2^{-20b}.
+\end{equation}
+Neither extrapolation incurs a power of its interpolation order
+depending on $d$. Using a single parameter in each step is what makes
+the product count~\eqref{eq:productcount} useful.

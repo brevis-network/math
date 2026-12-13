@@ -1,0 +1,22 @@
+$ python3 extension_root.py
+field 4 g (0, 1) h (1, 1) least 2
+[(0, 1, 1, (1, 1), 1)]
+{'auxiliary_primes': 9, 'decodes': 1, 'frequencies': 274, 'frequency_calls': 318, 'largest_precision': 3348, 'max_cap': 128, 'max_crt_bits': 44, 'negative_witness': 1, 'nodes': 548, 'queries': 2, 'root_evaluations': 9, 'short_boxes': 274, 'theta': 822, 'weighted': 18}
+field 4 g (1, 0) h (0, 1) least None
+[(0, 1, 1, (0, 1), 0), (2, 1, 1, (0, 1), 0)]
+{'auxiliary_primes': 14, 'decodes': 2, 'frequencies': 164, 'frequency_calls': 376, 'largest_precision': 3298, 'max_cap': 64, 'max_crt_bits': 32, 'nodes': 328, 'queries': 2, 'root_evaluations': 14, 'short_boxes': 164, 'theta': 492, 'weighted': 28}
+
+$ python3 audit_root.py
+field 4 LiteralCheck {'cases': 9, 'checked_balls': 11, 'coefficients': 22, 'decodes': 11, 'full_vectors': 11, 'literal_evals': 89, 'max_cap': 128, 'max_crt_bits': 50, 'negative_witness': 3, 'queries': 24, 'root_evaluations': 89, 'soluble': 7}
+field 8 LiteralCheck {'cases': 49, 'checked_balls': 103, 'coefficients': 309, 'decodes': 103, 'excluded_roots': 238, 'full_vectors': 103, 'literal_evals': 2735, 'max_cap': 512, 'max_crt_bits': 223, 'negative_witness': 7, 'queries': 200, 'root_evaluations': 2735, 'soluble': 43}
+field 9 LiteralCheck {'cases': 64, 'checked_balls': 165, 'coefficients': 330, 'decodes': 165, 'excluded_roots': 400, 'full_vectors': 165, 'literal_evals': 2003, 'max_cap': 256, 'max_crt_bits': 99, 'negative_witness': 8, 'queries': 257, 'root_evaluations': 2003, 'shifted': 6, 'soluble': 43}
+field 16 LiteralCheck {'cases': 2, 'checked_balls': 6, 'coefficients': 24, 'decodes': 6, 'excluded_roots': 30, 'full_vectors': 6, 'literal_evals': 432, 'max_cap': 1024, 'max_crt_bits': 599, 'negative_witness': 1, 'queries': 9, 'root_evaluations': 432, 'soluble': 1}
+field 25 LiteralCheck {'cases': 2, 'checked_balls': 12, 'coefficients': 24, 'decodes': 12, 'excluded_roots': 54, 'full_vectors': 12, 'literal_evals': 558, 'max_cap': 1024, 'max_crt_bits': 427, 'queries': 12, 'root_evaluations': 558, 'soluble': 0}
+field 27 LiteralCheck {'cases': 2, 'checked_balls': 31, 'coefficients': 93, 'decodes': 31, 'excluded_roots': 375, 'full_vectors': 31, 'literal_evals': 2466, 'max_cap': 1024, 'max_crt_bits': 808, 'negative_witness': 0, 'queries': 38, 'root_evaluations': 2466, 'soluble': 1}
+field 32 LiteralCheck {'cases': 2, 'checked_balls': 149, 'coefficients': 745, 'decodes': 149, 'excluded_roots': 1306, 'full_vectors': 149, 'literal_evals': 24134, 'max_cap': 4096, 'max_crt_bits': 2416, 'negative_witness': 2, 'queries': 211, 'root_evaluations': 24134, 'soluble': 2}
+field 7 LiteralCheck {'cases': 36, 'checked_balls': 74, 'coefficients': 74, 'decodes': 74, 'excluded_roots': 83, 'full_vectors': 74, 'literal_evals': 545, 'max_cap': 64, 'max_crt_bits': 43, 'negative_witness': 6, 'queries': 116, 'root_evaluations': 545, 'soluble': 21}
+
+$ python3 audit_root.py --gaussian --all --workers 8
+field 4 RealCheck {'auxiliary_primes': 89, 'cases': 9, 'checked_balls': 11, 'coefficients': 22, 'decodes': 11, 'frequencies': 2130, 'frequency_calls': 2906, 'full_vectors': 11, 'largest_precision': 3348, 'max_cap': 128, 'max_crt_bits': 50, 'negative_witness': 3, 'nodes': 4260, 'queries': 24, 'root_evaluations': 89, 'short_boxes': 2130, 'soluble': 7, 'theta': 6390, 'weighted': 178}
+field 8 RealCheck {'auxiliary_primes': 2735, 'cases': 49, 'checked_balls': 103, 'coefficients': 309, 'decodes': 103, 'excluded_roots': 238, 'frequencies': 252298, 'frequency_calls': 266632, 'full_vectors': 103, 'largest_precision': 4394, 'max_cap': 512, 'max_crt_bits': 223, 'negative_witness': 7, 'nodes': 504596, 'queries': 200, 'root_evaluations': 2735, 'short_boxes': 252298, 'soluble': 43, 'theta': 1766110, 'weighted': 5470}
+field 9 RealCheck {'auxiliary_primes': 2003, 'cases': 64, 'checked_balls': 165, 'coefficients': 330, 'decodes': 165, 'excluded_roots': 400, 'frequencies': 52784, 'frequency_calls': 65125, 'full_vectors': 165, 'largest_precision': 4570, 'max_cap': 256, 'max_crt_bits': 99, 'negative_witness': 8, 'nodes': 105568, 'queries': 257, 'root_evaluations': 2003, 'shifted': 6, 'short_boxes': 52784, 'soluble': 43, 'theta': 844544, 'weighted': 2003}

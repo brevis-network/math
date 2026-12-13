@@ -1,0 +1,121 @@
+$ python3 -u verify_dlog.py 5 2 3 --mode grid --digits 1
+p=5, g=2, h=3, d=1, B=8, mode=grid, bits=160
+U=4: C=1, Z=5054, primes=[3, 7, 11, 13, 17, 19]
+U=2: C=0, Z=100, primes=[3, 7, 11, 13]
+U=3: C=0, Z=685, primes=[3, 7, 11, 13, 17]
+checks: {'points': 71567605, 'theta': 5075640, 'k=1': 3050359, 'coupled': 2816420, 'k=2': 560497, 'k=0': 1464784, 'buckets': 140, 'weighted': 15}
+max certified bucket error: [4.3136580e-7 +/- 4.86e-15]
+max certified weighted error: [6.4089982e-6 +/- 1.15e-14]
+least x: 3
+
+$ python3 -u verify_dlog.py 7 2 4 --mode hybrid --mesh 2 --support 8 --digits 2
+p=7, g=2, h=4, d=2, B=4, mode=hybrid, bits=160
+U=6: C=2, Z=6186, primes=[3, 5, 11, 13, 17, 19]
+U=3: C=1, Z=783, primes=[3, 5, 11, 13, 17]
+U=1: C=0, Z=21, primes=[3, 5, 11]
+U=2: C=0, Z=126, primes=[3, 5, 11, 13, 17]
+checks: {'points': 81421806, 'theta': 1680676, 'k=1': 542993, 'coupled': 1617308, 'k=3': 187895, 'k=2': 949788, 'buckets': 456, 'weighted': 50}
+max certified bucket error: [0.0047565992 +/- 2.12e-11]
+max certified weighted error: [0.075197943 +/- 2.18e-10]
+least x: 2
+
+$ python3 -u verify_dlog.py 7 2 3 --mode hybrid --mesh 2 --support 8 --digits 2
+p=7, g=2, h=3, d=2, B=4, mode=hybrid, bits=160
+U=6: C=0, Z=85953, primes=[3, 11, 13, 17, 19, 23, 29]
+checks: {'points': 86090003, 'theta': 1710936, 'k=1': 549878, 'coupled': 1647568, 'k=3': 191712, 'k=2': 969346, 'buckets': 432, 'weighted': 28}
+max certified bucket error: [0.0048582720 +/- 2.72e-12]
+max certified weighted error: [0.13621762 +/- 3.35e-9]
+least x: no solution
+
+$ python3 -u audit_continuous.py 3 2 2 --all-prefixes
+U=2, C=1, Z=8, residues=((5, 3), (7, 1), (11, 8))
+U=1, C=0, Z=3, residues=((5, 3), (7, 3))
+DFT checks: {'buckets': 30, 'frequency_calls': 15, 'weighted': 5}
+distinct frequency sums: 14
+continuous checks: {'bits_640': 409, 'bounded_directly': 44137, 'coupled': 468, 'cube_1': 62, 'cube_2': 347, 'degree_sum': 30476, 'image': 1593, 'integrals': 409, 'k=0': 766, 'k=1': 1236, 'k=2': 104, 'points': 73778, 'precision_retries': 0, 'singular': 204}
+maximum distance to reference: [0.000304905999 +/- 2.01e-13]
+maximum certified weighted error: [0.00145395906 +/- 4.38e-12]
+least x: 1
+
+$ python3 -u audit_continuous.py 5 2 3 --all-prefixes
+U=4, C=1, Z=5054, residues=((3, 2), (7, 0), (11, 5), (13, 10), (17, 5), (19, 0))
+U=2, C=0, Z=100, residues=((3, 1), (7, 2), (11, 1), (13, 9))
+U=3, C=0, Z=685, residues=((3, 1), (7, 6), (11, 3), (13, 9), (17, 5))
+U=1, C=0, Z=15, residues=((3, 0), (7, 1), (11, 4))
+DFT checks: {'buckets': 158, 'frequency_calls': 79, 'weighted': 18}
+distinct frequency sums: 60
+continuous checks: {'bits_640': 13434, 'bounded_directly': 322017, 'coupled': 36986, 'cube_1': 168, 'cube_2': 1027, 'cube_3': 2147, 'cube_4': 10092, 'degree_sum': 2285523, 'image': 701482, 'integrals': 13434, 'k=0': 6499, 'k=1': 6357, 'k=2': 2580, 'points': 526556, 'precision_retries': 0, 'singular': 594}
+maximum distance to reference: [0.000932499774 +/- 3.75e-13]
+maximum certified weighted error: [0.0116558755 +/- 2.08e-11]
+least x: 3
+
+$ python3 -u audit_continuous.py 5 4 2 --all-prefixes
+U=4, C=0, Z=7229815, residues=((7, 5), (11, 10), (13, 8), (17, 4), (19, 11), (23, 18), (29, 28), (31, 26))
+U=1, C=0, Z=40, residues=((7, 5), (11, 7), (13, 1))
+U=2, C=0, Z=1925, residues=((7, 0), (11, 0), (13, 1), (17, 4), (19, 6))
+U=3, C=0, Z=114870, residues=((7, 0), (11, 8), (13, 2), (17, 1), (19, 15), (23, 8))
+DFT checks: {'buckets': 316, 'frequency_calls': 158, 'weighted': 22}
+distinct frequency sums: 141
+continuous checks: {'bits_640': 35655, 'bounded_directly': 784968, 'coupled': 95835, 'cube_1': 224, 'cube_2': 2618, 'cube_3': 5734, 'cube_4': 27079, 'degree_sum': 6156394, 'image': 1881121, 'integrals': 35655, 'k=0': 15460, 'k=1': 15289, 'k=2': 6396, 'points': 1288809, 'precision_retries': 0, 'singular': 1274}
+maximum distance to reference: [0.000932584722 +/- 2.50e-13]
+maximum certified weighted error: [0.0250050476 +/- 2.08e-11]
+least x: no solution
+
+$ python3 -u audit_continuous.py 7 2 4 --trace
+U=6, C=2, Z=1126579536, residues=((3, 0), (5, 1), (11, 5), (13, 4), (17, 8), (19, 15), (23, 22), (29, 6), (31, 11), (37, 21))
+U=3, C=1, Z=38877, residues=((3, 0), (5, 2), (11, 3), (13, 7), (17, 15), (19, 3), (23, 7))
+U=1, C=0, Z=63, residues=((3, 0), (5, 3), (11, 8), (13, 11))
+U=2, C=0, Z=1428, residues=((3, 0), (5, 3), (11, 9), (13, 11), (17, 0), (19, 3))
+DFT checks: {'buckets': 352, 'frequency_calls': 176, 'weighted': 27}
+distinct frequency sums: 116
+continuous checks: {'bits_1280': 721, 'bits_640': 57406, 'bounded_directly': 691021, 'coupled': 183696, 'cube_1': 228, 'cube_2': 1775, 'cube_3': 6655, 'cube_4': 49469, 'degree_sum': 10217675, 'image': 3350215, 'integrals': 58127, 'k=0': 13634, 'k=1': 19986, 'k=2': 8632, 'points': 1177024, 'precision_retries': 721, 'singular': 818}
+maximum distance to reference: [0.00177659548 +/- 1.93e-12]
+maximum certified weighted error: [0.0639752403 +/- 2.96e-11]
+least x: 2
+
+$ python3 -u audit_duplication.py 3 2 2 --all-prefixes --fixed
+$ python3 -u audit_duplication.py 5 2 3 --all-prefixes --fixed
+$ python3 -u audit_duplication.py 7 2 4 --digits 2
+$ python3 -u audit_duplication.py 7 2 3 --digits 2
+U=2, C=1, Z=8
+U=1, C=0, Z=3
+DFT checks: {'buckets': 30, 'weighted': 5}
+distinct frequency sums: 14
+duplication checks: {'closest_points': 177, 'fixed': 14, 'frequency_calls': 15, 'largest_working_bits': 128, 'levels': 268, 'orbit_cells': 112, 'theta': 14}
+maximum certified weighted error: [8.456503984e-10 +/- 2.60e-20]
+least x: 1
+
+U=4, C=1, Z=5054
+U=2, C=0, Z=100
+U=3, C=0, Z=685
+U=1, C=0, Z=15
+DFT checks: {'buckets': 158, 'weighted': 18}
+distinct frequency sums: 60
+duplication checks: {'closest_points': 1660, 'fixed': 142, 'frequency_calls': 79, 'largest_working_bits': 128, 'levels': 3022, 'orbit_cells': 1136, 'theta': 142}
+maximum certified weighted error: [7.667719813e-9 +/- 2.81e-19]
+least x: 3
+U=6, C=2, Z=6186
+U=3, C=1, Z=783
+U=1, C=0, Z=21
+U=2, C=0, Z=126
+DFT checks: {'buckets': 456, 'weighted': 50}
+distinct frequency sums: 164
+duplication checks: {'closest_points': 15780, 'frequency_calls': 228, 'largest_working_bits': 128, 'levels': 6510, 'orbit_cells': 8448, 'theta': 264}
+maximum certified weighted error: [7.667718806e-9 +/- 3.47e-19]
+least x: 2
+U=6, C=0, Z=85953
+DFT checks: {'buckets': 432, 'weighted': 28}
+distinct frequency sums: 200
+duplication checks: {'closest_points': 24972, 'frequency_calls': 216, 'largest_working_bits': 128, 'levels': 11439, 'orbit_cells': 14400, 'theta': 450}
+maximum certified weighted error: [1.423406727e-8 +/- 4.15e-18]
+least x: no solution
+
+$ python3 -u audit_adaptive.py
+cancel: 36 bits, Lean numerators (0, 0), distance in grid units [+/- 1.31e-74]
+phase: 36 bits, Lean numerators (28969226932, 11936115710), distance in grid units [0.21796382985 +/- 1.17e-12]
+skew: 18 bits, Lean numerators (195257, 8611), distance in grid units [0.43972505424 +/- 6.16e-13]
+normal: 32 bits, Lean numerators (30152834, -9797250), distance in grid units [0.44841046877 +/- 4.94e-12]
+sqrt2: 16 bits, Lean numerators (22420, -21131), distance in grid units [0.14739575297 +/- 2.58e-12]
+96 skew bases and shifts, tied sites 414
+High-denominator test, (depth, bits) before and after ((183, 189901), (11, 426))
+All geometric schedule checks passed

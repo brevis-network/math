@@ -1,0 +1,203 @@
+\section{One scalar evaluation per auxiliary prime}\label{sec:reconstruction}
+
+A polynomial value at one root generally does not determine a remainder
+of degree less than $m$. Our goal is narrower. Modulo $Q$ the remainder
+is known to be a scalar, and we need just one coordinate after multiplying
+by a suitable polynomial. We construct that multiplier as a product of
+short vectors, each imposing the desired identity at a small block of
+primes. The product may be large. Only its reductions are ever computed.
+
+\begin{proposition}\label{prop:blocks}
+Fix a query with an $O(n)$-bit center as in \lref{lem:search}, and
+put $R_0=(E+1)(n+1)^{10}$. For sufficiently large $n$ the count
+in~\eqref{eq:query} can be recovered from values $Z(t_r)\bmod r$
+at one point for each of at most $R_0$ distinct odd primes $r\le R_0$,
+$r\ne p$. All digit bases are nonzero at the chosen points modulo $r$.
+Apart from the scalar evaluations, the procedure takes
+$R_0^3\poly(n)$ bit time and $\poly(n)$ working bits. Each scalar
+evaluation is called only once.
+\end{proposition}
+
+\subsection{A shift with enough roots}
+
+For an integer $0\le\nu<R_0$ write
+\[
+ F_\nu=F-\nu Q,\qquad A_\nu=\max\Big\{1,\nu Q+\sum_{i<m}a_i\Big\},
+ \qquad z=Z\bmod F_\nu .
+\]
+Remainders here are taken in $\Z[Y]$. The new polynomial defines the
+same rings modulo $p$ and modulo $Q$. For all $u\ge0$,
+$\norm{Y^u\bmod F_\nu}_1\le A_\nu^u$, by induction using the
+monic relation to decrease the degree. Thus
+\begin{align}
+ \norm z_1 &\le Q^2(mQ)^E A_\nu^K <2^H, \label{eq:height}\\
+ H&=1+2n+E\ceil{\log_2(mQ)}+K\ceil{\log_2 A_\nu}. \notag
+\end{align}
+For polynomials $U,V$ of degree less than $m$ the same argument gives
+\begin{equation}\label{eq:growth}
+ \norm{UV\bmod F_\nu}_1\le
+       A_\nu^{2m-2}\norm U_1\norm V_1 .
+\end{equation}
+
+Call an odd prime $r\le R_0$, $r\ne p$, usable for $\nu$ if
+$F_\nu$ has a root $t_r$ modulo $r$ at which every digit base is nonzero.
+Use the least such root. Assign $r$ a credit of $\floor{\log_2 r}$ bits.
+For the selected shift we will use the parameters
+\begin{equation}\label{eq:thresholds}
+ D_0=m+\ceil{\log_2 m}+(2m-2)\ceil{\log_2 A_\nu},\qquad
+ h_0=2mD_0,\qquad G_0=2m(H+3).
+\end{equation}
+Here $\log R_0=O(n)$, $D_0=O(n^2)$, $H=O((E+1)n^2)$, and
+$G_0+h_0+\ceil{\log_2 R_0}=O((E+1)n^3)$, uniformly in the shift.
+
+\begin{lemma}\label{lem:supply}
+For all sufficiently large $n$ some shift supplies at least
+$G_0+h_0+\ceil{\log_2 R_0}$ bits of credit.
+\end{lemma}
+\begin{proof}
+Discard $2,p$, primes $r\le 2s(m-1)$, and primes annihilating any
+one of the $s$ bases as a polynomial. For the last exclusion, take
+one nonzero coefficient of each base. Each such integer is less than
+$Q$ and accounts for at most $n$ distinct primes. Consequently
+$\gg R_0/\log R_0$ primes remain. The elementary prime-counting
+bound used here follows, for example, from
+$4^u/(2u+1)\le\binom{2u}{u}\le(2u)^{\pi(2u)}$, since the contribution
+of each prime power in the factorial valuation difference is at most one.
+
+For each remaining $r$, at least $r/2$ points $t\in\F_r$ avoid all
+base zeros. The map $t\mapsto F(t)/Q$ in $\F_r$ has fibers of size
+at most $m$. Thus at least $r/(2m)$ residue classes of $\nu$ make
+$r$ usable. Each occurs at least $\floor{R_0/r}\ge R_0/(2r)$ times.
+Averaging over shifts, some $\nu$ admits
+$\gg R_0/(m\log R_0)\gg (E+1)n^8$ usable primes. Each contributes
+at least one bit, which suffices by~\eqref{eq:thresholds}.
+\end{proof}
+
+Search shifts in order, using trial division and direct root scans.
+For each shift take primes in increasing order and close a block as soon
+as its credit reaches $h_0$. Stop successfully at the first block
+boundary where the cumulative credit reaches $G_0$. An incomplete block
+loses less than $h_0$ bits, so \lref{lem:supply} guarantees success.
+Let $B$ denote the product of the primes in a block, and $P$ the
+product over all retained blocks. Then
+\begin{equation}\label{eq:blocksize}
+ 2^{h_0}\le B,\qquad
+ \log_2 B\le 2(h_0+\ceil{\log_2 R_0}),\qquad P\ge 2^{G_0}.
+\end{equation}
+The upper bound follows from $\log_2 r\le 2\floor{\log_2 r}$.
+In particular each $B$ has polynomial bit length. The algorithm can
+fall back to enumeration if no shift succeeds, making the prescription
+uniform without a numerical threshold for \lref{lem:supply}.
+
+\subsection{Local multipliers}
+
+For a block, combine its roots by the Chinese remainder theorem (CRT)
+to get $T_B\bmod B$. The polynomial
+\[
+ C_B(Y)=\frac{F_\nu(Y)-F_\nu(T_B)}{Y-T_B}\pmod B
+\]
+is monic of degree $m-1$. Use integer representatives of its coefficients,
+with leading coefficient one. Identify polynomials of degree less than $m$
+with their coefficient vectors. Consider the rank $m$ lattice with basis
+\begin{equation}\label{eq:multlattice}
+ B,\ BY,\ \ldots,\ BY^{m-2},\ C_B.
+\end{equation}
+For $m=1$ this list consists only of $C_B=1$.
+
+\begin{lemma}\label{lem:mult}
+One can compute, in polynomial bit time per block, a vector $U_B$
+of~\eqref{eq:multlattice} that is nonzero in $\F_Q$ and satisfies
+\begin{align}
+ (Y-t_r)U_B&=0\pmod{(F_\nu,r)}\quad(r\mid B,\ r\text{ prime}),\label{eq:annihilate}\\
+ A_\nu^{2m-2}\norm{U_B}_1&\le B^{1-1/(2m)}. \label{eq:small}
+\end{align}
+\end{lemma}
+\begin{proof}
+Take the first vector of a deterministic LLL-reduced basis with
+parameter $3/4$~\cite{lll}. Every vector in the lattice satisfies
+\eqref{eq:annihilate}, since $F_\nu(T_B)=0\bmod B$. The determinant
+has absolute value $B^{m-1}$, prime to $p$. Thus the first vector has
+a coefficient nonzero modulo $p$. Its degree is less than $m$, so it
+remains nonzero in the field.
+
+If $l_i$ are the Gram--Schmidt lengths, then
+$l_{i+1}^2\ge l_i^2/2$. Their product is $B^{m-1}$. Consequently
+\[
+ \norm{U_B}_1\le\sqrt m\, l_1
+ \le\sqrt m\,2^{(m-1)/4}B^{1-1/m}.
+\]
+Multiplying the prefactor by $A_\nu^{2m-2}$ gives at most $2^{D_0}$,
+which is at most $B^{1/(2m)}$ by~\eqref{eq:blocksize}. LLL takes
+polynomial bit time on this input, as recalled in Appendix~\ref{sec:cvp}.
+\end{proof}
+
+\begin{example}[A repeated root]
+Take $p=2$, $m=2$ and $F_0=Y^2-Y-1$. Modulo $5$ the polynomial
+has a double root at $3$. The divided difference is $Y+2$ and
+$(Y-3)(Y+2)=F_0-5$. Thus $Y+2$ annihilates $Y-3$ in the auxiliary
+quotient. In fact its own square vanishes there. Yet its image
+in $\F_4$ is $Y\ne0$. This is the local identity used in a block,
+independent of the size condition~\eqref{eq:small}.
+\end{example}
+
+Define
+\[
+ A=\prod_B U_B\bmod F_\nu,\qquad L=A z\bmod F_\nu .
+\]
+Both are integer polynomials of degree less than $m$. Iterating
+\eqref{eq:growth} starting from $z$ and using \eqref{eq:small} gives
+\begin{equation}\label{eq:center}
+ \norm{L}_1<2^H P^{1-1/(2m)}\le P/8.
+\end{equation}
+Modulo $(F_\nu,p)$ the product $A$ is nonzero, since the quotient is
+a field. Choose $j$ such that $a_j'=[Y^j]A$ is prime to $p$.
+The scalar $c=[Y^j]L$ then satisfies
+\begin{align}
+ c&\equiv -a_j'\cH \pmod Q,\label{eq:answer}\\
+ c&\equiv a_j' Z(t_r)\pmod r \quad(r\mid P,\ r\text{ prime}).\label{eq:scalar}
+\end{align}
+The first relation follows from~\eqref{eq:filter}. For the second,
+$Z(Y)-Z(t_r)$ is divisible by $Y-t_r$. Its product with $A$ vanishes
+modulo $(F_\nu,r)$ by~\eqref{eq:annihilate}. This also explains why
+only one scalar value at each prime is needed, even at a repeated root.
+
+\subsection{Recovering a signed coordinate without storing the modulus}
+
+\begin{proof}[Proof of Proposition~\ref{prop:blocks}]
+For each retained prime let $P_r=P/r$ and compute
+$u_r=[a_j' Z(t_r)P_r^{-1}]_r$. The inverse is taken modulo $r$.
+By~\eqref{eq:scalar} there is an integer $w$ with
+\[
+ \sum_{r\mid P} u_rP_r=c+wP,
+ \qquad
+ \sum_{r\mid P} \frac{u_r}{r}=w+\frac cP,
+\]
+where all sums over $r\mid P$ run over primes. Take
+$t=\ceil{\log_2(8R_0)}$ and sum
+$2^{-t}\floor{2^t u_r/r}$ instead. The total one-sided truncation
+error is at most $1/8$. By~\eqref{eq:center} the nearest integer to
+the truncated sum is exactly $w$, for either sign of $c$. Accumulate
+$\sum u_rP_r\bmod Q$ in the same pass and subtract $wP\bmod Q$.
+Finally output $[-c(a_j')^{-1}]_Q$ using~\eqref{eq:answer}.
+
+Here are the storage details. The search scans at most $R_0$ shifts,
+$R_0$ candidate primes per shift and $R_0$ trial points or divisors
+per candidate. A first pass over the retained blocks computes $A\bmod Q$
+and $P\bmod Q$ and selects $j$. For each target prime $r$, rescan the
+blocks, regenerating the same LLL vectors with fixed tie rules. Multiply
+and reduce modulo $(F_\nu,r)$ to obtain $a_j'\bmod r$, and compute
+$P_r$ modulo $r$ and modulo $Q$ by omitting $r$. These rescans use
+only bases and roots. Evaluate $Z(t_r)\bmod r$ once, outside the
+rescan. Each pass costs $R_0^2\poly(n)$ bit operations and there are
+$O(R_0)$ passes. A block, all counters and both CRT accumulators have
+polynomial bit length. This proves the proposition.
+\end{proof}
+
+\begin{remark}[Prime fields]\label{rem:prime}
+For $m=1$ all bases are ordinary positive integers less than $p$.
+One may omit shifts and lattices altogether. Scan distinct odd primes
+different from $p$ that divide none of the bases, stopping once the
+product exceeds $2^{H+3}$ as certified by their bit credits.
+At most $sn$ primes are excluded by the bases. Now $A=1$ and $c=Z$,
+and the same streaming reconstruction applies.
+\end{remark}

@@ -1,0 +1,160 @@
+$ python3 -m unittest discover -v
+test_dimension_and_schedule (test_accelerated.ContinuousProgramTests.test_dimension_and_schedule) ... ok
+test_full_small_search (test_accelerated.ContinuousProgramTests.test_full_small_search) ... ok
+test_modular_contribution_against_interval (test_accelerated.ContinuousProgramTests.test_modular_contribution_against_interval) ... ok
+test_quadratic_against_shifted_lattice (test_accelerated.ContinuousProgramTests.test_quadratic_against_shifted_lattice) ... ok
+test_counts_and_duplicate_representations (test_ball.BallTests.test_counts_and_duplicate_representations) ... ok
+test_fully_integer_samples (test_ball.BallTests.test_fully_integer_samples) ... ok
+test_lagrange_identity_at_actual_dyadic_nodes (test_ball.BallTests.test_lagrange_identity_at_actual_dyadic_nodes) ... ok
+test_negative_exponent_and_order (test_ball.BallTests.test_negative_exponent_and_order) ... ok
+test_nontrivial_frequencies (test_ball.BallTests.test_nontrivial_frequencies) ... ok
+test_queries_and_complete_search (test_ball.BallTests.test_queries_and_complete_search) ... ok
+test_signed_lift_and_height (test_ball.BallTests.test_signed_lift_and_height) ... ok
+test_bilinear_box_and_small_logarithm (test_continuous.ContinuousTests.test_bilinear_box_and_small_logarithm) ... ok
+test_complex_singular_system (test_continuous.ContinuousTests.test_complex_singular_system) ... ok
+test_face_moments (test_continuous.ContinuousTests.test_face_moments) ... ok
+test_four_dimensional_polynomial (test_continuous.ContinuousTests.test_four_dimensional_polynomial) ... ok
+test_nearly_singular_face_refinement (test_continuous.ContinuousTests.test_nearly_singular_face_refinement) ... ok
+test_one_dimensional_integrals (test_continuous.ContinuousTests.test_one_dimensional_integrals) ... ok
+test_absolute_error_against_literal_sums (test_duplication.DuplicationTests.test_absolute_error_against_literal_sums) ... ok
+test_all_ties_and_parities (test_duplication.DuplicationTests.test_all_ties_and_parities) ... ok
+test_concrete_dlog (test_duplication.DuplicationTests.test_concrete_dlog) ... ok
+test_geometry_vs_direct_and_lean (test_duplication.DuplicationTests.test_geometry_vs_direct_and_lean) ... ok
+test_large_denominator_with_large_gap (test_duplication.DuplicationTests.test_large_denominator_with_large_gap) ... ok
+test_mass_in_anisotropic_lattice (test_duplication.DuplicationTests.test_mass_in_anisotropic_lattice) ... ok
+test_nearest_gap_including_ties (test_duplication.DuplicationTests.test_nearest_gap_including_ties) ... ok
+test_periodic_shift_and_generator_order (test_duplication.DuplicationTests.test_periodic_shift_and_generator_order) ... ok
+test_shell_and_weight_gaps (test_duplication.DuplicationTests.test_shell_and_weight_gaps) ... ok
+test_singular_and_shape_errors (test_duplication.DuplicationTests.test_singular_and_shape_errors) ... ok
+test_very_near_ties (test_duplication.DuplicationTests.test_very_near_ties) ... ok
+test_zero_shift_and_exact_cancellation (test_duplication.DuplicationTests.test_zero_shift_and_exact_cancellation) ... ok
+test_constant_coefficient (test_extension.LiftedTest.test_constant_coefficient) ... ok
+test_fixed_point (test_extension.LiftedTest.test_fixed_point) ... ok
+test_linear_factor_case (test_extension.LiftedTest.test_linear_factor_case) ... ok
+test_omitted_zero_roots_and_bad_primes (test_extension.LiftedTest.test_omitted_zero_roots_and_bad_primes) ... ok
+test_power_projection_and_products (test_extension.LiftedTest.test_power_projection_and_products) ... ok
+test_wrapped_counts (test_extension.LiftedTest.test_wrapped_counts) ... ok
+test_four (test_extension_pair.ExtensionPairTests.test_four) ... ok
+test_shapes (test_extension_pair.ExtensionPairTests.test_shapes) ... ok
+test_signed_order_search (test_extension_pair.ExtensionPairTests.test_signed_order_search) ... ok
+test_binary_mask_in_the_proof_range (test_fixed.ScalarTests.test_binary_mask_in_the_proof_range) ... ok
+test_elementary_functions (test_fixed.ScalarTests.test_elementary_functions) ... ok
+test_signed_dyadic_rounding (test_fixed.ScalarTests.test_signed_dyadic_rounding) ... ok
+test_least_exponent_or_nonmembership (test_fixed.StreamTests.test_least_exponent_or_nonmembership) ... ok
+test_log_table (test_fixed.StreamTests.test_log_table) ... ok
+test_prime_stream_on_every_prefix (test_fixed.StreamTests.test_prime_stream_on_every_prefix) ... ok
+test_sparse_budget_and_short_axes (test_fixed.StreamTests.test_sparse_budget_and_short_axes) ... ok
+test_growth_from_ball (test_linear_shell.LinearTests.test_growth_from_ball) ... ok
+test_node_grid_and_rounded_weights (test_linear_shell.LinearTests.test_node_grid_and_rounded_weights) ... ok
+test_parameter_bounds (test_linear_shell.LinearTests.test_parameter_bounds) ... ok
+test_recurrence_and_moment (test_linear_shell.LinearTests.test_recurrence_and_moment) ... ok
+test_scalar_and_composed (test_linear_shell.LinearTests.test_scalar_and_composed) ... ok
+test_solution_and_nonmember (test_linear_shell.LinearTests.test_solution_and_nonmember) ... ok
+test_affine_and_constant_with_direct (test_modular_faces.TestModularFaces.test_affine_and_constant_with_direct) ... ok
+test_bad_shape (test_modular_faces.TestModularFaces.test_bad_shape) ... ok
+test_complex_singular_with_direct (test_modular_faces.TestModularFaces.test_complex_singular_with_direct) ... ok
+test_dense_with_direct (test_modular_faces.TestModularFaces.test_dense_with_direct) ... ok
+test_high_degree_and_large_binary_denominators (test_modular_faces.TestModularFaces.test_high_degree_and_large_binary_denominators) ... ok
+test_middle_face_split (test_modular_faces.TestModularFaces.test_middle_face_split) ... ok
+test_separable_quadratic (test_modular_faces.TestModularFaces.test_separable_quadratic) ... ok
+test_zero_dimension (test_modular_faces.TestModularFaces.test_zero_dimension) ... ok
+test_discrete_log_search (test_paired.PairedTests.test_discrete_log_search) ... ok
+test_even_dimension (test_paired.PairedTests.test_even_dimension) ... ok
+test_exact_continuations (test_paired.PairedTests.test_exact_continuations) ... ok
+test_indices_and_increments (test_paired.PairedTests.test_indices_and_increments) ... ok
+test_integer_negative_delta (test_paired.PairedTests.test_integer_negative_delta) ... ok
+test_all_eight_terms_at_real_and_imaginary_nodes (test_plackett.PlackettTests.test_all_eight_terms_at_real_and_imaginary_nodes) ... ok
+test_damped_lattice_continuation (test_plackett.PlackettTests.test_damped_lattice_continuation) ... ok
+test_gram_completion_all_signs (test_plackett.PlackettTests.test_gram_completion_all_signs) ... ok
+test_infinite_common_epsilon (test_plackett.PlackettTests.test_infinite_common_epsilon) ... ok
+test_integral_direction_and_endpoints (test_plackett.PlackettTests.test_integral_direction_and_endpoints) ... ok
+test_joint_continuation (test_plackett.PlackettTests.test_joint_continuation) ... ok
+test_rational_weights (test_plackett.PlackettTests.test_rational_weights) ... ok
+test_rectangular_embedding_two_pairs (test_plackett.PlackettTests.test_rectangular_embedding_two_pairs) ... ok
+test_shell_and_negative_delta (test_plackett.PlackettTests.test_shell_and_negative_delta) ... ok
+test_signed_telescope (test_plackett.PlackettTests.test_signed_telescope) ... ok
+test_sparse_signed_increments (test_plackett.PlackettTests.test_sparse_signed_increments) ... ok
+test_digit_partition (test_verifier.ArithmeticTests.test_digit_partition) ... ok
+test_generator_non_generator_and_missing_log (test_verifier.ArithmeticTests.test_generator_non_generator_and_missing_log) ... ok
+test_hand_example (test_verifier.ArithmeticTests.test_hand_example) ... ok
+test_scale_grid_end_to_end (test_verifier.ArithmeticTests.test_scale_grid_end_to_end) ... ok
+test_small_crt_including_zero_and_wrapping_correction (test_verifier.ArithmeticTests.test_small_crt_including_zero_and_wrapping_correction) ... ok
+test_hkz_projected_shortest_vectors (test_verifier.GeometryTests.test_hkz_projected_shortest_vectors) ... ok
+test_nontrivial_dual_recursion (test_verifier.GeometryTests.test_nontrivial_dual_recursion) ... ok
+test_poisson_vs_direct_gaussians (test_verifier.GeometryTests.test_poisson_vs_direct_gaussians) ... ok
+test_shifted_sphere_against_direct_search (test_verifier.GeometryTests.test_shifted_sphere_against_direct_search) ... ok
+test_independent_quadrature (test_verifier.GridTests.test_independent_quadrature) ... ok
+test_long_interval_compression (test_verifier.GridTests.test_long_interval_compression) ... ok
+test_parity_and_exact_boundary_identity (test_verifier.GridTests.test_parity_and_exact_boundary_identity) ... ok
+test_proof_parameters (test_verifier.GridTests.test_proof_parameters) ... ok
+test_refuse_unsafe_rounding (test_verifier.GridTests.test_refuse_unsafe_rounding) ... ok
+test_remote_boundary_centers (test_verifier.GridTests.test_remote_boundary_centers) ... ok
+test_complement_orthogonality (test_verifier.RectangleTests.test_complement_orthogonality) ... ok
+test_complement_rejects_invalid_input (test_verifier.RectangleTests.test_complement_rejects_invalid_input) ... ok
+test_coset_minima (test_voronoi.VoronoiTests.test_coset_minima) ... ok
+test_invalid_input (test_voronoi.VoronoiTests.test_invalid_input) ... ok
+test_rectangular_bases (test_voronoi.VoronoiTests.test_rectangular_bases) ... ok
+test_three_dimensional_ties (test_voronoi.VoronoiTests.test_three_dimensional_ties) ... ok
+test_unrelated_integer_matrices (test_voronoi.VoronoiTests.test_unrelated_integer_matrices) ... ok
+test_very_large_coordinates (test_voronoi.VoronoiTests.test_very_large_coordinates) ... ok
+
+----------------------------------------------------------------------
+Ran 98 tests in 26.908s
+
+OK
+
+$ python3 -u audit_small.py --through 13 --all-prefixes --with-fixed --workers 3
+p = 2 {'cases': 1, 'fixed_cases': 1, 'fixed_prefixes': 0, 'fixed_weighted': 0, 'prefixes': 0, 'solved': 1}
+p = 3 {'buckets': 90, 'cases': 4, 'coupled': 21, 'fixed_cases': 4, 'fixed_prefixes': 8, 'fixed_weighted': 22, 'k=2': 45, 'points': 1120, 'prefixes': 8, 'solved': 3, 'theta': 45, 'weighted': 17}
+p = 5 {'buckets': 3314, 'cases': 16, 'coupled': 4258, 'fixed_cases': 16, 'fixed_prefixes': 64, 'fixed_weighted': 362, 'k=2': 5606, 'points': 158016, 'prefixes': 64, 'solved': 11, 'theta': 5606, 'weighted': 300}
+p = 7 {'buckets': 54688, 'cases': 36, 'coupled': 55695, 'fixed_cases': 36, 'fixed_prefixes': 216, 'fixed_weighted': 4476, 'k=2': 64638, 'points': 1867968, 'prefixes': 216, 'solved': 21, 'theta': 64638, 'weighted': 3610}
+p = 11 {'buckets': 715252, 'cases': 100, 'coupled': 836271, 'fixed_cases': 100, 'fixed_prefixes': 1000, 'fixed_weighted': 35540, 'k=2': 883221, 'points': 70245520, 'prefixes': 1000, 'solved': 63, 'theta': 883221, 'weighted': 28580}
+p = 13 {'buckets': 859344, 'cases': 144, 'coupled': 3047000, 'fixed_cases': 144, 'fixed_prefixes': 1728, 'fixed_weighted': 37123, 'k=2': 3255608, 'points': 243288624, 'prefixes': 1728, 'solved': 77, 'theta': 3255608, 'weighted': 29959}
+all checks passed {'buckets': 1632688, 'cases': 301, 'coupled': 3943245, 'fixed_cases': 301, 'fixed_prefixes': 3016, 'fixed_weighted': 77523, 'k=2': 4209118, 'points': 315561248, 'prefixes': 3016, 'solved': 176, 'theta': 4209118, 'weighted': 62466}
+
+$ python3 -u audit_short.py
+m 320 levels 6 central difference spacing 2^ -1920
+maximum denominator bits 2404
+absolute weight sum below 2^ 301
+error bounds at y=0,1 [5.2514842e-296 +/- 3.44e-305] [2.6311250e-296 +/- 4.50e-304]
+
+$ python3 -u test_voronoi.py
+rank 1, compared 180, largest tie exercise 2
+rank 2, compared 764, largest tie exercise 4
+rank 3, compared 772, largest tie exercise 8
+rank 4, compared 380, largest tie exercise 16
+rank 5, compared 88, largest tie exercise 32
+rank 6, compared 14, largest tie exercise 64
+rank 7, compared 2, largest tie exercise 128
+2200 exact comparisons passed
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.699s
+
+OK
+
+$ python3 -u verify_faces.py
+case 1: dimension=1, degree=7, both scales passed
+case 2: dimension=1, degree=8, both scales passed
+case 3: dimension=2, degree=5, both scales passed
+case 4: dimension=2, degree=4, both scales passed
+case 5: dimension=2, degree=4, both scales passed
+case 6: dimension=2, degree=4, both scales passed
+case 7: dimension=3, degree=4, both scales passed
+case 8: dimension=3, degree=4, both scales passed
+case 9: dimension=4, degree=3, both scales passed
+18 exact comparisons passed
+
+$ python3 -u dlog.py 23 2 12 --trace
+d=2, B=8
+U=22: Z mod p=21, C=2
+U=11: Z mod p=22, C=1
+U=5: Z mod p=0, C=0
+U=8: Z mod p=0, C=0
+U=9: Z mod p=0, C=0
+U=10: Z mod p=0, C=0
+{'auxiliary_primes': 112, 'coupled': 572748, 'k=2': 577302, 'multi_indices': 7626, 'points': 577302, 'theta': 577302, 'weighted': 382}
+least x: 10
+
+$ python3 -u -c 'from audit_small import check_instance; print(check_instance(23, 2, 5, with_fixed=True))'
+Counter({'points': 2884704, 'theta': 29253, 'k=2': 29253, 'coupled': 29057, 'buckets': 4776, 'fixed_weighted': 100, 'weighted': 88, 'cases': 1, 'prefixes': 1, 'fixed_cases': 1, 'fixed_prefixes': 1, 'solved': 0})

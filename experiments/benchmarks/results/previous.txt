@@ -1,0 +1,63 @@
+$ python3 -u paired.py 7 2 4 --trace
+Shape(a=1, base=2, digits=2)
+center=0, rank=1, radius2=1, target=4, matches=1
+{'auxiliary_primes': 6, 'frequencies': 58, 'frequency_calls': 62, 'largest_precision': 3298, 'nodes': 116, 'queries': 2, 'short_boxes': 58, 'theta': 348, 'weighted': 12}
+least x: 2
+
+real	0m0.434s
+user	0m0.343s
+sys	0m0.032s
+
+$ python3 -u paired.py 11 2 7 --trace
+Shape(a=2, base=2, digits=4)
+center=0, rank=2, radius2=2, target=7, matches=1
+center=-2, rank=1, radius2=1, target=7, matches=1
+{'auxiliary_primes': 16, 'frequencies': 348, 'frequency_calls': 352, 'largest_precision': 6274, 'nodes': 944, 'queries': 3, 'short_boxes': 348, 'theta': 4720, 'weighted': 32}
+least x: 7
+
+real	0m15.466s
+user	0m15.342s
+sys	0m0.044s
+
+$ python3 -u dlog.py 23 2 12 --trace
+d=2, B=8
+U=22: Z mod p=21, C=2
+U=11: Z mod p=22, C=1
+U=5: Z mod p=0, C=0
+U=8: Z mod p=0, C=0
+U=9: Z mod p=0, C=0
+U=10: Z mod p=0, C=0
+{'auxiliary_primes': 112, 'coupled': 572748, 'k=2': 577302, 'multi_indices': 7626, 'points': 577302, 'theta': 577302, 'weighted': 382}
+least x: 10
+
+real	2m46.362s
+user	1m19.383s
+sys	0m0.591s
+
+$ python3 -u audit_small.py --through 13 --all-prefixes --with-fixed --workers 3
+p = 2 {'cases': 1, 'fixed_cases': 1, 'fixed_prefixes': 0, 'fixed_weighted': 0, 'prefixes': 0, 'solved': 1}
+p = 3 {'buckets': 90, 'cases': 4, 'coupled': 21, 'fixed_cases': 4, 'fixed_prefixes': 8, 'fixed_weighted': 22, 'k=2': 45, 'points': 1120, 'prefixes': 8, 'solved': 3, 'theta': 45, 'weighted': 17}
+p = 5 {'buckets': 3314, 'cases': 16, 'coupled': 4258, 'fixed_cases': 16, 'fixed_prefixes': 64, 'fixed_weighted': 362, 'k=2': 5606, 'points': 158016, 'prefixes': 64, 'solved': 11, 'theta': 5606, 'weighted': 300}
+p = 7 {'buckets': 54688, 'cases': 36, 'coupled': 55695, 'fixed_cases': 36, 'fixed_prefixes': 216, 'fixed_weighted': 4476, 'k=2': 64638, 'points': 1867968, 'prefixes': 216, 'solved': 21, 'theta': 64638, 'weighted': 3610}
+p = 11 {'buckets': 715252, 'cases': 100, 'coupled': 836271, 'fixed_cases': 100, 'fixed_prefixes': 1000, 'fixed_weighted': 35540, 'k=2': 883221, 'points': 70245520, 'prefixes': 1000, 'solved': 63, 'theta': 883221, 'weighted': 28580}
+p = 13 {'buckets': 859344, 'cases': 144, 'coupled': 3047000, 'fixed_cases': 144, 'fixed_prefixes': 1728, 'fixed_weighted': 37123, 'k=2': 3255608, 'points': 243288624, 'prefixes': 1728, 'solved': 77, 'theta': 3255608, 'weighted': 29959}
+all checks passed {'buckets': 1632688, 'cases': 301, 'coupled': 3943245, 'fixed_cases': 301, 'fixed_prefixes': 3016, 'fixed_weighted': 77523, 'k=2': 4209118, 'points': 315561248, 'prefixes': 3016, 'solved': 176, 'theta': 4209118, 'weighted': 62466}
+
+real	38m11.093s
+user	149m9.817s
+sys	0m16.813s
+
+$ python3 -u audit_ball.py --through 13 --workers 5
+2 {'cases': 1, 'checked_balls': 0, 'soluble': 1}
+3 {'cases': 4, 'checked_balls': 0, 'soluble': 3}
+5 {'auxiliary_primes': 147, 'cases': 16, 'checked_balls': 23, 'frequencies': 708, 'frequency_calls': 1003, 'nodes': 1416, 'queries': 43, 'soluble': 11, 'theta': 5664, 'weighted': 147}
+7 {'auxiliary_primes': 564, 'cases': 36, 'checked_balls': 74, 'frequencies': 7242, 'frequency_calls': 9918, 'nodes': 14484, 'queries': 116, 'soluble': 21, 'theta': 43452, 'weighted': 1128}
+11 {'auxiliary_primes': 3640, 'cases': 100, 'checked_balls': 297, 'frequencies': 103164, 'frequency_calls': 113092, 'nodes': 290962, 'queries': 437, 'soluble': 63, 'theta': 1454798, 'weighted': 7280}
+13 {'auxiliary_primes': 6589, 'cases': 144, 'checked_balls': 441, 'frequencies': 99925, 'frequency_calls': 118700, 'nodes': 284015, 'queries': 611, 'soluble': 77, 'theta': 3408180, 'weighted': 6589}
+full fields: {'auxiliary_primes': 10940, 'cases': 301, 'checked_balls': 835, 'frequencies': 211039, 'frequency_calls': 242713, 'nodes': 590877, 'queries': 1207, 'soluble': 176, 'theta': 4912094, 'weighted': 15144}
+order example: 9 [(0, 1, 1, 6, 1), (8, 1, 1, 1, 0), (10, 1, 1, 1, 1), (12, 1, 1, 1, 0), (14, 1, 1, 1, 0), (16, 1, 1, 1, 0)] {'auxiliary_primes': 52, 'cases': 1, 'checked_balls': 6, 'frequencies': 1008, 'frequency_calls': 1064, 'nodes': 2016, 'queries': 9, 'soluble': 1, 'theta': 10080, 'weighted': 104}
+all signed-ball checks passed
+
+real	61m48.919s
+user	294m55.578s
+sys	0m36.874s

@@ -1,0 +1,17 @@
+{
+  "n": 58,
+  "b": 60,
+  "d": 6,
+  "radix": 1024,
+  "cutoff": 384,
+  "first_orders": [
+    64,
+    64,
+    64
+  ],
+  "panels": 16384,
+  "products_in_first_index": 590295810358705651712,
+  "epsilon_nodes": 1032193,
+  "tau_nodes": 8455716865,
+  "calls_to_real_ball_in_one_group_first_index": 5152061549864720316444236838695075840
+}

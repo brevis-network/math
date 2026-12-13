@@ -1,0 +1,127 @@
+\section{Exact closest vectors in a rational metric}\label{sec:cvp}
+
+For completeness we give the single-exponential bound needed in
+\sref{sec:theta}. The construction is a version of the Voronoi-cell
+method~\cite{mv}. It uses one shortest representative and its negative
+per nonzero parity class. The important point for the cost is that a
+table for a lower rank is reused for all queries at the next rank.
+
+\begin{lemma}\label{lem:cvp}
+For a rank-$D$ rational lattice, a rational positive definite metric and
+a rational translate $x$, a shortest point in the translate can be found
+in $2^{O(D)}\poly(l)$ deterministic bit time and space, where $l$ is the
+input length. The same bound suffices to return all ties.
+\end{lemma}
+
+\subsection{The table and its query algorithm}
+
+Write $\ip{\cdot}{\cdot}$ and $\norm{\cdot}$ in the given metric.
+For a lattice $L$ of rank $s$ take a shortest representative of each
+nonzero class of $L/2L$, storing both signs in a table $\cA$.
+The region
+\[
+ V=\{y:2\ip yv\le\norm v^2\text{ for every }v\in L\}
+\]
+is the set of points having zero as a nearest lattice point. It
+suffices to test $v\in\cA$. Indeed, for a nonzero $v$ missing from the
+table let $u$ be a representative of the same class, taking $u=0$ for
+the zero class. Then $a=(v+u)/2$ and $b=(v-u)/2$ belong to $L$ and
+are nonzero. Since $\norm a^2+\norm b^2\le\norm v^2$, both are shorter.
+Induction on squared length and addition of the two inequalities gives
+the inequality for $v$.
+
+For $s=0$ the answer is $x$. Otherwise suppose first that $x\in2V$ and
+let
+\[
+ \lambda=\max_{v\in\cA}\frac{2\ip xv}{\norm v^2}.
+\]
+If $\lambda\le1$, return $x$. If $1<\lambda\le2$, choose a maximizer
+$v$ and put $y=x/\lambda$. Then $y\in V$ and
+$\norm{y-v}=\norm y$, so $y-v\in V$ as well. Convexity gives
+\[
+ (x-v)/\lambda=(1-\lambda^{-1})y+\lambda^{-1}(y-v)\in V .
+\]
+Replace $x$ by $x-v$. Its squared length strictly decreases and it
+stays in $2V$. Each translate of $L$ contains at most $3^s$ points in
+$2V$. If two differ by $3w$, $w\in L$, testing $w$ at one and $-w$
+at the other gives $3\norm w^2\le2\norm w^2$. Thus reduction of
+differences modulo $3L$ distinguishes these points. At most $3^s$
+table scans are needed.
+
+Clear denominators of the vectors and multiply the metric by a common
+positive denominator, so every nonzero lattice vector has length at
+least one. For arbitrary $x$ choose $j\ge0$ with $2^j\ge2\norm x$.
+Then $x\in 2^j V$ by Cauchy--Schwarz. Starting with $2^{j-1}L$,
+halve the scale down to $L$, using the appropriately scaled table
+at each level. A point returned at the preceding level lies in twice
+the new cell. All steps preserve the translate modulo $L$. When
+$j=0$ we are already done. There are $O(1+\log(1+\norm x))$
+levels using a minimal such $j$. This reasoning also applies to a
+target outside the linear span of the lattice. The orthogonal component
+remains fixed.
+
+\subsection{Building tables in increasing rank}
+
+Use a size-reduced LLL basis $b_1,\ldots,b_D$ with parameter $3/4$,
+so its Gram--Schmidt lengths satisfy $h_{i+1}^2\ge h_i^2/2$.
+Let $L_s$ be the lattice of the first $s$ basis vectors.
+The rank-zero table is empty. Suppose the table of $L_{s-1}$ is
+available. For each nonzero parity vector $\eta\in\{0,1\}^s$, rounding
+coefficients from last to first with the prescribed parities leaves
+an error at most $h_i$ along each Gram--Schmidt direction. Thus there
+is a representative of squared length at most $\sum_{i=1}^s h_i^2$.
+A shortest representative with last coefficient $k$ satisfies
+\[
+ k^2h_s^2\le\sum_{i=1}^s h_i^2\le(2^s-1)h_s^2.
+\]
+For every $k\equiv\eta_s\bmod 2$ in this range use the doubled
+old table to find a shortest point in
+\[
+ kb_s+\sum_{i<s}\eta_i b_i+2L_{s-1}.
+\]
+A minimum over these answers fills the new entry. No table is rebuilt
+inside a query. There are $2^{O(D)}$ queries in total, each requiring
+$2^{O(D)}$ times a polynomial in the bit lengths. To return all ties
+for $x+L_D$, query the doubled final table for each coefficient parity
+and retain all points of least squared length. Two distinct minimizers
+in the same parity would have a strictly shorter midpoint.
+
+\subsection{Bit lengths}
+
+We spell out the polynomial factor to cover rational metrics without
+taking a square root of the Gram matrix. After clearing denominators,
+the leading Gram determinants $\Delta_i$ are positive integers, with
+$\Delta_0=1$. Let $P_0$ be the initial product of all $\Delta_i$.
+The bit length of $P_0$ is polynomial in $l$ by determinant bounds.
+Size-reduce the columns in increasing order, using earlier columns
+in reverse order within each reduction. If an adjacent pair violates
+\[
+ h_{i+1}^2+\mu_{i+1,i}^2 h_i^2\ge 3h_i^2/4 ,
+\]
+where $\mu$ denotes a Gram--Schmidt coefficient, interchange the pair
+and repeat. Size reduction preserves all leading determinants. A swap
+decreases $\Delta_i$ by a factor less than $3/4$ and preserves the
+others. Thus $O(1+\log P_0)$ passes suffice and the final size bounds
+$|\mu_{j,i}|\le1/2$ imply the desired ratio of lengths.
+
+Throughout reduction,
+$1/P_0\le h_i^2=\Delta_i/\Delta_{i-1}\le P_0$.
+After size reduction the squared norm of a column is at most $D P_0$.
+The inverse metric has entries of polynomial bit length by the minor
+formula, so a norm bound of polynomial bit length gives such a bound on
+every coordinate. At the start of each pass the columns therefore
+have polynomial bit length. Within a column reduction, if all initial
+projection coefficients have modulus at most $T_0$, the successive
+integer multiples subtracted satisfy
+$|z_i|\le T_0+1+\frac12\sum_{j>i}|z_j|$.
+This adds only $O(D)$ bits to the bound on $T_0+1$.
+Projection coefficients can be recomputed from linear systems using
+reduced rationals and minor bounds. Deterministic ties can be broken
+by rounding down at a half-integer and taking the first violating pair.
+
+The table construction uses initial targets made from these columns
+with $O(D)$-bit coefficients. Each descent has nonincreasing norm and
+fixed coordinate denominators. All norm comparisons and scaled queries
+therefore have polynomial bit length. Full sequential scans of the
+tables still give $2^{O(D)}\poly(l)$ bit time and space, proving
+\lref{lem:cvp}. \hfill$\square$

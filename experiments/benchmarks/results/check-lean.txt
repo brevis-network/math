@@ -1,0 +1,9 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checked 235 DLog modules, 11471 declarations, 7918 theorems. No additional axioms.
+'PrimeFieldAnswer.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFieldAnswer.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BenchBranch.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BenchBranch.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BenchBranch.natural_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrimeField
+replaying Branch

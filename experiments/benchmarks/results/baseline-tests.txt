@@ -1,0 +1,8 @@
+test_examples (test_comparison.ComparisonChecks.test_examples) ... ok
+test_exhaustive_toy_fields (test_comparison.ComparisonChecks.test_exhaustive_toy_fields) ... ok
+test_identical_walks (test_comparison.ComparisonChecks.test_identical_walks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.992s
+
+OK

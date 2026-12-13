@@ -1,0 +1,73 @@
+\section{From a scalar evaluation to bilinear sums}\label{sec:fourier}
+
+Write $\ee(u)=\exp(2\pi\ii u)$. At a retained prime $r$ set $q=r-1$
+and $b=n+\ceil{\log_2 r}$. Find a generator $w$ of $\F_r^\times$
+by trying each nonzero residue and successively multiplying until the
+first return to one. Cyclicity guarantees success. One further traversal
+identifies logarithms $\alpha_{i\ell},\beta_\ell$ to base $w$ of
+$U_{i\ell}(t_r),V_\ell(t_r)$ modulo $r$. These tests take
+$O(r^2+rs)$ modular operations or comparisons and polynomial space.
+In particular $q$ need never be factored.
+
+With $v_\ell=\beta_\ell+W\sum_i\alpha_{i\ell}$, the value of each
+product in~\eqref{eq:Z} is $w^{P(x,y)}$ modulo $r$, where
+$P(x,y)=x\tpose\alpha y+v\tpose y$. The digit vectors of $0\le j<M$
+are the disjoint union of at most $d$ boxes $\cB$. Split according to the
+most significant digit where $j$ is strictly smaller than $M$. More
+significant digits are fixed, the distinguished digit lies in an initial
+interval, and lower digits are free. In particular $|\cB|\le Q$.
+
+\subsection{An integer to be rounded}
+
+For $0\le u<q$ put $f_u=[w^u]_r$. For one box define
+\[
+ F_t=\sum_{u=0}^{q-1}f_u\ee(-tu/q),\qquad
+ S_t=\sum_{x\in\cX_{k,N}}\sum_{y\in\cB}\ee(tP(x,y)/q).
+\]
+Orthogonality of the $q$th roots of unity gives the \emph{integer}
+identity
+\begin{equation}\label{eq:inverse}
+ \sum_{x\in\cX_{k,N}}\sum_{y\in\cB} f_{[P(x,y)]_q}
+ =\frac1q\sum_{t=0}^{q-1} F_t S_t .
+\end{equation}
+The left side modulo $r$ is the required contribution. The two factors
+on the right each have modulus at most $2^{2b}$ by~\eqref{eq:card}
+and $r,Q\le2^b$. Absolute errors at most $2^{-20b}$ in each factor
+change the average by at most $2^{1-18b}+2^{-40b}<1/2$.
+Use exact multiplication and addition of dyadics and round the real part
+after division by $q$. Summing the integers modulo $r$ over the boxes
+computes the scalar value exactly. We can compute $F_t$ directly,
+successively multiplying by $w$ modulo $r$ and approximating each
+complex phase to absolute error $2^{-24b}$.
+
+\subsection{The analytic task}
+
+It remains to approximate a sum
+\begin{equation}\label{eq:target}
+ S=\sum_{x\in\cX_{k,N}}\sum_{y\in\cB}\chi(x,y),
+ \qquad \chi(x,y)=\ee(x\tpose D y+c\tpose y).
+\end{equation}
+Here $D=t\alpha/q$ and $c=tv/q$ can be reduced entrywise modulo one.
+They have polynomial bit length in $n$. The letter $c$ in this phase
+is a vector, local to the evaluation of $S$. We will use the following
+bound, proved in Sections~\ref{sec:windows}--\ref{sec:cost}.
+For clarity $\poly$ always has fixed degree, independent of the rank.
+
+\begin{proposition}\label{prop:sum}
+Let each side of $\cB$ be an integer interval in $[0,B_y)$, and let
+$n\le b=O(n)$. Put
+$\lambda=b+d\ceil{\log_2(32(b+1))}$. For polynomial-bit rational phase
+data, $S$ can be evaluated to absolute error at most $2^{-20b}$ in
+\begin{equation}\label{eq:timeper}
+ 2^{O(k+d)}\poly(n,N+1)
+   \big(\log_2 B_y+\log_2(b+1)\big)^d
+   \big((1+\lambda/d)\log_2(2\lambda)\big)^{d/2}
+\end{equation}
+bit operations using $2^{O(k+d)}\poly(n,N+1)$ working bits.
+\end{proposition}
+
+In the proof, a request for absolute error $2^{-t}$ can always be met
+on a common dyadic grid. For example, obtain an approximation with
+error $2^{-t-3}$ and round its two components to $t$ fractional bits.
+The extra error is at most $2^{-t}/\sqrt2$. This convention avoids
+having to decide an exact rounding tie for a transcendental value.

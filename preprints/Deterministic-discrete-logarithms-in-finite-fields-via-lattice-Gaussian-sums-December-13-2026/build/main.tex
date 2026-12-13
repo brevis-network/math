@@ -1,0 +1,117 @@
+% Copyright (c) 2026 Kaiyi Zhang. Licensed under CC BY 4.0.
+% Compile with pdfLaTeX. All source files belong in the same directory.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=237mm,centering,
+            headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153B50}
+\definecolor{link}{HTML}{125875}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,
+            pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Deterministic discrete logarithms in finite fields via lattice Gaussian sums},
+  pdfauthor={Kaiyi Zhang},pdfsubject={A deterministic bit algorithm for finite-field discrete logarithms},
+  pdfkeywords={discrete logarithm, finite field, lattice Gaussian, theta function, sparse quadrature}}
+\urlstyle{same}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Discrete logarithms via lattice Gaussian sums}
+\fancyhead[R]{\small\scshape\color{ink}Kaiyi Zhang}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.045}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\tref}[1]{Theorem~\ref{#1}}
+\newcommand{\lref}[1]{Lemma~\ref{#1}}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\ord}{ord}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape\color{ink}Preprint\quad{\upshape\textperiodcentered}\quad 13 December 2026}\par
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}Deterministic discrete logarithms in finite fields\\[.22em]
+via lattice Gaussian sums\par}
+\vspace{1.05em}
+{\large Kaiyi Zhang}\par
+\vspace{.14em}
+{\itshape Tsinghua University}\par
+\end{center}
+\begin{abstract}
+Let $Q=p^m$ and let $g,h$ be nonzero elements of a finite field of order $Q$,
+given in a polynomial basis. We give a deterministic classical algorithm
+that returns the least nonnegative $x$ with $g^x=h$, or reports that no
+such $x$ exists. Its worst-case bit time is
+\[
+ \exp\!\left(\sqrt{6\ln Q\,\ln\ln Q}+O(\sqrt{\ln Q})\right)
+\]
+and its working space is $\exp(O(\sqrt{\ln Q}))$ bits, uniformly in the
+characteristic and degree. The algorithm uses neither smoothness tests
+nor a factorization of $Q-1$. A signed digit ball represents candidate
+exponents, while an exact geometric sum tests equality. We lift the count
+to characteristic $Q$ and recover it from one evaluation per auxiliary
+prime using short polynomial multipliers. A one-dimensional integral
+for each pair of digit windows reduces the remaining bilinear sums to
+real positive definite Gaussian sums. Normalized theta duplication evaluates
+these sums in time singly exponential in the rank and polynomial in the
+precision. A companion Lean development proves correctness and a weighted
+operation bound for the prime-field solver. The bit and space bounds are
+proved here by hand.
+\end{abstract}
+\input{introduction}
+\input{search}
+\input{reconstruction}
+\input{fourier}
+\input{windows}
+\input{shells}
+\input{theta}
+\input{cost}
+\input{evidence}
+\clearpage
+\appendix
+\input{closest}
+\clearpage
+\input{references}
+\end{document}

@@ -8,7 +8,7 @@ Mathematical preprints, formal proofs and computational checks by **Kaiyi Zhang*
 
 **Preprint · 13 December 2026 · [Version 1](https://github.com/kzoacn/math/tree/dlog-v1)**
 
-[Read the paper](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [LaTeX source](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/build/main.tex) · [Lean formalization](lean/README.md) · [Experiments](experiments/README.md) · [Timing data](experiments/benchmarks/README.md)
+[Read the paper](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Short prime-field proof](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/short-proof.md) · [LaTeX source](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/build/main.tex) · [Lean formalization](lean/README.md) · [Experiments](experiments/README.md) · [Timing data](experiments/benchmarks/README.md)
 
 Given a finite field of order $Q$ in a polynomial basis and two nonzero elements $g,h$, the paper gives a deterministic algorithm to return the least nonnegative $x$ with $g^x=h$, or decide that none exists. The base can generate a proper subgroup. The method does not need a factorization of $Q-1$ or a search for smooth numbers.
 

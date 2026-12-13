@@ -8,8 +8,8 @@ short vectors, each imposing the desired identity at a small block of
 primes. The product may be large. Only its reductions are ever computed.
 
 \begin{proposition}\label{prop:blocks}
-Fix a query with an $O(n)$-bit center as in \lref{lem:search}, and
-put $R_0=(E+1)(n+1)^{10}$. For sufficiently large $n$ the count
+Let $R_0=(E+1)(n+1)^{10}$ and fix a query with an $O(n)$-bit
+center as in \lref{lem:search}. For sufficiently large $n$ the count
 in~\eqref{eq:query} can be recovered from values $Z(t_r)\bmod r$
 at one point for each of at most $R_0$ distinct odd primes $r\le R_0$,
 $r\ne p$. All digit bases are nonzero at the chosen points modulo $r$.
@@ -56,8 +56,7 @@ $G_0+h_0+\ceil{\log_2 R_0}$ bits of credit.
 \end{lemma}
 \begin{proof}
 Discard $2,p$, primes $r\le 2s(m-1)$, and primes annihilating any
-one of the $s$ bases as a polynomial. For the last exclusion, take
-one nonzero coefficient of each base. Each such integer is less than
+one of the $s$ bases as a polynomial. For the last exclusion take one nonzero coefficient of each base. Each such integer is less than
 $Q$ and accounts for at most $n$ distinct primes. Consequently
 $\gg R_0/\log R_0$ primes remain. The elementary prime-counting
 bound used here follows, for example, from
@@ -164,6 +163,7 @@ only one scalar value at each prime is needed, even at a repeated root.
 \subsection{Recovering a signed coordinate without storing the modulus}
 
 \begin{proof}[Proof of Proposition~\ref{prop:blocks}]
+We apply the explicit CRT~\cite[Section~2]{bs} to the signed coordinate.
 For each retained prime let $P_r=P/r$ and compute
 $u_r=[a_j' Z(t_r)P_r^{-1}]_r$. The inverse is taken modulo $r$.
 By~\eqref{eq:scalar} there is an integer $w$ with
@@ -180,7 +180,7 @@ the truncated sum is exactly $w$, for either sign of $c$. Accumulate
 $\sum u_rP_r\bmod Q$ in the same pass and subtract $wP\bmod Q$.
 Finally output $[-c(a_j')^{-1}]_Q$ using~\eqref{eq:answer}.
 
-Here are the storage details. The search scans at most $R_0$ shifts,
+The search scans at most $R_0$ shifts,
 $R_0$ candidate primes per shift and $R_0$ trial points or divisors
 per candidate. A first pass over the retained blocks computes $A\bmod Q$
 and $P\bmod Q$ and selects $j$. For each target prime $r$, rescan the
@@ -190,14 +190,12 @@ $P_r$ modulo $r$ and modulo $Q$ by omitting $r$. These rescans use
 only bases and roots. Evaluate $Z(t_r)\bmod r$ once, outside the
 rescan. Each pass costs $R_0^2\poly(n)$ bit operations and there are
 $O(R_0)$ passes. A block, all counters and both CRT accumulators have
-polynomial bit length. This proves the proposition.
+polynomial bit length. This proves the bound.
 \end{proof}
 
 \begin{remark}[Prime fields]\label{rem:prime}
-For $m=1$ all bases are ordinary positive integers less than $p$.
-One may omit shifts and lattices altogether. Scan distinct odd primes
-different from $p$ that divide none of the bases, stopping once the
-product exceeds $2^{H+3}$ as certified by their bit credits.
-At most $sn$ primes are excluded by the bases. Now $A=1$ and $c=Z$,
-and the same streaming reconstruction applies.
+For $m=1$ take $A=1$, $c=Z$ and omit shifts and lattices.
+Use distinct odd primes $r\ne p$ dividing none of the $s$ integer
+bases. The bases exclude at most $sn$ primes. Stop at $H+3$ bits
+of retained credit and apply the same streaming CRT.
 \end{remark}

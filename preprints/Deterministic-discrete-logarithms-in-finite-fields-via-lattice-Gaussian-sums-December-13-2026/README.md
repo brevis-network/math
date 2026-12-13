@@ -18,9 +18,11 @@ and its working space is $\exp(O(\sqrt{\ln Q}))$ bits, uniformly in the characte
 
 ## Reading the proof
 
-- [Sections 2 and 3](build/search.tex) explain the signed search and [how a block of roots yields a small multiplier](build/reconstruction.tex).
-- [Sections 4 and 5](build/fourier.tex) turn each residue into a bilinear sum and [pair the digit windows](build/windows.tex).
-- [Sections 6 and 7](build/shells.tex) extract a ball by interpolation and [evaluate the resulting theta functions](build/theta.tex). [Appendix A](build/closest.tex) gives the lattice subroutine.
+For a shorter route to the $L_p[1/2,O(1)]$ bound, start with the [prime-field companion note](short-proof.md). Its example over $\mathbb F_7$ shows exactly which integers get lifted. The preprint develops the sharper bound for all finite fields.
+
+- [Section 2](build/search.tex) explains the signed search. [Section 3](build/reconstruction.tex) derives a small multiplier from each block of roots.
+- [Section 4](build/fourier.tex) turns each residue into bilinear sums. [Section 5](build/windows.tex) pairs the digit windows.
+- [Section 6](build/shells.tex) extracts a ball by interpolation. [Section 7](build/theta.tex) evaluates the resulting theta functions. [Appendix A](build/closest.tex) gives the lattice subroutine.
 - [Section 8](build/cost.tex) combines the bit and storage bounds. [Section 9](build/evidence.tex) describes formalization, small-input checks, practical limitations and AI assistance.
 
 ## Build

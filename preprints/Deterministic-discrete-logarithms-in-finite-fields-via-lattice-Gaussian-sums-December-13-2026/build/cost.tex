@@ -1,7 +1,7 @@
 \section{Total bit time and peak space}\label{sec:cost}
 
 \begin{proof}[Proof of \tref{thm:main}]
-For $Q=2$ return zero. Otherwise take
+For $q=2$ return zero. Otherwise take
 \begin{equation}\label{eq:digits}
  d=\min\left(n,\ceil{\sqrt{\frac{8n}{3\ceil{\log_2 n}}}}\right),
  \qquad B=2^{\ceil{n/d}},\qquad D=2d .
@@ -43,7 +43,7 @@ Using $\log_2 X=(\ell+\log_2\ell)/2$ and $\ell=O(d_0)$,
 \end{align*}
 Now $6/c<2\sqrt6$, $4/c+3c/2=2\sqrt6$ and $3c/2=\sqrt6$,
 which proves the stated time bound. Finally $(\ln2)X$ is
-$(1+o(1))\sqrt{\ln Q\,\ln\ln Q}$.
+$(1+o(1))\sqrt{\ln q\,\ln\ln q}$.
 
 The lifted polynomial, product of all primes and global multiplier
 appear in the proof only. Retain a block at a time, the current

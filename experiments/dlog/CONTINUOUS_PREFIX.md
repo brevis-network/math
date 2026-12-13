@@ -21,7 +21,7 @@ The first example solves $Y^x=Y+1$ in $\mathbb F_4$, where $Y^2=Y+1$. It obtains
 
 ## Schedule and traversal
 
-[ContinuousBlockLog](continuous_prefix.py) uses the prefix search and block reconstruction of `BlockPrefixLog`. For $n=\lceil\log_2 Q\rceil$ it uses
+[ContinuousBlockLog](continuous_prefix.py) uses the prefix search and block reconstruction of `BlockPrefixLog`. For $n=\lceil\log_2 q\rceil$ it uses
 
 $$
 d=\min\left(n,\left\lceil\sqrt{\frac{8n}{3\max(1,\lceil\log_2 n\rceil)}}\right\rceil\right),
@@ -68,7 +68,7 @@ A separate [unit test](test_continuous_prefix.py) compares the modular Taylor re
 
 This series is independent of the [matched comparison against BSGS and Pollard rho](benchmarks/). The [summary](verification/prefix-summary.csv) reports wall time for initialization plus search. The eight [smaller cases](verification/prefix-timings.jsonl) use medians of three fresh interpreters. The [order-seven example](verification/prefix-q8.jsonl) and [order-four example](verification/prefix-q9.jsonl) each ran once. Peak RSS is the maximum process high-water mark in each group through the end of the solve, including the Python runtime. These observations cannot establish an asymptotic space bound.
 
-| $Q$ | $g$ | $h$ | Least $x$ | Trials | Wall time (s) | Peak RSS (KiB) | Lattice sums |
+| $q$ | $g$ | $h$ | Least $x$ | Trials | Wall time (s) | Peak RSS (KiB) | Lattice sums |
 | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | 4 | $Y$ | $1+Y$ | 2 | 3 | 8.412 | 35,584 | 6,963 |
 | 7 | 2 | 4 | 2 | 3 | 1.901 | 31,344 | 7,386 |

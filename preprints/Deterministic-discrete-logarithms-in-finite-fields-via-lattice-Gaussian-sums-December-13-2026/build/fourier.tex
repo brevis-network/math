@@ -1,28 +1,28 @@
 \section{One bilinear sum per box and frequency}\label{sec:fourier}
 
-Write $\ee(u)=\exp(2\pi\ii u)$. Fix a retained prime $r$, put $q=r-1$
+Write $\ee(u)=\exp(2\pi\ii u)$. Fix a retained prime $r$, put $\kappa=r-1$
 and $b=n+\ceil{\log_2 r}$. Test each nonzero residue as a candidate
 generator of $\F_r^\times$ by multiplying until the first return to one.
 Cyclicity guarantees a generator $w$. One more traversal gives logarithms
 $\alpha_{ij},\beta_j$ to base $w$ of $U_{ij}(t_r),V_j(t_r)$ modulo $r$.
 This takes $O(r^2+rs)$ modular operations or comparisons and polynomial
 space. Store only the logarithms of the $s$ bases. There is no need to
-factor $q$.
+factor $\kappa$.
 
 At the point $t_r$ each product in~\eqref{eq:Z} is $w^{P(x,y)}$
 modulo $r$, with $P(x,y)=x\tpose\alpha y+\beta\tpose y$.
-For one box $\cB$ and $0\le t<q$ put
+For one box $\cB$ and $0\le t<\kappa$ put
 \[
- f_u=[w^u]_r,\qquad F_t=\sum_{u=0}^{q-1}f_u\ee(-tu/q),\qquad
- S_t=\sum_{(x,y)\in\cB}\ee\big(tP(x,y)/q\big).
+ f_u=[w^u]_r,\qquad F_t=\sum_{u=0}^{\kappa-1}f_u\ee(-tu/\kappa),\qquad
+ S_t=\sum_{(x,y)\in\cB}\ee\big(tP(x,y)/\kappa\big).
 \]
 Here and below a sum over a box runs over its integer points.
 Orthogonality of roots of unity gives the integer identity
 \begin{equation}\label{eq:inverse}
- \sum_{(x,y)\in\cB} f_{[P(x,y)]_q}=\frac1q\sum_{t=0}^{q-1}F_tS_t .
+ \sum_{(x,y)\in\cB} f_{[P(x,y)]_{\kappa}}=\frac{1}{\kappa}\sum_{t=0}^{\kappa-1}F_tS_t .
 \end{equation}
 The left side modulo $r$ is exactly the contribution of this box.
-Because $|\cB|\le Q^2$, both $|F_t|$ and $|S_t|$ are at most $2^{2b}$.
+Because $|\cB|\le q^2$, both $|F_t|$ and $|S_t|$ are at most $2^{2b}$.
 Absolute errors at most $2^{-20b}$ in each factor change the average by
 at most $2^{1-18b}+2^{-40b}<1/2$. Thus exact dyadic multiplication
 and addition followed by rational division and rounding the real part
@@ -37,14 +37,14 @@ The Lean implementation also permits a common \emph{rational}
 denominator for the negative transform. It uses a Taylor expansion
 with at most $J=24b+34$ terms for each unit root and the same
 rational approximation $\pi'$ to $\pi$ throughout the scan.
-All reduced phase arguments in turns have denominator dividing $q$.
+All reduced phase arguments in turns have denominator dividing $\kappa$.
 If $v_0$ is the denominator of $\pi'$, the real and imaginary
-denominators of every partial sum divide $(qv_0)^J J!$.
+denominators of every partial sum divide $(\kappa v_0)^J J!$.
 This integer has polynomial bit length. The $S_t$ values use
 a common binary denominator, so the products in~\eqref{eq:inverse}
 also share a polynomial-bit denominator.
 
-It remains to compute $S_t$. Reduce $A=t\alpha/q$ and $v=t\beta/q$
+It remains to compute $S_t$. Reduce $A=t\alpha/\kappa$ and $v=t\beta/\kappa$
 entrywise modulo one. The following proposition is the main analytic
 estimate. The polynomial in the time bound has fixed degree independent
 of the dimension.

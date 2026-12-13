@@ -2,15 +2,15 @@
 
 A geometric sum tests whether a candidate exponent solves a discrete
 logarithm. Summing that test over an initial interval of exponents
-counts the solutions there. The resulting sum can have nearly $Q^2$
-terms in a field of size $Q$. We show how to recover the count in
+counts the solutions there. The resulting sum can have nearly $q^2$
+terms in a field of size $q$. We show how to recover the count in
 subexponential time while keeping only polynomially many bits in
 memory. The difficulty is to compress the arithmetic and the analytic
 parts of the sum at the same time.
 
 \begin{theorem}\label{thm:main}
 Let $p$ be prime and $f\in\F_p[Y]$ monic and irreducible of degree
-$m\ge1$. Put $Q=p^m$, $n=\ceil{\log_2 Q}$, $\ell=\log_2 n$ and
+$m\ge1$. Put $q=p^m$, $n=\ceil{\log_2 q}$, $\ell=\log_2 n$ and
 $X=\sqrt{n\ell}$. Given $p,f$ and $g,h\in(\F_p[Y]/(f))^\times$ in
 the power basis, a uniform deterministic multitape Turing machine
 returns the least integer $x\ge0$ with $g^x=h$, or returns $\bot$
@@ -25,9 +25,9 @@ The constants are absolute.
 
 The field presentation is a promise. Integers and coefficient
 representatives are given in binary. For $m=1$ the input can simply
-be $p,g,h$. We use $L_Q[1/2,c]$ to denote
-$\exp((c+o(1))\sqrt{\ln Q\,\ln\ln Q})$ in an upper bound.
-Thus~\eqref{eq:main} gives $L_Q[1/2,2\sqrt6]$ time.
+be $p,g,h$. We use $L_q[1/2,c]$ to denote
+$\exp((c+o(1))\sqrt{\ln q\,\ln\ln q})$ in an upper bound.
+Thus~\eqref{eq:main} gives $L_q[1/2,2\sqrt6]$ time.
 We use analytic smoothing of interval indicators. The argument
 places no restriction on the prime factors of any group order.
 The algorithm uses no factor base or relation search.
@@ -38,7 +38,7 @@ Sulmone and Jarvis~\cite[Theorem~1.1]{sj} give a deterministic
 $2^{O(n/\sqrt{\log n})}$-time, polynomial-space algorithm for all
 finite fields. We use the restricted geometric sum of their
 Lemma~2.1, with the ratio inverted. In small characteristic the count
-can wrap in the field. We count in a ring of characteristic $Q$,
+can wrap in the field. We count in a ring of characteristic $q$,
 which lets us recover the full integer count for every prefix.
 Liu, Zhang and Ren~\cite[Theorem~1.1]{lzr} give a conditional
 deterministic subexponential bound for prime fields via Boolean
@@ -58,7 +58,7 @@ Explicit polynomial expressions for logarithms go back at least to
 Wells~\cite{wells} and Meletiou~\cite{meletiou}.
 
 An earlier version of this work~\cite{previous} obtains
-$L_Q[1/2,\sqrt6]$ time with $2^{O(\sqrt n)}$ working bits.
+$L_q[1/2,\sqrt6]$ time with $2^{O(\sqrt n)}$ working bits.
 Its signed-digit search interpolates a ball cutoff at high precision,
 and its theta duplication stores exponentially many translates.
 The present version changes both steps. It retains the multiplicative

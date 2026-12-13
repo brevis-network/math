@@ -40,12 +40,12 @@ nonzero length. Indeed the last nonzero coefficient of any integer
 combination contributes at least its corresponding orthogonal length.
 
 Let $G_i$ be the current Gram matrix of the first $i$ columns.
-Fix an integer $q$ clearing the initial Gram denominators. The
-potential $\prod_{i=1}^s\det(q G_i)$ remains a positive integer.
+Fix a positive integer $\Delta_G$ clearing the initial Gram denominators. The
+potential $\prod_{i=1}^s\det(\Delta_G G_i)$ remains a positive integer.
 Size reduction preserves it, and each exchange multiplies it by
 less than $\delta$, since just the $i$th prefix volume changes.
 Its initial value has polynomial bit length by Hadamard's bound.
-Thus there are polynomially many passes. Each $qh_i^2$ is a ratio
+Thus there are polynomially many passes. Each $\Delta_G h_i^2$ is a ratio
 of consecutive determinants individually bounded by the initial
 potential. At the end of a size reduction the column lengths are
 at most $\sqrt s\max_i h_i$, and an exchange preserves the set of

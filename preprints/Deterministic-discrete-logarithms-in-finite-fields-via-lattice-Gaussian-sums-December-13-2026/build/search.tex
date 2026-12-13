@@ -1,6 +1,6 @@
 \section{Counting solutions by digit prefixes}\label{sec:search}
 
-Let $M=Q-1$, and write $[a]_b$ for the representative of $a\bmod b$
+Let $M=q-1$, and write $[a]_b$ for the representative of $a\bmod b$
 in $[0,b)$. For $0\le U\le M$ put
 \begin{equation}\label{eq:query}
  \cH(U)=\#\{0\le i<U:g^i=h\}.
@@ -9,23 +9,23 @@ If $\cH(M)=0$, there is no solution, since $g^M=1$. Otherwise
 bisect the interval with endpoints $l=0$ and $u=M$, maintaining
 $\cH(l)=0<\cH(u)$. When $u=l+1$, the desired answer is $l$.
 This takes at most $1+n$ counts and polynomially many additional bit
-operations. Even when $g=h=1$, we have $\cH(U)\le U<Q$.
+operations. Even when $g=h=1$, we have $\cH(U)\le U<q$.
 
-\subsection{An exact count in characteristic \texorpdfstring{$Q$}{Q}}
+\subsection{An exact count in characteristic \texorpdfstring{$q$}{q}}
 
 The count in~\eqref{eq:query} need not be less than $p$. For example,
 in $\F_4$ with $g=h=1$, two matching exponents give a count of zero
 in the field. Write $f=Y^m-\sum_{i<m}a_iY^i$ with $0\le a_i<p$, let
 $F$ be the integer lift in this form, and put
 \[
- R=(\Z/Q\Z)[Y]/(F),\qquad \rho:R\longrightarrow\F_Q .
+ R=(\Z/q\Z)[Y]/(F),\qquad \rho:R\longrightarrow\F_q .
 \]
 Here $\rho$ reduces the coefficients modulo $p$. Since $F$ is monic,
-$R$ is free over $\Z/Q\Z$ with basis $1,Y,\ldots,Y^{m-1}$ and
-$\ker\rho=pR$. In particular, $R$ has characteristic $Q$.
+$R$ is free over $\Z/q\Z$ with basis $1,Y,\ldots,Y^{m-1}$ and
+$\ker\rho=pR$. In particular, $R$ has characteristic $q$.
 
 \begin{lemma}\label{lem:lift}
-For $u\in\F_Q$ choose any lift $V$ in $R$ and set $\widehat u=V^Q$.
+For $u\in\F_q$ choose any lift $V$ in $R$ and set $\widehat u=V^q$.
 This gives a well-defined multiplicative section of $\rho$. In $R$,
 \begin{equation}\label{eq:filter}
  \sum_{0\le i<U}\sum_{0\le j<M}
@@ -36,9 +36,9 @@ This gives a well-defined multiplicative section of $\rho$. In $R$,
 If $V-W\in p^sR$ for $s\ge1$, the binomial theorem gives
 $V^p-W^p\in p^{s+1}R$. Iterating $m$ times gives independence of
 the lift. Multiplicativity follows by taking a product of lifts,
-and $\rho(V^Q)=u^Q=u$. Thus $\widehat u^M=1$ for $u\ne0$.
+and $\rho(V^q)=u^q=u$. Thus $\widehat u^M=1$ for $u\ne0$.
 Every $V$ with nonzero residue is a unit, since for a lift $V'$ of
-$\rho(V)^{-1}$ we have $(VV')^Q=1$. In particular $\widehat u-1$ is
+$\rho(V)^{-1}$ we have $(VV')^q=1$. In particular $\widehat u-1$ is
 a unit if $u\ne1$. The inner sum is therefore zero for $g^i\ne h$,
 and equals $M\cdot1=-1$ otherwise.
 \end{proof}
@@ -49,12 +49,12 @@ Fix $1\le d\le n$ and put $B=2^{\ceil{n/d}}$. Write $i$ and $j$
 using $d$ digits $x_a$ and $y_b$, respectively, in radix $B$ with
 the least significant digit first. We use $0\le a,b<d$.
 Let $[v]_R$ denote the polynomial of degree less than $m$ representing
-$v\in R$ with coefficients in $[0,Q)$. Form the $s=d^2+d$ bases
+$v\in R$ with coefficients in $[0,q)$. Form the $s=d^2+d$ bases
 \begin{equation}\label{eq:bases}
  U_{ab}=[\widehat g^{\,B^{a+b}}]_R,\qquad
  V_b=[(\widehat h^{-1})^{B^b}]_R .
 \end{equation}
-They are nonzero after reduction to $\F_Q$. Repeated squaring in $R$
+They are nonzero after reduction to $\F_q$. Repeated squaring in $R$
 computes them in polynomial bit time. In particular one may use
 $\widehat h^{-1}=\widehat h^{M-1}$. The integer polynomial
 \begin{equation}\label{eq:Z}
@@ -68,7 +68,7 @@ Set
  E=d^2B^2+dB,\qquad K=(m-1)E.
 \end{equation}
 The sum of the exponents in a summand is bounded by $E$, so
-$\deg Z\le K$ and $\norm Z_1\le Q^2(mQ)^E$, where
+$\deg Z\le K$ and $\norm Z_1\le q^2(mq)^E$, where
 $\norm{\cdot}_1$ is the sum of absolute coefficient values.
 
 Each range of digit vectors is a disjoint union of at most $d$ boxes.
@@ -77,11 +77,11 @@ $U$. More significant digits agree, the chosen digit lies in the
 initial interval below the corresponding digit of $U$, and lower
 digits are free. Discard empty intervals and apply the same rule
 to $j<M$. We obtain at most $d^2$ boxes $\cB$ of dimension $D=2d$,
-each containing at most $Q^2$ integer points. Every side is an
+each containing at most $q^2$ integer points. Every side is an
 integer interval of length at most $B$.
 
 \begin{example}
-Let $Q=7$, $g=2$, $h=4$, $U=3$ and $d=2$, so $B=4$.
+Let $q=7$, $g=2$, $h=4$, $U=3$ and $d=2$, so $B=4$.
 In increasing digit order the bases are
 $U_{00}=U_{01}=U_{10}=U_{11}=2$ and $V_0=V_1=2$.
 For $i=0,1,2$ the exponent of $2$ in~\eqref{eq:Z} is

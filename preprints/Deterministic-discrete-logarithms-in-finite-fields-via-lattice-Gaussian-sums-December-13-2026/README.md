@@ -1,29 +1,29 @@
 # [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](paper.pdf)
 
-**A polynomial-space algorithm** · Preprint v2 · 13 December 2026 · [Family 001](../../CONTENTS.md#family-001)
+**Preprint v2.1** · 13 December 2026 · [Family 001](../../CONTENTS.md#family-001)
 
-[PDF](paper.pdf) · [Proof guide](short-proof.md) · [pdfLaTeX](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v2/hexagon-source.zip) · [Lean](../../lean/dlog/) · [Experiments](../../experiments/dlog/CONTINUOUS_PREFIX.md) · [Timings](../../experiments/dlog/benchmarks/)
+[PDF](paper.pdf) · [Proof guide](short-proof.md) · [pdfLaTeX](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v2.1/hexagon-source.zip) · [Lean](../../lean/dlog/) · [Experiments](../../experiments/dlog/CONTINUOUS_PREFIX.md) · [Timings](../../experiments/dlog/benchmarks/)
 
 ## Abstract
 
-For $Q=p^m$, we give a deterministic classical algorithm for discrete logarithms in $\mathbb{F}_Q^\times$ using $L_Q[1/2,2\sqrt{6}]$ bit operations and $(\log Q)^{O(1)}$ working bits in the worst case. The algorithm performs no smoothness tests and requires no search for smooth integers or polynomials. The analysis is unconditional and uses no smoothness assumptions or estimates.
+For $q=p^m$, we give a deterministic classical algorithm for discrete logarithms in $\mathbb{F}_q^\times$ using $L_q[1/2,2\sqrt{6}]$ bit operations and $(\log q)^{O(1)}$ working bits in the worst case. The algorithm performs no smoothness tests and requires no search for smooth integers or polynomials. The analysis is unconditional and uses no smoothness assumptions or estimates.
 
-Given the field in a polynomial basis and nonzero $g,h$, the algorithm returns the least nonnegative $x$ with $g^x=h$ or determines that no such $x$ exists. Both bounds are uniform in the characteristic and extension degree. No factorization of $Q-1$ is required.
+Given the field in a polynomial basis and nonzero $g,h$, the algorithm returns the least nonnegative $x$ with $g^x=h$ or determines that no such $x$ exists. Both bounds are uniform in the characteristic and extension degree. No factorization of $q-1$ is required.
 
-We count solutions in a prefix of the exponent range and lift the count to characteristic $Q$. Short polynomial multipliers reduce its recovery to one scalar evaluation per auxiliary prime. A continuous decomposition of the digit intervals lets a family of Gaussian centers share one lattice enumeration. We apply Poisson summation on a selected sublattice and integrate a quadratic exponential at each enumerated point. A recursion over faces of a cube evaluates the required moments in polynomial space. A companion Lean development proves correctness and a weighted operation bound for the finite-field algorithm. The bit-time and peak-space bounds are proved by hand.
+We count solutions in a prefix of the exponent range and lift the count to characteristic $q$. Short polynomial multipliers reduce its recovery to one scalar evaluation per auxiliary prime. A continuous decomposition of the digit intervals lets a family of Gaussian centers share one lattice enumeration. We apply Poisson summation on a selected sublattice and integrate a quadratic exponential at each enumerated point. A recursion over faces of a cube evaluates the required moments in polynomial space. A companion Lean development proves correctness and a weighted operation bound for the finite-field algorithm. The bit-time and peak-space bounds are proved by hand.
 
 ## What changed
 
 | Version | Deterministic bit-time upper bound | Working bits | Main technique |
 | --- | --- | --- | --- |
-| **v2** | $L_Q[1/2,2\sqrt{6}]$ | $(\log Q)^{O(1)}$ | Prefix search, partial Poisson summation and modular integration |
-| [v1.1](https://github.com/kzoacn/math/tree/dlog-v1.1) | $L_Q[1/2,\sqrt{6}]$ | $\exp(O(\sqrt{\ln Q}))$ | Signed-digit balls, paired quadrature and normalized theta duplication |
+| **v2.1** | $L_q[1/2,2\sqrt{6}]$ | $(\log q)^{O(1)}$ | Prefix search, partial Poisson summation and modular integration |
+| [v1.1](https://github.com/kzoacn/math/tree/dlog-v1.1) | $L_q[1/2,\sqrt{6}]$ | $\exp(O(\sqrt{\ln q}))$ | Signed-digit balls, paired quadrature and normalized theta duplication |
 
-The coefficient in $L_Q[1/2,c]=\exp((c+o(1))\sqrt{\ln Q\ln\ln Q})$ multiplies the exponent. The two bounds describe a time-space tradeoff. The [comparison data](../../experiments/dlog/benchmarks/) illustrate the scale of the constants on small instances. No crossover is claimed.
+The coefficient in $L_q[1/2,c]=\exp((c+o(1))\sqrt{\ln q\ln\ln q})$ multiplies the exponent. The two bounds describe a time-space tradeoff. The [comparison data](../../experiments/dlog/benchmarks/) illustrate the scale of the constants on small instances. No crossover is claimed.
 
 ## Reading the proof
 
-1. [Count](build/search.tex) the solutions in a digit prefix in characteristic $Q$. [Recover](build/reconstruction.tex) an exact integer with a short multiplier per block of primes.
+1. [Count](build/search.tex) the solutions in a digit prefix in characteristic $q$. [Recover](build/reconstruction.tex) an exact integer with a short multiplier per block of primes.
 2. [Invert](build/fourier.tex) the weights of a scalar sum using the auxiliary group. [Expand](build/windows.tex) both boxes into integrals with a shared squared-distance budget.
 3. [Choose a sublattice](build/lattice.tex) and enumerate a ball once for a range of moving centers. [Integrate](build/integration.tex) over a cube by splitting paths at intermediate faces.
 4. [Balance the costs](build/cost.tex). [Appendix A](build/reduction.tex) proves the lattice reduction bound. [Section 9](build/evidence.tex) gives verification scope, measurements, limitations and AI assistance.
@@ -52,4 +52,4 @@ The paper was built with pdfTeX 1.40.25 from TeX Live 2023 using AMS packages, P
 
 ## Citation
 
-Use the [citation metadata](CITATION.cff) and the [version 2 release](https://github.com/kzoacn/math/releases/tag/dlog-v2). The mathematical manuscript and this companion material are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Software and Lean sources use [MIT](../../lean/dlog/LICENSE). This is an unrefereed preprint.
+Use the [citation metadata](CITATION.cff) and the [version 2.1 release](https://github.com/kzoacn/math/releases/tag/dlog-v2.1). The mathematical manuscript and this companion material are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Software and Lean sources use [MIT](../../lean/dlog/LICENSE). This is an unrefereed preprint.

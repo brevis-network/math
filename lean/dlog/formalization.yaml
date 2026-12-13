@@ -8,9 +8,9 @@ project:
   license: "MIT"
   description: >-
     A deterministic finite-field solver for discrete logarithms in polynomial
-    space. For any power-basis field of order Q and nonzero inputs it returns
+    space. For any power-basis field of order q and nonzero inputs it returns
     the least nonnegative exponent or proves nonmembership. Its verified
-    weighted work is bounded by L_Q[1/2, 2 sqrt(6)].
+    weighted work is bounded by L_q[1/2, 2 sqrt(6)].
 
 sources:
   - title: "Deterministic discrete logarithms in finite fields via lattice Gaussian sums"

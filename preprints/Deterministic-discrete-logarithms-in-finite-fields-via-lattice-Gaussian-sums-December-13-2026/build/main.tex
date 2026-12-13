@@ -14,7 +14,7 @@
 \usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,
             pdfdisplaydoctitle=true]{hyperref}
 \hypersetup{pdftitle={Deterministic discrete logarithms in finite fields via lattice Gaussian sums},
-  pdfauthor={Kaiyi Zhang},pdfsubject={A polynomial-space algorithm for finite-field discrete logarithms},
+  pdfauthor={Kaiyi Zhang},pdfsubject={Discrete logarithms in finite fields},
   pdfkeywords={discrete logarithm, finite field, lattice Gaussian, polynomial space, partial Poisson summation}}
 \urlstyle{same}
 \ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
@@ -71,19 +71,19 @@
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-{\small\scshape\color{ink}Preprint v2\quad{\upshape\textperiodcentered}\quad 13 December 2026}\par
+{\small\scshape\color{ink}Preprint v2.1\quad{\upshape\textperiodcentered}\quad 13 December 2026}\par
 \vspace{1.15em}
 {\LARGE\bfseries\color{ink}Deterministic discrete logarithms in finite fields\\[.22em]
 via lattice Gaussian sums\par}
-\vspace{.62em}{\large\itshape\color{ink}A polynomial-space algorithm\par}\vspace{1.05em}
+\vspace{1.05em}
 {\large Kaiyi Zhang}\par
 \vspace{.14em}
 {\itshape Tsinghua University}\par
 \end{center}
 \begin{abstract}
-For $Q=p^m$, we give a deterministic classical algorithm for discrete
-logarithms in $\mathbb F_Q^\times$ using $L_Q[1/2,2\sqrt6]$ bit
-operations and $(\log Q)^{O(1)}$ working bits in the worst case.
+For $q=p^m$, we give a deterministic classical algorithm for discrete
+logarithms in $\mathbb F_q^\times$ using $L_q[1/2,2\sqrt6]$ bit
+operations and $(\log q)^{O(1)}$ working bits in the worst case.
 The algorithm performs no smoothness tests and requires no search for
 smooth integers or polynomials. The analysis is unconditional and uses
 no smoothness assumptions or estimates.
@@ -91,10 +91,10 @@ no smoothness assumptions or estimates.
 Given the field in a polynomial basis and nonzero $g,h$, the algorithm
 returns the least nonnegative $x$ with $g^x=h$ or determines that no
 such $x$ exists. Both bounds are uniform in the characteristic and
-extension degree. No factorization of $Q-1$ is required.
+extension degree. No factorization of $q-1$ is required.
 
 We count solutions in a prefix of the exponent range and lift the
-count to characteristic $Q$. Short polynomial multipliers reduce its
+count to characteristic $q$. Short polynomial multipliers reduce its
 recovery to one scalar evaluation per auxiliary prime. A continuous
 decomposition of the digit intervals lets a family of Gaussian centers
 share one lattice enumeration. We apply Poisson summation on a selected

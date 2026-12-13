@@ -31,7 +31,7 @@ The [source manifest](lean.sha256) covers the 268 library modules, four driver f
 | Source | Record | Purpose |
 | --- | --- | --- |
 | [PrimeField](PrimeField.lean) | [Prime field](prime-field-lean.txt) | Natural-number statement for `DLog.StreamTransform.solve` and its weighted bound. |
-| [Extension](Extension.lean) | [Lifting](extension-lean.txt) | Re-export the [characteristic-$Q$ filter](../DLog/Polyspace/Extension.lean) and check selected dependencies. |
+| [Extension](Extension.lean) | [Lifting](extension-lean.txt) | Re-export the [characteristic-$q$ filter](../DLog/Polyspace/Extension.lean) and check selected dependencies. |
 | [Blocks](Blocks.lean) | [Blocks](blocks-lean.txt) | Re-export [block reconstruction](../DLog/Polyspace/Blocks.lean), including the signed CRT. |
 | [RootCRT](RootCRT.lean) | [Separation](root-crt-lean.txt) | Alternative coefficient-vector uniqueness via the Sylvester determinant. |
 | [SingleRoot](SingleRoot.lean) | [Single root](single-root-lean.txt) | Alternative reconstruction certificate for a proposed polynomial. |

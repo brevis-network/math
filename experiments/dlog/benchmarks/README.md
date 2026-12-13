@@ -6,9 +6,9 @@ All four programs solve the same nine prime-field instances. The new solver uses
 
 ## Per-call wall time
 
-The solver column is in **seconds**. The three control columns are in **microseconds**. The order of $g$ is denoted by $q$. The entry `none` means that the target is outside the subgroup. The last column counts lattice sums performed by the polynomial-space program.
+The solver column is in **seconds**. The three control columns are in **microseconds**. As in the paper, $o$ denotes the order of $g$. The raw timing files store this order under `q`. The entry `none` means that the target is outside the subgroup. The last column counts lattice sums performed by the polynomial-space program.
 
-| $p$ | $g$ | $h$ | $q$ | Least $x$ | v2 (s) | BSGS (µs) | Rho, known $q$ (µs) | Rho, scan (µs) | Lattice sums |
+| $p$ | $g$ | $h$ | $o$ | Least $x$ | v2 (s) | BSGS (µs) | Rho, known $o$ (µs) | Rho, scan (µs) | Lattice sums |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 5 | 2 | 4 | 4 | 2 | 1.190 | 0.427 | 4.226 | 4.369 | 4,136 |
 | 7 | 2 | 4 | 3 | 2 | 1.442 | 0.426 | 2.472 | 2.594 | 7,386 |
@@ -28,7 +28,7 @@ None of these inputs exercises the full long-axis integration schedule. These ob
 - **Polynomial-space method.** [time_solver.py](time_solver.py) started a fresh interpreter for each trial. The table gives the median of three wall times including initialization and search. Interpreter startup, imports, reference checks and logging are excluded. The logs also record process wall time, CPU time, peak resident set size and the exact prefix traces. Measured process memory includes the interpreter and libraries.
 - **Interruption.** An external time limit stopped the initial solver command during the second trial of $(23,2,9)$. The first 17 completed observations were retained. The unfinished trial was restarted with `--start-run 2 --runs 1` and all nine third trials were then collected. Each recorded trial occurs exactly once.
 - **Controls.** [time_classical.py](time_classical.py) rotated the order of the three methods over 21 batches of 4,096 calls per input and method. Each entry is the median per-call batch average. Output validation follows the timed interval. BSGS uses the bound $p-1$ and rebuilds its table on each call, keeping the smallest exponent on ties.
-- **Pollard rho.** One version receives $q$. The other first computes it by a linear scan of powers. Both include the membership check, randomized partitions and starts, Floyd cycle detection and retries after noninvertible collisions. The random generator is initialized per batch outside timing. The two versions use matching seeds. Exhausting 512 walks raises an error. The [tests](test_comparison.py) check both membership and least exponents against exhaustive search.
+- **Pollard rho.** One version receives $o$. The other first computes it by a linear scan of powers. Both include the membership check, randomized partitions and starts, Floyd cycle detection and retries after noninvertible collisions. The random generator is initialized per batch outside timing. The two versions use matching seeds. Exhausting 512 walks raises an error. The [tests](test_comparison.py) check both membership and least exponents against exhaustive search.
 
 The [extension-field series](../verification/prefix-summary.csv) used separate runs. Some inputs occur in both series and have distinct measured medians.
 

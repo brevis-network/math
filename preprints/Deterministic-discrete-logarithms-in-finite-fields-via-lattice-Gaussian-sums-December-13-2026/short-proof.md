@@ -1,26 +1,26 @@
 # Why the polynomial-space algorithm works
 
-[Preprint v2](paper.pdf) · [Formal statements](../../lean/dlog/DLog/Polyspace/DiscreteLog.lean) · [Worked computations](../../experiments/dlog/CONTINUOUS_PREFIX.md)
+[Preprint v2.1](paper.pdf) · [Formal statements](../../lean/dlog/DLog/Polyspace/DiscreteLog.lean) · [Worked computations](../../experiments/dlog/CONTINUOUS_PREFIX.md)
 
-Let $Q=p^m$. The field is presented by a monic irreducible polynomial of degree $m$ over $\mathbb F_p$. For any nonzero $g,h$, we want the least $x\ge0$ with $g^x=h$, including a decision when no solution exists. The bound is deterministic worst-case $L_Q[1/2,2\sqrt6]$ bit time and $(\log Q)^{O(1)}$ working bits. This guide explains where the coefficient and the space saving enter. The linked sections supply the estimates and the proof of the bit bounds.
+Let $q=p^m$. The field is presented by a monic irreducible polynomial of degree $m$ over $\mathbb F_p$. For any nonzero $g,h$, we want the least $x\ge0$ with $g^x=h$, including a decision when no solution exists. The bound is deterministic worst-case $L_q[1/2,2\sqrt6]$ bit time and $(\log q)^{O(1)}$ working bits. This guide explains where the coefficient and the space saving enter. The linked sections supply the estimates and the proof of the bit bounds.
 
 ## 1. Preserve an integer count in small characteristic
 
-Write $M=Q-1$ and $C(U)=\#\{0\le i<U:g^i=h\}$. If $C(M)=0$, periodicity rules out every exponent. Otherwise keep $C(l)=0<C(u)$ and bisect until $u=l+1$. The answer is $l$. We need only $1+\lceil\log_2 Q\rceil$ counts.
+Write $M=q-1$ and $C(U)=\#\{0\le i<U:g^i=h\}$. If $C(M)=0$, periodicity rules out every exponent. Otherwise keep $C(l)=0<C(u)$ and bisect until $u=l+1$. The answer is $l$. We need only $1+\lceil\log_2 q\rceil$ counts.
 
-The geometric sum of $(g^i/h)^j$ for $0\le j<M$ gives $-1$ on a match and zero otherwise. Summing in the field loses information. For instance, with $Q=4$, $g=h=1$ and $U=2$, the two matches add to zero in characteristic two.
+The geometric sum of $(g^i/h)^j$ for $0\le j<M$ gives $-1$ on a match and zero otherwise. Summing in the field loses information. For instance, with $q=4$, $g=h=1$ and $U=2$, the two matches add to zero in characteristic two.
 
-Lift the defining polynomial to a monic integer polynomial $F$ and work in $R=(\mathbb Z/Q\mathbb Z)[Y]/(F)$. For any lift $V$ of $v$ put $\widehat v=V^Q$. Taking a $p$th power raises the precision of two congruent lifts by at least one power of $p$. Iteration makes $\widehat v$ independent of the lift. The map is multiplicative, and an element with nonzero residue is a unit. Consequently
+Lift the defining polynomial to a monic integer polynomial $F$ and work in $R=(\mathbb Z/q\mathbb Z)[Y]/(F)$. For any lift $V$ of $v$ put $\widehat v=V^q$. Taking a $p$th power raises the precision of two congruent lifts by at least one power of $p$. Iteration makes $\widehat v$ independent of the lift. The map is multiplicative, and an element with nonzero residue is a unit. Consequently
 
 $$
 \sum_{i<U}\sum_{j<M}(\widehat g^{\,i}\widehat h^{-1})^j=-C(U)\cdot 1_R .
 $$
 
-Now $0\le C(U)<Q$, so a residue gives the exact count. See [§2](build/search.tex).
+Now $0\le C(U)<q$, so a residue gives the exact count. See [§2](build/search.tex).
 
 ## 2. Lift the digit bases once
 
-Set $n=\lceil\log_2 Q\rceil$. With $d$ digits in radix $B=2^{\lceil n/d\rceil}$, write $i=\sum_a x_aB^a$ and $j=\sum_b y_bB^b$. Choose degree-below-$m$ integer representatives $U_{ab}$ and $V_b$ for $\widehat g^{B^{a+b}}$ and $(\widehat h^{-1})^{B^b}$. Define
+Set $n=\lceil\log_2 q\rceil$. With $d$ digits in radix $B=2^{\lceil n/d\rceil}$, write $i=\sum_a x_aB^a$ and $j=\sum_b y_bB^b$. Choose degree-below-$m$ integer representatives $U_{ab}$ and $V_b$ for $\widehat g^{B^{a+b}}$ and $(\widehat h^{-1})^{B^b}$. Define
 
 $$
 Z(Y)=\sum_{i<U}\sum_{j<M}\prod_{a,b}U_{ab}(Y)^{x_a y_b}\prod_b V_b(Y)^{y_b}.
@@ -28,21 +28,21 @@ $$
 
 We use evaluations of this polynomial. Its expansion could exhaust the space budget. In a summand the total exponent is at most $E=d^2B^2+dB$. Splitting at the highest differing digit turns each prefix into at most $d$ disjoint boxes.
 
-**Example.** For $Q=7,g=2,h=4,U=3,d=2$, take $B=4$. All six bases are 2. As $j$ goes from 0 through 5 its digit sum runs through $0,1,2,3,1,2$. Row $i$ has terms $2^{(i+1)(y_0+y_1)}$. The integer row sums are $21,105,657$. Their total $783$ is $-1$ modulo 7. There is one match, at $i=2$.
+**Example.** For $q=7,g=2,h=4,U=3,d=2$, take $B=4$. All six bases are 2. As $j$ goes from 0 through 5 its digit sum runs through $0,1,2,3,1,2$. Row $i$ has terms $2^{(i+1)(y_0+y_1)}$. The integer row sums are $21,105,657$. Their total $783$ is $-1$ modulo 7. There is one match, at $i=2$.
 
 ## 3. Recover one signed coordinate
 
-For each auxiliary prime $r$ we want to evaluate $Z$ at just one root $t_r$ of $F_\nu=F-\nu Q$ modulo $r$. The shift preserves the ring $R$. A root is usable when all digit bases are nonzero there. Averaging the images of $t\mapsto F(t)/Q\bmod r$ gives enough usable primes for some $\nu<R_0$, where $R_0=(E+1)(n+1)^{10}$. The algorithm scans for such a shift.
+For each auxiliary prime $r$ we want to evaluate $Z$ at just one root $t_r$ of $F_\nu=F-\nu q$ modulo $r$. The shift preserves the ring $R$. A root is usable when all digit bases are nonzero there. Averaging the images of $t\mapsto F(t)/q\bmod r$ gives enough usable primes for some $\nu<R_0$, where $R_0=(E+1)(n+1)^{10}$. The algorithm scans for such a shift.
 
 Put the primes in blocks of polynomial bit length. For each block product $W$, combine its roots into $T_W$ by the Chinese remainder theorem. LLL on the lattice generated by $W,WY,\ldots,WY^{m-2}$ and the divided difference of $F_\nu$ at $T_W$ gives a short multiplier $U_W$. The divided difference makes $(Y-t_r)U_W=0$ modulo $(F_\nu,r)$ for each prime of the block. The determinant $W^{m-1}$ is prime to $p$, so $U_W$ has nonzero image in the input field.
 
-Let $P=\prod_W W$ and $A=\prod_W U_W\bmod F_\nu$. Pick a coefficient $a$ of $A$ that is a unit modulo $Q$. The corresponding coefficient $c$ of $AZ\bmod F_\nu$ satisfies
+Let $P=\prod_W W$ and $A=\prod_W U_W\bmod F_\nu$. Pick a coefficient $a$ of $A$ that is a unit modulo $q$. The corresponding coefficient $c$ of $AZ\bmod F_\nu$ satisfies
 
 $$
-c\equiv-aC(U)\pmod Q,\qquad c\equiv aZ(t_r)\pmod r,\qquad |c|<P/8 .
+c\equiv-aC(U)\pmod q,\qquad c\equiv aZ(t_r)\pmod r,\qquad |c|<P/8 .
 $$
 
-The last inequality follows by multiplying the block bounds. It gives a margin for rounding. With $P_r=P/r$ and $u_r=[a Z(t_r)P_r^{-1}]_r$, the sum of $u_r/r$ differs from an integer $w$ by $c/P$. Round the sum after truncating the fractions with total error at most $1/8$. Recover $c$ modulo $Q$ as $\sum u_rP_r-wP$.
+The last inequality follows by multiplying the block bounds. It gives a margin for rounding. With $P_r=P/r$ and $u_r=[a Z(t_r)P_r^{-1}]_r$, the sum of $u_r/r$ differs from an integer $w$ by $c/P$. Round the sum after truncating the fractions with total error at most $1/8$. Recover $c$ modulo $q$ as $\sum u_rP_r-wP$.
 
 For each $r$ regenerate the blocks to get the needed reductions of $a$ and $P_r$. Store one block and the accumulators. This avoids ever forming $P$ or $A$ in full. Each scalar evaluation takes place once, outside the rescan. [Section 3](build/reconstruction.tex) proves the height and supply bounds, including repeated roots.
 

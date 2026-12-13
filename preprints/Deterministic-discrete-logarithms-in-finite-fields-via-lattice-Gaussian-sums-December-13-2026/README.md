@@ -1,18 +1,16 @@
 # [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](paper.pdf)
 
-13 December 2026 · Version 1 · [Family 001](../../CONTENTS.md#family-001)
+13 December 2026 · Version 1.1 · [Family 001](../../CONTENTS.md#family-001)
 
-[PDF](paper.pdf) · [pdfLaTeX sources](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v1/hexagon-source.zip) · [Lean](../../lean/dlog/) · [Experiments](../../experiments/dlog/) · [Benchmarks](../../experiments/dlog/benchmarks/)
+[PDF](paper.pdf) · [pdfLaTeX sources](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v1.1/hexagon-source.zip) · [Lean](../../lean/dlog/) · [Experiments](../../experiments/dlog/) · [Benchmarks](../../experiments/dlog/benchmarks/)
 
 ## Abstract
 
-Let $Q=p^m$ and let $g,h$ be nonzero elements of a finite field of order $Q$, given in a polynomial basis. We give a deterministic classical algorithm that returns the least nonnegative $x$ with $g^x=h$, or reports that no such $x$ exists. Its worst-case bit time is
+For $Q=p^m$, we give a deterministic classical algorithm for discrete logarithms in $\mathbb{F}_Q^\times$ with worst-case bit complexity $L_Q[1/2,\sqrt{6}]$. The algorithm performs no smoothness tests and requires no search for smooth integers or polynomials. The analysis is unconditional and uses no smoothness assumptions or estimates.
 
-$$
-\exp\!\left(\sqrt{6\ln Q\,\ln\ln Q}+O(\sqrt{\ln Q})\right)
-$$
+Given the field in a polynomial basis and nonzero elements $g,h$, the algorithm returns the least nonnegative $x$ with $g^x=h$ or determines that no such $x$ exists. It requires no factorization of $Q-1$ and uses $\exp(O(\sqrt{\ln Q}))$ bits of working space. Both bounds are uniform in the characteristic and extension degree.
 
-and its working space is $\exp(O(\sqrt{\ln Q}))$ bits, uniformly in the characteristic and degree. The algorithm uses neither smoothness tests nor a factorization of $Q-1$. A signed digit ball represents candidate exponents, while an exact geometric sum tests equality. We lift the count to characteristic $Q$ and recover it from one evaluation per auxiliary prime using short polynomial multipliers. A one-dimensional integral for each pair of digit windows reduces the remaining bilinear sums to real positive definite Gaussian sums. Normalized theta duplication evaluates these sums in time singly exponential in the rank and polynomial in the precision. A companion Lean development proves correctness and a weighted operation bound for the prime-field solver. The bit and space bounds are proved here by hand.
+We represent candidate exponents by signed digit vectors in a ball and test equality by a geometric sum. We lift the count to characteristic $Q$ and recover it from one evaluation per auxiliary prime using short polynomial multipliers. A single integral for each pair of digit windows reduces the remaining bilinear sums to lattice Gaussian sums. Normalized theta duplication evaluates these sums in time singly exponential in the rank and polynomial in the precision. A companion Lean development proves correctness and a weighted operation bound for the prime-field solver. The bit and space bounds are proved here by hand.
 
 ## Reading the proof
 
@@ -46,7 +44,7 @@ Run the following targets from the repository root. The [build rules](../../scri
 
 | Command | What it does |
 | --- | --- |
-| `make RESULT=dlog paper` | Rebuild the preprint and the [source archive](https://github.com/kzoacn/math/releases/download/dlog-v1/hexagon-source.zip) |
+| `make RESULT=dlog paper` | Rebuild the preprint and the [source archive](https://github.com/kzoacn/math/releases/download/dlog-v1.1/hexagon-source.zip) |
 | `make RESULT=dlog check-paper` | Compare the rebuilt PDF byte for byte on the same TeX installation |
 | `make RESULT=dlog check-results` | Regenerate the five timing tables and check the quadrature call count using the Python standard library |
 | `make RESULT=dlog test` | Run the solver and baseline tests after installing the [Python requirements](../../experiments/dlog/requirements.txt) |
@@ -66,6 +64,6 @@ The formalization covers selected algebraic steps over extension fields. The pap
 
 ## Citation
 
-Use the [citation metadata](CITATION.cff) for this preprint. The [version 1 release](https://github.com/kzoacn/math/releases/tag/dlog-v1) contains the [original repository snapshot](https://github.com/kzoacn/math/tree/dlog-v1), [source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v1/hexagon-source.zip), and [checksums](https://github.com/kzoacn/math/releases/download/dlog-v1/SHA256SUMS.txt).
+Use the [citation metadata](CITATION.cff) for this preprint. The [version 1.1 release](https://github.com/kzoacn/math/releases/tag/dlog-v1.1) contains the [versioned repository snapshot](https://github.com/kzoacn/math/tree/dlog-v1.1), [source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v1.1/hexagon-source.zip), and [checksums](https://github.com/kzoacn/math/releases/download/dlog-v1.1/SHA256SUMS.txt).
 
 This unrefereed preprint and its source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Section 9](build/evidence.tex) describes AI assistance and the scope of verification.

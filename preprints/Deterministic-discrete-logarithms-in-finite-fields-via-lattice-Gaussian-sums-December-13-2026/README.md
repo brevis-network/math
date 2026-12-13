@@ -4,7 +4,7 @@
 
 13 December 2026 · Version 1 · [Family 001](../../CONTENTS.md#family-001)
 
-[PDF](paper.pdf) · [pdfLaTeX sources](build/) · [Lean](../../lean/) · [Experiments](../../experiments/) · [Benchmarks](../../experiments/benchmarks/)
+[PDF](paper.pdf) · [pdfLaTeX sources](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v1/hexagon-source.zip) · [Lean](../../lean/) · [Experiments](../../experiments/) · [Benchmarks](../../experiments/benchmarks/)
 
 ## Abstract
 

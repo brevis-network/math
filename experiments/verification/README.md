@@ -46,7 +46,7 @@ python3 -B audit_paired_search.py --tight --all
 
 The first command tries one solvable and one insoluble example. The second covers all 144 pairs at 420-bit working precision, with local radius 6, 64 panels of 24 midpoint nodes each and extrapolation degrees 308 and 256.
 
-The program restricts each pair of local windows to a finite set of integer points. It interchanges the finite sums with interpolation, forming the weights before evaluating the outer lattice sums. It computes both extrapolations by Newton interpolation. For $f(t)=\exp(ct)$ and equally spaced nodes $a+jh$, the degree-$m$ interpolant at $a+uh$ is
+The program restricts each pair of local windows to a finite set of integer points. It interchanges the finite sums with interpolation, forming the weights before evaluating the outer lattice sums. It computes both extrapolations by Newton interpolation. For $f(t)=\exp(ct)$ and equally spaced nodes $a+jh$, the interpolant of degree $m$ at $a+uh$ is
 
 $$
 \exp(ca)\sum_{k=0}^m \binom{u}{k}(\exp(ch)-1)^k.

@@ -6,7 +6,7 @@ Mathematical preprints, formal proofs and computational checks by **Kaiyi Zhang*
 
 ## [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/)
 
-**Preprint · 13 December 2026 · [Version 1](https://github.com/kzoacn/math/tree/dlog-v1)**
+**Preprint · 13 December 2026 · [Version 1](https://github.com/kzoacn/math/releases/tag/dlog-v1)**
 
 [Read the paper](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Short prime-field proof](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/short-proof.md) · [LaTeX source](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/build/main.tex) · [Lean formalization](lean/README.md) · [Experiments](experiments/README.md) · [Timing data](experiments/benchmarks/README.md)
 
@@ -32,6 +32,14 @@ Here $T$ is worst-case bit time and $S$ is working space in bits. The large cons
 The Lean development proves a weighted count for the prime-field algorithm. For general extension fields it covers selected algebraic steps. The complete bit-time and working-space arguments are in the paper. This is an unrefereed preprint.
 
 ### Reproduce the work
+
+The [release](https://github.com/kzoacn/math/releases/tag/dlog-v1) includes the [pdfLaTeX archive](https://github.com/kzoacn/math/releases/download/dlog-v1/hexagon-source.zip) and the [SHA-256 checksums](https://github.com/kzoacn/math/releases/download/dlog-v1/SHA256SUMS.txt). For an exact checkout of the version cited in the paper, run
+
+```sh
+git clone --branch dlog-v1 --depth 1 https://github.com/kzoacn/math.git
+cd math
+make check-results
+```
 
 From the repository root, choose the checks you need. The [paper guide](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/README.md), [Lean guide](lean/README.md) and [experiment guide](experiments/README.md) describe the dependencies and smaller checks.
 

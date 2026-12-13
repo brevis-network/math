@@ -1,8 +1,8 @@
 # [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](paper.pdf)
 
-**Preprint v2.1** · 13 December 2026 · [Family 001](../../CONTENTS.md#family-001)
+**Preprint v2.2** · 13 December 2026 · [Family 001](../../CONTENTS.md#family-001)
 
-[PDF](paper.pdf) · [Proof guide](short-proof.md) · [pdfLaTeX](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v2.1/hexagon-source.zip) · [Lean](../../lean/dlog/) · [Experiments](../../experiments/dlog/CONTINUOUS_PREFIX.md) · [Timings](../../experiments/dlog/benchmarks/)
+[PDF](paper.pdf) · [Proof guide](short-proof.md) · [pdfLaTeX](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v2.2/hexagon-source.zip) · [Lean](../../lean/dlog/) · [Experiments](../../experiments/dlog/CONTINUOUS_PREFIX.md) · [Timings](../../experiments/dlog/benchmarks/)
 
 ## Abstract
 
@@ -16,7 +16,7 @@ We count solutions in a prefix of the exponent range and lift the count to chara
 
 | Version | Deterministic bit-time upper bound | Working bits | Main technique |
 | --- | --- | --- | --- |
-| **v2.1** | $L_q[1/2,2\sqrt{6}]$ | $(\log q)^{O(1)}$ | Prefix search, partial Poisson summation and modular integration |
+| **v2.2** | $L_q[1/2,2\sqrt{6}]$ | $(\log q)^{O(1)}$ | Prefix search, partial Poisson summation and modular integration |
 | [v1.1](https://github.com/kzoacn/math/tree/dlog-v1.1) | $L_q[1/2,\sqrt{6}]$ | $\exp(O(\sqrt{\ln q}))$ | Signed-digit balls, paired quadrature and normalized theta duplication |
 
 The coefficient in $L_q[1/2,c]=\exp((c+o(1))\sqrt{\ln q\ln\ln q})$ multiplies the exponent. The two bounds describe a time-space tradeoff. The [comparison data](../../experiments/dlog/benchmarks/) illustrate the scale of the constants on small instances. No crossover is claimed.
@@ -52,4 +52,4 @@ The paper was built with pdfTeX 1.40.25 from TeX Live 2023 using AMS packages, P
 
 ## Citation
 
-Use the [citation metadata](CITATION.cff) and the [version 2.1 release](https://github.com/kzoacn/math/releases/tag/dlog-v2.1). The mathematical manuscript and this companion material are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Software and Lean sources use [MIT](../../lean/dlog/LICENSE). This is an unrefereed preprint.
+Use the [citation metadata](CITATION.cff) and the [version 2.2 release](https://github.com/kzoacn/math/releases/tag/dlog-v2.2). The mathematical manuscript and this companion material are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Software and Lean sources use [MIT](../../lean/dlog/LICENSE). This is an unrefereed preprint.

@@ -1,6 +1,6 @@
 # Finite-field discrete logarithms in Lean 4
 
-[Preprint v2.1](../../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Main theorem](DLog/Polyspace/DiscreteLog.lean#L91) · [Natural-number inputs](verification/PrimeField.lean) · [Proof index](formalization.yaml) · [Checks](verification/) · [Python](../../experiments/dlog/CONTINUOUS_PREFIX.md)
+[Preprint v2.2](../../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Main theorem](DLog/Polyspace/DiscreteLog.lean#L91) · [Natural-number inputs](verification/PrimeField.lean) · [Proof index](formalization.yaml) · [Checks](verification/) · [Python](../../experiments/dlog/CONTINUOUS_PREFIX.md)
 
 The input is a prime $p$, a monic irreducible polynomial $f$ of degree $m$, and nonzero elements $g,h$ of the resulting field of order $q=p^m$. The solver returns the **least nonnegative exponent** satisfying $g^x=h$, or `none` when no exponent exists. There is no generator, order, factorization, auxiliary prime list, lattice basis or approximation certificate in the input.
 

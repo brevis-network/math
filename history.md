@@ -2,6 +2,12 @@
 
 ## 13 December 2026
 
+### Discrete logarithms, version 2.2
+
+[Family 001](CONTENTS.md#family-001) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v2.2) · [Tagged source](https://github.com/kzoacn/math/tree/dlog-v2.2)
+
+The title page and citation metadata now list the author's name alone. The mathematical content is unchanged.
+
 ### Discrete logarithms, version 2.1
 
 [Family 001](CONTENTS.md#family-001) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v2.1) · [Tagged source](https://github.com/kzoacn/math/tree/dlog-v2.1)

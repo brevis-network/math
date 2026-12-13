@@ -1,33 +1,19 @@
-PYTHON ?= python3
-LEAN_WORKERS ?= 4
+# Each result supplies its own build and verification targets.
+RESULT ?= dlog
+RESULTS := $(sort $(patsubst scripts/%/targets.mk,%,$(wildcard scripts/*/targets.mk)))
 
-.PHONY: paper check-paper test check-results check-lean verify
+ifneq ($(words $(RESULT)),1)
+$(error Select one result at a time with RESULT=name)
+endif
+ifeq ($(filter $(RESULTS),$(RESULT)),)
+$(error Unknown result "$(RESULT)". Available results are $(RESULTS))
+endif
 
-paper:
-	$(PYTHON) -B scripts/build_paper.py
+PROJECT_SCRIPTS := scripts/$(RESULT)
+PROJECT_EXPERIMENTS := experiments/$(RESULT)
+PROJECT_LEAN := lean/$(RESULT)
+include $(PROJECT_SCRIPTS)/targets.mk
 
-check-paper:
-	$(PYTHON) -B scripts/build_paper.py --check
-
-test:
-	cd experiments && $(PYTHON) -B -m unittest discover
-	cd experiments && $(PYTHON) -B -m unittest discover -s benchmarks
-
-check-results:
-	$(PYTHON) -B scripts/check_results.py
-
-check-lean:
-	cd lean && sha256sum --check --quiet verification/lean.sha256
-	cd lean && lake exe cache get
-	cd lean && LEAN_NUM_THREADS=$(LEAN_WORKERS) lake build
-	cd lean && lake env lean -DwarningAsError=true Audit.lean
-	cd lean && lake env lean -DwarningAsError=true Route.lean
-	cd lean && lake env lean -DwarningAsError=true verification/PrimeField.lean
-	cd lean && lake env lean -DwarningAsError=true verification/Arithmetic.lean
-	cd lean && lake env lean -DwarningAsError=true Examples.lean
-	cd lean && lake env lean -DwarningAsError=true RunSmall.lean
-	cd lean && lake env $(PYTHON) verification/check_lifted.py
-	cd lean && lake env $(PYTHON) ../experiments/benchmarks/run_lean.py check
-	cd lean && LEAN_NUM_THREADS=1 lake env leanchecker --verbose DLog
-
-verify: check-paper check-results test check-lean
+.PHONY: list
+list:
+	@printf '%s\n' $(RESULTS)

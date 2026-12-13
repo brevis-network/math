@@ -1,6 +1,6 @@
 # Numerical verification records
 
-The text files in this directory pair commands with selected output. Run the Python commands from `experiments/` after [installing the dependencies](../README.md), with assertions enabled. Commands in the records start with `$`. Some transcripts omit progress lines or individual traces. The 98 tests in [the original log](core.txt) predate the [five block reconstruction tests](blocks.txt). The [benchmark data](../benchmarks/README.md) keep the timed runs separate from these correctness checks.
+The text files in this directory pair commands with selected output. Run the Python commands from `experiments/dlog/` after [installing the dependencies](../README.md), with assertions enabled. Commands in the records start with `$`. Some transcripts omit progress lines or individual traces. The 98 tests in [the original log](core.txt) predate the [five block reconstruction tests](blocks.txt). The [benchmark data](../benchmarks/README.md) keep the timed runs separate from these correctness checks.
 
 ## Reading the records
 
@@ -15,7 +15,7 @@ The text files in this directory pair commands with selected output. Run the Pyt
 | --- | --- |
 | [Prefix search](core.txt) | All 301 ordered pairs of nonzero inputs over primes through 13. There were 176 solvable pairs and 3,016 nonempty prefixes for $p>2$. The interval checks covered 1,632,688 bucket counts. The fixed-point calculation checked 77,523 weighted integers. |
 | [Signed balls](balls.txt) | The same 301 pairs with 835 independently expanded nontrivial balls and 4,912,094 lattice sums. A separate literal modular counter exercised the search on 124,836 pairs over five larger primes, including 10,405 negative witnesses. |
-| [Geometry and quadrature](gaussian.txt) | Grid and hybrid window modes, continuous integrals, theta duplication and five [Lean examples](../../lean/Examples.lean). For each example the direct interval calculation lies within 0.449 grid units of the recorded Lean output. |
+| [Geometry and quadrature](gaussian.txt) | Grid and hybrid window modes, continuous integrals, theta duplication and five [Lean examples](../../../lean/dlog/Examples.lean). For each example the direct interval calculation lies within 0.449 grid units of the recorded Lean output. |
 | [Paired integrals](pairs.txt) | Short-interval searches modulo 7 and 11, shared extrapolations on two coordinate pairs, a damped infinite sum and a reduced two-coordinate calculation using 576 lattice sums. |
 | [Finite weights](paired-search.txt) | Paired quadrature followed by both extrapolations, rank-one lattice sums, integer rounding and the full search for every nonzero pair modulo 13. The procedure is detailed below. |
 | [Interpolation over extension fields](extension.txt) | Prefix and signed-ball tests in polynomial bases, including positive counts divisible by the characteristic. The records distinguish literal point evaluations from fixed-point or interval lattice computations. |
@@ -75,7 +75,7 @@ The first distinguishes extrapolation error from the discrepancy between quadrat
 
 ## Rank-one calculation in Lean
 
-[RunSmall.lean](../../lean/RunSmall.lean) evaluates a four-point inner filter and an infinite rank-one lattice sum to get a prefix count modulo 5. It computes the other needed counts by testing individual exponents. [The transcript](small.txt) covers all 16 pairs. [The independent fixed-point run](small-fixed.txt) matches the counts, answers and per-prime numbers of lattice sums. It also checks 64 auxiliary residues against direct lifting. Run `python3 -B audit_filter.py` to repeat that comparison using the stored transcript. After [building the Lean library](../../lean/README.md), one example can be repeated from `lean/` with
+[RunSmall.lean](../../../lean/dlog/RunSmall.lean) evaluates a four-point inner filter and an infinite rank-one lattice sum to get a prefix count modulo 5. It computes the other needed counts by testing individual exponents. [The transcript](small.txt) covers all 16 pairs. [The independent fixed-point run](small-fixed.txt) matches the counts, answers and per-prime numbers of lattice sums. It also checks 64 auxiliary residues against direct lifting. Run `python3 -B audit_filter.py` to repeat that comparison using the stored transcript. After [building the Lean library](../../../lean/dlog/README.md), one example can be repeated from `lean/dlog/` with
 
 ~~~bash
 lake env lean -j1 -DwarningAsError=true --run RunSmall.lean 2 4

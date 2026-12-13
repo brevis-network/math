@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Finite-field discrete logarithms"
-  authors: ["Kaiyi Zhang"]
+  authors: ["kzoacn"]
   license: "MIT"
   description: >-
     In prime fields the paired solver returns the least nonnegative exponent
@@ -15,9 +15,8 @@ project:
 
 sources:
   - title: "Deterministic discrete logarithms in finite fields via lattice Gaussian sums"
-    authors: ["Kaiyi Zhang"]
     type: article
-    id: ../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf
+    id: ../../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf
     license: "CC-BY-4.0"
     relationship: formalizes
     note: "The scope of the formal proof is described in status and fidelity below."

@@ -11,14 +11,15 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
-ROOT = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
 PAPER = ROOT / "preprints" / (
     "Deterministic-discrete-logarithms-in-finite-fields-via-"
     "lattice-Gaussian-sums-December-13-2026"
 )
 STAMP = (2026, 12, 13, 0, 0, 0)
 PDF = PAPER / "paper.pdf"
-SUBMISSION = ROOT / "dist" / "hexagon-source.zip"
+SUBMISSION = ROOT / "dist" / HERE.name / "hexagon-source.zip"
 
 
 def archive():

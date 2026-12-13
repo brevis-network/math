@@ -1,8 +1,8 @@
 # A short proof for prime fields
 
-**Kaiyi Zhang · Tsinghua University · 13 December 2026**
+Companion note · 13 December 2026
 
-[Main preprint](paper.pdf) · [One-dimensional numerical check](../../experiments/audit_short.py) · [Formalization guide](../../lean/README.md)
+[Main preprint](paper.pdf) · [One-dimensional numerical check](../../experiments/dlog/audit_short.py) · [Formalization guide](../../lean/dlog/README.md)
 
 This companion note isolates the $L_p[1/2,O(1)]$ time bound. We use ordinary rectangular digit boxes on both sides of the sum. This costs a larger constant in the exponent but dispenses with the signed search, paired windows, sparse quadrature, shell interpolation and extension-field reconstruction. The only lattice result we use is [Theorem 7.1 of the preprint](build/theta.tex).
 
@@ -138,7 +138,7 @@ $$
 
 There are at most $64m(1+2J)$ terms on an axis, counting the two Gaussians at each fine node on $[1/2,1]$. The absolute coefficient sum is at most $(1+2J)2^{9m}\le 2^{12m}$. Each width is at most $2B$.
 
-Now multiply the $D$ one-axis approximations. By telescoping, the product error in $\ell^1$ is at most $D(B+1)^{D-1}2^{-m}<2^{-40b}$, since $D\le 2n$ and $D\log_2 B\le4n$. The phase has modulus one. The expanded sum has $n^{O(d)}$ terms with parameters of polynomial bit length. A check of the rational rule and finite difference on a singleton is available in [audit_short.py](../../experiments/audit_short.py).
+Now multiply the $D$ one-axis approximations. By telescoping, the product error in $\ell^1$ is at most $D(B+1)^{D-1}2^{-m}<2^{-40b}$, since $D\le 2n$ and $D\log_2 B\le4n$. The phase has modulus one. The expanded sum has $n^{O(d)}$ terms with parameters of polynomial bit length. A check of the rational rule and finite difference on a singleton is available in [audit_short.py](../../experiments/dlog/audit_short.py).
 
 ## 4. Each product becomes a single lattice sum
 
@@ -179,4 +179,4 @@ $$
 
 which proves the claim. The [full paper](paper.pdf) reduces the leading constant, avoids storing large CRT products, and handles extension fields.
 
-Copyright © 2026 Kaiyi Zhang. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [AI assistance statement](build/evidence.tex) applies to this note as well.
+[Attribution](CITATION.cff) · Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [AI assistance statement](build/evidence.tex) applies to this note as well.

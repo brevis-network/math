@@ -1,10 +1,8 @@
 # [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](paper.pdf)
 
-**Kaiyi Zhang** · Tsinghua University
-
 13 December 2026 · Version 1 · [Family 001](../../CONTENTS.md#family-001)
 
-[PDF](paper.pdf) · [pdfLaTeX sources](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v1/hexagon-source.zip) · [Lean](../../lean/) · [Experiments](../../experiments/) · [Benchmarks](../../experiments/benchmarks/)
+[PDF](paper.pdf) · [pdfLaTeX sources](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v1/hexagon-source.zip) · [Lean](../../lean/dlog/) · [Experiments](../../experiments/dlog/) · [Benchmarks](../../experiments/dlog/benchmarks/)
 
 ## Abstract
 
@@ -38,20 +36,36 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-Alternatively, from the repository root run `make paper`. This builds a ZIP containing the twelve TeX files at its root, extracts it in a fresh directory and compiles the paper there. It writes [`paper.pdf`](paper.pdf) here and `dist/hexagon-source.zip` at the repository root. The archive excludes the PDF, Lean project and experiment code.
+Alternatively, from the repository root run `make RESULT=dlog paper`. This builds a ZIP containing the twelve TeX files at its root, extracts it in a fresh directory and compiles the paper there. It writes [`paper.pdf`](paper.pdf) here and `dist/dlog/hexagon-source.zip` at the repository root. The archive excludes the PDF, Lean project and experiment code.
 
-The checked-in PDF was built with pdfTeX 1.40.25 (TeX Live 2023). The command `make check-paper` compares the rebuilt file byte for byte. Other TeX distributions and fonts can change the bytes.
+The checked-in PDF was built with pdfTeX 1.40.25 (TeX Live 2023). The command `make RESULT=dlog check-paper` compares the rebuilt file byte for byte. Other TeX distributions and fonts can change the bytes.
+
+## Reproduction
+
+Run the following targets from the repository root. The [build rules](../../scripts/dlog/targets.mk) select the files for this result. The default project is `dlog`, so the shorter commands in the original release also work.
+
+| Command | What it does |
+| --- | --- |
+| `make RESULT=dlog paper` | Rebuild the preprint and the [source archive](https://github.com/kzoacn/math/releases/download/dlog-v1/hexagon-source.zip) |
+| `make RESULT=dlog check-paper` | Compare the rebuilt PDF byte for byte on the same TeX installation |
+| `make RESULT=dlog check-results` | Regenerate the five timing tables and check the quadrature call count using the Python standard library |
+| `make RESULT=dlog test` | Run the solver and baseline tests after installing the [Python requirements](../../experiments/dlog/requirements.txt) |
+| `make RESULT=dlog check-lean` | Build the pinned [Lean project](../../lean/dlog/README.md), run the axiom audits and replay the proofs |
+| `make RESULT=dlog verify` | Run all four checks |
+
+### Formal statements
+
+| Result | Entry point |
+| --- | --- |
+| Correctness on prime-field inputs | [`PrimeFieldAnswer.correct`](../../lean/dlog/verification/PrimeField.lean#L36) |
+| Asymptotic weighted operation bound in prime fields | [`PrimeFieldAnswer.main`](../../lean/dlog/verification/PrimeField.lean#L67) and [`DLog.FastPair.main`](../../lean/dlog/DLog/FastPair.lean#L61) |
+| Conditional recovery using one root per auxiliary prime | [`Blocks.count_of_blocks`](../../lean/dlog/verification/Blocks.lean#L827) |
+| Verification records | [Lean](../../lean/dlog/verification/) and [experiments](../../experiments/dlog/verification/) |
+
+The formalization covers selected algebraic steps over extension fields. The paper proves the complete bit-time and working-space bounds. The [benchmark guide](../../experiments/dlog/benchmarks/README.md) explains the large constants and the branches used for the comparisons.
 
 ## Citation
 
-```bibtex
-@unpublished{Zhang2026LatticeDLog,
-  author = {Zhang, Kaiyi},
-  title  = {Deterministic discrete logarithms in finite fields via lattice {Gaussian} sums},
-  year   = {2026},
-  note   = {Preprint, version 1, 13 December 2026},
-  url    = {https://github.com/kzoacn/math/tree/dlog-v1/preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026}
-}
-```
+Use the [citation metadata](CITATION.cff) for this preprint. The [version 1 release](https://github.com/kzoacn/math/releases/tag/dlog-v1) contains the [original repository snapshot](https://github.com/kzoacn/math/tree/dlog-v1), [source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v1/hexagon-source.zip), and [checksums](https://github.com/kzoacn/math/releases/download/dlog-v1/SHA256SUMS.txt).
 
-Copyright © 2026 Kaiyi Zhang. The manuscript and its source are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+This unrefereed preprint and its source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Section 9](build/evidence.tex) describes AI assistance and the scope of verification.

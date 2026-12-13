@@ -1,6 +1,6 @@
 # Verifying the Lean results
 
-Run the commands below from [`lean/`](../README.md) after `lake exe cache get` and `lake build`. The saved transcripts predate the repository layout. Where a recorded command starts a path with `../verification/`, use `verification/` in this checkout.
+Run the commands below from [`lean/dlog/`](../README.md) after `lake exe cache get` and `lake build`. The saved transcripts predate the repository layout. Where a recorded command starts a path with `../verification/`, use `verification/` in this checkout.
 
 ## Library and prime-field statement
 
@@ -23,7 +23,7 @@ LEAN_NUM_THREADS=1 lake env leanchecker --verbose DLog
 To compile and replay the natural-number statement and the small-input branch theorem together, use the benchmark helper. It copies the sources into a temporary directory.
 
 ```sh
-lake env python3 ../experiments/benchmarks/run_lean.py check
+lake env python3 ../../experiments/dlog/benchmarks/run_lean.py check
 ```
 
 ## Executable examples
@@ -35,9 +35,9 @@ lake env lean --run RunSmall.lean 2 4
 lake env lean --run RunSmall.lean 4 2
 ```
 
-[`Examples.lean`](../Examples.lean) exercises individual steps, including reduction, signed witnesses, Chinese remaindering and rectangular lattice sums. The [branch theorem](../../experiments/benchmarks/Branch.lean#L31) proves that the general paired solver uses direct prefix counts when $\lceil\log_2 p\rceil<58$. The small examples in `PrimeField.lean` take this branch.
+[`Examples.lean`](../Examples.lean) exercises individual steps, including reduction, signed witnesses, Chinese remaindering and rectangular lattice sums. The [branch theorem](../../../experiments/dlog/benchmarks/Branch.lean#L31) proves that the general paired solver uses direct prefix counts when $\lceil\log_2 p\rceil<58$. The small examples in `PrimeField.lean` take this branch.
 
-[`RunSmall.lean`](../RunSmall.lean) calls a different, specialized solver, [`SmallField`](../DLog/SmallField.lean). It computes the count for the prefix $0\le i<3$ in $\mathbb F_5$ using rank-one lattice sums, Fourier inversion and four auxiliary primes. It completes the search with single-exponent comparisons. The two commands above give exponent $2$ and no solution, respectively. Omit the arguments to run all 16 pairs. The harness computes reference powers after obtaining each answer. The [full transcript](../../experiments/verification/small.txt) records 11 solvable pairs and 444 lattice sums. A separate [Python check](../../experiments/verification/small-fixed.txt) uses fixed-point arithmetic.
+[`RunSmall.lean`](../RunSmall.lean) calls a different, specialized solver, [`SmallField`](../DLog/SmallField.lean). It computes the count for the prefix $0\le i<3$ in $\mathbb F_5$ using rank-one lattice sums, Fourier inversion and four auxiliary primes. It completes the search with single-exponent comparisons. The two commands above give exponent $2$ and no solution, respectively. Omit the arguments to run all 16 pairs. The harness computes reference powers after obtaining each answer. The [full transcript](../../../experiments/dlog/verification/small.txt) records 11 solvable pairs and 444 lattice sums. A separate [Python check](../../../experiments/dlog/verification/small-fixed.txt) uses fixed-point arithmetic.
 
 ## Extension fields
 

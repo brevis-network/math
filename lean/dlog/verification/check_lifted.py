@@ -1,6 +1,6 @@
 """Build and replay the four finite-extension supplements in a temporary directory.
 
-Run `lake env python3 verification/check_lifted.py` from lean/.
+Run `lake env python3 verification/check_lifted.py` from lean/dlog/.
 """
 
 from pathlib import Path

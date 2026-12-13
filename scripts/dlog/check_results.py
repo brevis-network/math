@@ -7,7 +7,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-BENCH = Path(__file__).resolve().parents[1] / "experiments" / "benchmarks"
+HERE = Path(__file__).resolve().parent
+BENCH = HERE.parents[1] / "experiments" / HERE.name / "benchmarks"
 DATA = BENCH / "results"
 REPORTS = ("matched.csv", "profile.csv", "all13.csv", "lean.csv", "lean-matched.csv")
 

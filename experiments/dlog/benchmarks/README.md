@@ -6,7 +6,7 @@ These timings cover small inputs. They give no estimate of a crossover point. Al
 
 ## Rebuild the tables from the logs
 
-From `experiments/`, use a temporary copy to preserve the original tables. The comparison tests and table reconstruction use the Python standard library. The full runs below also need the [experiment dependencies](../README.md).
+From `experiments/dlog/`, use a temporary copy to preserve the original tables. The comparison tests and table reconstruction use the Python standard library. The full runs below also need the [experiment dependencies](../README.md).
 
 ~~~bash
 python3 -B -m unittest discover -s benchmarks -v
@@ -42,9 +42,9 @@ The order of $g$ is $q$. Each row asks for the least nonnegative exponent or a d
 
 ## Lean interpreter
 
-[Branch.lean](Branch.lean) proves that the outer radix is at least two exactly when $\lceil\log_2 p\rceil\ge 58$. Below this threshold, [PrimeFieldAnswer.solve](../../lean/verification/PrimeField.lean) computes prefix counts by direct comparisons of powers. [LeanControls.lean](LeanControls.lean) rotates the four methods in one process over 12 batches of 256 calls each. For $(23,2,12)$, median per-call times in microseconds were 339.70 for the direct solver, 8.97 for BSGS, 14.12 for rho with known order and 16.60 for rho with a scan. Input reads and answer checks are timed. Compilation, module loading and interpreter startup are excluded. The controls are experimental code. See [all batches](results/lean-controls.csv), the [comparison table](results/lean-matched.csv) and a [separate prefix run](results/lean-prefix.csv).
+[Branch.lean](Branch.lean) proves that the outer radix is at least two exactly when $\lceil\log_2 p\rceil\ge 58$. Below this threshold, [PrimeFieldAnswer.solve](../../../lean/dlog/verification/PrimeField.lean) computes prefix counts by direct comparisons of powers. [LeanControls.lean](LeanControls.lean) rotates the four methods in one process over 12 batches of 256 calls each. For $(23,2,12)$, median per-call times in microseconds were 339.70 for the direct solver, 8.97 for BSGS, 14.12 for rho with known order and 16.60 for rho with a scan. Input reads and answer checks are timed. Compilation, module loading and interpreter startup are excluded. The controls are experimental code. See [all batches](results/lean-controls.csv), the [comparison table](results/lean-matched.csv) and a [separate prefix run](results/lean-prefix.csv).
 
-[LeanTimer.lean](LeanTimer.lean) also invokes [SmallField.run](../../lean/DLog/SmallField.lean), a specialized rank-one calculation for $(5,2,4)$. One [timed call](results/lean-rank1.csv) took 134.67 seconds. The [trace](../verification/small.txt) for this input records 45 lattice sums.
+[LeanTimer.lean](LeanTimer.lean) also invokes [SmallField.run](../../../lean/dlog/DLog/SmallField.lean), a specialized rank-one calculation for $(5,2,4)$. One [timed call](results/lean-rank1.csv) took 134.67 seconds. The [trace](../verification/small.txt) for this input records 45 lattice sums.
 
 ## Size of the long interval schedule
 
@@ -61,7 +61,7 @@ calls to `real_ball`. The first two factors count nodes for the two extrapolatio
 
 The archived comparison ran on 13 December 2026 on an AMD Ryzen 7 7800X3D under WSL2 with CPython 3.12.12, python-flint 0.9.0 and Lean 4.33.1. Each timed process was pinned to one logical CPU. Other cores were active. Scheduling and clock frequencies may affect the results.
 
-Run the following Bash commands from `experiments/` on Linux. Adjust or omit `--cpu` according to the available logical CPUs, keeping each comparison group on a common CPU. The full run can take over half an hour.
+Run the following Bash commands from `experiments/dlog/` on Linux. Adjust or omit `--cpu` according to the available logical CPUs, keeping each comparison group on a common CPU. The full run can take over half an hour.
 
 ~~~bash
 set -e
@@ -79,16 +79,16 @@ done > "$data/profile.jsonl"
 python3 -B benchmarks/long_plan.py > "$data/long-plan.json"
 ~~~
 
-After [building the Lean library](../../lean/README.md), continue in the same shell. The recording script compiles the supplemental entry points in a temporary directory.
+After [building the Lean library](../../../lean/dlog/README.md), continue in the same shell. The recording script compiles the supplemental entry points in a temporary directory.
 
 ~~~bash
-cd ../lean
+cd ../../lean/dlog
 lake env lean -DwarningAsError=true Audit.lean
 lake env lean -DwarningAsError=true Route.lean
-lake env python3 ../experiments/benchmarks/run_lean.py check > "$data/check-lean.txt" 2>&1
-lake env python3 ../experiments/benchmarks/run_lean.py controls --cpu 10 > "$data/lean-controls.csv"
-lake env python3 ../experiments/benchmarks/run_lean.py prefix --cpu 10 > "$data/lean-prefix.csv"
-lake env python3 ../experiments/benchmarks/run_lean.py rank1 --cpu 10 > "$data/lean-rank1.csv"
-cd ../experiments
+lake env python3 ../../experiments/dlog/benchmarks/run_lean.py check > "$data/check-lean.txt" 2>&1
+lake env python3 ../../experiments/dlog/benchmarks/run_lean.py controls --cpu 10 > "$data/lean-controls.csv"
+lake env python3 ../../experiments/dlog/benchmarks/run_lean.py prefix --cpu 10 > "$data/lean-prefix.csv"
+lake env python3 ../../experiments/dlog/benchmarks/run_lean.py rank1 --cpu 10 > "$data/lean-rank1.csv"
+cd ../../experiments/dlog
 python3 -B benchmarks/summarize.py --data "$data"
 ~~~

@@ -6,7 +6,7 @@ programs. Follow definitions through imported libraries and omit theorem
 bodies. This check concerns named dependencies. It does not prove semantic
 absence of any method or certify generated machine code.
 
-Run in lean/ with
+Run from the directory containing lakefile.toml with
 lake env lean -DwarningAsError=true verification/Arithmetic.lean
 -/
 

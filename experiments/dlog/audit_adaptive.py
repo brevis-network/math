@@ -3,7 +3,7 @@
 All test lattices below have rank one or two. Their columns are listed
 as rows here, in the same convention as duplication.py. Lean stores the
 same basis vectors as columns. The last pair on each line of LEAN_CASES
-is the result rounded to the displayed grid in ../lean/Examples.lean.
+is the result rounded to the displayed grid in ../../lean/dlog/Examples.lean.
 """
 
 from itertools import product

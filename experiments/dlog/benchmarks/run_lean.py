@@ -1,4 +1,4 @@
-"""From lean/ run lake env python3 ../experiments/benchmarks/run_lean.py MODE.
+"""From lean/dlog/ run lake env python3 ../../experiments/dlog/benchmarks/run_lean.py MODE.
 
 Requires the DLog library. Outputs are written to stdout, diagnostics to
 stderr. The interpreter timers exclude module imports and elaboration.
@@ -21,10 +21,11 @@ def main():
     if args.cpu is not None:
         os.sched_setaffinity(0, {args.cpu})
     source = Path(__file__).resolve().parent
+    lean = source.parents[2] / "lean" / source.parent.name
     with TemporaryDirectory() as folder:
         tmp = Path(folder)
         for file in (source/"Branch.lean", source/"LeanTimer.lean", source/"LeanControls.lean",
-                     source.parents[1]/"lean"/"verification"/"PrimeField.lean"):
+                     lean / "verification" / "PrimeField.lean"):
             copyfile(file, tmp/file.name)
         env = os.environ.copy()
         paths = [str(Path(p).resolve()) for p in env.get("LEAN_PATH","").split(os.pathsep) if p]

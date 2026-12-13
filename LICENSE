@@ -1,10 +1,12 @@
-Copyright (c) 2026 Kaiyi Zhang
+Licensing by material
 
-The preprints, including their LaTeX sources and PDF files, are licensed
-under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
-See LICENSES/CC-BY-4.0.txt and https://creativecommons.org/licenses/by/4.0/.
+Preprints, their LaTeX sources and companion notes are distributed under
+Creative Commons Attribution 4.0 International (CC BY 4.0). See
+LICENSES/CC-BY-4.0.txt and https://creativecommons.org/licenses/by/4.0/.
+Attribution and citation details appear with each preprint.
 
-The Lean formalizations, software, build scripts and their accompanying
-documentation are licensed under the MIT License. See LICENSES/MIT.txt.
+The Lean formalizations, software, build scripts and accompanying
+documentation use the MIT License. Each project's code directories
+include the applicable notice in a LICENSE file.
 
 The licenses of third-party dependencies and cited works are unchanged.

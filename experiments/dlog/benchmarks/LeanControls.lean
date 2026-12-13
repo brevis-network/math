@@ -1,4 +1,4 @@
-import PrimeField
+import PairedPrimeField
 
 /-!
 Tiny fixed-input controls for the same Lean interpreter as the direct
@@ -101,7 +101,7 @@ private def label : Method → String
 @[noinline] private def once (m : Method) (j : Job) (s : StdGen) :
     Option Nat × StdGen × Nat :=
   match m with
-  | .direct => (PrimeFieldAnswer.solve j.p j.g j.h, s, 0)
+  | .direct => (PairedPrimeFieldAnswer.solve j.p j.g j.h, s, 0)
   | .table => (bsgs j, s, 0)
   | .known => rho j j.q s
   | .compute => rho j (scan j) s

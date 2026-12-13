@@ -30,7 +30,12 @@ def machine():
 
 def once(name, case):
     import flint
-    if name == "paired":
+    if name == "continuous":
+        from continuous_prefix import ContinuousBlockLog
+
+        def Solver(p, g, h):
+            return ContinuousBlockLog(p, (0,), (g,), (h,))
+    elif name == "paired":
         from paired import PairedLog as Solver
     elif name == "basic":
         from dlog import PrimeLog as Solver
@@ -53,17 +58,26 @@ def once(name, case):
     if name == "paired" and not (solver.stats["short_boxes"] > 0 and
                                  solver.stats["theta"] > 0 and solver.stats["paired_boxes"] == 0):
         raise RuntimeError("branch differs from the short-box tests")
+    if name == "continuous":
+        s = solver.stats
+        if not (s["theta"] and s["short_boxes"] and s["continuous_boxes"] == 0 and
+                s["root_evaluations"] == s["auxiliary_primes"]):
+            raise RuntimeError("unexpected continuous prefix path")
+        for u, count in solver.trace:
+            if count != sum(pow(case.g, j, case.p) == case.h for j in range(u)):
+                raise RuntimeError((case, u, count))
     record.update(answer=x, wall_ns=elapsed, cpu_ns=cpu,
                   rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-                  stats=dict(solver.stats), trace=solver.trace)
+                  stats=dict(solver.stats), trace=list(solver.trace))
     return record
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cases", nargs="+", choices=tuple(BY_KEY))
-    parser.add_argument("--algorithm", choices=("paired","basic","linear"), default="paired")
+    parser.add_argument("--algorithm", choices=("continuous","paired","basic","linear"), default="continuous")
     parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--start-run", type=int, default=1, help="first trial number for resumed measurements")
     parser.add_argument("--cpu", type=int)
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -72,7 +86,7 @@ def main():
     if args.worker:
         print(json.dumps(once(args.algorithm, BY_KEY[args.cases[0]]), sort_keys=True))
         return
-    if args.runs < 1:
+    if args.runs < 1 or args.start_run < 1:
         parser.error("positive run count required")
     for run in range(args.runs):
         for key in args.cases:
@@ -82,7 +96,7 @@ def main():
             raw = subprocess.check_output(cmd, text=True)
             total = perf_counter_ns()-start
             row = json.loads(raw)
-            row.update(run=run+1, process_wall_ns=total)
+            row.update(run=run+args.start_run, process_wall_ns=total)
             print(json.dumps(row, sort_keys=True), flush=True)
 
 

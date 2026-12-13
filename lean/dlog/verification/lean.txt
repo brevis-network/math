@@ -1,16 +1,30 @@
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
 
-The strict build compiled all 235 local library modules in dependency order.
-An initially empty project build directory and a prebuilt Mathlib were used.
-All local modules compiled with -DwarningAsError=true. No diagnostics.
-The strict build and the Lake build used identical Lean sources.
+The strict build compiled all 268 local modules in dependency order with
+-DwarningAsError=true. The Lake build used an empty project build directory
+and pinned dependencies. Both used identical project sources.
 
-$ lake build
-Build completed successfully (8941 jobs).
+$ LEAN_NUM_THREADS=5 lake build
+Build completed successfully (8974 jobs).
 
 $ lake env lean -DwarningAsError=true Audit.lean
-Checked 235 DLog modules, 11471 declarations, 7918 theorems. No additional axioms.
+Checked 268 DLog modules, 14798 declarations, 10253 theorems. No additional axioms.
+'DLog.DiscreteLog.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLog.DiscreteLog.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLog.DiscreteLog.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLog.DiscreteLog.count_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLog.StreamTransform.prime_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLog.StreamTransform.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLog.StreamTransform.transform_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLog.FiniteTransform.refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLog.FiniteTransform.accumulator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLog.Resources.requests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLog.Resources.crt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceHeight.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixBlocks.BlockStream.algorithm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixBlocks.FieldInput.canonical_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularIntegral.computeTaylor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DLog.Measured.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DLog.Measured.operations_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DLog.Measured.queries_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -250,6 +264,8 @@ Checked 235 DLog modules, 11471 declarations, 7918 theorems. No additional axiom
 'DLog.SmallField.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 $ lake env lean -DwarningAsError=true Route.lean
+DLog.DiscreteLog.solve uses 558 library declarations. Checked 22 required and 27 excluded dependencies.
+DLog.StreamTransform.solve uses 478 library declarations. Checked 19 required and 27 excluded dependencies.
 DLog.Stream.solve uses 334 library declarations. Checked 18 required and 13 excluded dependencies.
 DLog.FastBall.solve uses 452 library declarations. Checked 27 required and 22 excluded dependencies.
 DLog.FastLinear.solve uses 496 library declarations. Checked 32 required and 22 excluded dependencies.
@@ -269,4 +285,4 @@ $ lake env lean -DwarningAsError=true Examples.lean
 $ lake env lean -DwarningAsError=true RunSmall.lean
 
 $ LEAN_NUM_THREADS=1 lake env leanchecker --verbose DLog
-Replayed 235 modules. See lean-replay.txt for the complete output.
+The 268 modules replayed are listed in lean-replay.txt.

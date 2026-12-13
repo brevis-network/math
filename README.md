@@ -1,23 +1,19 @@
 # Math
 
-Mathematical preprints, Lean formalizations, and reproducible experiments.
+Mathematical preprints, Lean formalizations and reproducible experiments.
 
 [Contents](CONTENTS.md) · [Version history](history.md) · [Licenses](LICENSE)
 
 ## Results
 
-| Project | Preprint | Formalization | Experiments |
+| Project | Paper | Formalization | Experiments |
 | --- | --- | --- | --- |
-| `dlog` | [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/) · [PDF](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) | [Lean](lean/dlog/) · [Theorems](lean/dlog/formalization.yaml) | [Code](experiments/dlog/) · [Benchmarks](experiments/dlog/benchmarks/) |
+| `dlog` · v2 | [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/) · [PDF](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Proof guide](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/short-proof.md) | [Main theorem](lean/dlog/DLog/Polyspace/DiscreteLog.lean#L91) · [Lean guide](lean/dlog/) | [Solver](experiments/dlog/continuous_prefix.py) · [Checks](experiments/dlog/CONTINUOUS_PREFIX.md) · [Timings](experiments/dlog/benchmarks/) |
 
-Each preprint has its own directory with the paper, sources, and citation metadata. The same project name identifies the corresponding materials under [`lean/`](lean/), [`experiments/`](experiments/), and [`scripts/`](scripts/).
+**Finite-field discrete logarithms.** Version 2 gives a deterministic algorithm with worst-case bit time $L_Q[1/2,2\sqrt{6}]$ and polynomial working space. It finds the least nonnegative exponent or proves nonmembership. It requires no smoothness hypothesis or factorization of $Q-1$. The constants make the result theoretical.
 
-## Reproduce a result
+Lean proves correctness for the polynomial-basis input, bounds weighted work and verifies individual storage bounds. The [preprint](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) proves the multitape bit-time and peak-space bounds. The earlier signed-ball algorithm is preserved in [v1.1](https://github.com/kzoacn/math/tree/dlog-v1.1).
 
-Run `make list` to see the available projects. To regenerate the discrete logarithm tables, run
+## Reproduction
 
-```sh
-make RESULT=dlog check-results
-```
-
-The [project guide](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/README.md#reproduction) lists dependencies and commands for the paper, proofs, and experiments. The [version history](history.md) links to the tagged snapshots cited in each paper.
+Each project has a directory in [preprints](preprints/). Its short name selects the associated [Lean](lean/), [experiment](experiments/) and [script](scripts/) directories. Run `make list` to see available projects. For `dlog`, the [reproduction guide](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/README.md#reproduction) covers the build, Lean checks and timing tables.

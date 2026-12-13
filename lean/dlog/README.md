@@ -1,81 +1,61 @@
-# Discrete logarithms in Lean 4
+# Finite-field discrete logarithms in Lean 4
 
-This project accompanies [*Deterministic discrete logarithms in finite fields via lattice Gaussian sums*](../../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf). The main Lean result covers **prime fields**. It proves correctness of an explicit solver and an asymptotic upper bound on a weighted sum of arithmetic operations. The paper gives the bit complexity and space analysis. The [extension-field supplements](verification/README.md#extension-fields) prove selected algebraic and reconstruction results.
+[Preprint v2](../../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Main theorem](DLog/Polyspace/DiscreteLog.lean#L91) · [Natural-number inputs](verification/PrimeField.lean) · [Proof index](formalization.yaml) · [Checks](verification/) · [Python](../../experiments/dlog/CONTINUOUS_PREFIX.md)
 
-## The theorem in two forms
+The input is a prime $p$, a monic irreducible polynomial $f$ of degree $m$, and nonzero elements $g,h$ of the resulting field of order $Q=p^m$. The solver returns the **least nonnegative exponent** satisfying $g^x=h$, or `none` when no exponent exists. There is no generator, order, factorization, auxiliary prime list, lattice basis or approximation certificate in the input.
 
-| Inputs | Correctness for every valid input | Correctness and the asymptotic bound |
+## Main statements
+
+| Input | Declaration | What it proves |
 | --- | --- | --- |
-| A prime $p$ and integers $0<g,h<p$ | [`PrimeFieldAnswer.correct`](verification/PrimeField.lean#L36) | [`PrimeFieldAnswer.main`](verification/PrimeField.lean#L67) |
-| A prime $p$ and units $g,h$ in $\mathbb Z/p\mathbb Z$ | [`DLog.FastPair.solve_correct`](DLog/FastPair.lean#L38) | [`DLog.FastPair.main`](DLog/FastPair.lean#L61) |
+| Quotient field | [`DLog.DiscreteLog.solve_correct`](DLog/Polyspace/DiscreteLog.lean#L51) | Correct result for every promised input. A solution is less than $Q-1$. |
+| Reduced polynomial representatives | [`DLog.DiscreteLog.coefficients`](DLog/Polyspace/DiscreteLog.lean#L59) | The least $j$ for which $f$ divides $g^j-h$, or a proof that there is no such $j$. |
+| All polynomial-basis fields | [`DLog.DiscreteLog.main`](DLog/Polyspace/DiscreteLog.lean#L91) | Correctness, polynomial bit length of each block product and the asymptotic weighted bound. |
+| Prime-field units | [`DLog.StreamTransform.solve_correct`](DLog/Polyspace/StreamTransform.lean) · [`prime_main`](DLog/Polyspace/StreamTransform.lean) | Correctness and weighted bound for an executable specialization. |
+| Integers $p,g,h$ | [`PrimeFieldAnswer.correct`](verification/PrimeField.lean#L37) · [`main`](verification/PrimeField.lean#L68) | The result stated with natural-number powers and remainders. |
 
-Start with [`PrimeField.lean`](verification/PrimeField.lean). A return value of `some i` gives the **least** $i\ge 0$ satisfying $g^i\bmod p=h$. A return value of `none` rules out every such exponent. The solver needs neither a primitive base nor its order. The primality and range assumptions enter the theorem. The program converts the inputs to units by checking coprimality.
-
-For every fixed $A,c,v\in\mathbb N$ and $\varepsilon>0$, for all sufficiently large primes $p$ and **all** pairs of units, `DLog.FastPair.main` gives correctness together with
+For any fixed nonnegative integer weights $A,a$ and $\varepsilon>0$, the bound for all sufficiently large field sizes is
 
 $$
-\mathrm{operations}(g,h,A,c,v)
-\le \exp\!\left((\sqrt{6}+\varepsilon)\sqrt{\ln p\,\ln\ln p}\right).
+\operatorname{operations}(R,A,a)\le
+\exp\!\left((2\sqrt{6}+\varepsilon)\sqrt{\ln Q\,\ln\ln Q}\right).
 $$
 
-The [operation count](DLog/FastPair.lean#L57) concerns the paired solver on units. `PrimeFieldAnswer.charge` uses exactly this quantity after conversion. The threshold for the bound may depend on $A,c,v,\varepsilon$. Correctness has no asymptotic threshold. The explicit remainder term in the paper is part of the analysis by hand.
+The threshold for this estimate can depend on $A,a,\varepsilon$. Correctness has no size threshold. [FieldInput](DLog/Polyspace/FieldInput.lean) builds the lifted data from the given polynomial and elements. The extension-field wrapper uses noncomputable Mathlib operations for the quotient and polynomial algebra. The [positive transform](DLog/Polyspace/StreamTransform.lean) uses finite rational arithmetic. Its correctness proof compares it with an exact integral over the retained cells.
 
 ## Build and check
 
-Install [Elan](https://github.com/leanprover/elan) and run these commands **from this directory**. The [toolchain](lean-toolchain) selects Lean 4.33.1. The [Lake manifest](lake-manifest.json) pins [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) and its dependencies. The first build needs network access.
+Install [Elan](https://github.com/leanprover/elan). From `lean/dlog/` run
 
-```sh
+~~~sh
 lake exe cache get
 lake build
 lake env lean -DwarningAsError=true verification/PrimeField.lean
+lake env lean -DwarningAsError=true verification/PolynomialSpace.lean
 lake env lean -DwarningAsError=true Audit.lean
+lake env lean -DwarningAsError=true Route.lean
 LEAN_NUM_THREADS=1 lake env leanchecker --verbose DLog
-```
+~~~
 
-`lake build` builds the library rooted at [`DLog.lean`](DLog.lean). The commands that follow check the natural-number statement, audit the library's transitive axiom dependencies and replay the compiled library. The [verification guide](verification/README.md) gives the recorded results, source hashes and separate commands for the dependency checks, examples and extension-field files.
+The [toolchain](lean-toolchain) selects Lean 4.33.1. The [manifest](lake-manifest.json) pins [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) and its dependencies. The first build needs network access. The full [verification guide](verification/README.md) includes checked source hashes, tests of selected declarations and independent kernel replay. From the repository root, `make RESULT=dlog check-lean` runs the complete set.
 
-## How the proof fits together
+## Follow a query through the proof
 
-[`FastPair.lean`](DLog/FastPair.lean) assembles the solver. Its `evaluator` is `SquareTheta.lift AdaptiveTheta.theta`. The proof of [`evaluator_correct`](DLog/FastPair.lean#L23) discharges the accuracy assumption appearing in intermediate theorems. The caller supplies no numerical oracle, lattice reduction or precision certificate.
-
-| Step | Lean modules |
-| --- | --- |
-| Search signed balls, recover an exponent and reduce it to the least solution | [BallSearch](DLog/BallSearch.lean), [BallSearchBounds](DLog/BallSearchBounds.lean), [BallInputs](DLog/BallInputs.lean) |
-| Lift the filter to integers and recover a count from auxiliary primes | [BallLift](DLog/BallLift.lean), [BallCRT](DLog/BallCRT.lean), [BallPhase](DLog/BallPhase.lean), [BallFourier](DLog/BallFourier.lean) |
-| Generate auxiliary primes, search their multiplicative groups and combine residues | [PairPrimes](DLog/PairPrimes.lean), [PrimeStream](DLog/PrimeStream.lean), [AuxStream](DLog/AuxStream.lean), [CRT](DLog/CRT.lean) |
-| Pair the Gaussian windows and truncate the quadrature | [Plackett](DLog/Plackett.lean), [PairKernel](DLog/PairKernel.lean), [PairWeights](DLog/PairWeights.lean), [PairSparse](DLog/PairSparse.lean), [PairBox](DLog/PairBox.lean) |
-| Extrapolate in two shared parameters and bound the accumulated error | [CauchyInterpolation](DLog/CauchyInterpolation.lean), [PairCombine](DLog/PairCombine.lean), [PairStream](DLog/PairStream.lean), [PairResult](DLog/PairResult.lean) |
-| Complete squares, apply Poisson summation and extract the ball by interpolation | [PairGram](DLog/PairGram.lean), [PairSquares](DLog/PairSquares.lean), [PairPoisson](DLog/PairPoisson.lean), [PairShellNode](DLog/PairShellNode.lean), [PairShellStream](DLog/PairShellStream.lean) |
-| Reduce a rectangular lattice query to a rational square basis of the same rank | [SquareShift](DLog/SquareShift.lean), [SquareApprox](DLog/SquareApprox.lean), [SquareStability](DLog/SquareStability.lean), [SquareTheta](DLog/SquareTheta.lean) |
-| Build the parity tables and recover all closest points | [ParityBuild](DLog/ParityBuild.lean), [ParityTable](DLog/ParityTable.lean), [VoronoiQuery](DLog/VoronoiQuery.lean), [ClosestShell](DLog/ClosestShell.lean) |
-| Evaluate the lattice Gaussian by normalized duplication | [Duplication](DLog/Duplication.lean), [DuplicationError](DLog/DuplicationError.lean), [AdaptiveGap](DLog/AdaptiveGap.lean), [AdaptiveSchedule](DLog/AdaptiveSchedule.lean), [AdaptiveTheta](DLog/AdaptiveTheta.lean) |
-| Bound the event count along the search | [PairTrace](DLog/PairTrace.lean), [PairProducts](DLog/PairProducts.lean), [PairWork](DLog/PairWork.lean), [PairBridge](DLog/PairBridge.lean), [PairLimit](DLog/PairLimit.lean) |
+1. **Construct the field filter.** [FieldInput](DLog/Polyspace/FieldInput.lean) and [Extension](DLog/Polyspace/Extension.lean) lift the arithmetic to characteristic $Q$. [PrefixBlocks](DLog/Polyspace/PrefixBlocks.lean) identifies the two digit prefixes and proves the integer height bound.
+2. **Find auxiliary primes.** [BlockSupply](DLog/Polyspace/BlockSupply.lean) proves the shift argument and [PrimeSupply](DLog/Polyspace/PrimeSupply.lean) verifies the cap for $n\ge32$. [BlockReduction](DLog/Polyspace/BlockReduction.lean) constructs the multiplier by rational LLL. [BlockPlan](DLog/Polyspace/BlockPlan.lean) orders the blocks. [BlockStream](DLog/Polyspace/BlockStream.lean) regenerates them with the same result.
+3. **Replace a finite box by integrals.** [ContinuousWindow](DLog/Polyspace/ContinuousWindow.lean) proves the convolution and truncation formulas. [Subdivision](DLog/Polyspace/Subdivision.lean) bounds visited cells. [CellIntegral](DLog/Polyspace/CellIntegral.lean) maps them to the unit cube. An unused second variable on a coarse axis has unit measure.
+4. **Truncate the lattice just once per family.** [MovingPoisson](DLog/Polyspace/MovingPoisson.lean) applies the two Poisson transformations. [UniformTail](DLog/Polyspace/UniformTail.lean) controls all moving centers with one reference ball. [PhaseIncrement](DLog/Polyspace/PhaseIncrement.lean) removes the unbounded reference phase from the exponent to be integrated.
+5. **Evaluate each point.** [RationalQuadratic](DLog/Polyspace/RationalQuadratic.lean), [LeafCoefficient](DLog/Polyspace/LeafCoefficient.lean) and [LeafProgram](DLog/Polyspace/LeafProgram.lean) construct a rational quadratic and a prefactor. [FaceMoments](DLog/Polyspace/FaceMoments.lean) derives the integration recurrences, including the singular case. [FacePaths](DLog/Polyspace/FacePaths.lean) recomputes intermediate faces and [ModularIntegral](DLog/Polyspace/ModularIntegral.lean) implements pivot selection, modular transfer and exact recovery.
+6. **Round and recover the answer.** [IntegralError](DLog/Polyspace/IntegralError.lean) and [FiniteTransform](DLog/Polyspace/FiniteTransform.lean) combine the numerical bounds. [StreamTransform](DLog/Polyspace/StreamTransform.lean) proves agreement of the actual traversal with this finite sum. [DiscreteLog](DLog/Polyspace/DiscreteLog.lean) uses the resulting estimates in the block reconstruction and the bisection.
 
 ## What the weights measure
 
-Let $n=\lceil\log_2p\rceil$. [`PairBridge.Event`](DLog/PairBridge.lean#L307) indexes work along the selected sequence of queries. The count allows for repeated prime scans and Fourier passes. It includes quadrature products with multiplicity, both extrapolation grids and the shell samples. [`PairShellStream.task_count`](DLog/PairShellStream.lean#L98) equates the sum of the shell counters with the cardinality of the corresponding index type.
+[ContinuousCost](DLog/Polyspace/ContinuousCost.lean) assigns a price to each prefix in the actual bisection log, selected primes, active boxes and positive-frequency requests. [LeafWork](DLog/Polyspace/LeafWork.lean) proves equality of the measured integer sum and the solver's sum, with a second component equal to the assigned charge. Each lattice visit pays for one complete face calculation, including visits to internal nodes. The parameters allow a factor $2^{AD}$ for local work in rank $D$ and an overall $n^a$ overhead, where $n=\lceil\log_2 Q\rceil$.
 
-[`PairCost.price`](DLog/PairCost.lean#L31) charges $n^c$ for ordinary events. For a lattice sample of rank $D$, [`TableCost.price`](DLog/TableCost.lean#L164) charges
+[Resources](DLog/Polyspace/Resources.lean) gives explicit inequalities for the scanning indices, CRT accumulation, precision, moment dimensions and signed partial sums. [FaceHeight.main](DLog/Polyspace/FaceHeight.lean#L916) bounds intermediate elimination data. In dimension $s$ at Taylor degree $N$, if the absolute values of the input numerators and denominators are at most $2^L$, the chosen exponent of the power-of-two modulus is at most $4096(s+N+L+1)^9$. The paper supplies the full bit-length, time and peak-space analysis on sequential tapes. The proofs make no guarantee about native allocation, the Lean runtime or the Python library.
 
-$$
-U\,2^{AD}n^c V^v.
-$$
+## Earlier algorithms
 
-- $U$ counts preparation, table scans, parity trials, tied closest points and duplication pairs.
-- $V$ includes input lengths, the size of the square representation and the internal precision. For a basis with $m$ rows and $t$ requested bits, [`PairPayload.units`](DLog/PairPayload.lean#L68) defines $x=n+D+m+1+\ell+t$, where $\ell$ sums the binary lengths of the rational basis, translation and frequency entries.
-- [`TableCost.local_bounds`](DLog/TableCost.lean#L154) gives $U\le 2^{6D}x^{62}$ and $V\le x^{94}$. [PairShellBudget](DLog/PairShellBudget.lean), [SquarePower](DLog/SquarePower.lean) and [SquareStorage](DLog/SquareStorage.lean) give intermediate bounds on precision and rational heights.
+The signed-ball solver [FastPair](DLog/FastPair.lean) and the associated [integer wrapper](verification/PairedPrimeField.lean) belong to [v1.1](https://github.com/kzoacn/math/tree/dlog-v1.1). [Stream](DLog/Stream.lean) and [Measured](DLog/Measured.lean) treat discrete Gaussian windows with a larger coefficient $2\sqrt{10}$. The [rank-one example](DLog/SmallField.lean) exercises a separate small numerical solver. These modules retain their own verification and benchmarks.
 
-The requested precision depends on the radius. [`PairPayload.units_le`](DLog/PairPayload.lean#L112) and [`PairShellBudget.precision_le`](DLog/PairShellBudget.lean#L115) give $x\le n^{190}t_\ast$ and $t_\ast\le n^{43}(N_\ast+1)^3$. Here $t_\ast$ includes the precision for the Gaussian prefactor and $N_\ast$ bounds the squared ball radius. [`PairCost.price_eventually`](DLog/PairCost.lean#L63) bounds the sum of charges, including the cost of repeated queries.
-
-The cost model permits a polynomial overhead in these sizes and a factor singly exponential in the rank. The paper analyzes the bit operations and workspace required for this computation. For example, [`PairProducts.retained`](DLog/PairProducts.lean#L58) specifies the admissible levels by filtering a finite set. A space-efficient enumeration can generate them depth first. The Lean theorem makes no claim about the allocator, the evaluation order of compiled Lean, or the timing of the [Python experiments](../../experiments/dlog/).
-
-## Other proved variants
-
-| Variant | Entry points | Result |
-| --- | --- | --- |
-| One window coordinate at a time | [`DLog.FastBall.main`](DLog/FastBall.lean#L59) | Correctness and a weighted bound with $2\sqrt{2}$ in place of $\sqrt{6}$ |
-| Shell interpolation with a different precision schedule | [`DLog.FastLinear.solve_correct`](DLog/FastLinear.lean#L46) | Correctness |
-| Prefix boxes with lattice enumeration | [`DLog.Stream.solve_correct`](DLog/Stream.lean#L101), [`DLog.Measured.main`](DLog/Measured.lean#L134) | Correctness and a weighted bound with $2\sqrt{10}$ |
-| Explicit rank-one example over $\mathbb F_5$ | [`DLog.SmallField.solve_correct`](DLog/SmallField.lean#L136) | Correctness for all 16 input pairs |
-
-The [machine-readable index](formalization.yaml) records the main declarations, scope and provenance. The Lean sources are distributed under the [MIT license](LICENSE).
+The Lean project is licensed under [MIT](LICENSE).

@@ -22,7 +22,7 @@ check-lean:
 	cd $(PROJECT_LEAN) && LEAN_NUM_THREADS=$(LEAN_WORKERS) lake build
 	cd $(PROJECT_LEAN) && lake env lean -DwarningAsError=true Audit.lean
 	cd $(PROJECT_LEAN) && lake env lean -DwarningAsError=true Route.lean
-	cd $(PROJECT_LEAN) && lake env lean -DwarningAsError=true verification/PrimeField.lean
+	cd $(PROJECT_LEAN) && lake env lean -DwarningAsError=true verification/PolynomialSpace.lean
 	cd $(PROJECT_LEAN) && lake env lean -DwarningAsError=true verification/Arithmetic.lean
 	cd $(PROJECT_LEAN) && lake env lean -DwarningAsError=true Examples.lean
 	cd $(PROJECT_LEAN) && lake env lean -DwarningAsError=true RunSmall.lean

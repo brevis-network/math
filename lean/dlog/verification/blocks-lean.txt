@@ -1,3 +1,4 @@
+Compiling Blocks.lean
 'Blocks.row_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Blocks.annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Blocks.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]

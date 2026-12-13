@@ -1,6 +1,6 @@
-import PrimeField
+import PairedPrimeField
 
-/-! The radix threshold used by the proved solver. These are equations
+/-! The radix threshold used by the version 1 paired solver. These are equations
 about the actual Lean entry, independent of the Python experiments. -/
 
 namespace BenchBranch
@@ -35,9 +35,9 @@ theorem direct {p : ℕ} (g h : (ZMod p)ˣ) (hn : Nat.clog 2 p < 58) :
 
 theorem natural_input {p g h : ℕ} (hg : g.Coprime p) (hh : h.Coprime p)
     (hn : Nat.clog 2 p < 58) :
-    PrimeFieldAnswer.solve p g h = FiniteField.solve p (FiniteField.prefixCount
+    PairedPrimeFieldAnswer.solve p g h = FiniteField.solve p (FiniteField.prefixCount
       (ZMod.unitOfCoprime g hg) (ZMod.unitOfCoprime h hh)) := by
-  rw [PrimeFieldAnswer.solve, dif_pos hg, dif_pos hh]
+  rw [PairedPrimeFieldAnswer.solve, dif_pos hg, dif_pos hh]
   exact direct _ _ hn
 
 end BenchBranch

@@ -19,6 +19,7 @@ PAPER = ROOT / "preprints" / (
 )
 STAMP = (2026, 12, 13, 0, 0, 0)
 PDF = PAPER / "paper.pdf"
+SOURCE_HASH = PAPER / "hexagon-source.sha256"
 SUBMISSION = ROOT / "dist" / HERE.name / "hexagon-source.zip"
 
 
@@ -73,13 +74,17 @@ def main():
     args = cli.parse_args()
     data = archive()
     document = compile_paper(data)
+    checksum = f"{sha256(data).hexdigest()}  {SUBMISSION.name}\n".encode("ascii")
     if args.check:
+        if not SOURCE_HASH.is_file() or SOURCE_HASH.read_bytes() != checksum:
+            raise SystemExit("The source ZIP differs from the recorded SHA-256 digest.")
         if not PDF.is_file() or document != PDF.read_bytes():
             raise SystemExit("PDF differs. Check the TeX distribution, fonts and source files.")
-        print("The PDF rebuilt from the source archive is byte-identical.")
+        print("The source ZIP matches its digest and the rebuilt PDF is byte-identical.")
     else:
         SUBMISSION.parent.mkdir(parents=True, exist_ok=True)
         SUBMISSION.write_bytes(data)
+        SOURCE_HASH.write_bytes(checksum)
         PDF.write_bytes(document)
     print(sha256(document).hexdigest(), PDF.relative_to(ROOT))
     print(sha256(data).hexdigest(), SUBMISSION.relative_to(ROOT))

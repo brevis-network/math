@@ -1,94 +1,60 @@
-# Timings and classical comparisons
+# Polynomial-space solver and classical comparisons
 
-On the seven solvable examples, baby-step giant-step (BSGS) had the shortest median time in both Python and the Lean interpreter. For $2^x=12\bmod 23$ the Python paired solver took about **94 seconds**, BSGS **0.60 microseconds** and Pollard rho with the order supplied **2.58 microseconds**. The two insoluble examples stop at the membership test in rho.
+[Raw solves](results/continuous.jsonl) · [Raw controls](results/continuous-controls.jsonl) · [Full precision and ranges](results/continuous.csv) · [Field examples](../CONTINUOUS_PREFIX.md) · [Earlier benchmarks](legacy.md)
 
-These timings cover small inputs. They give no estimate of a crossover point. All paired Python runs in the table enumerate short inner intervals and use lattice sums for the outer ball. The generic Lean solver takes its direct prefix branch on these inputs.
+All four programs solve the same nine prime-field instances. The new solver uses the short-axis case of the continuous prefix method. It computes lattice sums, inverts the Fourier weights and reconstructs the counts from blocks. The two cases outside the subgroup end at the membership test for Pollard rho.
 
-## Rebuild the tables from the logs
+## Per-call wall time
 
-From `experiments/dlog/`, use a temporary copy to preserve the original tables. The comparison tests and table reconstruction use the Python standard library. The full runs below also need the [experiment dependencies](../README.md).
+The solver column is in **seconds**. The three control columns are in **microseconds**. The order of $g$ is denoted by $q$. The entry `none` means that the target is outside the subgroup. The last column counts lattice sums performed by the polynomial-space program.
+
+| $p$ | $g$ | $h$ | $q$ | Least $x$ | v2 (s) | BSGS (µs) | Rho, known $q$ (µs) | Rho, scan (µs) | Lattice sums |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 2 | 4 | 4 | 2 | 1.190 | 0.427 | 4.226 | 4.369 | 4,136 |
+| 7 | 2 | 4 | 3 | 2 | 1.442 | 0.426 | 2.472 | 2.594 | 7,386 |
+| 7 | 2 | 3 | 3 | none | 2.783 | 0.506 | 0.254 | 0.376 | 7,416 |
+| 11 | 2 | 7 | 10 | 7 | 33.363 | 0.547 | 8.804 | 9.117 | 149,740 |
+| 11 | 3 | 5 | 5 | 3 | 33.568 | 0.471 | 2.623 | 2.794 | 117,920 |
+| 13 | 2 | 7 | 12 | 11 | 54.365 | 0.529 | 3.720 | 4.010 | 292,608 |
+| 13 | 3 | 2 | 3 | none | 46.544 | 0.524 | 0.216 | 0.328 | 149,184 |
+| 23 | 2 | 12 | 11 | 10 | 468.163 | 0.595 | 2.471 | 2.761 | 2,724,304 |
+| 23 | 2 | 9 | 11 | 5 | 453.182 | 0.562 | 2.895 | 3.177 | 2,393,028 |
+
+None of these inputs exercises the full long-axis integration schedule. These observations give no estimate of an asymptotic crossover. The [scale calculation](../CONTINUOUS_PREFIX.md#independent-checks) illustrates the large constants.
+
+## Measurement protocol
+
+- **Hardware and software.** The archived runs used CPython 3.12.12 under Linux on WSL2, one logical CPU (4) of an AMD Ryzen 7 7800X3D. Other cores were active. The solver used python-flint 0.9.0.
+- **Polynomial-space method.** [time_solver.py](time_solver.py) started a fresh interpreter for each trial. The table gives the median of three wall times including initialization and search. Interpreter startup, imports, reference checks and logging are excluded. The logs also record process wall time, CPU time, peak resident set size and the exact prefix traces. Measured process memory includes the interpreter and libraries.
+- **Interruption.** An external time limit stopped the initial solver command during the second trial of $(23,2,9)$. The first 17 completed observations were retained. The unfinished trial was restarted with `--start-run 2 --runs 1` and all nine third trials were then collected. Each recorded trial occurs exactly once.
+- **Controls.** [time_classical.py](time_classical.py) rotated the order of the three methods over 21 batches of 4,096 calls per input and method. Each entry is the median per-call batch average. Output validation follows the timed interval. BSGS uses the bound $p-1$ and rebuilds its table on each call, keeping the smallest exponent on ties.
+- **Pollard rho.** One version receives $q$. The other first computes it by a linear scan of powers. Both include the membership check, randomized partitions and starts, Floyd cycle detection and retries after noninvertible collisions. The random generator is initialized per batch outside timing. The two versions use matching seeds. Exhausting 512 walks raises an error. The [tests](test_comparison.py) check both membership and least exponents against exhaustive search.
+
+The [extension-field series](../verification/prefix-summary.csv) used separate runs. Some inputs occur in both series and have distinct measured medians.
+
+## Rebuild the table
+
+From `experiments/dlog/benchmarks/`, use a temporary directory to leave the archived records untouched.
 
 ~~~bash
-python3 -B -m unittest discover -s benchmarks -v
-tables=$(mktemp -d)
-cp -R benchmarks/results/. "$tables/"
-python3 -B benchmarks/summarize.py --data "$tables"
-diff -ru benchmarks/results "$tables"
+data=$(mktemp -d)
+cp results/continuous*.jsonl "$data/"
+python3 -B summarize_continuous.py --data "$data"
+diff -u results/continuous.csv "$data/continuous.csv"
 ~~~
 
-[summarize.py](summarize.py) checks the input coverage, answers, trial counts, branch counters, matching environments, random walk counts and profile totals. It regenerates [matched.csv](results/matched.csv), [profile.csv](results/profile.csv), [all13.csv](results/all13.csv), [lean.csv](results/lean.csv) and [lean-matched.csv](results/lean-matched.csv).
+[The summarizer](summarize_continuous.py) checks the inputs, answers, prefix traces, branch counters, logical CPU, trial numbers, batch sizes, seeds and matching random walk counts. At the repository root, `make RESULT=dlog check-results` also checks the other series and the cell count.
 
-## Python
+## Collect a new series
 
-The order of $g$ is $q$. Each row asks for the least nonnegative exponent or a determination of nonmembership. **The first two time columns use seconds and the last three use microseconds.**
-
-| $p$ | $g$ | $h$ | $q$ | $x$ | Basic (s) | Paired (s) | BSGS (µs) | Rho with $q$ (µs) | Rho with scan (µs) |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 5 | 2 | 4 | 4 | 2 | 0.680 | 0.248 | 0.421 | 4.389 | 4.474 |
-| 7 | 2 | 4 | 3 | 2 | 0.617 | 0.168 | 0.422 | 2.496 | 2.635 |
-| 7 | 2 | 3 | 3 | none | 0.915 | 0.797 | 0.450 | 0.210 | 0.325 |
-| 11 | 2 | 7 | 10 | 7 | 6.433 | 9.787 | 0.509 | 9.168 | 9.731 |
-| 11 | 3 | 5 | 5 | 3 | 5.960 | 16.567 | 0.477 | 2.684 | 2.850 |
-| 13 | 2 | 7 | 12 | 11 | 9.950 | 18.952 | 0.534 | 3.818 | 4.267 |
-| 13 | 3 | 2 | 3 | none | 7.072 | 59.725 | 0.532 | 0.214 | 0.327 |
-| 23 | 2 | 12 | 11 | 10 | 45.760 | 94.011 | 0.596 | 2.584 | 2.878 |
-| 23 | 2 | 9 | 11 | 5 | 58.788 | 180.831 | 0.565 | 2.941 | 3.270 |
-
-**Solvers.** [time_solver.py](time_solver.py) takes the median of three runs, each in a fresh interpreter. It times initialization and the solve, excluding interpreter startup, imports, external validation and logging. The raw [basic](results/basic.jsonl) and [paired](results/paired.jsonl) records include CPU and whole-process wall times. The paired logs have `short_boxes == frequencies` and zero `paired_boxes`. A separate [profile](results/profile.jsonl) for $(23,2,12)$ attributed 81.568 of 87.856 seconds to 36,432 lattice sums. Profiling overhead affects that run. [Earlier trials](results/previous.txt) include startup and concurrent checks and are excluded from the table.
-
-**Controls.** [time_classical.py](time_classical.py) takes the median of 21 per-call averages over batches of 4,096 calls. Each BSGS call uses the bound $p-1$ and builds a fresh table, keeping the least exponent on ties. The first rho variant receives the exact order. The second first determines it by a linear scan of powers. Both include the membership test, random starts and partitions, Floyd cycle detection and retries on noninvertible collisions. The generator is seeded once per batch and the outputs are checked after timing. Both rho variants use identical seeds. All calls succeeded within the cap of 512 walks, with no fallback to BSGS. See the [control records](results/classical.jsonl) and [algorithms 3.56 and 3.60 in the Handbook of Applied Cryptography](https://cacr.uwaterloo.ca/hac/about/chap3.pdf#page=20). An [independent test](test_comparison.py) compares all 9,825 nonzero pairs for primes through 47 against enumeration, repeating rho ten times per pair.
-
-**All pairs modulo 13.** A [separate experiment](../verification/README.md#paired-quadrature-modulo-13) computed and checked a common finite weight array in 101.729 seconds. The 144 solves took a further 160.055 seconds, averaging 1.818 seconds per pair including setup. The three control averages were 0.530, 11.187 and 11.672 µs per pair, respectively. Each control batch traversed all pairs 29 times, with 21 batches per method. Independent checks of returned values and the Newton formula are excluded. See the [solver](results/certificate13.jsonl) and [control](results/classical13.jsonl) logs.
-
-## Lean interpreter
-
-[Branch.lean](Branch.lean) proves that the outer radix is at least two exactly when $\lceil\log_2 p\rceil\ge 58$. Below this threshold, [PrimeFieldAnswer.solve](../../../lean/dlog/verification/PrimeField.lean) computes prefix counts by direct comparisons of powers. [LeanControls.lean](LeanControls.lean) rotates the four methods in one process over 12 batches of 256 calls each. For $(23,2,12)$, median per-call times in microseconds were 339.70 for the direct solver, 8.97 for BSGS, 14.12 for rho with known order and 16.60 for rho with a scan. Input reads and answer checks are timed. Compilation, module loading and interpreter startup are excluded. The controls are experimental code. See [all batches](results/lean-controls.csv), the [comparison table](results/lean-matched.csv) and a [separate prefix run](results/lean-prefix.csv).
-
-[LeanTimer.lean](LeanTimer.lean) also invokes [SmallField.run](../../../lean/dlog/DLog/SmallField.lean), a specialized rank-one calculation for $(5,2,4)$. One [timed call](results/lean-rank1.csv) took 134.67 seconds. The [trace](../verification/small.txt) for this input records 45 lattice sums.
-
-## Size of the long interval schedule
-
-[long_plan.py](long_plan.py) counts iterations without allocating the quadrature tables. As an illustration, substitute $n=58$, $d=6$ and $b=60$ into [PairSchedule.proof](../paired.py). For a single frequency, a single choice of windows and only the first quadrature level in each pair, the nested loops would make
-
-$$
-1{,}032{,}193 \cdot 8{,}455{,}716{,}865 \cdot (8 \cdot 16{,}384 \cdot 64)^3
-\approx 5.15 \cdot 10^{36}
-$$
-
-calls to `real_ball`. The first two factors count nodes for the two extrapolations. The other factors count signs, panels and nodes in three coordinate pairs. This [static count](results/long-plan.json) describes the current Python schedule. Each call itself needs several lattice sums. We did not execute that schedule at this scale.
-
-## Collect a new sample
-
-The archived comparison ran on 13 December 2026 on an AMD Ryzen 7 7800X3D under WSL2 with CPython 3.12.12, python-flint 0.9.0 and Lean 4.33.1. Each timed process was pinned to one logical CPU. Other cores were active. Scheduling and clock frequencies may affect the results.
-
-Run the following Bash commands from `experiments/dlog/` on Linux. Adjust or omit `--cpu` according to the available logical CPUs, keeping each comparison group on a common CPU. The full run can take over half an hour.
+The full solver command can take about an hour on comparable hardware. In Bash on Linux, change `--cpu 4` to an available logical CPU. Use the same CPU for both commands. Install the [Python dependencies](../requirements.txt) first.
 
 ~~~bash
-set -e
 data=$(mktemp -d)
 cases=(5-2-4 7-2-4 7-2-3 11-2-7 11-3-5 13-2-7 13-3-2 23-2-12 23-2-9)
-python3 -B benchmarks/time_classical.py --cpu 4 "${cases[@]}" > "$data/classical.jsonl"
-python3 -B benchmarks/time_classical.py --cpu 6 all13 > "$data/classical13.jsonl"
-python3 -B benchmarks/time_solver.py --cpu 4 --algorithm basic "${cases[@]}" > "$data/basic.jsonl"
-python3 -B benchmarks/time_solver.py --cpu 4 --algorithm paired "${cases[@]}" > "$data/paired.jsonl"
-python3 -B benchmarks/time_certificate.py --cpu 6 > "$data/certificate13.jsonl"
-for c in 7-2-4 11-2-7 23-2-12
-do
-  python3 -B benchmarks/profile_paired.py --cpu 14 "$c"
-done > "$data/profile.jsonl"
-python3 -B benchmarks/long_plan.py > "$data/long-plan.json"
+python3 -B time_solver.py --cpu 4 --algorithm continuous --runs 3 "${cases[@]}" > "$data/continuous.jsonl"
+python3 -B time_classical.py --cpu 4 "${cases[@]}" > "$data/continuous-controls.jsonl"
+python3 -B summarize_continuous.py --data "$data"
 ~~~
 
-After [building the Lean library](../../../lean/dlog/README.md), continue in the same shell. The recording script compiles the supplemental entry points in a temporary directory.
-
-~~~bash
-cd ../../lean/dlog
-lake env lean -DwarningAsError=true Audit.lean
-lake env lean -DwarningAsError=true Route.lean
-lake env python3 ../../experiments/dlog/benchmarks/run_lean.py check > "$data/check-lean.txt" 2>&1
-lake env python3 ../../experiments/dlog/benchmarks/run_lean.py controls --cpu 10 > "$data/lean-controls.csv"
-lake env python3 ../../experiments/dlog/benchmarks/run_lean.py prefix --cpu 10 > "$data/lean-prefix.csv"
-lake env python3 ../../experiments/dlog/benchmarks/run_lean.py rank1 --cpu 10 > "$data/lean-rank1.csv"
-cd ../../experiments/dlog
-python3 -B benchmarks/summarize.py --data "$data"
-~~~
+The [version 1 report](legacy.md) includes the signed-ball method, an earlier rectangular method, paired quadrature and the separate Lean interpreter timings. The Lean branch proof in this directory refers to that version.

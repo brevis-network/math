@@ -1,106 +1,112 @@
 \section{Introduction}\label{sec:intro}
 
-A geometric sum over the multiplicative group of a finite field can test
-a proposed discrete logarithm. Summing the test over a range of proposed
-exponents appears to require a quadratic number of terms. The useful
-feature of this double sum is its asymmetry. The test needs a complete
-period, whereas the search only needs to cover every possible answer.
-We exploit this freedom twice. We allow signed digits and repeated
-representations in the search, and we integrate the digits of the test
-in pairs.
+A geometric sum tests whether a candidate exponent solves a discrete
+logarithm. Summing that test over an initial interval of exponents
+counts the solutions there. The resulting sum can have nearly $Q^2$
+terms in a field of size $Q$. We show how to recover the count in
+subexponential time while keeping only polynomially many bits in
+memory. The difficulty is to compress the arithmetic and the analytic
+parts of the sum at the same time.
 
 \begin{theorem}\label{thm:main}
-Let $p$ be prime and let $f\in\F_p[Y]$ be monic and irreducible of
-degree $m\ge1$. Put $Q=p^m$ and $n=\ceil{\log_2 Q}$. Given $p,f$ and
-$g,h\in(\F_p[Y]/(f))^\times$ in the power basis, a uniform deterministic
-multitape Turing machine returns the least integer $x\ge0$ with $g^x=h$,
-or returns $\bot$ if $h\notin\langle g\rangle$. On all such inputs it uses
+Let $p$ be prime and $f\in\F_p[Y]$ monic and irreducible of degree
+$m\ge1$. Put $Q=p^m$, $n=\ceil{\log_2 Q}$, $\ell=\log_2 n$ and
+$X=\sqrt{n\ell}$. Given $p,f$ and $g,h\in(\F_p[Y]/(f))^\times$ in
+the power basis, a uniform deterministic multitape Turing machine
+returns the least integer $x\ge0$ with $g^x=h$, or returns $\bot$
+if $h\notin\langle g\rangle$. Its worst-case bit time $T$ and
+working space $S$ in bits satisfy, as $n\to\infty$,
 \begin{equation}\label{eq:main}
- \log_2 T\le\sqrt{6n\log_2 n}+O(\sqrt n),
- \qquad \log_2 S=O(\sqrt n),
+ \log_2 T\le 2\sqrt6\,X+\sqrt6\,\sqrt{n/\ell}\,\log_2\ell
+                       +O(\sqrt{n/\ell}),\qquad S=n^{O(1)}.
 \end{equation}
-where $T$ is bit time and $S$ is working space in bits. For $m=1$ the input is simply $p,g,h$.
+The constants are absolute.
 \end{theorem}
 
-The field presentation is a promise. Integers and least nonnegative
-coefficient representatives are given in binary. No order, generator or
-factorization is supplied. Write
-$L_Q[1/2,c]=\exp((c+o(1))\sqrt{\ln Q\,\ln\ln Q})$.
-Our upper bound is $L_Q[1/2,\sqrt6]$, with large constants in the
-lower-order terms.
+The field presentation is a promise. Integers and coefficient
+representatives are given in binary. For $m=1$ the input can simply
+be $p,g,h$. We use $L_Q[1/2,c]$ to denote
+$\exp((c+o(1))\sqrt{\ln Q\,\ln\ln Q})$ in an upper bound.
+Thus~\eqref{eq:main} gives $L_Q[1/2,2\sqrt6]$ time.
+We use analytic smoothing of interval indicators. The argument
+places no restriction on the prime factors of any group order.
+The algorithm uses no factor base or relation search.
 
 \subsection{Relation to earlier work}
 
-Sulmone and Jarvis~\cite[Theorem~1.1]{sj} give a deterministic algorithm
-using
-$2^{O(n/\sqrt{\log n})}$ time and polynomial space for the same search
-problem, including growing extension degree. We use the restricted
-geometric-sum count of their Lemma~2.1, with the ratio inverted.
-Their treatment of small characteristic isolates the first solution
-before the count can wrap. Here the count lives in a ring of
-characteristic $Q$, which lets us count repeated representations as
-well. The exponent in~\eqref{eq:main} is asymptotically smaller, with
-a larger space bound. Liu, Zhang and Ren~\cite[Theorem~1.1]{lzr} give
-a conditional deterministic subexponential bound for prime fields via
-Boolean tensor contraction. Our proof is independent of the counting
-results used in these works.
+Sulmone and Jarvis~\cite[Theorem~1.1]{sj} give a deterministic
+$2^{O(n/\sqrt{\log n})}$-time, polynomial-space algorithm for all
+finite fields. We use the restricted geometric sum of their
+Lemma~2.1, with the ratio inverted. In small characteristic the count
+can wrap in the field. We count in a ring of characteristic $Q$,
+which lets us recover the full integer count for every prefix.
+Liu, Zhang and Ren~\cite[Theorem~1.1]{lzr} give a conditional
+deterministic subexponential bound for prime fields via Boolean
+tensor contraction. Our estimate uses neither of these works'
+bounds on the cost of counting.
 
-There are important distinctions between the time guarantees in this
-problem. For a prescribed primitive base in a prime field, Pomerance's
-randomized algorithm~\cite[Theorem~4.2]{pom} already gives an expected
-$L_p[1/2,\sqrt2]$ preprocessing bound and a smaller subsequent cost per
-logarithm. The number field sieve gives a heuristic $L_p[1/3,O(1)]$
-bound~\cite{gordon}. In fixed characteristic there are faster
-randomized algorithms, including the quasi-polynomial algorithm of
-Kleinjung and Wesolowski~\cite{kw} and the recent sub-quasi-polynomial
-bound of Cogentic~\cite{cogentic}. Our aim is a uniform worst-case
-bound without randomization, smoothness assumptions, or restrictions
-on the multiplicative order of the base.
-
+For a prescribed primitive base in a prime field, the randomized
+algorithm of Pomerance~\cite[Theorem~4.2]{pom} gives an expected
+$L_p[1/2,\sqrt2]$ preprocessing bound and a smaller subsequent cost
+per logarithm. The number field sieve gives a heuristic
+$L_p[1/3,O(1)]$ bound~\cite{gordon}. Faster randomized algorithms
+in fixed characteristic include the quasi-polynomial algorithm of
+Kleinjung and Wesolowski~\cite{kw} and the sub-quasi-polynomial
+bound of Cogentic~\cite{cogentic}. Our interest is in a uniform
+deterministic worst-case guarantee for arbitrary nonzero bases.
 Explicit polynomial expressions for logarithms go back at least to
-Wells~\cite{wells} and Meletiou~\cite{meletiou}. The issue here is how
-to evaluate a restricted sum. We use analytic smoothing of an interval
-indicator. This operation concerns the decay of a real function and
-places no condition on the prime factors of any integer or polynomial.
+Wells~\cite{wells} and Meletiou~\cite{meletiou}.
+
+An earlier version of this work~\cite{previous} obtains
+$L_Q[1/2,\sqrt6]$ time with $2^{O(\sqrt n)}$ working bits.
+Its signed-digit search interpolates a ball cutoff at high precision,
+and its theta duplication stores exponentially many translates.
+The present version changes both steps. It retains the multiplicative
+lift and the block reconstruction of~\cite{previous}.
 
 \subsection{Where the exponent comes from}\label{sec:overview}
 
-Put $X=\sqrt{n\log_2 n}$ and, for this overview, set
-$d\sim c\sqrt{n/\log_2 n}$ with $d$ even. There are two very different
-radices. The candidates occupy a ball of dimension $\ceil{\sqrt n}$ and
-squared radius $2^{O(\sqrt n)}$. A single interpolation in the squared
-radius imposes that ball constraint. The geometric sum uses $d$
-digits of radix $B_y=2^{\ceil{n/d}}$. We lift the individual bases of
-the digit products, so the logarithm of the coefficient bound grows
-like $B_y$ up to a factor $2^{O(\sqrt n)}$.
+Take $d\sim c\sqrt{n/\ell}$ digits on each side of the geometric
+sum. The bound on the bit length of a lifted coefficient contains
+the square of the radix $B=2^{\ceil{n/d}}$. At most
+$2^{(2/c+o(1))X}$ auxiliary primes of at most this size suffice.
+At each prime a Fourier inversion leaves at most one bilinear sum
+per frequency and per pair of digit boxes.
 
-For each search query we need at most $2^{(1/c+o(1))X}$ auxiliary
-primes of at most the same size. Even in growing extension degree
-one scalar evaluation per prime suffices. A discrete Fourier inversion
-at each prime leaves at most $2^{(2/c+o(1))X}$ bilinear sums.
-Each of the $d$ digit intervals has $O(\log B_y+\log n)$ localized
-windows. Pairing the resulting windows gives $d/2$ integrals. A sparse
-quadrature rule spends $O(n)$ total interpolation order across these
-integrals. Thus the number of Gaussian terms in one bilinear sum is
-bounded by
-\[
- \underbrace{n^{(1/2+o(1))d}}_{\text{windows}}
- \ \cdot\
- \underbrace{n^{(1/2+o(1))d/2}}_{\text{quadrature}}
- = 2^{(3c/4+o(1))X}.
-\]
-The work per term is $2^{O(\sqrt n)}$. Maximizing over the auxiliary
-arithmetic and the bilinear sums gives the leading constant
-$\max\{3/c,2/c+3c/4\}$, minimized at $c=\sqrt{8/3}$.
+The key analytic step is to give a whole family of Gaussian centers
+one common enumeration tree. There are $O(\log B+\log n)$ scales per
+axis. Once a scale and an endpoint have been chosen on each axis,
+the centers vary in an integral. Partial Poisson summation yields a
+lattice in dimension $D=2d$. We can truncate the sum on this lattice
+uniformly over the relevant centers. At each leaf we integrate the
+exponential of a quadratic over a cube. A direct expansion into
+monomials would be too expensive. A recursion using intermediate
+faces of the cube takes only $2^{O(D)}\poly(n)$ bit operations.
 
-Two issues make this accounting delicate. Expanding a window difference
-too early produces divergent sums. We introduce a common damping
-parameter, then remove it only after reassembling the differences.
-Also, some theta values can vanish. In the duplication step we divide
-only by a normalized positive mass that is at least one.
+\begin{table}[ht]
+\centering
+\caption{Leading coefficients of upper bounds for $\log_2$ of the
+indicated quantities, in units of $X$. We suppress $o(1)$ terms.}
+\label{tab:cost}
+\smallskip
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Quantity & Coefficient & Source\\
+\midrule
+Auxiliary prime cutoff & $2/c$ & Two radices in the height\\
+Arithmetic outside the bilinear sums & $6/c$ & Scans and explicit CRT\\
+Number of bilinear sums & $4/c$ & Primes and frequencies\\
+Groups per bilinear sum & $c$ & One scale per digit\\
+Work per group & $c/2$ & Reduction and enumeration\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Sections~\ref{sec:search}--\ref{sec:fourier} give the arithmetic reduction.
-Sections~\ref{sec:windows}--\ref{sec:theta} evaluate the bilinear sums.
-Section~\ref{sec:cost} proves~\tref{thm:main}, and
-\sref{sec:evidence} specifies the scope of the accompanying proofs and
-experiments. Appendix~\ref{sec:cvp} supplies the lattice subroutine.
+The last three costs in Table~\ref{tab:cost} multiply. Adding the
+arithmetic cost gives the coefficient $\max\{6/c,4/c+3c/2\}$,
+minimized at $c=\sqrt{8/3}$. We make the arithmetic reduction precise
+in Sections~\ref{sec:search}--\ref{sec:fourier}. Sections~\ref{sec:windows}--\ref{sec:integration}
+give the analytic algorithm. Section~\ref{sec:cost} accounts for bit
+time and peak space, and Section~\ref{sec:evidence} discusses the
+formal proofs and numerical checks. Appendix~\ref{sec:reduction}
+includes the lattice reduction bound needed here.

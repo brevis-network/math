@@ -8,8 +8,7 @@ short vectors, each imposing the desired identity at a small block of
 primes. The product may be large. Only its reductions are ever computed.
 
 \begin{proposition}\label{prop:blocks}
-Let $R_0=(E+1)(n+1)^{10}$ and fix a query with an $O(n)$-bit
-center as in \lref{lem:search}. For sufficiently large $n$ the count
+Let $R_0=(E+1)(n+1)^{10}$ and fix a prefix $0\le U\le Q-1$. For $n\ge32$ the count
 in~\eqref{eq:query} can be recovered from values $Z(t_r)\bmod r$
 at one point for each of at most $R_0$ distinct odd primes $r\le R_0$,
 $r\ne p$. All digit bases are nonzero at the chosen points modulo $r$.
@@ -30,13 +29,13 @@ same rings modulo $p$ and modulo $Q$. For all $u\ge0$,
 $\norm{Y^u\bmod F_\nu}_1\le A_\nu^u$, by induction using the
 monic relation to decrease the degree. Thus
 \begin{align}
- \norm z_1 &\le Q^2(mQ)^E A_\nu^K <2^H, \label{eq:height}\\
+ \norm{z}_1 &\le Q^2(mQ)^E A_\nu^K <2^H, \label{eq:height}\\
  H&=1+2n+E\ceil{\log_2(mQ)}+K\ceil{\log_2 A_\nu}. \notag
 \end{align}
 For polynomials $U,V$ of degree less than $m$ the same argument gives
 \begin{equation}\label{eq:growth}
  \norm{UV\bmod F_\nu}_1\le
-       A_\nu^{2m-2}\norm U_1\norm V_1 .
+       A_\nu^{2m-2}\norm{U}_1\norm{V}_1 .
 \end{equation}
 
 Call an odd prime $r\le R_0$, $r\ne p$, usable for $\nu$ if
@@ -47,29 +46,44 @@ For the selected shift we will use the parameters
  D_0=m+\ceil{\log_2 m}+(2m-2)\ceil{\log_2 A_\nu},\qquad
  h_0=2mD_0,\qquad G_0=2m(H+3).
 \end{equation}
-Here $\log R_0=O(n)$, $D_0=O(n^2)$, $H=O((E+1)n^2)$, and
-$G_0+h_0+\ceil{\log_2 R_0}=O((E+1)n^3)$, uniformly in the shift.
+We give explicit bounds to avoid an unspecified input threshold.
 
 \begin{lemma}\label{lem:supply}
-For all sufficiently large $n$ some shift supplies at least
-$G_0+h_0+\ceil{\log_2 R_0}$ bits of credit.
+For $n\ge32$ some shift has at least
+$G_0+h_0+\ceil{\log_2 R_0}$ usable primes and therefore at least
+that many bits of credit.
 \end{lemma}
 \begin{proof}
-Discard $2,p$, primes $r\le 2s(m-1)$, and primes annihilating any
-one of the $s$ bases as a polynomial. For the last exclusion take one nonzero coefficient of each base. Each such integer is less than
-$Q$ and accounts for at most $n$ distinct primes. Consequently
-$\gg R_0/\log R_0$ primes remain. The elementary prime-counting
-bound used here follows, for example, from
-$4^u/(2u+1)\le\binom{2u}{u}\le(2u)^{\pi(2u)}$, since the contribution
-of each prime power in the factorial valuation difference is at most one.
+Since $B\le2^n$ and $d,m\le n$, we have $E+1\le4n^2 2^{2n}$
+and $\ceil{\log_2 R_0}\le14n$. Also $A_\nu\le 2R_0Q$.
+Consequently $\ceil{\log_2 A_\nu}\le16n$,
+$D_0\le34n^2$ and $H\le20(E+1)n^2$. These give
+\[
+ G_0+h_0+\ceil{\log_2 R_0}\le128(E+1)n^3
+\]
+uniformly over all shifts.
+
+Write $u=\floor{R_0/2}$. The elementary inequalities
+$4^u/(2u+1)\le\binom{2u}{u}\le(2u)^{\pi(2u)}$ follow by taking
+the largest binomial coefficient and by bounding the contribution
+of each prime power in the factorial valuation difference by one.
+Since $2u-\log_2(2u+1)\ge R_0/2$, we get
+$\pi(R_0)\ge R_0/(2\log_2 R_0)\ge R_0/(28n)$.
+Discard $2,p$, primes $r\le 2s(m-1)$, and primes annihilating
+any of the $s$ bases as polynomials. For the last exclusion take
+one nonzero coefficient of each base. Each is less than $Q$ and
+accounts for at most $n$ primes. The exclusions total at most
+$2+2s(m-1)+sn\le7n^3\le R_0/(56n)$.
 
 For each remaining $r$, at least $r/2$ points $t\in\F_r$ avoid all
 base zeros. The map $t\mapsto F(t)/Q$ in $\F_r$ has fibers of size
 at most $m$. Thus at least $r/(2m)$ residue classes of $\nu$ make
 $r$ usable. Each occurs at least $\floor{R_0/r}\ge R_0/(2r)$ times.
-Averaging over shifts, some $\nu$ admits
-$\gg R_0/(m\log R_0)\gg (E+1)n^8$ usable primes. Each contributes
-at least one bit, which suffices by~\eqref{eq:thresholds}.
+Averaging over shifts, some $\nu$ admits at least
+\[
+ \frac{R_0}{224mn}\ge\frac{(E+1)n^8}{224}\ge128(E+1)n^3
+\]
+usable primes. This proves the claim.
 \end{proof}
 
 Search shifts in order, using trial division and direct root scans.
@@ -77,57 +91,63 @@ For each shift take primes in increasing order and close a block as soon
 as its credit reaches $h_0$. Stop successfully at the first block
 boundary where the cumulative credit reaches $G_0$. An incomplete block
 loses less than $h_0$ bits, so \lref{lem:supply} guarantees success.
-Let $B$ denote the product of the primes in a block, and $P$ the
+Let $W$ denote the product of the primes in a block, and $P$ the
 product over all retained blocks. Then
 \begin{equation}\label{eq:blocksize}
- 2^{h_0}\le B,\qquad
- \log_2 B\le 2(h_0+\ceil{\log_2 R_0}),\qquad P\ge 2^{G_0}.
+ 2^{h_0}\le W,\qquad
+ \log_2 W\le 2(h_0+\ceil{\log_2 R_0}),\qquad P\ge 2^{G_0}.
 \end{equation}
 The upper bound follows from $\log_2 r\le 2\floor{\log_2 r}$.
-In particular each $B$ has polynomial bit length. The algorithm can
-fall back to enumeration if no shift succeeds, making the prescription
-uniform without a numerical threshold for \lref{lem:supply}.
+In particular each $W$ has polynomial bit length. For $n<32$ one may
+use direct search if no shift succeeds.
+
+A convenient variant for formalization credits just one bit per
+prime. Take $1+\floor{G_0/h_0}$ blocks of exactly $h_0$ primes each.
+The supply proof gives enough distinct primes, and now
+$2^{h_0}\le W\le R_0^{h_0}$, still of polynomial bit length.
+The rest of the reconstruction only uses the lower bounds on $W$
+and $P$, together with polynomial storage per block.
 
 \subsection{Local multipliers}
 
 For a block, combine its roots by the Chinese remainder theorem (CRT)
-to get $T_B\bmod B$. The polynomial
+to get $T_W\bmod W$. The polynomial
 \[
- C_B(Y)=\frac{F_\nu(Y)-F_\nu(T_B)}{Y-T_B}\pmod B
+ C_W(Y)=\frac{F_\nu(Y)-F_\nu(T_W)}{Y-T_W}\pmod W
 \]
 is monic of degree $m-1$. Use integer representatives of its coefficients,
 with leading coefficient one. Identify polynomials of degree less than $m$
 with their coefficient vectors. Consider the rank $m$ lattice with basis
 \begin{equation}\label{eq:multlattice}
- B,\ BY,\ \ldots,\ BY^{m-2},\ C_B.
+ W,\ WY,\ \ldots,\ WY^{m-2},\ C_W.
 \end{equation}
-For $m=1$ this list consists only of $C_B=1$.
+For $m=1$ this list consists only of $C_W=1$.
 
 \begin{lemma}\label{lem:mult}
-One can compute, in polynomial bit time per block, a vector $U_B$
+One can compute, in polynomial bit time per block, a vector $U_W$
 of~\eqref{eq:multlattice} that is nonzero in $\F_Q$ and satisfies
 \begin{align}
- (Y-t_r)U_B&=0\pmod{(F_\nu,r)}\quad(r\mid B,\ r\text{ prime}),\label{eq:annihilate}\\
- A_\nu^{2m-2}\norm{U_B}_1&\le B^{1-1/(2m)}. \label{eq:small}
+ (Y-t_r)U_W&=0\pmod{(F_\nu,r)}\quad(r\mid W,\ r\text{ prime}),\label{eq:annihilate}\\
+ A_\nu^{2m-2}\norm{U_W}_1&\le W^{1-1/(2m)}. \label{eq:small}
 \end{align}
 \end{lemma}
 \begin{proof}
 Take the first vector of a deterministic LLL-reduced basis with
 parameter $3/4$~\cite{lll}. Every vector in the lattice satisfies
-\eqref{eq:annihilate}, since $F_\nu(T_B)=0\bmod B$. The determinant
-has absolute value $B^{m-1}$, prime to $p$. Thus the first vector has
+\eqref{eq:annihilate}, since $F_\nu(T_W)=0\bmod W$. The determinant
+has absolute value $W^{m-1}$, prime to $p$. Thus the first vector has
 a coefficient nonzero modulo $p$. Its degree is less than $m$, so it
 remains nonzero in the field.
 
 If $l_i$ are the Gram--Schmidt lengths, then
-$l_{i+1}^2\ge l_i^2/2$. Their product is $B^{m-1}$. Consequently
+$l_{i+1}^2\ge l_i^2/2$. Their product is $W^{m-1}$. Consequently
 \[
- \norm{U_B}_1\le\sqrt m\, l_1
- \le\sqrt m\,2^{(m-1)/4}B^{1-1/m}.
+ \norm{U_W}_1\le\sqrt m\, l_1
+ \le\sqrt m\,2^{(m-1)/4}W^{1-1/m}.
 \]
 Multiplying the prefactor by $A_\nu^{2m-2}$ gives at most $2^{D_0}$,
-which is at most $B^{1/(2m)}$ by~\eqref{eq:blocksize}. LLL takes
-polynomial bit time on this input, as recalled in Appendix~\ref{sec:cvp}.
+which is at most $W^{1/(2m)}$ by~\eqref{eq:blocksize}. LLL takes
+polynomial bit time on this input, as recalled in Appendix~\ref{sec:reduction}.
 \end{proof}
 
 \begin{example}[A repeated root]
@@ -141,7 +161,7 @@ independent of the size condition~\eqref{eq:small}.
 
 Define
 \[
- A=\prod_B U_B\bmod F_\nu,\qquad L=A z\bmod F_\nu .
+ A=\prod_W U_W\bmod F_\nu,\qquad L=A z\bmod F_\nu .
 \]
 Both are integer polynomials of degree less than $m$. Iterating
 \eqref{eq:growth} starting from $z$ and using \eqref{eq:small} gives
@@ -152,7 +172,7 @@ Modulo $(F_\nu,p)$ the product $A$ is nonzero, since the quotient is
 a field. Choose $j$ such that $a_j'=[Y^j]A$ is prime to $p$.
 The scalar $c=[Y^j]L$ then satisfies
 \begin{align}
- c&\equiv -a_j'\cH \pmod Q,\label{eq:answer}\\
+ c&\equiv -a_j'\cH(U) \pmod Q,\label{eq:answer}\\
  c&\equiv a_j' Z(t_r)\pmod r \quad(r\mid P,\ r\text{ prime}).\label{eq:scalar}
 \end{align}
 The first relation follows from~\eqref{eq:filter}. For the second,

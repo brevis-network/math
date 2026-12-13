@@ -1,0 +1,197 @@
+\section{Integrating a quadratic exponential in polynomial space}
+\label{sec:integration}
+
+For one point in~\eqref{eq:ball}, subtract the reference phase
+from the actual phase in~\eqref{eq:partial}. The increment is
+\begin{equation}\label{eq:phase}
+ \delta\phi=-\ip{\beta_0}{X_0}-\ip{Y_0}{\alpha_0}
+                 +\ip{\beta_0}{P^\perp\alpha_0}.
+\end{equation}
+Indeed $\ip{\xi_0}{\alpha_0}=0$, since the two vectors have disjoint
+supports. This cancellation removes a potentially large coefficient
+from the part we integrate. We can reduce $\phi_0$ modulo one exactly.
+
+Parameterize the rectangle $\mathcal R$ by the natural rational
+affine map from $[0,1]^{s'}$, and let $f_0$ count the fine axes.
+The point contributes
+\begin{align}
+ C\int_{[0,1]^{s'}}e^{\pi q_0(x)}\,dx,\qquad
+ C&=\pm\frac{\det S_y\,\vol(\mathcal R)}{3^{f_0/2}\vol L}
+      \ee(\phi_0),\label{eq:integral}\\
+ q_0(x)&=-\norm{X_0-P^\perp\alpha_0}^2-\norm{Y_0+P\beta_0}^2
+   -\sum_{i\ \mathrm{fine}}\frac{(t_i+u_i)^2}{3}
+       +2\ii\,\delta\phi .\notag
+\end{align}
+The sign is the product of the endpoint signs $\epsilon_e\sigma$.
+All projection matrices, squared volumes and coefficients of the
+complex quadratic $q_0$ have rational real and imaginary parts of
+polynomial bit length. The reference shifts are rational and the
+displacements are affine in $x$.
+
+Uniformly on the cube, $\operatorname{Re}q_0\le0$ and
+\[
+ |q_0|\le\big(96^2+2\cdot1024/3+2(64\cdot32+512)\big)\lambda
+ <16384\lambda .
+\]
+In fact the actual Gaussian vector has length at most $96\sqrt\lambda$.
+Cauchy--Schwarz bounds the two linear terms of~\eqref{eq:phase}
+together by $64\cdot32\lambda$ and the cross term by $512\lambda$.
+Also $\vol(\mathcal R)\le(32\sqrt\lambda)^{2D}\le\mu^{4D}$, so
+$|C|\le2^{10\lambda}$ by~\eqref{eq:amplification}.
+
+\subsection{Reduction to rational moments}
+
+Compute dyadic approximations $\pi'$ and $C'$ to absolute error
+$2^{-256\lambda}$ with $0<\pi'<4$. Set $p_0=\pi' q_0$ and
+$E_N(z)=\sum_{j=0}^N z^j/j!$ with $N=2^{20}\lambda$.
+On the segment joining $\pi q_0$ and $p_0$, and also from zero to
+$p_0$, the exponential has modulus at most one. The fundamental
+theorem of calculus and the integral Taylor remainder give
+\begin{equation}\label{eq:Taylor}
+ |e^{\pi q_0}-e^{p_0}|<2^{-240\lambda},\qquad
+ |e^{p_0}-E_N(p_0)|
+ \le\frac{(65536\lambda)^{N+1}}{(N+1)!}<2^{-2N}.
+\end{equation}
+For a smaller degree one can use $N+1\ge\max(24H,256\lambda)$ for
+any certified bound $H\ge\sup|q_0|$, since $(4eH/(N+1))^{N+1}
+\le2^{-N-1}$. This gives more than enough accuracy below.
+
+\begin{lemma}\label{lem:moments}
+For a quadratic $p_0$ over $\Q(\ii)$ of polynomial bit length, with
+$s',N=\poly(n)$ and $|E_N(p_0)|\le2$ on the unit cube, one can
+compute the exact integral of $E_N(p_0)$ on that cube in
+$2^{O(s')}\poly(n)$ bit time and polynomial working space.
+\end{lemma}
+\begin{proof}
+We first derive recurrences, then show how to evaluate them without
+storing a table of faces or accumulating unrelated denominators.
+On a face $F$ with $l$ free variables write
+\[
+ p_F(x)=x\tpose A x+b\tpose x+c,\quad A=A\tpose,\qquad
+ I_j(F)=\int_{[0,1]^l}p_F(x)^j/j!\,dx .
+\]
+The transpose is bilinear, with no conjugation. Set $I_{-1}=0$ and
+use $I_{j,+}$ and $I_{j,-}$ for the $l$-vectors of moments on
+the faces obtained by fixing one free coordinate to one or zero.
+At a vertex the moments are $p_F^j/j!$.
+
+\paragraph{When $b$ lies in the image of $A$.}
+Choose a solution $2Az=b$. Put $M_j=\int x p_F^j/j!$ and $M_{-1}=0$.
+Integrating the gradient of $p_F^j/j!$ and the divergence of
+$x p_F^j/j!$ for $l>0$ gives
+\begin{align*}
+ I_{j,+}-I_{j,-}&=2A M_{j-1}+b I_{j-1},\\
+ \mathbf1\tpose I_{j,+}&=(l+2j)I_j-b\tpose M_{j-1}-2c I_{j-1}.
+\end{align*}
+The second line uses $x\tpose\nabla p_F=2p_F-b\tpose x-2c$.
+Eliminating $b\tpose M_{j-1}$ yields
+\begin{equation}\label{eq:face1}
+ (l+2j)I_j=\mathbf1\tpose I_{j,+}
+    +z\tpose(I_{j,+}-I_{j,-})+(2c-z\tpose b)I_{j-1}.
+\end{equation}
+
+\paragraph{When $b$ is outside the image of $A$.}
+Since $(\ker A)^\perp=\im A\tpose=\im A$, there is a $v$ with
+$Av=0$ and $b\tpose v=1$. Integrating the directional derivative
+$v\tpose\nabla(p_F^{j+1}/(j+1)!)$ gives
+\begin{equation}\label{eq:face2}
+ I_j=v\tpose(I_{j+1,+}-I_{j+1,-}).
+\end{equation}
+Both formulas apply at $j=0$. Although~\eqref{eq:face2} raises the
+moment index, it lowers the dimension. Use fixed pivot choices
+and set free variables to zero when solving the linear systems.
+
+\paragraph{A divide-and-conquer sum over paths.}
+Let $I(F)$ contain the moments for $0\le j\le N+s'-l$. The index
+limit allows all the child moments required in~\eqref{eq:face2}.
+Forward substitution in~\eqref{eq:face1}, or direct use of
+\eqref{eq:face2}, gives $I(F)=\sum_G T_{F,G}I(G)$ over codimension-one
+subfaces. The matrices have at most $N+s'+1$ rows or columns.
+Substitute the fixed coordinates directly into $p_0$. The minor
+bounds for linear systems give polynomial bit lengths for each
+local solution. The scalar triangular recurrence has polynomial
+length, with denominators dividing products of those of its
+individual steps. Thus each edge matrix can be constructed exactly
+in polynomial bit time.
+
+For $G\subseteq F$ let $P(F,G)$ be the sum of the ordered products
+of matrices along all paths of successive faces from $F$ to $G$.
+At dimension difference $a=0,1$, take the identity or the single
+edge matrix. Otherwise every path has a unique intermediate face
+$H$ after $\floor{a/2}$ steps, giving
+\begin{equation}\label{eq:middle}
+ P(F,G)=\sum_H P(F,H)P(H,G).
+\end{equation}
+There are $\binom{a}{\floor{a/2}}$ choices because the newly fixed
+values are specified by $G$. The two children are computed sequentially.
+The number of operations obeys a bound of the form
+$T(a)\le 2^a(2\max_{j\in\{\floor{a/2},\ceil{a/2}\}}T(j)+O(1))$.
+Along each branch the dimension differences add to $O(a)$, so this
+takes $2^{O(a)}$ matrix operations. For the full cube multiply
+the resulting path sums by the corresponding vertex vectors and
+sum over the $2^{s'}$ vertices. This avoids enumerating $(s')!$
+orders for fixing the coordinates.
+
+\paragraph{Exact arithmetic with bounded memory.}
+A sum of rational matrices could accumulate denominators from all
+the paths. Instead, scan the $3^{s'}$ faces and take $h$ at least
+the maximum exponent of two dividing any reduced denominator of a
+real or imaginary component of an edge matrix or vertex vector.
+Scale every such matrix and vector by $2^h$. The remaining
+denominators are odd, and therefore invertible in $\Z/2^K\Z$.
+Each full path has $s'$ edges and one terminal vector. Its scale
+is always $2^{h(s'+1)}$.
+
+Let $Q_0$ be a positive common denominator of the components of the
+coefficients of $p_0$. The degree of $E_N(p_0)$ is at most $2N$.
+Integrating a monomial coordinate by coordinate shows that
+\[
+ D_0=Q_0^N N!((2N+1)!)^{s'}
+\]
+clears the final integral into $\Z[\ii]$. We only need this
+denominator bound, without expanding the monomials. Run the
+recursion in $(\Z/2^K\Z)[\ii]$, with
+$K=h(s'+1)+\ceil{\log_2 D_0}+4$. Sum the root moments and multiply
+by $D_0$ in that ring. The exact scaled components have absolute
+value at most $2D_0\,2^{h(s'+1)}<2^{K-1}$. Taking centered integer
+representatives and dividing by $D_0\,2^{h(s'+1)}$ recovers the
+exact integral. All bit lengths are polynomial. The recursion keeps
+only polynomially many matrices live at any time.
+\end{proof}
+
+\subsection{Error and bit cost of one bilinear sum}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sum}]
+Use \lref{lem:moments} for the Taylor integral. Multiply by $C'$ and
+round the two components to $128\lambda$ fractional bits. Each
+absolute error is at most
+\[
+ 2^{-128\lambda}+2\cdot2^{-256\lambda}
+       +2^{10\lambda}(2^{-240\lambda}+2^{-256\lambda})
+ <2^{1-128\lambda}
+\]
+by~\eqref{eq:Taylor}. There are at most $2^{8\lambda}$ contributions
+by~\eqref{eq:groups} and~\eqref{eq:nodes}. Add them exactly on this
+fixed grid. Even the sum of absolute magnitudes is at most
+$2^{8\lambda}(2^{10\lambda}+1)$. The total error, including interval
+smoothing and the two truncations, is bounded by
+\[
+ 2^{-26b}+2\cdot2^{-100\lambda}+2^{1-120\lambda}<2^{-20b}.
+\]
+
+The constant $C$ is a signed square root of a positive rational
+times a phase known modulo one. Bisection with an initial power-of-two
+bound suffices for the root. For instance, compute it and the phase
+to $270\lambda$ fractional bits before forming $C'$. Machin's arctangent
+formula for $\pi$ and Taylor series on bounded arguments for sine
+and cosine attain these precisions in polynomial bit time. All
+rational operations for one point are independent of other points.
+
+The number of groups is $2^{O(D)}(\log_2 B+\log_2\mu)^D$ by
+\eqref{eq:groups}. Within each, \lref{lem:split} and~\eqref{eq:nodes}
+give at most $2^{O(D)}(\sqrt D+\sqrt{\lambda/D})^D\poly(n)$ bit
+operations including reduction. Every leaf adds at most
+$2^{O(D)}\poly(n)$ work since $s'\le2D$. This proves~\eqref{eq:timeper}.
+The grouping, enumeration, modular integration and summation reuse
+polynomial working space.
+\end{proof}

@@ -1,7 +1,8 @@
-$ lake env lean -DwarningAsError=true ../verification/Arithmetic.lean
-DLog.Stream.solve: 2060 names, required 6, excluded 7. No minFac outside Source.accept.
-DLog.FastBall.solve: 2366 names, required 9, excluded 7. No minFac outside Source.accept.
-DLog.FastLinear.solve: 2418 names, required 9, excluded 7. No minFac outside Source.accept.
-DLog.FastPair.solve: 2588 names, required 9, excluded 7. No minFac outside Source.accept.
-DLog.ShortTheta.run: 2116 names, required 4, excluded 7. No minFac outside Source.accept.
-DLog.SmallField.solve: 2130 names, required 4, excluded 7. No minFac outside Source.accept.
+DLog.DiscreteLog.solve: 4106 names, required 7, excluded 7. No minFac outside the auxiliary prime tests.
+DLog.StreamTransform.solve: 3274 names, required 7, excluded 7. No minFac outside the auxiliary prime tests.
+DLog.Stream.solve: 2060 names, required 6, excluded 7. No minFac outside the auxiliary prime tests.
+DLog.FastBall.solve: 2366 names, required 9, excluded 7. No minFac outside the auxiliary prime tests.
+DLog.FastLinear.solve: 2418 names, required 9, excluded 7. No minFac outside the auxiliary prime tests.
+DLog.FastPair.solve: 2588 names, required 9, excluded 7. No minFac outside the auxiliary prime tests.
+DLog.ShortTheta.run: 2116 names, required 4, excluded 7. No minFac outside the auxiliary prime tests.
+DLog.SmallField.solve: 2130 names, required 4, excluded 7. No minFac outside the auxiliary prime tests.

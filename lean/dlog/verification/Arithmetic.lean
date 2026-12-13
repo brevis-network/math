@@ -26,7 +26,8 @@ run_cmd do
     for _ in [:200000] do
       let first :: rest := todo | break
       todo := rest
-      if cut && first == ``DLog.PrimeStream.Source.accept then continue
+      if cut && (first == ``DLog.PrimeStream.Source.accept ||
+          first == ``PrefixBlocks.BlockStream.test) then continue
       let some info := env.find? first | throwError "missing declaration {first}"
       if info.isTheorem then continue
       if let some val := info.value? true then
@@ -37,6 +38,9 @@ run_cmd do
     unless todo.isEmpty do throwError "unfinished dependency scan"
     return seen
   for (name, expected) in [
+      (``DLog.DiscreteLog.solve, base ++ [``PrefixBlocks.BlockStream.test,
+        ``PrefixBlocks.BlockStream.rootIndex, ``DLog.StreamTransform.transform]),
+      (``DLog.StreamTransform.solve, base ++ trial ++ [``DLog.StreamTransform.transform]),
       (``DLog.Stream.solve, base ++ trial),
       (``DLog.FastBall.solve, base ++ trial ++ ball),
       (``DLog.FastLinear.solve, base ++ trial ++ ball),
@@ -50,5 +54,5 @@ run_cmd do
       if seen.contains other then throwError "{name} references {other}"
     -- Remove the auxiliary-prime predicate and test every remaining path.
     let blocked ← scan name true
-    if blocked.contains ``Nat.minFac then throwError "{name} uses minFac outside Source.accept"
-    logInfo m!"{name}: {seen.toList.length} names, required {expected.length}, excluded {excluded.length}. No minFac outside Source.accept."
+    if blocked.contains ``Nat.minFac then throwError "{name} uses minFac outside the auxiliary prime tests"
+    logInfo m!"{name}: {seen.toList.length} names, required {expected.length}, excluded {excluded.length}. No minFac outside the auxiliary prime tests."

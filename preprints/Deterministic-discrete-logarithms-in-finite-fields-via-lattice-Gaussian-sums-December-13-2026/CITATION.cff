@@ -2,14 +2,14 @@ cff-version: 1.2.0
 message: "For the mathematical results, please cite the preprint below. For the accompanying software, cite this version of the repository."
 title: "Finite-field discrete logarithms in Lean and Python"
 type: software
-version: dlog-v1.1
+version: dlog-v2
 date-released: 2026-12-13
 authors:
   - given-names: Kaiyi
     family-names: Zhang
     affiliation: Tsinghua University
 repository-code: "https://github.com/kzoacn/math"
-url: "https://github.com/kzoacn/math/tree/dlog-v1.1"
+url: "https://github.com/kzoacn/math/tree/dlog-v2"
 license: MIT
 preferred-citation:
   type: unpublished
@@ -19,7 +19,7 @@ preferred-citation:
       family-names: Zhang
       affiliation: Tsinghua University
   year: 2026
-  version: "1.1"
-  notes: "Preprint, 13 December 2026"
-  url: "https://github.com/kzoacn/math/tree/dlog-v1.1/preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026"
+  version: "2"
+  notes: "Polynomial-space algorithm. Preprint, 13 December 2026"
+  url: "https://github.com/kzoacn/math/tree/dlog-v2/preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026"
   license: CC-BY-4.0

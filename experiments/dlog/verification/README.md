@@ -1,5 +1,27 @@
 # Numerical verification records
 
+[Version 2 algorithm](../CONTINUOUS_PREFIX.md) · [Reproduction commands](../README.md) · [Matched comparisons](../benchmarks/) · [Lean verification](../../../lean/dlog/verification/)
+
+## Polynomial-space solver
+
+| Files | What was checked |
+| --- | --- |
+| [Schedule and all prefixes](prefix-audit.txt) | Exact cell count for a 64-bit example and direct scalar reconstruction for all 423 nonzero pairs across nine fields. There were 3,899 nonempty prefixes and ten positive counts divisible by the characteristic. |
+| [Mixed intervals](prefix-mixed.txt) | Independent quadrature of two bilinear sums with one long axis. These runs use example-specific truncation estimates. |
+| [Small solves](prefix-timings.jsonl) · [order seven](prefix-q8.jsonl) · [order four](prefix-q9.jsonl) | Complete numerical solves including the Gaussian sums and signed reconstruction. Every side is short. |
+| [Summary](prefix-summary.csv) | Wall time, CPU time, maximum process RSS, root evaluations and lattice sums from the preceding three files. |
+| [Matched controls](../benchmarks/results/continuous.csv) | A separate series of nine inputs, with BSGS and both Pollard rho variants measured on the same logical CPU. |
+
+From the directory [above](../), use the following commands to compare the computations with the records. The full prefix check can take several minutes. The last command reconstructs the summary without timing another solve.
+
+~~~bash
+python3 -B audit_prefix.py --schedule --fields 2 3 4 5 7 8 9 11 13 | diff - verification/prefix-audit.txt
+(python3 -B audit_mixed.py && python3 -B audit_mixed.py --large) | diff - verification/prefix-mixed.txt
+python3 -B measure_prefix.py --summarize verification | diff - verification/prefix-summary.csv
+~~~
+
+## Earlier numerical checks and transcripts
+
 The text files in this directory pair commands with selected output. Run the Python commands from `experiments/dlog/` after [installing the dependencies](../README.md), with assertions enabled. Commands in the records start with `$`. Some transcripts omit progress lines or individual traces. The 98 tests in [the original log](core.txt) predate the [five block reconstruction tests](blocks.txt). The [benchmark data](../benchmarks/README.md) keep the timed runs separate from these correctness checks.
 
 ## Reading the records

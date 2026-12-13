@@ -1,0 +1,213 @@
+\section{Exact lattice reduction in polynomial space}\label{sec:reduction}
+
+We give the bounds used in \lref{lem:split}. Kannan's algorithm
+\cite{kannan} admits a stronger time analysis by Hanrot and
+Stehl\'e~\cite{hs}. We include a weaker estimate to specify the
+space usage, the cost of internal nodes and the representation of
+nested projected lattices. All basis transformations are integral
+and unimodular. Ties are resolved in a fixed order.
+
+\begin{proposition}\label{prop:hkz}
+A rational column basis of rank $s$ and total binary length $l$
+admits deterministic HKZ reduction, including the integer change
+of basis, in $2^{O(s)}s^{s/2}\poly(l)$ bit operations and
+$\poly(l)$ working bits.
+\end{proposition}
+
+\subsection{Size reduction and LLL}
+
+Use Gram--Schmidt lengths $h_i$ and coefficients $\mu_{ji}$ for
+$j>i$. All squared lengths and coefficients are rational.
+To size-reduce a column $j$, process the earlier size-reduced columns
+in decreasing order of $i$, subtracting the nearest integer multiple
+of column $i$ at each step. The prefix lattices and $h_i$ are
+unchanged. If the initial coefficients are bounded in magnitude
+by $A$, the multipliers obey
+\[
+ |z_i|\le A+1+\tfrac12\sum_{i<k<j}|z_k|.
+\]
+Thus their bit lengths increase by at most $O(s)$ beyond the
+size needed for $A$.
+
+In LLL~\cite{lll}, after size reduction exchange an adjacent pair if
+\[
+ h_{i+1}^2+\mu_{i+1,i}^2 h_i^2<\delta h_i^2,
+\]
+and repeat until no exchange is possible. Use $\delta=3/4$.
+At termination $h_{i+1}^2\ge h_i^2/2$, so
+$h_1\le2^{(s-1)/2}\lambda_1$, where $\lambda_1$ is the shortest
+nonzero length. Indeed the last nonzero coefficient of any integer
+combination contributes at least its corresponding orthogonal length.
+
+Let $G_i$ be the current Gram matrix of the first $i$ columns.
+Fix an integer $q$ clearing the initial Gram denominators. The
+potential $\prod_{i=1}^s\det(q G_i)$ remains a positive integer.
+Size reduction preserves it, and each exchange multiplies it by
+less than $\delta$, since just the $i$th prefix volume changes.
+Its initial value has polynomial bit length by Hadamard's bound.
+Thus there are polynomially many passes. Each $qh_i^2$ is a ratio
+of consecutive determinants individually bounded by the initial
+potential. At the end of a size reduction the column lengths are
+at most $\sqrt s\max_i h_i$, and an exchange preserves the set of
+column lengths. These bounds and the multiplier inequality control
+all intermediate column lengths by $2^{\poly(l)}$. Applying a left
+inverse of the initial basis bounds the integral coordinates as well.
+Rational elimination takes polynomial bit time, since after clearing
+denominators its reduced entries are ratios of minors. This proves
+the required LLL bit bound, also for the lattice in~\eqref{eq:multlattice}.
+
+In rank two use $\delta=1$. On termination the second column is at
+least as long as the first. If the second coefficient has absolute
+value at least two, its perpendicular contribution alone is at least
+$\sqrt3\,h_1$. For absolute value one, size reduction minimizes
+the norm for that coefficient. Thus the first column is shortest.
+If an exchange has $\tfrac34\norm{b_1}^2\le\norm{b_2}^2<\norm{b_1}^2$,
+the next nearest multiplier is $0$ or $\pm1$, since
+$2|\ip{b_1}{b_2}|\le\norm{b_1}^2$. Each of $b_1,b_1+b_2,b_1-b_2$
+has length at least $\norm{b_2}$. Such an exchange can only be
+the last, so the same polynomial bit bound holds.
+
+\subsection{A recursive shortest-vector calculation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:hkz}]
+The cases of rank at most two are settled above. For higher rank,
+start with LLL. Project the suffix onto the orthogonal complement
+of the first column, reduce that projection recursively to HKZ,
+lift its unimodular changes to the suffix, and size-reduce.
+Now $h_2$ is the projected shortest length. Test whether
+$\norm{b_2}^2\ge3h_1^2/4$. If this fails, apply the rank-two
+algorithm to the first pair and repeat the suffix reduction and test.
+
+On failure, $b_1$ is not shortest, and a shortest vector has
+nonzero projection. Hence $h_2\le\lambda_1$. By the two-dimensional
+Minkowski bound the new first length satisfies
+\[
+ h'_1/\lambda_1\le\sqrt{2h_1 h_2}/\lambda_1
+      \le\sqrt{2h_1/\lambda_1}.
+\]
+The logarithm to base two of the ratio starts at most $(s-1)/2$.
+After $j$ failures it is at most $1+s/2^j$. Each failure also
+multiplies the ratio by at most $\sqrt3/2$. Consequently there are
+$O(\log(s+1))$ failures.
+
+On success $h_2\ge h_1/\sqrt2$. Enumerate all nonzero vectors
+of length at most $h_1$ by the backwards substitution of
+\sref{sec:tree}. Keep just the best, favoring $b_1$ in a tie.
+The coefficient vector of a shortest vector is primitive, since
+otherwise division by the common divisor shortens it. If $b_1$ wins,
+the basis is already HKZ. Otherwise extend the shortest coefficient
+vector to an integer unimodular matrix by successive two-coordinate
+B\'ezout steps. Change basis, run LLL and reduce the projected suffix
+recursively once more. No LLL exchange can move the shortest first
+column. Size reduction finishes the HKZ basis.
+
+For the enumeration put $w_i=\sqrt2\,h_i/h_1$ for $i\ge2$.
+The projected suffix is HKZ and $w_2\ge1$. Start a new block
+at every entry at least one. In a block of length $j$ with
+first entry $w$, the same cube bound as in \sref{sec:tree} gives
+\[
+ \prod_{\rm block}\max(1,1/w_i)
+   =w/\prod_{\rm block}w_i\le j^{j/2}w^{1-j}\le s^{j/2}.
+\]
+Each level has at most $1+2h_1/h_i$ continuations per node. Thus
+the entire tree has at most
+$3(s+1)(1+2\sqrt2)^{s-1}s^{(s-1)/2}$ nodes. At this stage the basis
+satisfies the LLL inequalities, including inside the HKZ suffix.
+The enumerated coefficients obey
+$|z_i|\le2^{s/2}+\tfrac12\sum_{j>i}|z_j|$ and have $O(s)$ bits.
+The B\'ezout extension uses $O(s)$ small integer matrices and has
+polynomial bit length.
+
+It remains to control the nested rational projections. Let $s_0$
+be the original rank and $B_0$ the largest original column norm.
+Every recursive lattice is a projection of the original lattice.
+The projected original columns generate it and have lengths at most
+$B_0$. This remains true after any further prefix projection.
+Hence each returned HKZ orthogonal length is at most $B_0$, and
+each LLL output length $h_i$ is at most $2^{s_0/2}B_0$ by the
+first-vector bound on its projected suffix. A failed test does not
+increase the first length, and the new second orthogonal length is
+$h'_2=h_1h_2/h'_1\le h_1$ since $h_2\le\lambda_1\le h'_1$.
+The other orthogonal lengths are unchanged.
+
+Represent each recursive input by lifts to the original lattice.
+Keep the previously fixed first columns as a size-reduced prefix.
+Reduce the lifts of the current input against that prefix only,
+so their projections are unchanged. Before a rank-two exchange,
+size reduction and the preceding orthogonal length bounds control
+the column norms. The exchange preserves the larger norm of the pair
+and leaves the other columns unchanged. A subsequent projection cannot increase
+these norms. Including the components along the fixed prefix, the
+lifts thus have norm at most $2\sqrt{s_0}\,2^{s_0/2}B_0$.
+A left inverse of the
+original rational basis then bounds its integer coordinates by
+$2^{\poly(l)}$. Projecting away the fixed columns in a single
+rational operation recovers the recursive input. This uniform
+representation prevents any successive multiplication of bit bounds
+by the depth. Within each call the local LLL and enumeration bounds
+above apply to these polynomial-bit inputs. The lift of a returned
+change of basis is also polynomial-bit, by expressing the reduced
+basis in the input basis using a left inverse.
+
+Apart from a fixed polynomial in the original input length, the
+recursive cost satisfies
+\[
+ T_s\le C\log_2(s+1)T_{s-1}+C^s s^{s/2}
+\]
+for an absolute $C$. Since $\log_2(s+1)=O(\sqrt s)$, induction with
+a sufficiently large exponential factor gives $2^{O(s)}s^{s/2}$.
+The recursion and the enumeration store only their current paths,
+local rational matrices and the best vector so far. This proves
+the proposition.
+\end{proof}
+
+\subsection{Alternating primal and dual prefixes}\label{sec:rational}
+
+We now control the successive inputs of \lref{lem:split}. The
+initial orthogonal lengths of $F_0$ lie in $[1/C_*,C_*]$ by
+the operator bounds of \sref{sec:uniform}. Suppose they lie in
+$[1/H,H]$ at the start of a round. After size reduction all
+columns have norm at most $\sqrt D H$. Thus every HKZ output length
+is at most $\sqrt D H$ by projection. The first length is at least
+$1/H$ by the last nonzero coefficient argument. For two adjacent
+HKZ lengths, shortestness and size reduction give
+$u_{i+1}^2\ge3u_i^2/4$. Thus all output lengths lie in
+$[1/(2^D H),2^D H]$. Reversing and taking reciprocals preserves
+this interval. Over at most $D+1$ rounds all lengths and their
+reciprocals are bounded by $H_*=2^{D(D+1)}C_*$.
+
+In orthonormal coordinates a size-reduced basis has the form
+$\diag(u_i)T$ for an upper unitriangular $T$ with off-diagonal
+entries at most $1/2$ in absolute value. The finite geometric series
+in $I-T$ shows that $\norm T_2,\norm{T^{-1}}_2\le(D+1)^D$.
+This applies to every prefix. The local outputs, their prefixes and
+reversed duals, and the inverses on their spans, have operator norms
+bounded by $H_*(D+1)^D$. The local inputs are the first basis or
+one of these reversed duals. The integer change of basis and its
+inverse in each round therefore have norm at most
+$(H_*(D+1)^D)^2$.
+
+For the rational denominators maintain a full basis of $\Lambda$
+and a contiguous active block of columns. Write $C$ for that block
+projected orthogonally away from all columns to its left. On alternate
+rounds the local lattice has basis $C$ or $C^\vee J$. In a primal
+round with output $CU$ multiply the active columns on the right by
+$U$ and retain the first $t$ of them for the dual round. In a dual
+round write the output as $A=C^\vee U$, absorbing the reversal in
+$U$. Multiply the active columns on the right by $(U^{-1})\tpose J$,
+so the projected result is $E=A^\vee J$. Retain the last $t$ columns
+for the next primal round. Indeed, if $A_1$ consists of the first
+$t$ columns of $A$, then $A_1\tpose E=(0,J_t)$. The orthogonal
+complement of the first $s-t$ columns of $E$ inside its span is
+the span of $A_1$. Projecting the remaining columns onto it gives
+exactly $A_1^\vee J_t$.
+
+Thus at every level the full basis is $F_0$ times a product of
+at most $D+1$ integer matrices, each bounded as above after extension
+by identity blocks. All integer entries have polynomial bit length.
+From this basis, one orthogonal projection
+$I-C_0(C_0\tpose C_0)^{-1}C_0\tpose$ for the left block $C_0$, and
+at most one dualization, recover the local input. Minor bounds now
+give polynomial bit length for its reduced rationals. This also
+controls the returned basis. Proposition~\ref{prop:hkz} consequently
+applies throughout \lref{lem:split} with a single polynomial overhead.

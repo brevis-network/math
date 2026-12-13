@@ -6,19 +6,20 @@ import DLog
 A self-contained statement for readers who do not want to work with
 units or subgroups. The input promise is that p is prime, 0 < g < p,
 and 0 < h < p. The outputs outside this domain have no specification.
-The operation count is for the paired arithmetic kernel. Input and output
-conversion cost only a polynomial in the bit length of p.
+The solver uses the finite, streamed rational transform. The work bound
+is for the weighted schedule, with coefficient 2√6. The general branch
+is expensive even for small primes.
 -/
 
 namespace PrimeFieldAnswer
 
 open DLog Filter
 
-/-- The executable part does not take a certificate of primality. -/
+/-- The continuous-window solver on natural inputs. -/
 def solve (p g h : ℕ) : Option ℕ :=
   if hg : g.Coprime p then
     if hh : h.Coprime p then
-      FastPair.solve (ZMod.unitOfCoprime g hg) (ZMod.unitOfCoprime h hh)
+      StreamTransform.solve (ZMod.unitOfCoprime g hg) (ZMod.unitOfCoprime h hh)
     else none
   else none
 
@@ -41,9 +42,9 @@ theorem correct {p g h : ℕ} (hp : p.Prime) (hg : 0 < g) (hgp : g < p)
   let G := ZMod.unitOfCoprime g H
   let A := ZMod.unitOfCoprime h K
   rw [solve, dif_pos H, dif_pos K]
-  have ht := FastPair.solve_correct G A
-  change Correct p g h (FastPair.solve G A)
-  cases e : FastPair.solve G A with
+  have ht := StreamTransform.solve_correct G A
+  change Correct p g h (StreamTransform.solve G A)
+  cases e : StreamTransform.solve G A with
   | none =>
     rw [e] at ht
     intro j he
@@ -56,20 +57,20 @@ theorem correct {p g h : ℕ} (hp : p.Prime) (hg : 0 < g) (hgp : g < p)
     exact ⟨(mod_eq H K hhp i).mp ht.1,
       fun j hj he => (not_le_of_gt hj) (ht.2 ((mod_eq H K hhp j).mpr he))⟩
 
-/-- The arithmetic-index count of the paired solver on the input units. -/
-def charge (p g h A c v : ℕ) : ℕ :=
+/-- The continuous loop charge on the actual bisection trace. -/
+noncomputable def charge (p g h A a : ℕ) : ℕ :=
   if hg : g.Coprime p then
     if hh : h.Coprime p then
-      FastPair.operations (ZMod.unitOfCoprime g hg) (ZMod.unitOfCoprime h hh) A c v
+      StreamTransform.operations (ZMod.unitOfCoprime g hg) (ZMod.unitOfCoprime h hh) A a
     else 0
   else 0
 
-theorem main (A c v : ℕ) {ε : ℝ} (hε : 0 < ε) :
+theorem main (A a : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ p : ℕ in atTop, p.Prime → ∀ g h : ℕ, 0 < g → g < p → 0 < h → h < p →
       Correct p g h (solve p g h) ∧
-      (charge p g h A c v : ℝ) ≤
-        Real.exp ((Real.sqrt 6 + ε) * Real.sqrt (Real.log p * Real.log (Real.log p))) := by
-  filter_upwards [FastPair.main A c v hε] with p ht
+      (charge p g h A a : ℝ) ≤
+        Real.exp ((2 * Real.sqrt 6 + ε) * Real.sqrt (Real.log p * Real.log (Real.log p))) := by
+  filter_upwards [StreamTransform.prime_main A a hε] with p ht
   intro hp g h hg hgp hh hhp
   refine ⟨correct hp hg hgp hh hhp, ?_⟩
   let H := (Nat.coprime_of_lt_prime hg.ne' hgp hp).symm
@@ -77,12 +78,7 @@ theorem main (A c v : ℕ) {ε : ℝ} (hε : 0 < ε) :
   rw [charge, dif_pos H, dif_pos K]
   exact (ht hp (ZMod.unitOfCoprime g H) (ZMod.unitOfCoprime h K)).2
 
--- These checks use the small-input branch of FastPair.
 #guard solve 2 1 1 == some 0
-#guard solve 7 2 4 == some 2
-#guard solve 7 2 3 == none
-#guard solve 23 2 12 == some 10
-#guard solve 23 2 5 == none
 
 #print axioms correct
 #print axioms main

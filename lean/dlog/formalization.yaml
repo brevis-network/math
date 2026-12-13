@@ -7,11 +7,10 @@ project:
   authors: ["kzoacn"]
   license: "MIT"
   description: >-
-    In prime fields the paired solver returns the least nonnegative exponent
-    or determines that the target lies outside the generated subgroup.
-    A weighted arithmetic count for this solver has an eventual upper bound
-    of L_p[1/2, sqrt(6)]. Separate files handle algebraic steps over extension
-    fields.
+    A deterministic finite-field solver for discrete logarithms in polynomial
+    space. For any power-basis field of order Q and nonzero inputs it returns
+    the least nonnegative exponent or proves nonmembership. Its verified
+    weighted work is bounded by L_Q[1/2, 2 sqrt(6)].
 
 sources:
   - title: "Deterministic discrete logarithms in finite fields via lattice Gaussian sums"
@@ -26,68 +25,74 @@ classification:
 
 status:
   scope: >-
-    The library proves prime-field correctness and bounds a weighted sum over
-    the search and lattice computations. PrimeFieldAnswer restates the result
-    on natural-number inputs. Supplementary declarations cover lifting,
-    coefficient bounds, interpolation and reconstruction from one root
-    per auxiliary prime given reduced-basis certificates for the blocks.
+    Correctness for all promised field inputs, a polynomial bound on block
+    size, an eventual bound on weighted work, and local storage estimates.
+    The prime-field specialization accepts natural numbers. The construction
+    supplies the primes, reduction and finite rational transform. It uses
+    no order, generator or smoothness oracle.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: DLog.FastPair.main
-      file: DLog/FastPair.lean
-    - declaration: DLog.FastPair.solve_correct
-      file: DLog/FastPair.lean
-    - declaration: DLog.FastPair.evaluator_correct
-      file: DLog/FastPair.lean
+    - declaration: DLog.DiscreteLog.main
+      file: DLog/Polyspace/DiscreteLog.lean
+    - declaration: DLog.DiscreteLog.solve_correct
+      file: DLog/Polyspace/DiscreteLog.lean
+    - declaration: DLog.DiscreteLog.coefficients
+      file: DLog/Polyspace/DiscreteLog.lean
+    - declaration: DLog.DiscreteLog.count_correct
+      file: DLog/Polyspace/DiscreteLog.lean
+    - declaration: DLog.DiscreteLog.block_bits
+      file: DLog/Polyspace/DiscreteLog.lean
+    - declaration: DLog.StreamTransform.prime_main
+      file: DLog/Polyspace/StreamTransform.lean
+    - declaration: DLog.StreamTransform.solve_correct
+      file: DLog/Polyspace/StreamTransform.lean
     - declaration: PrimeFieldAnswer.main
       file: verification/PrimeField.lean
     - declaration: PrimeFieldAnswer.correct
       file: verification/PrimeField.lean
-    - declaration: DLog.PairCost.price_eventually
-      file: DLog/PairCost.lean
-    - declaration: DLog.TableCost.local_bounds
-      file: DLog/TableCost.lean
-    - declaration: DLog.PairShellStream.task_count
-      file: DLog/PairShellStream.lean
-    - declaration: DLog.FastBall.main
-      file: DLog/FastBall.lean
-    - declaration: DLog.FastLinear.solve_correct
-      file: DLog/FastLinear.lean
-    - declaration: DLog.Measured.main
-      file: DLog/Measured.lean
-    - declaration: DLog.Stream.solve_correct
-      file: DLog/Stream.lean
-    - declaration: DLog.SmallField.solve_correct
-      file: DLog/SmallField.lean
-    - declaration: LiftedFilter.Digits.count_exponents
-      file: verification/Extension.lean
-    - declaration: LiftedFilter.Height.vector_bits
-      file: verification/Extension.lean
-    - declaration: LiftedFilter.Nodes.count
-      file: verification/Extension.lean
-    - declaration: RootCRT.Supply.average
-      file: verification/RootCRT.lean
-    - declaration: RootCRT.decode_from_roots
-      file: verification/RootCRT.lean
-    - declaration: SingleRoot.count
-      file: verification/SingleRoot.lean
-    - declaration: Blocks.count_of_blocks
-      file: verification/Blocks.lean
-    - declaration: Blocks.Centered.stream_eq
-      file: verification/Blocks.lean
-    - declaration: Blocks.Supply.average
-      file: verification/Blocks.lean
+    - declaration: PrefixBlocks.FieldInput.paper_supply
+      file: DLog/Polyspace/PrimeSupply.lean
+    - declaration: PrefixBlocks.BasisReduction.block_vector
+      file: DLog/Polyspace/BlockReduction.lean
+    - declaration: PrefixBlocks.BlockStream.query_correct
+      file: DLog/Polyspace/BlockStream.lean
+    - declaration: PrefixBlocks.BlockStream.buffer_bound
+      file: DLog/Polyspace/BlockStream.lean
+    - declaration: DLog.StreamTransform.refines
+      file: DLog/Polyspace/StreamTransform.lean
+    - declaration: Subdivision.walk_bound
+      file: DLog/Polyspace/Subdivision.lean
+    - declaration: DLog.UniformTail.task_close
+      file: DLog/Polyspace/UniformTail.lean
+    - declaration: DLog.PhaseIncrement.cell_integrals
+      file: DLog/Polyspace/PhaseIncrement.lean
+    - declaration: ModularIntegral.computeTaylor_eq
+      file: DLog/Polyspace/ModularIntegral.lean
+    - declaration: ModularIntegral.compute_bits_le
+      file: DLog/Polyspace/ModularIntegral.lean
+    - declaration: FaceHeight.leaf_precision
+      file: DLog/Polyspace/FaceHeight.lean
+    - declaration: DLog.ContinuousCost.plan_main
+      file: DLog/Polyspace/ContinuousCost.lean
+    - declaration: DLog.LeafWork.leaves_paid
+      file: DLog/Polyspace/LeafWork.lean
+    - declaration: DLog.Resources.instrumented
+      file: DLog/Polyspace/Resources.lean
+    - declaration: DLog.Resources.partial_sums
+      file: DLog/Polyspace/Resources.lean
+    - declaration: DLog.Resources.crt
+      file: DLog/Polyspace/Resources.lean
 
 fidelity:
   divergences: >-
-    The formal cost function assigns size-dependent weights to arithmetic
-    events. Its asymptotic bound uses an arbitrary positive epsilon. The
-    paper gives the explicit remainder term, bit time and peak memory.
-    The Lean evaluator converts rectangular lattice inputs to square rational
-    approximations with controlled error. The extension-field material is
-    partial and does not establish an end-to-end solver or its complexity.
+    The formal work estimate allows any positive epsilon in the leading
+    coefficient. The paper proves the explicit remainder, the bit-time
+    bound and the full peak-space bound by hand. The general field wrapper
+    uses noncomputable quotient and polynomial operations in Mathlib. The
+    prime-field solver and rational transform are executable. The separate
+    Python implementation is tested empirically.
 
 automation:
   methods:

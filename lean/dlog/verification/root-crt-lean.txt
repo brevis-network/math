@@ -1,4 +1,4 @@
-$ lake env lean -DwarningAsError=true ../verification/RootCRT.lean
+Compiling RootCRT.lean
 'RootCRT.abs_det' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RootCRT.resultant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RootCRT.nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -17,6 +17,4 @@ $ lake env lean -DwarningAsError=true ../verification/RootCRT.lean
 'RootCRT.Rounding.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RootCRT.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RootCRT.decode_from_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-Separate replay of this module
 replaying RootCRT

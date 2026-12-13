@@ -1,4 +1,4 @@
-$ lake env lean -DwarningAsError=true ../verification/Extension.lean
+Compiling Extension.lean
 'LiftedFilter.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LiftedFilter.lift_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LiftedFilter.Reduction.lift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -28,6 +28,4 @@ $ lake env lean -DwarningAsError=true ../verification/Extension.lean
 'LiftedFilter.Height.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LiftedFilter.Nodes.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LiftedFilter.Nodes.count' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-Separate replay of this module
 replaying Extension

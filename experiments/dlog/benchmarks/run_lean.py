@@ -1,5 +1,6 @@
 """From lean/dlog/ run lake env python3 ../../experiments/dlog/benchmarks/run_lean.py MODE.
 
+The recorded Lean comparison covers the version 1 signed-ball solver.
 Requires the DLog library. Outputs are written to stdout, diagnostics to
 stderr. The interpreter timers exclude module imports and elaboration.
 """
@@ -25,7 +26,7 @@ def main():
     with TemporaryDirectory() as folder:
         tmp = Path(folder)
         for file in (source/"Branch.lean", source/"LeanTimer.lean", source/"LeanControls.lean",
-                     lean / "verification" / "PrimeField.lean"):
+                     lean / "verification" / "PairedPrimeField.lean"):
             copyfile(file, tmp/file.name)
         env = os.environ.copy()
         paths = [str(Path(p).resolve()) for p in env.get("LEAN_PATH","").split(os.pathsep) if p]
@@ -39,10 +40,10 @@ def main():
             run("lean","-j1","-DwarningAsError=true","-o",name+".olean",name+".lean",
                 stdout=None if args.mode == "check" else sys.stderr)
 
-        compile_module("PrimeField")
+        compile_module("PairedPrimeField")
         if args.mode == "check":
             compile_module("Branch")
-            for name in ("PrimeField","Branch"):
+            for name in ("PairedPrimeField","Branch"):
                 run("leanchecker","--verbose",name)
         elif args.mode == "controls":
             run("lean","-j1","-DwarningAsError=true","--run","LeanControls.lean")

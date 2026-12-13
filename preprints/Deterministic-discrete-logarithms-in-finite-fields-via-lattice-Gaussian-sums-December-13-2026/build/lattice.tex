@@ -1,0 +1,213 @@
+\section{One lattice enumeration for a family of centers}\label{sec:lattice}
+
+Collect the widths in positive diagonal matrices $S_x,S_y$ and
+the centers in $a,b'$ for $x,y$, respectively.
+At a fixed integration point the sum over the digits is
+\begin{equation}\label{eq:gaussianbox}
+ \sum_{x,y\in\Z^d}
+ e^{-\pi(\norm{S_x^{-1}(x-a)}^2+\norm{S_y^{-1}(y-b')}^2)}
+ \ee(x\tpose A y+v\tpose y).
+\end{equation}
+
+\subsection{Two Poisson formulas}
+
+Use the Fourier transform with kernel $\ee(-\ip{\xi}{x})$.
+Poisson summation in $y$ replaces its inner sum by
+\[
+ \det S_y\sum_{z\in\Z^d}
+ e^{-\pi\norm{S_y(z-A\tpose x-v)}^2}
+ \ee\big(-\ip{b'}{z-A\tpose x-v}\big).
+\]
+Consequently~\eqref{eq:gaussianbox} equals $(\det S_y)\Theta$ with
+\begin{align}
+ F_0&=\begin{pmatrix} S_x^{-1}&0\\-S_y A\tpose&S_y\end{pmatrix},
+ &c&=\binom{-S_x^{-1}a}{-S_y v},&
+ \xi&=\binom0{-S_y^{-1}b'},\notag\\
+ \Lambda&=F_0\Z^D,
+ &\Theta&=\sum_{w\in\Lambda+c}e^{-\pi\norm w^2}\ee(\ip{\xi}{w}) .
+ \label{eq:theta}
+\end{align}
+Both series converge absolutely. The lattice depends only on the
+widths and $A$. Varying a center changes the shift or the frequency.
+
+A very dense lattice can make direct enumeration impractical even
+in a small ball. We apply Poisson summation on a sublattice.
+For the unshifted case with zero frequency see Tran~\cite[Eq.~(4.6)]{tran}. Fix a basis $b_1,\ldots,b_D$
+of $\Lambda$ and a split $0\le k\le D$. Let $L$ be the lattice of
+the first $k$ columns, $P$ the orthogonal projection onto its span,
+$P^\perp=I-P$, and $L^*$ its dual in that span. Representatives of
+the cosets modulo $L$ are
+\[
+ \mathcal T=\left\{c+\sum_{i>k}z_i b_i:z_i\in\Z\right\}.
+\]
+Apply Poisson summation on each $t+L$, writing a point there as
+$P^\perp t+(Pt+y)$ with $y\in L$. The result is
+\begin{equation}\label{eq:partial}
+ \Theta=\frac1{\vol L}
+ \sum_{t\in\mathcal T,\ w\in L^*}
+ e^{-\pi(\norm{P^\perp t}^2+\norm{w-P\xi}^2)}
+ \ee\big(\ip{\xi}{P^\perp t}+\ip{w}{Pt}\big).
+\end{equation}
+The second term in the phase comes from translating the Poisson
+kernel. Changing the representative adds an integer to that term.
+The projection $t\mapsto P^\perp t$ is injective on $\mathcal T$ by
+basis independence. The real Gaussian arguments form a translate of
+the orthogonal sum $(P^\perp\Lambda)\oplus L^*$. This gives absolute
+convergence and covers both extreme splits, with the zero-dimensional
+covolume equal to one.
+
+\subsection{Choosing a split}\label{sec:split}
+
+Write $g_i$ for the Gram--Schmidt lengths of the basis. Equip the
+projected suffix with its projected basis, and the dual of the prefix
+with its dual basis in reverse order. Their lengths are respectively
+\begin{equation}\label{eq:lengths}
+ g_{k+1},\ldots,g_D\qquad\text{and}\qquad
+ g_k^{-1},\ldots,g_1^{-1}.
+\end{equation}
+Indeed, for a column basis $C=XR$ with orthonormal $X$ and upper
+triangular $R$ with positive diagonal, the reversed dual is
+$C^\vee J=C(C\tpose C)^{-1}J=(XJ)(J(R^{-1})\tpose J)$, where $J$
+reverses the column order.
+
+An HKZ basis is size-reduced and at each position its orthogonal
+length is the shortest nonzero length in the lattice obtained by
+projecting away the preceding columns. Size reduction keeps the
+Gram--Schmidt coefficients off the diagonal in $[-1/2,1/2]$ by
+subtracting earlier columns with integer multipliers.
+We need both lists in~\eqref{eq:lengths} to be concatenations of
+segments with the following two properties. Each segment consists
+of the orthogonal lengths of an HKZ basis, and every initial product
+within that segment is at least one.
+
+\begin{lemma}\label{lem:split}
+Such a basis and split can be found with at most $D+1$ HKZ reductions,
+in $2^{O(D)}D^{D/2}\poly(n)$ bit time and polynomial space.
+\end{lemma}
+\begin{proof}
+HKZ-reduce the current rank-$s$ lattice, obtaining $C$ with orthogonal
+lengths $u_i$. Let $t$ be the first index minimizing
+$p_i=\prod_{j=1}^i u_j$ for $0\le i\le s$, including $p_0=1$.
+Compare the rational squares. If $t=0$, return $C$ and split zero.
+
+Otherwise recurse on the reversed dual of the first $t$ columns.
+If the recursive result is $C'$ with split $j$, replace the first $t$
+columns by the reversed dual of $C'$ and return split $t-j$.
+The replacement is unimodular within the original prefix. The new
+projected suffix lengths begin with the recursive reversed dual prefix
+lengths and end with $u_{t+1},\ldots,u_s$. This final segment is
+projected HKZ and has initial products $p_{t+i}/p_t\ge1$. The new
+reversed dual prefix has the recursive projected suffix lengths.
+This proves the desired properties by induction.
+
+For $t>0$, the first-minimum rule implies $p_t<1$, so the next
+lattice has covolume $1/p_t>1$. From the second call on, the rank
+strictly decreases at every recursion. Appendix~\ref{sec:reduction}
+proves the bit and workspace bounds for the successive rational
+inputs and for each HKZ reduction.
+\end{proof}
+
+\subsection{Bounding all nodes of the tree}\label{sec:tree}
+
+Write $h_1,\ldots,h_D$ for the concatenation of~\eqref{eq:lengths}.
+For every $\theta\ge\sqrt D$ we have
+\begin{equation}\label{eq:penalty}
+ \prod_{i=1}^D\max(1,\theta/h_i)\le\theta^D,\qquad
+ \prod_{i=1}^D(1+\theta/h_i)\le(2\theta)^D.
+\end{equation}
+To see this, work in one segment. Its initial run of entries at most
+$\theta$ has product at least one. Partition the rest into blocks
+starting at each entry greater than $\theta$. In a block of length
+$l$ with entries $w_1,\ldots,w_l$, the first projected vector is
+shortest in the sublattice of the block. Minkowski's theorem applied
+to an open cube of side $2w_1/\sqrt l$ gives
+$w_1^l\le l^{l/2}\prod_{i=1}^l w_i$. Hence
+\[
+ \prod_{i=1}^l\max(1,\theta/w_i)
+ =\frac{\theta^{l-1}w_1}{\prod_i w_i}
+ \le l^{l/2}(\theta/w_1)^{l-1}\le\theta^l .
+\]
+This proves the first bound. The second follows term by term.
+
+Enumerate a shifted ball of radius $R_*$ from the last coefficient
+to the first. At each level the squared distance already used by
+the suffix is a sum of terms $h_i^2(z_i-a_i)^2$, where $a_i$
+depends on the shift and later coefficients. The possible next
+integers form a closed interval, found by clearing denominators
+and taking an integer square root. An empty interval costs one test.
+
+Take $\theta=\max(\sqrt D,R_*/\sqrt D)$. At any fixed level a
+partial vector with projected length $u\le R_*$ contributes at most
+$e^{\pi D}e^{-\pi u^2/\theta^2}$ to the node count. Sum this
+majorant over all integer suffixes, eliminating the earliest
+remaining index first by~\eqref{eq:gaussmass}. Including internal
+nodes and the root, the count is at most
+\begin{equation}\label{eq:nodes}
+ (D+1)e^{\pi D}\prod_i(1+\theta/h_i)
+ \le (D+1)e^{\pi D}(2\theta)^D .
+\end{equation}
+The same argument, reserving half of a Gaussian exponent for decay,
+bounds the sum of $e^{-\pi u^2}$ over all complete points with
+$u>R_*$ by
+\begin{equation}\label{eq:tail}
+ e^{-\pi R_*^2/2}\prod_i(1+\sqrt2/h_i)
+ \le e^{-\pi R_*^2/2}(2\sqrt D)^D .
+\end{equation}
+The estimates are uniform in the shift. Only a single branch of
+the tree is stored. All reference shifts used below are rational.
+With polynomial-bit input and bases, the nonzero $h_i^2$ and their
+inverses have polynomial bit length by minor bounds. Back substitution
+bounds each coefficient by $2^{\poly(n)}$ times one plus the sum of
+later absolute coefficients. Iterating over $D$ levels still gives
+polynomial bit length. Recomputing the partial squared distance from
+the rational data at each node costs $\poly(n)$ bit operations.
+
+\subsection{Truncation independent of the centers}\label{sec:uniform}
+
+Take the left endpoint as reference center for each coarse term and
+the selected endpoint for each fine term. In units of the width, the
+displacement is $z_i=t_i$ or $\sigma_i t_i$, respectively.
+Set $\alpha_0=(z_1,\ldots,z_d,0,\ldots,0)$ and
+$\beta_0=(0,\ldots,0,z_{d+1},\ldots,z_D)$.
+By~\eqref{eq:cells},
+$\norm{\alpha_0}^2+\norm{\beta_0}^2\le1024\lambda$.
+For fixed suffix coefficients and dual vector $w$, write $t_0,\xi_0$
+for the reference values of $t,\xi$ in~\eqref{eq:partial}. At the
+integration point they become $t_0-\alpha_0,\xi_0-\beta_0$. Define
+\[
+ X_0=P^\perp t_0,\qquad Y_0=w-P\xi_0,\qquad
+ \phi_0=\ip{\xi_0}{X_0}+\ip w{Pt_0}.
+\]
+Use~\eqref{eq:nodes} once per group to enumerate
+\begin{equation}\label{eq:ball}
+ \norm{X_0}^2+\norm{Y_0}^2\le4096\lambda .
+\end{equation}
+The actual Gaussian vector
+$(X_0-P^\perp\alpha_0,Y_0+P\beta_0)$ differs from its reference
+by at most $32\sqrt\lambda$. Hence every omitted point has actual
+length greater than $32\sqrt\lambda$, throughout the group.
+
+To bound the amplification, put $C_*=4D(B+\mu)$. Directly from
+\eqref{eq:theta} and
+\[
+ F_0^{-1}=\begin{pmatrix}S_x&0\\A\tpose S_x&S_y^{-1}\end{pmatrix}
+\]
+we have $\norm{F_0}_2,\norm{F_0^{-1}}_2\le C_*$, with operator
+norms. The prefix columns are images under $F_0$ of independent
+integer vectors. The latter have volume at least one by a nonzero
+minor and Cauchy--Binet. Thus
+\begin{equation}\label{eq:amplification}
+ \frac{1}{\vol L}\le C_*^D\le 2^{4\lambda},\qquad
+ \det S_y\le B^d\le 2^{2\lambda}.
+\end{equation}
+Here $C_*\le\mu^3 B$ and $D\log_2 B\le4n$.
+By~\eqref{eq:tail} and the absolute mass estimate in
+\lref{lem:cells}, the total omitted contribution is bounded by
+\[
+ (5\mu)^D 2^{6\lambda}(2\sqrt D)^D
+       e^{-512\pi\lambda}<2^{-100\lambda}.
+\]
+For $R_*=64\sqrt\lambda$, the right side of~\eqref{eq:nodes}
+is at most $2^{4\lambda}$. For instance $D+1,e^\pi\le\mu$,
+$\lambda\le\mu^2$ and $2\theta\le\mu^2$. The sharper bound
+\eqref{eq:nodes} itself will be used for running time.

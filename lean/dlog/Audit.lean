@@ -32,6 +32,24 @@ run_cmd do
     throwError "no theorems in namespace DLog"
   logInfo m!"Checked {modules} DLog modules, {total} declarations, {seen} theorems. No additional axioms."
 
+-- Version 2. The per-module reports are in verification/PolynomialSpace.lean.
+#print axioms DLog.DiscreteLog.main
+#print axioms DLog.DiscreteLog.solve_correct
+#print axioms DLog.DiscreteLog.coefficients
+#print axioms DLog.DiscreteLog.count_correct
+#print axioms DLog.StreamTransform.prime_main
+#print axioms DLog.StreamTransform.solve_correct
+#print axioms DLog.StreamTransform.transform_eq
+#print axioms DLog.FiniteTransform.refines
+#print axioms DLog.FiniteTransform.accumulator
+#print axioms DLog.Resources.requests
+#print axioms DLog.Resources.crt
+#print axioms FaceHeight.main
+#print axioms PrefixBlocks.BlockStream.algorithm_eq
+#print axioms PrefixBlocks.FieldInput.canonical_supply
+#print axioms ModularIntegral.computeTaylor_eq
+
+-- Prerequisites and earlier variants.
 #print axioms DLog.Measured.main
 #print axioms DLog.Measured.operations_le
 #print axioms DLog.Measured.queries_eq

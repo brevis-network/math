@@ -1,96 +1,59 @@
-\section{Bit complexity}\label{sec:cost}
-
-\begin{proof}[Proof of Proposition~\ref{prop:sum}]
-The real samples required in \sref{sec:tau} reduce by
-\lref{lem:shell} to $N+1$ evaluations of~\eqref{eq:poisson}.
-Apply \tref{thm:theta} at rank $k+d$. The precision $T$ in
-\eqref{eq:shellpars} is bounded by a fixed polynomial in $n,N+1$, even though
-its numerical value may be exponential in $\sqrt n$. Only the bit
-length of $L+j$ enters the quadratic form itself. Reduced rational
-elimination, polynomial interpolation, and evaluation of the elementary
-factors all cost $\poly(n,N+1)$ bit operations per sample outside the
-lattice sum. In particular a reciprocal square root of a positive
-rational determinant can be obtained by bisection with an initial
-power-of-two bound from its numerator and denominator.
-
-There are $O(\lambda)$ choices of each of the two common interpolation
-parameters. All weights in the two extrapolations have polynomial
-bit length in $n$, by their product formulas. We generate the groups in
-\sref{sec:local} successively and, for each damping node, traverse the
-level vectors of \sref{sec:sparse} in depth-first order, stopping a
-branch once the budget is exceeded. Each admissible prefix extends by
-zeros to a retained vector, so the traversal overhead is polynomial
-per retained vector. Enumerate the signed quadrature terms inside
-such a vector one at a time. By~\eqref{eq:productcount}, multiplying
-the group bound by the number of these terms gives precisely the two
-dimension-dependent factors in~\eqref{eq:timeper}, up to $2^{O(d)}$.
-
-The sum over all terms uses a common dyadic grid as specified in
-\sref{sec:ledger}. The absolute coefficient bound~\eqref{eq:mass}
-and the value bound~\eqref{eq:psimass} control every partial sum,
-regardless of cancellation. After rounding the extrapolated groups the
-same holds by~\eqref{eq:Hbound}. The exact rational operations for a
-single interpolation never accumulate denominators from other groups.
-The reusable workspace is $2^{O(k+d)}\poly(n,N+1)$ bits and the final
-error is bounded by~\eqref{eq:finalerror}. This proves the proposition.
-\end{proof}
-
-\subsection{Balancing the costs}
+\section{Total bit time and peak space}\label{sec:cost}
 
 \begin{proof}[Proof of \tref{thm:main}]
-Use \lref{lem:search} and answer each query by
-Proposition~\ref{prop:blocks}, computing the scalar residues by
-\eqref{eq:inverse} and Proposition~\ref{prop:sum}. The rounding
-and reconstruction are exact, so the algorithm is deterministic
-and always returns the specified answer.
+For $Q=2$ return zero. Otherwise take
+\begin{equation}\label{eq:digits}
+ d=\min\left(n,\ceil{\sqrt{\frac{8n}{3\ceil{\log_2 n}}}}\right),
+ \qquad B=2^{\ceil{n/d}},\qquad D=2d .
+\end{equation}
+These quantities can be obtained by integer comparisons, including
+when the radicand is a perfect square. Use the search of
+\sref{sec:search}. Recover each prefix count by
+Proposition~\ref{prop:blocks} and~\eqref{eq:inverse}, using
+Proposition~\ref{prop:sum} for the positive-frequency sums.
+If a shift search fails, use direct search in the field.
+By \lref{lem:supply} this fallback can occur only for $n<32$. The estimates above imply exact rounding and recovery,
+so the output is correct on every promised input.
 
-Let $X=\sqrt{n\log_2 n}$, $c=\sqrt{8/3}$ and take $d$ to be the
-least even integer at least $\sqrt{8n/(3\ceil{\log_2 n})}$.
-These choices use only integer comparisons. Direct search can be
-used if $n$ is too small for the stated parameter ranges. With the
-radices from \sref{sec:search}, uniformly over all queries,
+Let $c=\sqrt{8/3}$ and $d_0=c\sqrt{n/\ell}$. Then
 \begin{align}
- d&=c\sqrt{n/\log_2 n}
-       +O\big(1+\sqrt n/(\log_2 n)^{3/2}\big),\label{eq:d}\\
- \log_2 R_0&=\frac nd+O(\sqrt n)=X/c+O(\sqrt n),\label{eq:R}\\
- 2^{O(k+d)}\poly(n,N_*+1)&=2^{O(\sqrt n)}.\notag
+ d&=d_0+O(1+d_0/\ell),&
+ \log_2 R_0&=2n/d+O(\ell),\label{eq:asymptotics}\\
+ b&=n+O(X),& \lambda&=n+O(X).\notag
 \end{align}
-For~\eqref{eq:R}, use $R_0=(E+1)(n+1)^{10}$,
-$E=(2kdW+d)B_y$ and $\log_2 W=O(\sqrt n)$.
-Hence $b=n+O(X)$ and $\lambda=O(n)$.
+The prime bound uses $R_0=(E+1)(n+1)^{10}$ with $E=d^2B^2+dB$.
+In particular $\log_2 B+\log_2\mu=O(X)$ and
+$D+\lambda/D=O(X)$. Hence~\eqref{eq:timeper} is at most
+$2^{O(d)}X^{3d}\poly(n)$.
 
-For the window and quadrature factors in~\eqref{eq:timeper}, their
-base-two logarithm is bounded above by
+There are at most $R_0$ primes per count, $d^2$ boxes per prime
+and $R_0$ frequencies per box. The shift search, block rescans,
+generator tests and direct sums for $F_t$ cost
+$R_0^3\poly(n)$ bit operations altogether. The rescans never
+reevaluate a positive-frequency sum. Allowing for the $O(n)$
+prefix queries gives
+\begin{equation}\label{eq:total}
+ T\le\poly(n)\left(R_0^3+R_0^2\,2^{O(d)} X^{3d}\right).
+\end{equation}
+Using $\log_2 X=(\ell+\log_2\ell)/2$ and $\ell=O(d_0)$,
 \begin{align*}
- &d\log_2\big(\log_2 B_y+\log_2(b+1)\big)
-  +\tfrac d2\log_2\big((1+\lambda/d)\log_2(2\lambda)\big)\\
- &\hspace{2em}\le \tfrac34 d\log_2 n + O(d\log_2\log_2 n)
- \le (3c/4)X+O(\sqrt n).
+ 3\log_2 R_0&=(6/c)X+O(d_0),\\
+ 2\log_2 R_0+3d\log_2 X
+   &=(4/c+3c/2)X+\tfrac32d_0\log_2\ell+O(d_0).
 \end{align*}
-Indeed both $\log_2 B_y$ and $1+\lambda/d$ are $O(X)$,
-and $d\log\log n=O(\sqrt n)$. This bound uses the maximum number of
-windows per axis. A side of length one may require far fewer.
+Now $6/c<2\sqrt6$, $4/c+3c/2=2\sqrt6$ and $3c/2=\sqrt6$,
+which proves the stated time bound. Finally $(\ln2)X$ is
+$(1+o(1))\sqrt{\ln Q\,\ln\ln Q}$.
 
-There are at most $R_0$ primes, $d$ boxes per prime and $R_0$
-frequencies per box. The search for generators, direct evaluation of
-all $F_t$, shift search and the rescans for the CRT together take
-$R_0^3\poly(n)$ time. In particular, the extra rescan for a prime
-does not repeat a single $S_t$ calculation. The $S_t$ evaluations
-occur at most $R_0^2\poly(n)$ times per query. Let
-$R_{\max}=\max_{0\le k\le a}R_0(k)=R_0(a)$. Including all adaptive
-queries gives
-\begin{align*}
- T&\le 2^{O(\sqrt n)}\big(R_{\max}^3+R_{\max}^2\,2^{(3c/4)X}\big),\\
- \log_2 T&\le\max\{3/c,\,2/c+3c/4\}X+O(\sqrt n)
-           =\sqrt6\,X+O(\sqrt n).
-\end{align*}
-The CRT and search counters need only polynomially many bits. The
-lattice tables and shell interpolations use $2^{O(\sqrt n)}$ bits.
-Store the outer loop state on separate tapes and rewind each working
-tape when reusing it. Charging a complete scan even for a local table
-lookup has already been allowed in the rank and polynomial factors.
-There is no stored list of length $R_0$, of all frequencies, or of all
-quadrature terms. This proves~\eqref{eq:main}. Finally,
-$(\ln2)X=\sqrt{\ln Q\,\ln\ln Q}+O(\sqrt{\ln Q})$, giving the
-natural-logarithm form of the result.
+The lifted polynomial, product of all primes and global multiplier
+appear in the proof only. Retain a block at a time, the current
+small moduli, a polynomial number of digit bases and the signed CRT
+accumulators. Each Fourier sum has a common polynomial-bit denominator. A traversal
+stores its current indices, rational basis data and one path through
+each recursion. The face calculation keeps its modulus and a polynomial
+number of matrix entries. All stored objects have polynomial bit length
+and are discarded or overwritten at the end of the corresponding
+loop. A complete scan of any such workspace incurs only a polynomial
+factor. This proves the time bound on sequential tapes and the
+$n^{O(1)}$ peak space bound simultaneously.
 \end{proof}

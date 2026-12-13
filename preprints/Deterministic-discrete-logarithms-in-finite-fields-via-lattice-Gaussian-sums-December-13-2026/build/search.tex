@@ -1,151 +1,92 @@
-\section{Searching with signed digits}\label{sec:search}
+\section{Counting solutions by digit prefixes}\label{sec:search}
 
-Write $M=Q-1$, and let $[u]_v$ denote the representative of $u\bmod v$
-in $[0,v)$. Digits are indexed from zero, least significant first.
-For sufficiently large $n$ put
-\begin{equation}\label{eq:radix}
- a=\ceil{\sqrt n},\qquad B_x=2^{\floor{(n-2)/a}-6},
- \qquad W=a B_x,\qquad N_*=a B_x^2.
-\end{equation}
-If $B_x<2$, direct enumeration suffices. For $0\le k\le a$ and
-$0\le N\le N_*$ let
-\[
- \cX_{k,N}=\{x\in\Z^k:\norm{x}^2\le N\},\qquad
- e_C(x)=C+\sum_{i<k}B_x^i x_i.
-\]
-Here and below $\norm{\cdot}$ without a subscript is Euclidean. A query
-with integral center $C$ and target $h$ asks for
+Let $M=Q-1$, and write $[a]_b$ for the representative of $a\bmod b$
+in $[0,b)$. For $0\le U\le M$ put
 \begin{equation}\label{eq:query}
- \cH(C,k,N;h)=\#\{x\in\cX_{k,N}:g^{e_C(x)}=h\}.
+ \cH(U)=\#\{0\le i<U:g^i=h\}.
 \end{equation}
-Every coordinate has absolute value at most $W$. Padding with zeros and
-majorizing the indicator of the ball by a Gaussian give
-\begin{align}
- \#\cX_{k,N}
- &\le e^{\pi a}\left(\sum_{u\in\Z}e^{-\pi u^2/B_x^2}\right)^a
- \le e^{\pi a}(1+B_x)^a
- \le(64 B_x)^a\le 2^{n-2}<Q. \label{eq:card}
-\end{align}
-We use repeatedly the inequality
-$\sum_{u\in\Z}\exp(-\pi(u-v)^2/s^2)\le1+s$ for $s>0$.
-Indeed, every superlevel set is an interval containing at most one
-more integer than its length. Integration over the level gives the bound.
-
-\begin{lemma}\label{lem:search}
-The least discrete logarithm or $\bot$ can be recovered using
-$2^{O(\sqrt n)}$ queries~\eqref{eq:query} with $O(n)$-bit centers and
-$2^{O(\sqrt n)}$ additional bit operations. Only positivity of the
-answers is needed.
-\end{lemma}
-\begin{proof}
-From any positive query obtain an integer witness by trying the last
-coordinate $u$ from $-\floor{\sqrt N}$ to $\floor{\sqrt N}$ and
-recursing on the first positive query with parameters
-$(C+uB_x^{k-1},k-1,N-u^2)$. At $k=0$ the center itself is a witness.
-This costs at most $a(2W+1)$ further queries.
-
-First use $k=a$, $N=N_*$ and centers $A B_x^a$ for
-$0\le A\le\floor{M/B_x^a}$. The ordinary digits of every remainder
-modulo $B_x^a$ fit in the ball, so the queries cover $[0,M)$.
-If all are zero return $\bot$. Otherwise obtain a witness $y$, which
-may be negative. The number of centers is small since
-$Q/B_x^a\le 2^{7a+2}$.
-
-To make the answer canonical, compute $o=\ord(g)$. Test exponents
-$1,\ldots,4a B_x$ in increasing order for a return to $1$. If none
-works, use target $1$, radius squared $N_*$, and centers $A B_x^k$ with
-\[
- 1\le k\le a,\qquad
- 4a\le A\le\max\{4a B_x,\ceil{M/B_x^a}\}.
-\]
-Take one witness from each positive query. All such witnesses $y'$ are
-positive multiples of $o$, since
-\[
- |y'-A B_x^k|\le W\frac{B_x^k-1}{B_x-1}
- <2aB_x^k\le A B_x^k/2.
-\]
-To see that at least one query forces $y'=o$, take the largest $k\le a$
-with $4aB_x^k\le o$ and put $A=\floor{o/B_x^k}$. This $k$ exists by
-the initial test. If $k<a$, then $A<4aB_x$, and if $k=a$, then
-$A\le M/B_x^a$. The standard digits of the remainder give a witness
-for $o$, and every witness is positive and strictly less than $2o$.
-The least witness collected is therefore $o$. Return $[y]_o$.
-
-The radix and the block length used in the search satisfy
-$\log_2 B_x=O(\sqrt n)$ and $\log_2(B_x^a)=O(n)$. These bounds and the
-bound on $Q/B_x^a$ give the claimed costs. Field operations and signed
-powering with $O(n)$-bit exponents take polynomial bit time.
-\end{proof}
+If $\cH(M)=0$, there is no solution, since $g^M=1$. Otherwise
+bisect the interval with endpoints $l=0$ and $u=M$, maintaining
+$\cH(l)=0<\cH(u)$. When $u=l+1$, the desired answer is $l$.
+This takes at most $1+n$ counts and polynomially many additional bit
+operations. Even when $g=h=1$, we have $\cH(U)\le U<Q$.
 
 \subsection{An exact count in characteristic \texorpdfstring{$Q$}{Q}}
 
-The geometric sum in $\F_Q$ would recover a count only modulo $p$.
-For example, in $\F_4$ take $g=h=1$ and test two exponents.
-The correct count is two, which vanishes in the field. We keep the
-full count by taking a multiplicative lift.
-
-Write $f=Y^m-\sum_{i<m}a_iY^i$ with $0\le a_i<p$ and denote its
-integer lift in this form by $F$. Put
+The count in~\eqref{eq:query} need not be less than $p$. For example,
+in $\F_4$ with $g=h=1$, two matching exponents give a count of zero
+in the field. Write $f=Y^m-\sum_{i<m}a_iY^i$ with $0\le a_i<p$, let
+$F$ be the integer lift in this form, and put
 \[
- R=(\Z/Q\Z)[Y]/(F),\qquad \rho:R\longrightarrow\F_Q
+ R=(\Z/Q\Z)[Y]/(F),\qquad \rho:R\longrightarrow\F_Q .
 \]
-where $\rho$ reduces coefficients modulo $p$. Because $F$ is monic,
-$R$ is free over $\Z/Q\Z$ with basis $1,Y,\ldots,Y^{m-1}$,
-and $\ker\rho=pR$. In particular $R$ has characteristic $Q$.
+Here $\rho$ reduces the coefficients modulo $p$. Since $F$ is monic,
+$R$ is free over $\Z/Q\Z$ with basis $1,Y,\ldots,Y^{m-1}$ and
+$\ker\rho=pR$. In particular, $R$ has characteristic $Q$.
 
 \begin{lemma}\label{lem:lift}
-For $u\in\F_Q$ choose any lift $U$ in $R$ and set $\widehat u=U^Q$.
+For $u\in\F_Q$ choose any lift $V$ in $R$ and set $\widehat u=V^Q$.
 This gives a well-defined multiplicative section of $\rho$. In $R$,
 \begin{equation}\label{eq:filter}
- \sum_{x\in\cX_{k,N}}\sum_{j=0}^{M-1}
-  \big(\widehat g^{\,e_C(x)}\widehat h^{-1}\big)^j
-  =-\cH(C,k,N;h)\cdot1.
+ \sum_{0\le i<U}\sum_{0\le j<M}
+       (\widehat g^{\,i}\widehat h^{-1})^j=-\cH(U)\cdot1 .
 \end{equation}
 \end{lemma}
 \begin{proof}
-If $U-V\in p^sR$ with $s\ge1$, then
-$U^p-V^p\in p^{s+1}R$ by the binomial theorem.
-Iterating $m$ times gives independence of the lift. Multiplicativity
-follows by using a product of lifts, and $\rho(U^Q)=u^Q=u$.
-For $u\ne0$ this gives $\widehat u^{\,M}=1$. Any $V$ with nonzero
-residue is a unit, since a lift $V'$ of $\rho(V)^{-1}$ satisfies
-$(VV')^Q=1$. Thus for $u\ne1$ the factor $\widehat u-1$ is a unit.
-The sum of powers of $\widehat u$ over a full period is consequently
-zero for $u\ne0,1$, and equals $M=-1$ for $u=1$. This proves the
-identity. By~\eqref{eq:card} its constant coefficient determines the
-ordinary integer count.
+If $V-W\in p^sR$ for $s\ge1$, the binomial theorem gives
+$V^p-W^p\in p^{s+1}R$. Iterating $m$ times gives independence of
+the lift. Multiplicativity follows by taking a product of lifts,
+and $\rho(V^Q)=u^Q=u$. Thus $\widehat u^M=1$ for $u\ne0$.
+Every $V$ with nonzero residue is a unit, since for a lift $V'$ of
+$\rho(V)^{-1}$ we have $(VV')^Q=1$. In particular $\widehat u-1$ is
+a unit if $u\ne1$. The inner sum is therefore zero for $g^i\ne h$,
+and equals $M\cdot1=-1$ otherwise.
 \end{proof}
 
-\subsection{Lifting the digit bases}\label{sec:bases}
+\subsection{Lifting only the digit bases}\label{sec:bases}
 
-Fix a query and an even integer $2\le d\le n$. Write $j$ using
-$d$ digits $y_\ell$ in radix $B_y=2^{\ceil{n/d}}$. For $U\in R$ let
-$[U]_R\in\Z[Y]$ be the representative of degree less than $m$ with
-coefficients in $[0,Q)$. Form the $s=(k+1)d$ polynomials
-\[
- U_{i\ell}=[\widehat g^{\,B_x^i B_y^\ell}]_R,\qquad
- V_\ell=\left[\left(\widehat g^{\,C-W\sum_{i<k}B_x^i}
-                  \widehat h^{-1}\right)^{B_y^\ell}\right]_R .
-\]
-Every base is nonzero after reduction to $\F_Q$. All powers can be
-formed in $R$ in polynomial bit time, reducing exponents of lifted
-units modulo $M$. Define the integer polynomial
+Fix $1\le d\le n$ and put $B=2^{\ceil{n/d}}$. Write $i$ and $j$
+using $d$ digits $x_a$ and $y_b$, respectively, in radix $B$ with
+the least significant digit first. We use $0\le a,b<d$.
+Let $[v]_R$ denote the polynomial of degree less than $m$ representing
+$v\in R$ with coefficients in $[0,Q)$. Form the $s=d^2+d$ bases
+\begin{equation}\label{eq:bases}
+ U_{ab}=[\widehat g^{\,B^{a+b}}]_R,\qquad
+ V_b=[(\widehat h^{-1})^{B^b}]_R .
+\end{equation}
+They are nonzero after reduction to $\F_Q$. Repeated squaring in $R$
+computes them in polynomial bit time. In particular one may use
+$\widehat h^{-1}=\widehat h^{M-1}$. The integer polynomial
 \begin{equation}\label{eq:Z}
- Z(Y)=\sum_{x\in\cX_{k,N}}\sum_{0\le j<M}
-    \prod_{i<k,\,\ell<d} U_{i\ell}(Y)^{(x_i+W)y_\ell}
-    \prod_{\ell<d} V_\ell(Y)^{y_\ell}.
+ Z(Y)=\sum_{0\le i<U}\sum_{0\le j<M}
+         \prod_{a,b<d} U_{ab}(Y)^{x_a y_b}
+         \prod_{b<d}V_b(Y)^{y_b}
 \end{equation}
-The shift by $W$ makes every exponent nonnegative. Its contribution
-in $R$ cancels the shift in $V_\ell$. Thus $Z=-\cH\cdot1$ in $R$
-by~\eqref{eq:filter}. We never construct $Z$.
-
-To see the gain from lifting each base separately, put
+maps to the left side of~\eqref{eq:filter}. We never expand it.
+Set
 \begin{equation}\label{eq:E}
- E=(2kdW+d)B_y,\qquad K=(m-1)E.
+ E=d^2B^2+dB,\qquad K=(m-1)E.
 \end{equation}
-The sum of the exponents in each product is at most $E$, so
-$\deg Z\le K$ and
-$\norm{Z}_1\le Q^2(mQ)^E$, where $\norm{\cdot}_1$ is the sum of
-absolute values of the coefficients. Only one factor of the large
-radix $B_y$ occurs in $E$. The next section recovers the count without
-writing out even a single coefficient of this size.
+The sum of the exponents in a summand is bounded by $E$, so
+$\deg Z\le K$ and $\norm Z_1\le Q^2(mQ)^E$, where
+$\norm{\cdot}_1$ is the sum of absolute coefficient values.
+
+Each range of digit vectors is a disjoint union of at most $d$ boxes.
+For $i<U$, fix the most significant digit at which $i$ differs from
+$U$. More significant digits agree, the chosen digit lies in the
+initial interval below the corresponding digit of $U$, and lower
+digits are free. Discard empty intervals and apply the same rule
+to $j<M$. We obtain at most $d^2$ boxes $\cB$ of dimension $D=2d$,
+each containing at most $Q^2$ integer points. Every side is an
+integer interval of length at most $B$.
+
+\begin{example}
+Let $Q=7$, $g=2$, $h=4$, $U=3$ and $d=2$, so $B=4$.
+In increasing digit order the bases are
+$U_{00}=U_{01}=U_{10}=U_{11}=2$ and $V_0=V_1=2$.
+For $i=0,1,2$ the exponent of $2$ in~\eqref{eq:Z} is
+$(i+1)(y_0+y_1)$. The three row sums modulo $7$ are $0,0,6$.
+The recovered count is one, with exponent $2$. This example
+illustrates the distinction between lifting a digit base once and
+lifting every power after reduction in the field.
+\end{example}

@@ -2,11 +2,21 @@
 
 ## 13 December 2026
 
+### Discrete logarithms, version 2
+
+[Family 001](CONTENTS.md#family-001) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v2) · [Tagged source](https://github.com/kzoacn/math/tree/dlog-v2)
+
+The polynomial-space algorithm is now the main result. It uses $L_Q[1/2,2\sqrt{6}]$ deterministic bit time and $(\log Q)^{O(1)}$ working bits. It needs no smoothness tests, estimates or assumptions. The earlier version gives a smaller leading time coefficient with higher memory consumption.
+
+- The [rewritten paper](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/) uses two digit prefixes, a joint grid budget, one common lattice enumeration and modular integration over cube faces.
+- The [Lean theorem](lean/dlog/DLog/Polyspace/DiscreteLog.lean#L91) covers arbitrary polynomial-basis finite fields. It combines correctness, a block size bound and a weighted count. The paper contains the bit-time and full workspace arguments.
+- The [experiments](experiments/dlog/CONTINUOUS_PREFIX.md) include all nonzero pairs in nine small fields, separate mixed-box checks, and [fresh comparisons](experiments/dlog/benchmarks/) with BSGS and Pollard rho.
+
 ### Discrete logarithms, version 1.1
 
 [Family 001](CONTENTS.md#family-001) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v1.1) · [Tagged source](https://github.com/kzoacn/math/tree/dlog-v1.1)
 
-The [revised abstract](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/README.md#abstract) states the worst-case bit bound in $L$ notation. It explains that the algorithm does not search for smooth integers or polynomials, and that the proof needs no smoothness assumptions or estimates. The theorems, proofs, and experiments are unchanged. The paper retains its citation to the original code and data in `dlog-v1`.
+The [revised abstract](https://github.com/kzoacn/math/blob/dlog-v1.1/preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/README.md#abstract) states the worst-case bit bound in $L$ notation. It explains that the algorithm does not search for smooth integers or polynomials, and that the proof needs no smoothness assumptions or estimates. The theorems, proofs, and experiments are unchanged. The paper retains its citation to the original code and data in `dlog-v1`.
 
 ### Discrete logarithms, version 1
 

@@ -1,7 +1,7 @@
 import DLog
 
 /-!
-# Structural check of four general solvers and the two numerical examples
+# Structural check of the continuous solvers and earlier variants
 
 Walk the syntactic dependencies of the values and types of definitions
 within this library. Theorem bodies are skipped. This guards against an
@@ -62,7 +62,25 @@ run_cmd do
   let shortAvoid := slow ++ [``DLog.FiniteField.prefixCount, ``DLog.BallSearch.count]
   let mini := [``DLog.SmallField.run, ``DLog.SmallField.three, ``DLog.SmallField.finish,
     ``DLog.FiniteField.solve, ``DLog.FiniteField.bisect]
+  let retained := [``DLog.StreamTransform.transform, ``DLog.StreamTransform.total,
+    ``DLog.LeafCount.familyScanWith, ``DLog.Direct.changes, ``DLog.LeafProgram.leafWith,
+    ``DLog.IntegralError.Leaf.output, ``DLog.IntegralError.Leaf.moments,
+    ``ModularIntegral.computeTaylor, ``ModularIntegral.scan, ``ModularIntegral.tableRun,
+    ``FacePaths.cube, ``DLog.AuxStream.negative, ``DLog.AuxStream.logarithm,
+    ``DLog.FiniteField.bisect, ``DLog.Kannan.reduce, ``DLog.BallStream.fold]
+  let fullBlocks := [``PrefixBlocks.BlockStream.algorithm, ``PrefixBlocks.BlockStream.buffer,
+    ``PrefixBlocks.BlockStream.vector, ``PrefixBlocks.BlockStream.outer,
+    ``PrefixBlocks.BlockStream.inner, ``PrefixBlocks.BlockStream.scalar]
+  let noTables := avoid ++ [``DLog.FastPair.solve, ``DLog.Stream.solve,
+    ``DLog.DuplicationTable.adaptiveSolve, ``DLog.ParityTable.prepare,
+    ``DLog.ContinuousSolver.estimate, ``DLog.FiniteTransform.answer,
+    ``DLog.UniformTail.gridBox, ``DLog.LeafCount.value, ``PrefixBlocks.reference,
+    ``PrefixBlocks.Input.digitSum, ``PrefixBlocks.Input.count, ``PrefixBlocks.Input.prepared,
+    ``PrefixBlocks.Input.algorithm, ``ModularIntegral.integrate]
   for (start, expected, excluded) in [
+      (``DLog.DiscreteLog.solve, retained ++ fullBlocks, noTables),
+      (``DLog.StreamTransform.solve, retained ++ [``DLog.PrimeStream.solve,
+        ``DLog.PrimeStream.Source.cofactors, ``DLog.AuxStream.prepare], noTables),
       (``DLog.Stream.solve, base, avoid),
       (``DLog.FastBall.solve, common ++ windows, slow),
       (``DLog.FastLinear.solve, common ++ rect ++ linear, slow),

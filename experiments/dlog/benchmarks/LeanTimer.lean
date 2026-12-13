@@ -1,6 +1,6 @@
-import PrimeField
+import PairedPrimeField
 
-/-! Timing is outside the proof. The generic solver uses the certified
+/-! Timing is outside the proof. The version 1 paired solver uses the certified
 finite prefix branch here. The last test uses the separate rank-one
 lattice calculation on a single pair. -/
 
@@ -21,7 +21,7 @@ def label : Option Nat → String
   | none => "none"
   | some i => toString i
 
-@[noinline] def once (j : Job) : Option Nat := PrimeFieldAnswer.solve j.p j.g j.h
+@[noinline] def once (j : Job) : Option Nat := PairedPrimeFieldAnswer.solve j.p j.g j.h
 
 def generic (j : Job) (rounds reps : Nat) : IO Unit := do
   let radix := DLog.BallSearch.ballBase (Nat.clog 2 j.p)

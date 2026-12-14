@@ -1,0 +1,91 @@
+\section{Scope of verification}\label{sec:checks}
+
+\subsection{Formal statements}
+
+The accompanying Lean project includes the statement
+\file{BinaryTwo.direct_correct}. It gives recovery for an arbitrary
+unknown nonzero multiplier on the specified binary trace set, with
+two calls to the interpolation routine. The formal implementation
+minimizes the degree of $A$ in the second call, an equivalent choice
+explained in \cref{sec:interpolation}. It uses the multiplicity lemma
+\file{BinaryTwo.Mask.bound}, with the separation and local norm
+arguments. Its inputs include the finite field and the full
+Frobenius orbit condition on $\beta$.
+
+The development also checks algebraic steps of the circle argument,
+the modular comparison and the final reduction. The distinction
+between these checks and \cref{thm:main} is substantial. The code
+uses hypotheses expressing geometric facts, including the passage
+from a bundle to its modification counts. The mathematical arguments
+for these hypotheses are in \cref{sec:circles,sec:pairing,sec:bridge}.
+The bit costs of the geometric enumerations and the tape algorithm
+are estimated by hand. This alternative argument through bundles has not been
+formalized end to end. The separate main manuscript and Lean project
+prove the general polynomial-time result by the incidence comparison
+on a single quadric.
+
+\subsection{Numerical checks}
+
+The program \file{notes/verify_two_polynomial.cpp} constructs power tables with
+known exponents and withholds those exponents from the interpolation
+routine. It checks all the input equations and the returned exponent.
+The parameter sizes below satisfy the hypotheses of \cref{thm:two}.
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$d$ & $s$ & $q$ & Table size & Check\\
+\midrule
+2 & 128 & 16,384 & 8,165--8,239 & Five exponents including $0,1,N-1$\\
+4 & 256 & 65,536 & 32,714 & A 64-bit example\\
+8 & 256 & 65,536 & 32,736 & An elliptic presentation, $s=32d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last example the generated table has exponent
+$7(2^{128}-1)/15$. These tests do not compute the logarithm table
+by circle equations.
+
+A separate small example runs both parts of the construction.
+Use $k=\F_{128}$ in a power basis with modulus $T^7+T+1$,
+encoding the constant coefficient in the low bit. Take
+\[
+ E:\ y^2+xy=x^3+13,\qquad \# E(k)=108,\quad
+ H=\langle (58,112)\rangle,\quad |H|=3 .
+\]
+Here the integers in field expressions are bit encodings.
+The quotient has constant coefficient $109$, and the marked point
+is $(1,95)$. Work with $L=16513=7^2\cdot337$ and $u=128^2\bmod L$.
+The program \file{tests/grid_hermite_d3.py} computes the two circle
+systems using only the small-field data. For each representative,
+after the fiber substitutions, it uses 8,360 variables. Invertible
+minors in four symmetry components certify total rank 8,359.
+The proposed generator is checked on all 1,264,716 plane-section
+rows for each representative. These include 30,664 sections with
+repeated points and 8,208 circles supported at one point.
+The $O$ coordinate is $938$, divisible by 7, so normalization at
+that coordinate would have missed a component. The displayed
+calculation uses the point of order two for normalization.
+
+Use the input field $J=k[\alpha]$ with
+$\alpha^3+\alpha^2+96\alpha+90=0$ and generator $g=\alpha$.
+It has $2^{21}$ elements. The test \file{tests/two_example.py}
+uses 74 nonzero horizontal coordinates, computes the projection
+modulo $L$, and adds the component of order 127. For instance
+\[
+             \log_g(g+1)=542354,\qquad
+             \log_g(g^{19}+g^{14}+1)=1270940 .
+\]
+Sixteen field elements used as both bases and targets give 213
+least logarithms and 43 nonmembership witnesses, each checked by
+powering. The test also checks all 16,513 projected classes with
+and without an unknown multiplier. A separate interpolation test
+covers the full exponent range by 699,135 representatives under
+the action $x\mapsto128x\bmod(2^{21}-1)$, with 127 singleton
+orbits and 699,008 orbits of size three.
+
+These are reduced parameters. In particular $q=128$ is not a square,
+the isogeny has degree three, and the example retains small primes
+in $L$. The interpolation uses $128=8\cdot16$ and a low-digit
+shift center of zero chosen for this instance. The tests exercise
+the two parts together and give no estimate for running the full
+sufficient parameters of \eqref{eq:params}.

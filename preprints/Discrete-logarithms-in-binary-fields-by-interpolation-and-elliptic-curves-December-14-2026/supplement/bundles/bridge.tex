@@ -1,0 +1,449 @@
+\section{From the circle equations to the comparison principle}
+\label{sec:bridge}
+
+We prove the essential link between the finite matrix and
+\cref{prop:comparison}. The argument identifies one circle with
+the possible images of a flag under a two-dimensional space of maps.
+It also counts the corrections needed when a map has rank one
+or a modified bundle splits.
+
+\begin{prop}\label{prop:bridge}
+Every solution of \eqref{eq:theta}--\eqref{eq:circle-row}, with
+$d_a=d_{-a}$, gives a flagged function $v$ over $R$ satisfying
+\eqref{eq:center}, of finite support modulo twists, such that
+\begin{equation}\label{eq:operator-relation}
+                          T_a v=d_a h\qquad(a\in T_1).
+\end{equation}
+\end{prop}
+
+\subsection{Directions of degree-zero lines}
+
+Fix one representative $b$ of $T_1/2T_1$. Let $\mathcal V$ be the
+stable bundle of determinant $[b]$ from \cref{lem:classes}.
+For each geometric point $t$ of $X$ there is a unique subline
+of $\mathcal V$ of class $L_t$.
+
+\begin{lemma}\label{lem:direction}
+For a fixed geometric point $P_0$ the map from $t$ to the direction
+of this subline in $\mathcal V|_{P_0}$ is a separable map of degree
+two, with involution $t\mapsto b-P_0-t$.
+In conjugate projective coordinates at $A_*=-R_*$ and
+$\overline A_*=R_*$ the pair of directions is $\jmath_b(t)$.
+\end{lemma}
+\begin{proof}
+To make the dependence on $t$ explicit, use the line bundle
+$\cO(\Delta-X\times O-O\times X)$ on $X\times X$, with $\Delta$
+the diagonal. Its restriction to $X\times t$ is $L_t$.
+Replacing $L_t$ in $\Hom(L_t,\mathcal V)$ by this family gives a
+line bundle of sections on the parameter curve since $H^1$ vanishes.
+Here and in \cref{lem:plane} we use cohomology and base change for
+these families~\cite{BaseChange}. The sections are nowhere zero
+on the first curve, so evaluation gives a morphism to the projective
+line.
+
+For $t\ne t'$ the wedge of the two embeddings is a nonzero
+section of a degree-one line, with simple zero at $b-t-t'$.
+Consequently two distinct labels give the same direction at $P_0$
+precisely when their sum is $b-P_0$. For completeness, the second
+point of a general fiber has multiplicity one. Fix $t'$ and work
+on $t\ne t'$. The wedge vanishes along the graph of $t\mapsto
+b-t-t'$, which is reduced. Divide locally by an equation for
+that graph. The quotient is a unit at each point of the graph,
+since otherwise the wedge on the corresponding fiber would have
+a zero of order at least two. On restricting to $P_0$ the graph
+equation has a simple zero because the displayed map is an
+isomorphism. Interchanging the two labels of a general fiber
+proves simplicity at both, giving separability and degree two.
+
+At $P_0=A_*$ the involution agrees with that of
+$t\mapsto F_b(t-\omega)$. Two separable maps of degree two with
+the same involution give the same invariant function subfield,
+so they differ by a projectivity over $k_2$. Choose that coordinate
+at $A_*$. The conjugate coordinate agrees with the second projection
+of \eqref{eq:embed} by its rational structure.
+\end{proof}
+
+\subsection{Defining the function in odd degree}
+
+Put
+\[
+    B_b(x)=\frac{p_b(x)}{1+q[x\in\mathcal C_b]},\qquad
+               q B_b(z_t)=d_{b-2t}\quad(t\in T_1),
+\]
+where brackets in a coefficient denote the indicator of a condition.
+The second equality follows from \eqref{eq:boundary-value}.
+On $\mathcal V$ with flag $x$ at $A_*$ assign the value $B_b(x)$.
+This is well defined on isomorphism classes because $\mathcal V$
+has only scalar automorphisms.
+
+For a degree-one split bundle with determinant $[b]$, high line
+$[O]+L_n$ and low line $L_t$ with $n+t=b$, there are three
+flag orbits. Use a nonzero map from the low line to the high line
+to normalize an affine coordinate $w$ at $A_*$. Its unique zero
+is rational, so it is nonzero at $A_*$. In this coordinate the
+automorphisms act by $w\mapsto uw+i$ for $u\in k^\times,i\in k$.
+The point at infinity is the high line. The orbit $k$ consists
+of the images of rational splittings of the quotient onto the low
+line. Assign the values
+\begin{equation}\label{eq:split-flags}
+ \begin{array}{c|ccc}
+       \text{orbit}&\infty & k & k_2\setminus k\\ \hline
+       v & 0 & (1-q)B_b(z_t) & B_b(z_t).
+ \end{array}
+\end{equation}
+All degree-one bundles with a subline of degree at least two are
+assigned zero. Support in the indicated two types is finite
+by \cref{lem:classes}.
+
+We first verify the equations with this fixed target determinant.
+For $a\in T_1$ let $(W,\mu)$ be a degree-zero source with determinant
+$L_{b-a}$. Define
+\[
+              W'=\ker(W\to W|_D/\mu)\otimes\cO_X([a]).
+\]
+Its determinant is $L_{b+a}$, and $h(W,\mu)=\Phi(W)+\Phi(W')$
+by the sign in \eqref{eq:center}. Every upper modification $Y$
+of $W$ at $a$ has determinant $[b]$ and inherits a flag at $D$.
+We must show
+\begin{equation}\label{eq:upper}
+           \sum_{\text{upper modifications }Y}v(Y)
+                 =-d_a\big(\Phi(W)+\Phi(W')\big).
+\end{equation}
+The minus sign will turn upper modifications into the lower
+ones in \eqref{eq:operator-relation}.
+
+For a degree-zero semistable bundle $W$ let $P(W)$ be its pair
+of geometric line factors viewed as a divisor on $X$. Use
+\[
+          B(W)=\sum_{L_t\subset W} B_b(z_t),\qquad
+          G(W)=\sum_{t\in P(W)}\theta_b(t),
+\]
+where the first sum counts actual rational degree-zero sublines,
+and the second counts the geometric factors with multiplicities.
+Then
+\begin{equation}\label{eq:identity-BG}
+                    G(W)=qB(W)-d_a\Phi(W).
+\end{equation}
+For distinct rational lines this follows from their two boundary
+values. For a repeated line $L_t$, $qB_b(z_t)=d_a$ and the first
+sum has either $q+1$ terms or one term. For conjugate nonrational
+factors $t,\sigma t$ there is no rational degree-zero subline
+and $G(W)=d_a(\chi(t)+\chi(t)^{-1})$ by \eqref{eq:theta}.
+The same identity holds for $W'$ when semistable by replacing
+$a$ by $-a$ and using $d_{-a}=d_a$.
+
+\subsection{The circle attached to a source}
+
+Suppose first that $W$ is semistable, is not a direct sum of equal
+lines, and $\mu$ does not come from a rational degree-zero subline.
+Then $W'$ is semistable. Indeed a positive-degree maximal line
+would be rational, and after untwisting $[a]$ it would give a
+degree-zero subline of $W$ with the specified direction at $D$.
+
+The space $J_W=\Hom(W,\mathcal V)$ has dimension two by
+Riemann--Roch and duality, since there is no nonzero map from
+$\mathcal V$ to $W$. A nonzero map in $J_W$ either has determinant
+vanishing precisely at $a$, or has rank one. In the latter case
+its kernel and image have degree zero and the image is saturated.
+Indeed a quotient line of $W$ has degree at least zero and a
+subline of $\mathcal V$ has degree at most zero. Each geometric
+line quotient class of $W$ gives exactly one projective rank-one
+map, by \cref{lem:classes} and the exclusion of a split repeated
+line. There are therefore full-rank maps. Their rational projective
+classes correspond bijectively to the stable upper modifications,
+since every stable target is isomorphic to $\mathcal V$ and the
+latter has only scalar automorphisms.
+
+For the rest of this section write $A=A_*,\ \bar A=\overline A_*$.
+Choose a rational basis $j_1,j_2$ of $J_W$ and conjugate vectors
+$\mu_A,\mu_{\bar A}$ for the flags. For a direction $x$ let
+$\ell_x$ be its linear annihilator in the chosen projective
+coordinates. Consider the plane
+\begin{equation}\label{eq:plane}
+ \det\begin{pmatrix}
+ \ell_x(j_1(A)\mu_A)&\ell_x(j_2(A)\mu_A)\\
+ \ell_y(j_1(\bar A)\mu_{\bar A})&\ell_y(j_2(\bar A)\mu_{\bar A})
+ \end{pmatrix}=0 .
+\end{equation}
+It is rational for the structure of \eqref{eq:embed}. Every nonzero
+rational $j\in J_W$ maps both chosen flag vectors to nonzero
+vectors. Indeed a full-rank $j$ is invertible there, and the
+kernel of a rational rank-one $j$ is a rational subline, excluded
+by the hypothesis on the flag. If $\mu_A$ is on no geometric
+degree-zero subline then
+$j\mapsto j(A)\mu_A$ is invertible. Indeed a full-rank map has
+its sole determinant zero at $a$, and a rank-one map killing
+$\mu_A$ would give such a subline as kernel. The $q+1$ rational
+projective maps therefore yield $q+1$ distinct points of the
+circle obtained by putting $y=x^q$.
+
+Otherwise the flags are along two distinct conjugate sublines
+of a nonrational pair. Each row of \eqref{eq:plane} is a fixed
+nonzero vector times a linear form in its flag variable, and the
+two fixed vectors are independent since the two rank-one maps
+that kill the two flags have different kernels. This gives a nonzero
+plane and a single circle point of multiplicity $q+1$. All rational
+projective maps give this point. In either case the circle
+multiplicity $n_x$ counts exactly the rational projective maps
+taking the first flag to $x$.
+
+\begin{lemma}\label{lem:plane}
+The divisor cut out by the plane \eqref{eq:plane} on
+\eqref{eq:embed} is $P(W)+P(W')$, including multiplicities.
+\end{lemma}
+\begin{proof}
+For a geometric degree-zero line $L_t$, let
+$\iota_t:L_t\to\mathcal V$ be its embedding up to scale.
+At the coordinates of $\jmath_b(t)$, the determinant
+\eqref{eq:plane} is the determinant of the following composition,
+up to invertible local factors,
+\[
+ \begin{split}
+ J_W\otimes\Hom(L_t,\mathcal V)&\ \longrightarrow\ \Hom(L_t,W([a])),
+       \qquad j\otimes\iota_t\longmapsto j^\#\iota_t,\\
+ \Hom(L_t,W([a]))&\ \longrightarrow\
+     \bigoplus_{s'\in\{A,\bar A\}}
+       \Hom(L_t|_{s'},W([a])|_{s'}/\mu_{s'}).
+ \end{split}
+\]
+Here $j^\#:\mathcal V\to W([a])$ is the adjugate, linear in $j$
+for rank two, using $\det\mathcal V-\det W=[a]$ in additive
+line notation. The second arrow evaluates and passes to the
+quotients by the flags. The identification follows from
+$\iota_t\wedge j\mu=(j^\#\iota_t)\wedge\mu$ in the corresponding
+determinant lines.
+
+For clarity, write $\mathcal P_0$ for the family of line bundles
+in \cref{lem:direction}, $p_1,p_2$ for the two projections, and set
+\[
+ \mathcal H(V)=p_{2*}(p_1^* V\otimes\mathcal P_0^{-1}),\qquad
+ \mathcal C=\bigoplus_{s'\in\{A,\bar A\}}
+       \mathcal P_0|_{s'\times X}^{-1}
+               \otimes(W([a])|_{s'}/\mu_{s'}).
+\]
+The composition on the parameter curve $\Pic^0 X$ is
+\[
+ J_W\otimes\mathcal H(\mathcal V)
+       \xrightarrow{M}\mathcal H(W([a]))\xrightarrow{N}\mathcal C.
+\]
+Each bundle has rank two. The necessary $H^1$ vanish by stability
+for $\mathcal V$ and by the filtration by two degree-one lines
+for $W([a])$, so the formation of sections commutes with base
+change. The degrees of the three bundles are $-4,-2,0$.
+Indeed the line of spaces $\Hom(L_t,\mathcal V)$ is the pullback
+of the tautological line by the degree-two direction map at $A$,
+up to a degree-zero twist from the family $L_t|_A$. Its degree
+is $-2$, and $J_W$ has dimension two. For the middle bundle filter
+$W$ by its two geometric line factors. For each factor $L_n$ the
+line of spaces $\Hom(L_t,L_n([a]))$ has degree $-1$. Its evaluation
+at $A$ into a degree-zero line vanishes just when $n+a-t=A$,
+with multiplicity one because this zero moves by translation
+and negation. In the last bundle both evaluations have fixed base
+points and the restrictions of the parameter family have degree
+zero.
+
+Thus $\det M$ and $\det N$ are sections of line bundles of degree
+two. In local frames a generator $\iota$ of $\mathcal H(\mathcal V)$
+has nonzero values at both $A$ and $\bar A$ for every parameter.
+Taking the wedge with each of these values gives a local generator
+of the annihilator of its direction. The wedge identity above
+therefore identifies each row of $NM$ with the corresponding
+row of \eqref{eq:plane} up to a local unit. This includes the
+points at infinity in the chosen coordinates. The plane divisor
+is the sum of the two determinant divisors.
+
+The first map
+has a kernel exactly when some $j^\#$ kills $\iota_t$ generically,
+that is, when a rank-one $j$ has image $L_t$. This means $L_t$
+is a quotient line of $W$. The second kernel is $\Hom(L_t,W')$,
+nonzero exactly for a factor of $W'$. These tests also show that
+neither determinant is identically zero. If the two factors of
+either bundle are distinct, each zero is simple, and if equal
+there is a single double zero. This proves the claim.
+\end{proof}
+
+\subsection{Counting the directions on the boundary}
+
+The lemma permits the use of \eqref{eq:circle-row}, since the two
+point sums are $b-a$ and $b+a$ even when $2a=O$. Among all rational
+projective maps in $J_W$, the rank-one maps contribute $B(W)$
+to the sum of the values $B_b(x)$. Indeed passing from sublines
+to quotients either interchanges two distinct rational classes
+or preserves the single class. Therefore
+\begin{equation}\label{eq:stable-sum}
+         \sum_{\text{stable }Y}v(Y)=\sum_x n_x B_b(x)-B(W).
+\end{equation}
+
+For each rational degree-zero line $L_t$ let
+\[
+      e_t=\#\Pj(\Hom(L_t,W))(k),\qquad
+      e'_t=\#\Pj(\Hom(L_t,W'))(k).
+\]
+An empty projective space has size zero. Under the current
+assumptions $e_t$ is 0 or 1. If $e_t=0$, the first arrow of
+\cref{lem:plane} is invertible. The count of rational projective
+maps at the boundary point $z_t$ is therefore $n_{z_t}=e'_t$.
+Indeed $z_t,\bar z_t$ give exactly the two directions of $L_t$,
+so \eqref{eq:plane} counts the projective kernel of the
+composition there. The two direction conditions are exchanged
+by Galois conjugation. The kernel therefore descends to $k$ and,
+by the nonvanishing of the two flag images proved above, every
+rational projective point of the kernel counts once. For kernel
+dimensions $0,1,2$ these counts are $0,1,q+1$, respectively.
+
+If $e_t=1$, the first arrow has rank one and its image consists
+of maps through $L_t([a])\subset W([a])$. To see this take any
+full-rank $j$ and restrict it to the given subline of $W$.
+Its image in $\mathcal V$ is $\iota_t$ up to scale, and $j^\#j$
+acts by the determinant section. This image line in the Hom
+space misses the second kernel, since $\mu$ is not along that
+rational subline. Consequently
+\begin{equation}\label{eq:boundary-count}
+  e_t=0\ \Longrightarrow\ n_{z_t}=e'_t,\qquad
+  e_t=1\ \Longrightarrow\ n_{z_t}=1,\quad e'_t\in\{0,1\}.
+\end{equation}
+
+The unstable upper neighbors come from modifying along the
+directions of the rational degree-zero sublines $L_n\subset W$.
+Indeed twisting their high line down by $[a]$ recovers such a
+subline. Distinct sublines here give different directions at $a$
+by the classification. Write $L_t=W/L_n$. The new bundle $Y$
+has high line $L_n([a])$ and quotient $L_t$. The inherited flag
+is finite in the coordinate of \eqref{eq:split-flags}.
+
+It lies in the orbit of rational splittings exactly when $e'_t=1$.
+In fact every $L_t\to W([a])$ projects to $L_t([a])$ by a
+section vanishing at $a$, so it factors through $Y$. A nonzero
+map $L_t\to W'$ cannot have zero projection onto the quotient of
+$Y$. Otherwise its image would lie in $L_n([a])$, and at $A$
+its value would be nonzero, since a nonzero rational section of
+a degree-one line has only a rational zero. This would align
+$\mu$ with $L_n$, which was excluded. Thus the map supplies a
+rational splitting along the flag. Conversely any such splitting
+gives a nonzero map to $W'$.
+
+It follows from \eqref{eq:split-flags} and
+\eqref{eq:boundary-count} that the sum over unstable neighbors is
+\[
+ \begin{split}
+    B(W)-q\sum_{e_t=1}e'_t B_b(z_t)
+    &= B(W)+q\sum_{z\in\mathcal C_b} n_z B_b(z)
+                      -qB(W)-qB(W').
+ \end{split}
+\]
+Adding \eqref{eq:stable-sum}, the total becomes
+$\sum_x n_x p_b(x)-q(B(W)+B(W'))$.
+By \eqref{eq:circle-row}, \cref{lem:plane} and
+\eqref{eq:identity-BG} this equals the right side of
+\eqref{eq:upper}.
+
+\subsection{The other sources and flags}
+
+We finish the check of \eqref{eq:upper}. Suppose first that $W$
+is semistable and the flag lies along a rational degree-zero
+subline $L_t$. Then $W'$ is unstable since it contains $L_t([a])$.
+\begin{itemize}
+\item For two distinct rational lines the $q-1$ stable targets
+each contribute $B_b(z_t)$, since the subline still maps to the
+unique direction of its class. The modifications along the two
+sublines give one high-line flag and one splitting along $L_t$,
+contributing $0$ and $(1-q)B_b(z_t)$.
+\item For a nonsplit self-extension the $q$ stable targets give
+$B_b(z_t)$ each, and the modification along $L_t$ contributes
+zero. Here $qB_b(z_t)=d_a$.
+\item For a split repeated line, every direction at $a$ comes
+from a rational subline, so all targets are unstable. One flag
+is on the high line and the other $q$ are rational splittings,
+giving $q(1-q)B_b(z_t)=(1-q)d_a$.
+\end{itemize}
+In each case the sum is $-d_a\Phi(W)$, as required.
+
+Now take $W=L_t\oplus L_t$ with a flag not along any rational
+subline. All $q+1$ targets give $B_b(z_t)$. Indeed, after a rational
+change of basis aligning the modification with the first summand,
+the affine flag coordinate remains outside $k$ when normalized
+by the inclusion $L_t\to L_t([a])$. Over $k_2$ one can use the
+two conjugate flag directions as a basis of the repeated line.
+Thus $W'$ has line factors $L_t+[a]-[A]$ and
+$L_t+[a]-[\bar A]$, which differ by $\pm2R_*$. It follows that
+$\Phi(W')=-(q+q^{-1})$ modulo $L$, and
+\[
+       -d_a\big(q-1-q-q^{-1}\big)=(q+1)B_b(z_t).
+\]
+
+Finally take $W$ unstable. If its high line has degree at least two,
+every upper target has a subline of degree at least two. Also $W'$
+is unstable since that line loses at most two degrees in the lower
+modification and gains one on twisting. Thus every term vanishes.
+Otherwise write $W=B\oplus C$ with degrees $1,-1$. An aligned
+flag on $B$ gives zero throughout. For a transverse flag, the upper
+modification along $B$ gives zero, and the other $q$ modifications
+give $B\oplus C([a])$. To track their flags use the translations
+by sections of $B-C$. Evaluation at $a$ is onto with kernel
+$H^0(B-C-[a])$, which gives exactly the translations on the target
+after transporting the flag. Thus the $q$ other directions at
+$a$ are indexed by cosets modulo that kernel.
+
+If $B-C$ is not the class of $D$, evaluation of $H^0(B-C)$ at
+$A$ is an isomorphism onto the two-dimensional $k$-space of
+translations in the fiber. The $q$ affine cosets modulo the target
+translations occur once each. Their sum is zero by
+\eqref{eq:split-flags}, and $W'$ has distinct rational line factors
+$B+[a]-D$ and $C+[a]$, giving $\Phi(W')=0$.
+
+If $B-C$ is the class of $D$, the same evaluation has rank one and
+its image equals the image of the target translations. Now $W'$
+is a self-extension of $L_t=C+[a]$, split exactly when the given
+flag belongs to that image. Indeed a splitting lifts the low line
+to the graph of a section in $W$ with the prescribed direction,
+and conversely. All $q$ target flags are then in the rational
+splitting orbit, and otherwise all are outside it. Since
+$2t=b+a$ we have $qB_b(z_t)=d_{-a}=d_a$. The sums in these two
+cases are $(1-q)d_a$ and $d_a$ respectively. These equal
+$-d_a\Phi(W')$, completing the proof of \eqref{eq:upper}.
+
+\begin{proof}[Conclusion of the proof of \cref{prop:bridge}]
+So far the values in degree one are defined at the two chosen
+determinants. For any other degree-one determinant $[b']$, choose
+a rational degree-zero twist carrying it to its chosen representative.
+Such a twist exists since it changes the determinant by twice
+its class. Use it to define the values at $[b']$. Equation
+\eqref{eq:upper} persists, by applying the same twist to source
+and target. Average these functions over all rational degree-zero
+twists, dividing by $|T_1|$, a unit. Each summand has the same
+right side in \eqref{eq:upper}. The average is invariant under all
+such twists, including the stabilizers of the two representatives.
+
+Extend to all odd degrees by \eqref{eq:center} and set the function
+to zero on even degrees. Upper and lower modifications at $a$
+differ by a twist by $[a]$, so \eqref{eq:upper} is precisely
+\eqref{eq:operator-relation} on even sources. On odd sources
+both sides are zero. This proves the proposition.
+\end{proof}
+
+\subsection{The projected solution module}
+
+Let $d^*$ be the scalar projection of the particular solution
+giving \eqref{eq:true-values}. Its entries generate the unit ideal of
+$R$. In fact take $\beta=1/\alpha$. By \cref{thm:two} the ratios
+\[
+                 \frac{\alpha+z}{\alpha+z_0}
+                   =\frac{1+\beta z}{1+\beta z_0}
+                     \quad(z\in\Omega_C)
+\]
+generate $J^\times$. By surjectivity their logarithms generate
+$R$, and by \eqref{eq:true-values} these logarithms are linear
+combinations of the coordinates of $d^*$.
+
+Choose coefficients $c_b$ with $\sum_b c_b d_b^*=1$. For any
+solution with projection $d'$ we have by
+\cref{prop:bridge,prop:comparison}
+\[
+                  d'_a=\sum_b c_b d'_a d_b^*
+                     =\left(\sum_b c_b d'_b\right)d_a^* .
+\]
+Every multiple is also a projection because the system is linear.
+Thus the projected module is free cyclic over $R$, and its
+generators are exactly the unit multiples of $d^*$.
+The proof did not require any particular coordinate of $d^*$ to
+be a unit.

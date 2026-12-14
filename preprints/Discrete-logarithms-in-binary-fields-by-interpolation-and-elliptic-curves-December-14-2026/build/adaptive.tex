@@ -1,0 +1,265 @@
+\section{Selecting equations by their scalar projection}\label{sec:adaptive}
+
+The previous sections give all ingredients of the basic deterministic
+algorithm and of the Las Vegas algorithm. We now reduce the deterministic
+time bound. A candidate column can be tested in the multiplicative
+group before evaluating any grid. When this test fails, at most three
+grids suffice to locate a row that removes the column. We shall also
+need to apply an inverse repeatedly as the list of such rows grows.
+
+\begin{theorem}\label{thm:adaptive}
+For the problem of \cref{thm:main}, including all preparation, there is
+a deterministic algorithm on a fixed number of tapes using
+\[
+       n^{10-\alpha+o(1)}\ \text{bit time},\qquad
+       \widetilde O(n^9)\ \text{working bits},
+       \qquad
+       \alpha=\frac{24+10(5-\sqrt{13})}{108+3(5-\sqrt{13})}.
+\]
+Here $10-\alpha=9.6617636348\ldots$. Fixed rational dimension
+ratios suffice for the slightly weaker exponent $9.6618$.
+The space bound is sharpened in \cref{cor:panels,thm:condensed,cor:projector}.
+\end{theorem}
+
+This is a bit bound proved by mathematical analysis. The kernel-checked
+polynomial-time theorem in \cref{sec:checks} is independent of this
+refinement. We retain the original parameters \eqref{eq:params}. We
+use the comparison in \cref{sec:secants}, the transfer $C_0$ from
+\cref{sec:transfer} and the products of \cref{sec:mixed}. Here $c$ is
+a bound of order $q^2=\Theta(n^4)$ on the number of variables, rounded
+up to a power of four. We allow a fixed constant multiple of $c$ in
+matrix dimensions. A grid index $r$ means a representative up to sign in
+$T_0\setminus\{O\}$. Use only
+\begin{equation}\label{eq:adapt-system}
+             C_0p_b=0,\qquad M_rp_b=d_{2r}\Psi .
+\end{equation}
+The second equation denotes an entire grid. The true vector satisfies
+these equations. Their scalar projection is unchanged by
+\cref{sec:projection,sec:support}. Write $\pi$ for the linear map
+from the variables to the $O(q)$ differences in \eqref{eq:ratio-values},
+including the factor $2u^{-1}$. Write $\beta^*$ for the image of the
+true vector. The entries of $\beta^*$ generate the unit ideal.
+
+\subsection{A test and a local witness}\label{sec:witness}
+
+Fix a current modulus $D>1$ dividing $L$. Let $G_z$ be as in
+\cref{sec:digits} and put $V_z=G_z^{M/D}$. For $x$ with
+$\beta=\pi x$ and a unit coordinate $\beta_w$, test
+\begin{equation}\label{eq:adapt-test}
+                    V_w^{\beta_z}=V_z^{\beta_w}
+                       \quad\text{for every }z.
+\end{equation}
+In the order-$D$ subgroup, the logarithms of the $V_z$ are
+$\beta_z^*$ up to a common unit. Thus success implies
+$\beta_w^*\beta=\beta_w\beta^*$ modulo $D$. Primitivity of
+$\beta^*$ implies that $\beta_w^*$ is a unit. We have the required
+table. If the test fails at $z$, take the grids of the three scalar
+indices for $z,w,z_0$. Were all three satisfied by $x$, comparison
+with the true vector modulo $L$ would give zero for every scalar minor
+on these indices, modulo $D$. Subtraction would imply the failed
+equality. Thus one of the three grids has a nonzero residual.
+
+In a column known to have primitive projection we can find a unit
+coordinate by scanning and splitting at nonzero nonunits as in
+\eqref{eq:split}. We use the same rule on a nonzero residual before
+normalizing the column. At a changed modulus recompute the $V_z$
+and repeat the test if necessary. The fields and $G_z$ are fixed.
+With quasi-linear multiplication in the input field the test costs
+$\widetilde O(qn\log D)$ bits of time after preparing $V_z$, whose
+cost is $\widetilde O(qn^2)$ per modulus. One grid costs
+$\widetilde O(c\log D)$ by \cref{lem:mixed}. The scalar terms, powers
+in $h_0$, boundary and tangent terms can be prepared by sorting as in
+\cref{sec:records}.
+
+\subsection{Selecting batches of rows}\label{sec:batches}
+
+On a branch, let $k$ denote the initial number of parameters, the
+nullity of $C_0$ plus the free scalar coordinates. Here and in the
+complexity analysis $k$ is an integer. Write $V$ for the solution
+module of the rows imposed so far. Maintain a matrix $Z$ mapping onto
+$V$. It can have redundant columns. It is sufficient to be able to
+multiply by $Z$ and its transpose. The initial $V$ contains the true
+vector, as does every restriction we impose.
+
+Fix a width $p\le q$. Retain a list of coordinates of $\pi$, initially
+all of them. Inspect at most the first $2p$ retained rows of $\pi Z$ by
+one transpose product. If their rank is below $p$, keep just the pivot
+rows among them. The discarded rows are linear combinations of the
+kept rows on $V$, a property preserved upon further restriction or
+reduction. Unless the whole list was inspected, this deletes at least
+$p$ coordinates. If the whole list was inspected, proceed to the small
+projection case below. All ranks here and below are obtained by
+elimination with unit pivots, splitting as needed.
+
+Otherwise choose $p$ columns indexed by $I$ whose images on the
+inspected rows have a left inverse. Obtain $X=ZE_I$, where $E_I$
+denotes the corresponding coordinate columns. Use the recursive
+column procedure of \cref{sec:fast} on $X$, with the test
+\eqref{eq:adapt-test} at each leaf. Every column offered to that
+test has primitive projection. Indeed it is an original column
+minus a combination of earlier columns, and a left inverse recovers
+a coefficient equal to one. Either return a table or use the witness
+to select a genuine row of \eqref{eq:adapt-system} with unit pivot.
+At an internal node the first half returns normalized columns $U_1$
+and rows $R_1$. Process $X_2-U_1R_1 X_2$ in the second half, and return
+\[
+       U=[U_1-U_2 R_2 U_1,\ U_2],\qquad
+       R=\begin{bmatrix}R_1\\R_2\end{bmatrix}.
+\]
+Here $R_1 U_2=0$, so $RU=I$. The columns of $U$ and $X$ span the
+same free module. In particular the successive leading minors of
+$RX$ are units, since column elimination in leaf order gives the
+successive unit pivots. Replace $Z$ by
+\begin{equation}\label{eq:adapt-update}
+                        (I-UR)Z .
+\end{equation}
+Its image is $V\cap\ker R$. In every remaining residue field the
+dimension decreases by $p$. Thus at most $k$ pivots are selected in
+completed batches. Including unsuccessful inspections, there are
+$O(1+q/p+k/p)$ batches.
+
+\smallskip\noindent
+\textbf{Small projection.}
+When the rank is $s'<p$, recompute $\pi Z$ once and take $s'$ pivot
+coordinates. Restriction to them is injective on $\pi V$ and has
+a linear left inverse there. The restricted $\beta^*$ is still
+primitive. Impose just the grids of these $s'$ indices and the
+anchor $z_0$. Pairwise comparison gives vanishing minors of the
+restricted projections with the restricted $\beta^*$. By primitivity
+and the left inverse, the new image under $\pi$ is precisely the full
+line generated by $\beta^*$. Compute its generator by the ordinary
+column procedure of \cref{sec:fast} on these grids. Redundant columns
+cause no difficulty. One can append identity coordinates to the
+parameters, ignore them in the equations and discard them afterwards.
+
+For this final computation use an explicit spanning matrix of
+width at most $k$. In the implicit representation below one can
+obtain such a matrix by one elimination on the selected rows.
+At an internal node only the selected rows must be applied.
+Writing a row as a dense vector of length $O(c)$ costs
+$\widetilde O(c)$ ring operations. At width $v$ the adjustments
+cost $c v^{5/4+o(1)}$ operations by square blocking. Summed over
+the tree this is $c k^{5/4+o(1)}$. At a leaf we can apply the
+$s'+1$ grids separately, at cost $\widetilde O(cp)$ per column.
+For narrower initial kernels \cref{sec:dual} will reduce this last
+cost. The same internal-node bound with $p$ replacing $k$ applies
+to a batch of the preceding procedure.
+
+\subsection{Arithmetic and restarts}\label{sec:rounds}
+
+In the proofs of the next bounds put $\omega=9/4$ and, sorting
+$x,y,z$ in decreasing order, let
+\begin{equation}\label{eq:avz-shape}
+ f(x,y,z)=x+y+\frac{((x+y)z-xy)_+^2}{4xyz},
+                       \qquad t_+=\max(t,0).
+\end{equation}
+For positive rational ratios this is an admissible exponent for
+matrix products of dimensions $n^x,n^y,n^z$ by
+\cite[Theorem 1.2]{AVZ}. Clear the denominators of the three ratios
+in the formula search of \cref{sec:records}, and use powers of two in
+the resulting proportions. The recursion, with sequential access to
+its active operands, uses space at most their total size and the
+output size times a polylogarithm. In particular a product of shape
+$N,N,\sqrt N$ takes $N^{2+o(1)}$ ring operations. The arguments
+also apply with a fixed multiple or a polylogarithmic factor on a
+dimension, by cutting it into pieces. We suppress factors $n^{o(1)}$
+in operation counts in this and the following sections, retaining
+the distinction between $n^{o(1)}$ and polylogarithms for space.
+
+A product of polynomial matrices of degree at most $u$ costs
+$\widetilde O(u+1)$ times the corresponding ring-operation count.
+Indeed the rational bilinear formulas work over the polynomial
+ring, with all denominators units at the current modulus. For one
+polynomial product pack the nonnegative representatives in integer
+slots of $2\lambda+\lceil\log_2(u+1)\rceil+1$ bits, where $\lambda$
+is the modulus bit length. Unpack and reduce. The time per coefficient
+is $\widetilde O(\lambda)$. Reciprocals for a fixed modulus can be
+precomputed as in \cref{sec:records}. Exact small integer matrix
+products with larger entries can use that same construction with a
+modulus exceeding twice the absolute output bound. Multipoint
+evaluation of degree $u$ at $v$ scalars takes $\widetilde O(u+v+1)$
+ring operations by a balanced tree of monic factors. Division uses
+reversal and the truncated inverse of a polynomial with constant
+term one. All trees can be evaluated level by level using sorted
+coefficient records.
+
+We use \eqref{eq:split}, with a schedule that avoids a long matrix
+copy at each split. A round starts at $D_0$. Keep the arrays over
+$\Z/D_0$ throughout that round. Track the current divisor $D$.
+Test entries after reduction to $D$, and lift inverses of units
+modulo $D$ arbitrarily to the storage ring. All linear identities
+hold after reduction. Polynomial shifts and truncations select
+coefficient positions. In particular a degree test takes place
+modulo $D$. An earlier unit or zero remains one of the same kind
+at every subsequent divisor.
+
+Continue the round only on a child exceeding $\sqrt{D_0}$, of which
+there is at most one. Queue the others to restart this stage from
+its original data. A pivot search continues from the failed
+entry, as previous zeros persist. A failed group test may have
+to be repeated at the new modulus. There are $O(n)$ splits, and
+the total starting bit length of all rounds below an initial
+$D_i$ is $\widetilde O(\log D_i)$. Indeed starts at the same
+restart depth are pairwise coprime and depth is $O(\log n)$.
+The cost per operation in a round of starting bit length $\lambda$
+is $\widetilde O(\lambda)$, with $O(\lambda^2)$ allowed for each
+pivot inverse or gcd. Total scalar split work is
+$\widetilde O(n^3)$. Retrying even $q$ whole grids on a column
+at every split costs at most $\widetilde O(c q n^2)$.
+
+To supply restart data, collect the small children of a round
+before making copies. For each original residue, reduce first to
+the product of their moduli and then down a balanced remainder
+tree. Reciprocal approximations to twice the parent bit length
+suffice, computed once per edge. Use sorted records indexed by
+node and matrix position. Total bit length at each level is at
+most a constant times the starting length per entry. For arrays of
+$O(c^2)$ residues these copies therefore cost $\widetilde O(c^2 n)$
+over all rounds. If a stage also needs a common array of short
+integers of total size $\widetilde O(c^2)$, even a complete reread
+at every restart fits this bound. There are only $O(n)$ starts.
+One may work depth first, retaining only input arrays for pending
+rounds and the active workspace. Their aggregate starting bit
+length is $\widetilde O(n)$.
+
+\subsection{Storing a growing pivot matrix}\label{sec:cache}
+
+When the parameter matrix is too wide to update explicitly,
+take actual pivot rows $H_J$ of the imposed equations and pivot
+columns $S$ in elimination order. Initially these rows span the
+rows of $C_0$ extended by zero scalar positions. With
+$T=H_J E_S$ we can take
+\[
+                    Z=I-E_S T^{-1}H_J .
+\]
+It maps onto the current solution module and its columns in $S$
+are zero. The leading minors of $T$ are units. After one batch,
+append $R,I$ in leaf order to the row and column lists. The new
+Schur complement is $R Z E_I=RX$, so its leading minors and hence
+all the extended leading minors are units too. The new projector
+is \eqref{eq:adapt-update}.
+
+Let $Z_0$ be the projector at the last construction of such an
+inverse. For the $j$ newly appended rows $R$ and columns $I$,
+keep their indices and a square inverse of order $j$. Then
+\begin{equation}\label{eq:cache}
+           Q_j=(R Z_0 E_I)^{-1},\qquad
+           Z=Z_0-Z_0 E_I Q_j R Z_0 .
+\end{equation}
+For a new batch $R',I'$ put $C'=RZ_0E_{I'}$,
+$B'=R'Z_0E_I$ and $\Xi=R'Z E_{I'}$. The first cross block uses a
+forward product, the second a transpose product with $(R')^{\mathsf T}$.
+The updated inverse is
+\[
+       \begin{bmatrix}
+         Q_j+Q_j C'\Xi^{-1}B'Q_j & -Q_j C'\Xi^{-1}\\
+         -\Xi^{-1}B'Q_j & \Xi^{-1}
+       \end{bmatrix}.
+\]
+The formulas follow by direct multiplication. Empty blocks are
+omitted. In particular one need never store the two long arrays
+$Z_0E_I$ and $RZ_0$. Each batch requires only a constant number
+of products by $Z_0,Z_0^{\mathsf T}$ with $O(p)$ columns, and
+products involving $Q_j$ with the same short dimension. This is
+why a representation of $T^{-1}$ for multiple right hand sides
+will suffice.

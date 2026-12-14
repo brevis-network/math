@@ -1,0 +1,73 @@
+\subsection{Checking a table and obtaining a primitive element}
+
+The preparation also solves the generator problem for binary
+fields. For comparison, Huang and Narayanan~\cite{HN} give a
+small-characteristic method with a heuristic success condition.
+Here the following certificate only needs the generation part
+of the proof in this section.
+
+\begin{corollary}\label{cor:verify}
+The table of \cref{thm:online} can include a primitive element
+$\gamma$ of $F_0$. Its validity, including primitivity and every
+one of the logarithms, can be checked in deterministic
+$\widetilde O(n^3)$ bit time without factoring $2^n-1$.
+For a given irreducible input polynomial of degree $n$, one can
+also return a primitive element in that presentation within this
+time bound once the table is available.
+\end{corollary}
+\begin{proof}
+Use direct enumeration if $n<4$. Since the $B_j$ generate
+$F_0^\times$, their images generate $\Z/M\Z$. Compute integers
+$c_j$ with $\sum_j c_j b_j=1\bmod M$ by successive extended gcds
+with $M$, reducing the coefficients modulo $M$. Then
+\[
+               \gamma=\prod_j B_j^{c_j}
+             \qquad\text{satisfies}\qquad \chi(\gamma)=1 .
+\]
+This takes polynomially many operations within the preparation
+bound. For example one may keep a running element mapping to
+the current gcd and update it by two powers per step.
+Add the $n$ bits of $\gamma$ to the table.
+
+Given a proposed table, check the format, sizes, field definitions
+and the image of $\theta$. For a monic polynomial $f$ of degree $a$
+over a field of size $Q_0$, check that $X^{Q_0^a}=X\bmod f$ and
+$\gcd(f,X^{Q_0^{a/p}}-X)=1$ for every prime $p\mid a$.
+These conditions force irreducibility because the first polynomial
+has distinct roots and its irreducible factors have degrees dividing
+$a$. The three tests for $k,J/k,F_0/\F_2$ use successive modular
+squarings and ordinary gcds in $\widetilde O(n^2)$ bit time.
+Evaluate the polynomial of $\theta$ at its proposed image in $J$.
+
+Check the ordinary equation, all point memberships, the exact
+order $d$ of $Q$, $\pi P=P+Q$ and $2Z\notin H$. Verify that the
+lists $U_j+H$ enumerate $E(k)$ without repetitions by sorting
+and comparing with an enumeration using the trace criterion.
+At nonzero abscissae one can solve for both ordinates by binary
+linear algebra. Include the point of order two and the origin.
+These checks take $\widetilde O(n^2)$ bit time. Finally check
+$\gamma\in F_0^\times$, $0\le b_j<M$ and
+\begin{equation}\label{eq:advice-certificate}
+               \gamma^{b_j}= f_0(U_j-P)^{N/M}\quad\text{in }J
+                         \quad\text{for all }j .
+\end{equation}
+There are $O(n)$ equalities. Each uses $\widetilde O(n)$
+multiplications and a bounded number of inversions in $J$,
+costing $\widetilde O(n^2)$ bit time in total per equality.
+The right sides generate $F_0^\times$ by the preceding proof
+for the checked data. Hence $\langle\gamma\rangle=F_0^\times$,
+and every $b_j$ is the correct logarithm to that base. This
+argument verifies the table without replaying its construction.
+
+For an input polynomial, use the root in $F_0$ constructed in
+the online algorithm. Express $\gamma$ in powers of this root
+by solving an $n$-by-$n$ binary system. The change of basis
+preserves the multiplicative order.
+\end{proof}
+
+The same coordinates also give all solutions of $z^a=h$ for
+$a>0$, $h\ne0$. With $c=\gcd(a,M)$ there are none when
+$c\nmid\chi(h)$. Otherwise solve $a j=\chi(h)\bmod M$ for
+$j_0\bmod M/c$. The complete set has the compact description
+$\gamma^{j_0}\langle\gamma^{M/c}\rangle$, transported back to
+the input presentation if needed.

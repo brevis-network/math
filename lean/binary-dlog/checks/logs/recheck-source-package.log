@@ -1,0 +1,43 @@
+Selected output from building a clean copy of the staged source archive.
+Only new build objects from this run were reused when resuming after an interruption.
+0df444a360eaa60ab8c11dca51a86af692955474 mathlib
+b7eb3304aeae834b12dda98993a37f6a41f6f0bb plausible
+5f4d51b81cbd3f6b32b156bfad9056621a040404 LeanSearchClient
+16f02aa7642864af59f1ff0e384a015994db9118 importGraph
+4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 proofwidgets
+3448c0bcc5ce01b2d1546e483ec3620e32df3d0e aesop
+92c15be17b7caf78c2ad767ec40f89052d908d81 Qq
+4488d40d070b9700d4d5a6aa342f0d40c31b2a2d batteries
+6130a47896ce867c6a4a55373441e59e565bad0f Cli
+Checked SHA-256 for 982 distinct files and the stored Lean 4.33.1 logs.
+Build completed successfully (4163 jobs).
+Build completed successfully (4481 jobs).
+Public statement, abstract field and bit-level checks passed.
+
+Export: checks
+The pair matches clean-exports.sha256.
+Standalone SHA256 64da2241040f59c0e6b9aca49e5906798560ee7313693314c9dd935067e59476
+Proof SHA256 ee1cdfb11a1f9223c724a36750d2002017b14ca6721bde391d2d3f6adde3f267
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 7062 79692
+Axioms Classical.choice, Quot.sound, propext
+Final theorem BinaryDLP.polynomial_time : BinaryDLP.PolynomialTime
+
+Export: bare
+The pair matches clean-exports.sha256.
+Standalone SHA256 cda1fd7b9dd0492c7eaa86d99f3442d60d8f39097774a66d457e9f8463498078
+Proof SHA256 5cd8f3d88f2efa7460271ec86c2d84b1de3d5f3b17d345d1a7c0d6469126ea94
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 715 79816
+Axioms Classical.choice, Quot.sound, propext
+Final theorem BitDLP.polynomial_time : BitDLP.PolynomialTime
+
+Export: numerical
+Proof closure has 81958 names, 12046 project names, 556 generated rule theorems and 1516 grade definitions, zero unsafe, partial or generator dependencies
+Standalone SHA256 791e93098584d159e9e86fe3b44548ddb53d593fa917884c7a24ef1cb395061b
+Proof SHA256 901371f408686f5d0040b69587eac01517e951feb296721deb58654508ffcf6d
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 7063 82903
+Axioms Classical.choice, Quot.sound, propext
+Final theorem SingleDLP.polynomial_time : SingleDLP.PolynomialTime
+The pair matches clean-exports.sha256.

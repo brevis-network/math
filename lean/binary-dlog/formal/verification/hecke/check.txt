@@ -1,0 +1,386 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (3584 jobs).
+BinaryHecke.Elliptic   71 declarations   39 theorems
+BinaryHecke.OrbitBasic   12 declarations   10 theorems
+BinaryHecke.AntiBasic   10 declarations   3 theorems
+BinaryHecke.Orbit   40 declarations   34 theorems
+BinaryHecke.Anti   8 declarations   8 theorems
+BinaryHecke.Ordinary   20 declarations   7 theorems
+BinaryHecke.Weierstrass   24 declarations   23 theorems
+BinaryHecke.Normalize   11 declarations   7 theorems
+BinaryHecke.OrbitSelect   17 declarations   16 theorems
+BinaryHecke.CRTBasic   21 declarations   17 theorems
+BinaryHecke.Parameters   96 declarations   88 theorems
+BinaryHecke.Finish   45 declarations   20 theorems
+BinaryHecke.Residues   51 declarations   38 theorems
+BinaryHecke.Derivations   11 declarations   9 theorems
+BinaryHecke.Cotangent   43 declarations   37 theorems
+BinaryHecke.CRT   53 declarations   33 theorems
+BinaryHecke.SupportBasic   30 declarations   10 theorems
+BinaryHecke.Sparse   75 declarations   42 theorems
+BinaryHecke.Duality   49 declarations   43 theorems
+BinaryHecke.Support   47 declarations   31 theorems
+BinaryHecke.SparseBridge   7 declarations   6 theorems
+BinaryHecke.Bridge   23 declarations   13 theorems
+BinaryHecke.Weak   75 declarations   53 theorems
+BinaryHecke.BridgeCurve   7 declarations   5 theorems
+BinaryHecke.Reduction   6 declarations   5 theorems
+BinaryHecke.CocycleBasic   17 declarations   3 theorems
+BinaryHecke.Cocycle   61 declarations   60 theorems
+BinaryHecke.GaloisBound   38 declarations   30 theorems
+BinaryHecke.Differentiate   8 declarations   7 theorems
+BinaryHecke.GaloisDerivations   27 declarations   20 theorems
+BinaryHecke.GaloisResidues   6 declarations   5 theorems
+BinaryHecke.LocalFactor   30 declarations   22 theorems
+BinaryHecke.GaloisLocal   11 declarations   10 theorems
+BinaryHecke.BridgeLocal   2 declarations   2 theorems
+BinaryHecke.TraceLift   99 declarations   61 theorems
+BinaryHecke.Universal   34 declarations   28 theorems
+BinaryHecke.HenselLift   3 declarations   3 theorems
+BinaryHecke.Interpolation   4 declarations   4 theorems
+BinaryHecke.TraceDerivative   24 declarations   20 theorems
+BinaryHecke.DirectInertia   12 declarations   11 theorems
+BinaryHecke.BridgeDirect   1 declarations   1 theorems
+BinaryHecke.RootLift   21 declarations   20 theorems
+BinaryHecke.LocalParameters   21 declarations   18 theorems
+BinaryHecke.Old   30 declarations   27 theorems
+BinaryHecke.ExactScalar   25 declarations   24 theorems
+BinaryHecke.GaloisArithmetic   34 declarations   24 theorems
+BinaryHecke.Dihedral   43 declarations   37 theorems
+BinaryHecke.GaloisParameters   45 declarations   28 theorems
+BinaryHecke.Fourier   104 declarations   35 theorems
+BinaryHecke.Whittaker   19 declarations   13 theorems
+BinaryHecke.Change   27 declarations   20 theorems
+BinaryHecke.FinitePair   4 declarations   4 theorems
+BinaryHecke.SparseRows   62 declarations   44 theorems
+BinaryHecke.Perfect   26 declarations   10 theorems
+BinaryHecke.WeakRec   33 declarations   17 theorems
+BinaryHecke.BridgePadic   2 declarations   2 theorems
+BinaryHecke.TraceClosure   6 declarations   6 theorems
+BinaryHecke.Satake   33 declarations   17 theorems
+BinaryHecke.TraceProduct   15 declarations   12 theorems
+BinaryHecke.Spectrum   36 declarations   17 theorems
+BinaryHecke.Reciprocity   127 declarations   71 theorems
+BinaryHecke.SplitOrigin   20 declarations   14 theorems
+BinaryHecke.KummerBridge   24 declarations   9 theorems
+BinaryHecke.WeakModel   72 declarations   38 theorems
+BinaryHecke.WeakArtin   51 declarations   29 theorems
+BinaryHecke.WeakLocal   45 declarations   23 theorems
+BinaryHecke.Stabilizer   13 declarations   12 theorems
+BinaryHecke.Weighted   17 declarations   16 theorems
+BinaryHecke.OldPadic   39 declarations   18 theorems
+BinaryHecke.AllOperators   9 declarations   9 theorems
+BinaryHecke.OldSystem   79 declarations   29 theorems
+BinaryHecke.Branches   7 declarations   1 theorems
+BinaryHecke.LangGeometry   51 declarations   48 theorems
+BinaryHecke.DihedralFibre   61 declarations   49 theorems
+BinaryHecke.GaloisClass   29 declarations   22 theorems
+BinaryHecke.DihedralAction   31 declarations   21 theorems
+BinaryHecke.BridgeClass   37 declarations   21 theorems
+BinaryHecke.LinearSolve   33 declarations   21 theorems
+BinaryHecke.BridgeSolve   4 declarations   2 theorems
+BinaryHecke.PlanSearch   31 declarations   25 theorems
+BinaryHecke.Verify   35 declarations   29 theorems
+BinaryHecke.Run   25 declarations   21 theorems
+BinaryHecke.Boundary   30 declarations   14 theorems
+BinaryHecke.SupportIntegral   40 declarations   23 theorems
+BinaryHecke.Neighbors   51 declarations   35 theorems
+BinaryHecke.LocalWhittaker   9 declarations   9 theorems
+BinaryHecke.FirstRow   15 declarations   12 theorems
+BinaryHecke.NeighborPair   21 declarations   18 theorems
+BinaryHecke.SphericalValues   9 declarations   8 theorems
+BinaryHecke.BundleRows   69 declarations   37 theorems
+BinaryHecke.Divisor   45 declarations   29 theorems
+BinaryHecke.DivisorPair   40 declarations   14 theorems
+BinaryHecke.GeometricPair   70 declarations   25 theorems
+BinaryHecke.CuspCharts   57 declarations   30 theorems
+BinaryHecke.PadicPair   82 declarations   50 theorems
+BinaryHecke.Arithmetic   11 declarations   5 theorems
+BinaryHecke.Checked   5 declarations   4 theorems
+BinaryHecke.Definite   10 declarations   8 theorems
+BinaryHecke.ComplexEmbedding   3 declarations   3 theorems
+BinaryHecke.ComplexDefinite   20 declarations   18 theorems
+BinaryHecke.CofiniteRatio   7 declarations   7 theorems
+BinaryHecke.KloostermanBasic   14 declarations   13 theorems
+BinaryHecke.Kloosterman   25 declarations   21 theorems
+BinaryHecke.Avoid   17 declarations   14 theorems
+BinaryHecke.EvenCoordinates   41 declarations   36 theorems
+BinaryHecke.Model   48 declarations   38 theorems
+BinaryHecke.LangClosed   24 declarations   21 theorems
+BinaryHecke.KummerLaw   6 declarations   6 theorems
+BinaryHecke.AntiLang   6 declarations   6 theorems
+BinaryHecke.FibrePolynomial   43 declarations   40 theorems
+BinaryHecke.PairedSum   35 declarations   33 theorems
+BinaryHecke.ParityProduct   31 declarations   26 theorems
+BinaryHecke.ParityKernel   64 declarations   52 theorems
+BinaryHecke.QuotientCoordinates   17 declarations   15 theorems
+BinaryHecke.SecantCocycle   17 declarations   16 theorems
+BinaryHecke.KernelOutside   25 declarations   18 theorems
+BinaryHecke.SlopeOrbit   29 declarations   29 theorems
+BinaryHecke.OrbitFractions   23 declarations   22 theorems
+BinaryHecke.OrbitWeights   19 declarations   17 theorems
+BinaryHecke.SlopeFractions   13 declarations   13 theorems
+BinaryHecke.TargetLaw   21 declarations   20 theorems
+BinaryHecke.CompleteAddition   23 declarations   23 theorems
+BinaryHecke.AffineQuotient   32 declarations   18 theorems
+BinaryHecke.LangTrace   15 declarations   13 theorems
+BinaryHecke.RationalQuotient   11 declarations   11 theorems
+BinaryHecke.QuotientFibres   14 declarations   14 theorems
+BinaryHecke.QuotientCount   7 declarations   7 theorems
+BinaryHecke.Lang   8 declarations   7 theorems
+BinaryHecke.Multiples   46 declarations   45 theorems
+BinaryHecke.Torsion   16 declarations   16 theorems
+BinaryHecke.PointOrder   4 declarations   4 theorems
+BinaryHecke.CyclicModel   33 declarations   17 theorems
+BinaryHecke.CoordinateTrace   6 declarations   6 theorems
+BinaryHecke.BinaryRoots   67 declarations   39 theorems
+BinaryHecke.TraceModel   14 declarations   12 theorems
+BinaryHecke.CurveSelect   7 declarations   6 theorems
+BinaryHecke.LangSearch   22 declarations   17 theorems
+BinaryHecke.CurveSearch   93 declarations   50 theorems
+BinaryHecke.DihedralPlaces   11 declarations   11 theorems
+BinaryHecke.ExplicitCharacter   64 declarations   44 theorems
+BinaryHecke.ExplicitComparison   11 declarations   11 theorems
+BinaryHecke.ExplicitReadout   20 declarations   13 theorems
+BinaryHecke.KummerRadical   23 declarations   10 theorems
+BinaryHecke.KummerGeometry   84 declarations   41 theorems
+BinaryHecke.ExplicitBridge   38 declarations   19 theorems
+BinaryHecke.ExplicitFunctions   37 declarations   32 theorems
+BinaryHecke.InertiaBound   33 declarations   21 theorems
+BinaryHecke.InertiaPadic   6 declarations   6 theorems
+BinaryHecke.InertiaDirect   3 declarations   3 theorems
+BinaryHecke.MatrixCost   27 declarations   23 theorems
+BinaryHecke.MatrixReduction   22 declarations   20 theorems
+BinaryHecke.OddSolve   15 declarations   12 theorems
+BinaryHecke.OddPairing   38 declarations   28 theorems
+BinaryHecke.OddVerify   12 declarations   12 theorems
+BinaryHecke.OddCertified   8 declarations   7 theorems
+BinaryHecke.OddCoordinates   13 declarations   11 theorems
+BinaryHecke.RootOrder   8 declarations   8 theorems
+BinaryHecke.OldSelf   9 declarations   9 theorems
+BinaryHecke.Spherical   47 declarations   28 theorems
+BinaryHecke.OldNorm   7 declarations   7 theorems
+BinaryHecke.OddOld   10 declarations   8 theorems
+BinaryHecke.OddRows   17 declarations   10 theorems
+BinaryHecke.OldDescent   28 declarations   13 theorems
+BinaryHecke.OldSpectrum   60 declarations   35 theorems
+BinaryHecke.QuadraticBound   51 declarations   39 theorems
+BinaryHecke.RankOne   12 declarations   12 theorems
+BinaryHecke.RunCost   21 declarations   18 theorems
+BinaryHecke.SphericalCount   22 declarations   14 theorems
+BinaryHecke.TraceCoordinates   11 declarations   7 theorems
+BinaryHecke.TraceReduced   3 declarations   3 theorems
+BinaryHecke.WeakTame   61 declarations   40 theorems
+BinaryHecke.WeakMark   18 declarations   15 theorems
+BinaryHecke   0 declarations   0 theorems
+Checked 173 modules, 5035 declarations and 3487 theorems
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinaryHecke.Bridge.run_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Bridge.run_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Bridge.run_prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Bridge.Arithmetic.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Bridge.of_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Bridge.of_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Old.Certificate.annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.TraceLift.of_family_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.TraceLift.separate_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.TraceLift.direct_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Sparse.System.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Sparse.System.Correct.residual_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Cotangent.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.GaloisBound.Hyp.finrank_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Finish.compile_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Finish.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Finish.Cost.online_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.OddPairing.Hyp.minor_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.OddRows.Hyp.cross_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.OddCertified.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Model.lang_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Model.data_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.QuotientFibres.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified BinaryHecke.Bridge.run, required dependencies [BinaryHecke.Bridge.pointTable,
+ BinaryHecke.Sparse.System.run,
+ BinaryLog.Linear.solveAffine,
+ BinaryLog.Linear.solve,
+ BinaryHecke.Bridge.extract,
+ BinaryHecke.Finish.compile,
+ BinaryHecke.Finish.verify,
+ BinaryHecke.Finish.decoderOK,
+ BinaryLog.PrimePower.solve,
+ BinaryLog.Execute.solve], no excluded operations
+Verified BinaryHecke.Finish.prepare, required dependencies [BinaryHecke.Finish.PlanSearch.ordinate,
+ List.find?], no excluded operations
+replaying BinaryHecke
+replaying BinaryHecke.DihedralAction
+replaying BinaryHecke.Bridge
+replaying BinaryHecke.FinitePair
+replaying BinaryHecke.QuadraticBound
+replaying BinaryHecke.GaloisDerivations
+replaying BinaryHecke.KernelOutside
+replaying BinaryHecke.Stabilizer
+replaying BinaryHecke.OldSpectrum
+replaying BinaryHecke.KummerGeometry
+replaying BinaryHecke.SphericalCount
+replaying BinaryHecke.BridgePadic
+replaying BinaryHecke.TraceProduct
+replaying BinaryHecke.TraceClosure
+replaying BinaryHecke.Avoid
+replaying BinaryHecke.CurveSelect
+replaying BinaryHecke.BridgeLocal
+replaying BinaryHecke.Weierstrass
+replaying BinaryHecke.KummerLaw
+replaying BinaryHecke.TraceReduced
+replaying BinaryHecke.DihedralPlaces
+replaying BinaryHecke.QuotientCount
+replaying BinaryHecke.AffineQuotient
+replaying BinaryHecke.Dihedral
+replaying BinaryHecke.NeighborPair
+replaying BinaryHecke.FibrePolynomial
+replaying BinaryHecke.DivisorPair
+replaying BinaryHecke.QuotientFibres
+replaying BinaryHecke.OrbitFractions
+replaying BinaryHecke.PadicPair
+replaying BinaryHecke.Torsion
+replaying BinaryHecke.GaloisArithmetic
+replaying BinaryHecke.Checked
+replaying BinaryHecke.ComplexEmbedding
+replaying BinaryHecke.Divisor
+replaying BinaryHecke.TraceCoordinates
+replaying BinaryHecke.Orbit
+replaying BinaryHecke.InertiaDirect
+replaying BinaryHecke.OrbitSelect
+replaying BinaryHecke.Derivations
+replaying BinaryHecke.Interpolation
+replaying BinaryHecke.Duality
+replaying BinaryHecke.Whittaker
+replaying BinaryHecke.Boundary
+replaying BinaryHecke.PairedSum
+replaying BinaryHecke.RootLift
+replaying BinaryHecke.ExplicitComparison
+replaying BinaryHecke.MatrixReduction
+replaying BinaryHecke.Elliptic
+replaying BinaryHecke.OldSystem
+replaying BinaryHecke.Neighbors
+replaying BinaryHecke.Reduction
+replaying BinaryHecke.LangClosed
+replaying BinaryHecke.LocalWhittaker
+replaying BinaryHecke.ExplicitCharacter
+replaying BinaryHecke.BinaryRoots
+replaying BinaryHecke.MatrixCost
+replaying BinaryHecke.QuotientCoordinates
+replaying BinaryHecke.AntiBasic
+replaying BinaryHecke.Change
+replaying BinaryHecke.Cocycle
+replaying BinaryHecke.InertiaBound
+replaying BinaryHecke.GaloisClass
+replaying BinaryHecke.CofiniteRatio
+replaying BinaryHecke.Parameters
+replaying BinaryHecke.RunCost
+replaying BinaryHecke.Weighted
+replaying BinaryHecke.Finish
+replaying BinaryHecke.Perfect
+replaying BinaryHecke.Kloosterman
+replaying BinaryHecke.OldPadic
+replaying BinaryHecke.SparseRows
+replaying BinaryHecke.OddOld
+replaying BinaryHecke.Anti
+replaying BinaryHecke.CoordinateTrace
+replaying BinaryHecke.OldDescent
+replaying BinaryHecke.Fourier
+replaying BinaryHecke.DirectInertia
+replaying BinaryHecke.GaloisResidues
+replaying BinaryHecke.SparseBridge
+replaying BinaryHecke.LangTrace
+replaying BinaryHecke.OddCoordinates
+replaying BinaryHecke.EvenCoordinates
+replaying BinaryHecke.PointOrder
+replaying BinaryHecke.Spherical
+replaying BinaryHecke.SupportIntegral
+replaying BinaryHecke.BridgeClass
+replaying BinaryHecke.BridgeDirect
+replaying BinaryHecke.ExplicitFunctions
+replaying BinaryHecke.TraceDerivative
+replaying BinaryHecke.TargetLaw
+replaying BinaryHecke.Universal
+replaying BinaryHecke.ExactScalar
+replaying BinaryHecke.Support
+replaying BinaryHecke.SlopeFractions
+replaying BinaryHecke.TraceLift
+replaying BinaryHecke.Cotangent
+replaying BinaryHecke.Normalize
+replaying BinaryHecke.OddCertified
+replaying BinaryHecke.FirstRow
+replaying BinaryHecke.HenselLift
+replaying BinaryHecke.WeakMark
+replaying BinaryHecke.Verify
+replaying BinaryHecke.KloostermanBasic
+replaying BinaryHecke.GaloisLocal
+replaying BinaryHecke.TraceModel
+replaying BinaryHecke.GaloisParameters
+replaying BinaryHecke.Satake
+replaying BinaryHecke.KummerBridge
+replaying BinaryHecke.RootOrder
+replaying BinaryHecke.BridgeCurve
+replaying BinaryHecke.Model
+replaying BinaryHecke.OrbitBasic
+replaying BinaryHecke.RationalQuotient
+replaying BinaryHecke.InertiaPadic
+replaying BinaryHecke.CompleteAddition
+replaying BinaryHecke.Residues
+replaying BinaryHecke.KummerRadical
+replaying BinaryHecke.WeakTame
+replaying BinaryHecke.LinearSolve
+replaying BinaryHecke.Differentiate
+replaying BinaryHecke.Reciprocity
+replaying BinaryHecke.OddSolve
+replaying BinaryHecke.AntiLang
+replaying BinaryHecke.BundleRows
+replaying BinaryHecke.Run
+replaying BinaryHecke.PlanSearch
+replaying BinaryHecke.OddRows
+replaying BinaryHecke.CuspCharts
+replaying BinaryHecke.ParityProduct
+replaying BinaryHecke.Multiples
+replaying BinaryHecke.Weak
+replaying BinaryHecke.SplitOrigin
+replaying BinaryHecke.WeakArtin
+replaying BinaryHecke.AllOperators
+replaying BinaryHecke.LangSearch
+replaying BinaryHecke.Sparse
+replaying BinaryHecke.LocalFactor
+replaying BinaryHecke.WeakRec
+replaying BinaryHecke.LocalParameters
+replaying BinaryHecke.ExplicitBridge
+replaying BinaryHecke.Ordinary
+replaying BinaryHecke.DihedralFibre
+replaying BinaryHecke.OldNorm
+replaying BinaryHecke.SecantCocycle
+replaying BinaryHecke.SphericalValues
+replaying BinaryHecke.OddPairing
+replaying BinaryHecke.OrbitWeights
+replaying BinaryHecke.OldSelf
+replaying BinaryHecke.CyclicModel
+replaying BinaryHecke.SlopeOrbit
+replaying BinaryHecke.OddVerify
+replaying BinaryHecke.GaloisBound
+replaying BinaryHecke.CRT
+replaying BinaryHecke.CurveSearch
+replaying BinaryHecke.Definite
+replaying BinaryHecke.BridgeSolve
+replaying BinaryHecke.ComplexDefinite
+replaying BinaryHecke.RankOne
+replaying BinaryHecke.Spectrum
+replaying BinaryHecke.ParityKernel
+replaying BinaryHecke.Lang
+replaying BinaryHecke.CRTBasic
+replaying BinaryHecke.GeometricPair
+replaying BinaryHecke.WeakLocal
+replaying BinaryHecke.WeakModel
+replaying BinaryHecke.LangGeometry
+replaying BinaryHecke.SupportBasic
+replaying BinaryHecke.CocycleBasic
+replaying BinaryHecke.Arithmetic
+replaying BinaryHecke.ExplicitReadout
+replaying BinaryHecke.Old
+replaying BinaryHecke.Branches
+The axiom audit and kernel replay cover all BinaryHecke modules.

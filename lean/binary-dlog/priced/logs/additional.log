@@ -1,0 +1,22 @@
+statement.ndjson.zst: OK
+solve.ndjson.zst: OK
+The pair matches clean-exports.sha256.
+Lean 4.33.1 export 3.1.0
+Standalone SHA256 791e93098584d159e9e86fe3b44548ddb53d593fa917884c7a24ef1cb395061b
+Proof SHA256 901371f408686f5d0040b69587eac01517e951feb296721deb58654508ffcf6d
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 7063 82903
+Total declaration counts {'axiom': 3, 'ctors': 1477, 'def': 17949, 'opaque': 47, 'quot': 4, 'recs': 1305, 'thm': 60815, 'types': 1303}
+Axioms Classical.choice, Quot.sound, propext
+Final theorem SingleDLP.polynomial_time : SingleDLP.PolynomialTime
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 80117 declarations (--verified)
+con-ron accepted the export.
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 80117 declarations (--verified)
+con-leche accepted the export.
+Lean default kernel accepts the solution
+leanchecker-paranoid accepted the export.
+elapsed_seconds 792.74
+peak_resident_kilobytes 19001748
+exit_status 0

@@ -1,0 +1,25 @@
+statement.ndjson.zst: OK
+solve.ndjson.zst: OK
+The pair matches clean-exports.sha256.
+Lean 4.33.1 export 3.1.0
+Standalone SHA256 791e93098584d159e9e86fe3b44548ddb53d593fa917884c7a24ef1cb395061b
+Proof SHA256 901371f408686f5d0040b69587eac01517e951feb296721deb58654508ffcf6d
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 7063 82903
+Total declaration counts {'axiom': 3, 'ctors': 1477, 'def': 17949, 'opaque': 47, 'quot': 4, 'recs': 1305, 'thm': 60815, 'types': 1303}
+Axioms Classical.choice, Quot.sound, propext
+Final theorem SingleDLP.polynomial_time : SingleDLP.PolynomialTime
+theorem SingleDLP.polynomial_time : SingleDLP.PolynomialTime := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 82903 declarations with no errors
+nanoda accepted the export.
+elapsed_seconds 197.56
+peak_resident_kilobytes 6145048
+exit_status 0

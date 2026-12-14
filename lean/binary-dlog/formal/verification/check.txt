@@ -1,0 +1,210 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (2079 jobs).
+BinaryLog.Eliminate   57 declarations   27 theorems
+BinaryLog.Moment   87 declarations   79 theorems
+BinaryLog.Reconstruct   103 declarations   74 theorems
+BinaryLog.Decode   52 declarations   35 theorems
+BinaryLog.DecoderRank   39 declarations   29 theorems
+BinaryLog.ScalarSolve   34 declarations   25 theorems
+BinaryLog.ReadCoefficients   19 declarations   14 theorems
+BinaryLog.Gap   26 declarations   25 theorems
+BinaryLog.Hasse   74 declarations   68 theorems
+BinaryLog.Multiplicity   3 declarations   3 theorems
+BinaryLog.RadixBasic   2 declarations   0 theorems
+BinaryLog.MaskBasic   5 declarations   0 theorems
+BinaryLog.Parameters   2 declarations   0 theorems
+BinaryLog.Orbit   30 declarations   23 theorems
+BinaryLog.Pipeline   57 declarations   32 theorems
+BinaryLog.TableMoment   8 declarations   7 theorems
+BinaryLog.DigitBasic   1 declarations   0 theorems
+BinaryLog.Radix   43 declarations   43 theorems
+BinaryLog.Digits   79 declarations   73 theorems
+BinaryLog.Mask   30 declarations   29 theorems
+BinaryLog.Recovery   16 declarations   12 theorems
+BinaryLog.Models   18 declarations   18 theorems
+BinaryLog.Scalar   10 declarations   10 theorems
+BinaryLog.Size   19 declarations   13 theorems
+BinaryLog.Instantiate   7 declarations   7 theorems
+BinaryLog.Encode   18 declarations   14 theorems
+BinaryLog.Main   33 declarations   19 theorems
+BinaryLog.Execute   17 declarations   12 theorems
+BinaryLog.Work   43 declarations   39 theorems
+BinaryLog.ExecuteCost   55 declarations   42 theorems
+BinaryLog.EliminatePrefix   19 declarations   13 theorems
+BinaryLog.PrimePower   77 declarations   41 theorems
+BinaryLog.Bezout   14 declarations   7 theorems
+BinaryLog.LinearRow   54 declarations   23 theorems
+BinaryLog.LinearKernel   23 declarations   16 theorems
+BinaryLog.Canonical   34 declarations   22 theorems
+BinaryLog.LinearMerge   27 declarations   17 theorems
+BinaryLog.Linear   10 declarations   5 theorems
+BinaryLog.LinearEuclid   27 declarations   21 theorems
+BinaryLog.LinearCost   68 declarations   38 theorems
+BinaryLog.PrimePowerCost   58 declarations   33 theorems
+BinaryLog.Trial   17 declarations   11 theorems
+BinaryLog.Certified   16 declarations   11 theorems
+BinaryLog.Select   20 declarations   18 theorems
+BinaryLog.Search   26 declarations   21 theorems
+BinaryLog.PublicReduction   5 declarations   4 theorems
+BinaryLog.Offline   14 declarations   9 theorems
+BinaryLog   3 declarations   2 theorems
+Checked 48 modules, 1499 declarations and 1084 theorems
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinaryLog.Advice.fixed_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Advice.degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Advice.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Pipeline.Sound.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Pipeline.Sound.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Pipeline.Sound.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Pipeline.Sound.online_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Hasse.augmented_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Gap.no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Moment.inputGram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Reconstruct.decode_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Canonical.existsUnique_norm_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Select.choose_from_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Advice.unique_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Advice.Certified.solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Advice.fixed_degree_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Search.publicData_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Reconstruct.ScalarSystem.system_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.PublicReduction.from_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Offline.with_input_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Work.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Work.branch_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Linear.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Linear.solveAffine_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.PrimePower.table_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.PrimePower.measuredTable_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHecke.Normalize.recoverBase_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Eliminate.solve_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Execute.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLog.Execute.Cost.schedule_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Online solver reaches the following local declarations [BinaryLog.solveWithAdvice,
+ BinaryLog.solveLinear,
+ BinaryLog.Advice.Public,
+ BinaryLog.Reconstruct.decode,
+ BinaryLog.Pipeline.Data.α,
+ BinaryLog.Moment.inputGram,
+ BinaryLog.Pipeline.readPack,
+ BinaryLog.Reconstruct.solve,
+ BinaryLog.Pipeline.observed,
+ BinaryLog.Reconstruct.Equations,
+ BinaryLog.Advice.solve,
+ BinaryLog.Reconstruct.Reads,
+ BinaryLog.Pipeline.Data.ξ,
+ BinaryLog.Pipeline.Data,
+ BinaryLog.Reconstruct.mix._proof_2,
+ BinaryLog.Advice.instFintypeGaloisFieldOfNatNat_binaryLog,
+ BinaryLog.Advice.instFintypeGaloisFieldOfNatNat_binaryLog._proof_1,
+ BinaryLog.Pipeline.Data.u,
+ BinaryLog.Advice.Ambient,
+ BinaryLog.Reconstruct.Weights,
+ BinaryLog.Advice.RadixField,
+ BinaryLog.bezoutExponent,
+ BinaryLog.Mask.mask,
+ BinaryLog.Encode.value,
+ BinaryLog.Encode.decode,
+ BinaryLog.Pipeline.Data.p,
+ BinaryLog.Pipeline.candidate,
+ BinaryLog.Pipeline.normPower,
+ BinaryLog.Reconstruct.mix,
+ BinaryLog.readExponent,
+ BinaryLog.Pipeline.Data.enc,
+ BinaryLog.Reconstruct.assemble,
+ BinaryLog.Pipeline.Data.e,
+ BinaryLog.normBase,
+ BinaryLog.Radix.pack,
+ BinaryLog.Reconstruct.Square,
+ BinaryLog.Reconstruct.readEntry,
+ BinaryLog.Reconstruct.mix._proof_1,
+ BinaryLog.Advice.Bits,
+ BinaryLog.commonPowers,
+ BinaryLog.Pipeline.online,
+ BinaryLog.Reconstruct.firstTraces,
+ BinaryLog.Pipeline.answers,
+ BinaryLog.orbit,
+ BinaryLog.Reconstruct.sqrtOrZero,
+ BinaryLog.Reconstruct.Samples,
+ BinaryLog.relativeLog,
+ BinaryLog.Advice.Index]
+Verifier reaches the following local declarations [BinaryLog.Pipeline.Data.α,
+ BinaryLog.Canonical.assemble._f,
+ BinaryLog.Canonical.candidate,
+ BinaryLog.Pipeline.Data,
+ BinaryLog.Encode.value,
+ BinaryLog.Canonical.merge,
+ BinaryLog.Encode.decode,
+ BinaryLog.Pipeline.normPower,
+ BinaryLog.Pipeline.Data.e,
+ BinaryLog.Canonical.assemble,
+ BinaryLog.normBase,
+ BinaryLog.Radix.pack,
+ BinaryLog.Advice.Bits,
+ BinaryLog.Canonical.assemble.match_1,
+ BinaryLog.Canonical.verify,
+ BinaryLog.Canonical.predicted,
+ BinaryLog.PublicReduction.verify]
+Public search reaches the following local declarations [BinaryLog.Search.publicData._proof_1,
+ BinaryLog.Search.publicData.match_1,
+ BinaryLog.Select.candidate,
+ BinaryLog.Pipeline.Data,
+ BinaryLog.Search.passScalar,
+ BinaryLog.Pipeline.Data.mk,
+ BinaryLog.Search.passPoint,
+ BinaryLog.Search.elements,
+ BinaryLog.Search.publicData,
+ BinaryLog.orbit,
+ BinaryLog.Search.publicData._proof_2]
+Required operations reached. No excluded operation reached.
+Arithmetic and group checks passed.
+replaying BinaryLog
+replaying BinaryLog.TableMoment
+replaying BinaryLog.ReadCoefficients
+replaying BinaryLog.PrimePowerCost
+replaying BinaryLog.LinearKernel
+replaying BinaryLog.EliminatePrefix
+replaying BinaryLog.Digits
+replaying BinaryLog.Linear
+replaying BinaryLog.Orbit
+replaying BinaryLog.Size
+replaying BinaryLog.Main
+replaying BinaryLog.Trial
+replaying BinaryLog.Decode
+replaying BinaryLog.Eliminate
+replaying BinaryLog.Pipeline
+replaying BinaryLog.LinearCost
+replaying BinaryLog.Multiplicity
+replaying BinaryLog.Instantiate
+replaying BinaryLog.Canonical
+replaying BinaryLog.DigitBasic
+replaying BinaryLog.LinearRow
+replaying BinaryLog.Mask
+replaying BinaryLog.Parameters
+replaying BinaryLog.LinearEuclid
+replaying BinaryLog.MaskBasic
+replaying BinaryLog.Models
+replaying BinaryLog.PrimePower
+replaying BinaryLog.Execute
+replaying BinaryLog.Bezout
+replaying BinaryLog.Reconstruct
+replaying BinaryLog.Select
+replaying BinaryLog.Encode
+replaying BinaryLog.Work
+replaying BinaryLog.DecoderRank
+replaying BinaryLog.Radix
+replaying BinaryLog.ScalarSolve
+replaying BinaryLog.Search
+replaying BinaryLog.Offline
+replaying BinaryLog.PublicReduction
+replaying BinaryLog.Hasse
+replaying BinaryLog.Moment
+replaying BinaryLog.LinearMerge
+replaying BinaryLog.Certified
+replaying BinaryLog.Gap
+replaying BinaryLog.ExecuteCost
+replaying BinaryLog.RadixBasic
+replaying BinaryLog.Scalar
+replaying BinaryLog.Recovery
+The axiom audit and kernel replay cover all project library modules.

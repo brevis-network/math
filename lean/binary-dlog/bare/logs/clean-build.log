@@ -1,0 +1,92 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0c603fb32fb4d72d3b9ab100b782889cc8ff511cdec9c9ef84eb9ac30d37c126  BinaryPT/PublicStatement.lean
+6da50c67e7f6a7721b25dc94035f068214976a1d7d31b7f28e0f13a45065160f  BinaryPT/Solve.lean
+046ddd05628bd4777519d6a2f40c38ef97c1df4d01dddefbcc0d5d0d3c63313f  BitDLPArithmetic.lean
+ab3f30fb8c4513090d04d6b06c0d291335d34c59e9b063da888bbe1c374d6c7b  BitDLPAudit.lean
+a3e09317615ce1e15cf2ac578d848ca54a818a0a8e78d86d08c2fcfaf6d29169  BitDLPBridge.lean
+304731538aeefdbc6dbaea1d17fced2a37145618e95e1e74e50f9f338ef6d2be  BitDLPEquivalence.lean
+0f39c15a887081b2c4f6bb6cb152e3cb9c61be1f79f54471c6d448a748c5ec00  BitDLPNumbers.lean
+c7adcc2eea5bd22e071f77d2b3e5c88e19f1a906217f38e08a905e9601c60680  BitDLPReverse.lean
+fa01f3a52f26e8da80eb8f089f34357dc48d2f4b37ddfda39b3e3b9539833a63  BitDLPSolve.lean
+9c497a80ff4414f0152ad06584b41a9fa47378a3a3c1bd534ea066c76d65c639  BitDLPStatement.lean
+b2527912292bc5d8623f395ec393e4e4d1d3104d82b0c6c86db8f9d67c89fd94  BitDLPTape.lean
+28e631992b8d8e85719167e8b9f50edc29f4714d1c761a1da3e72b7fbe7bf8c2  BitDLPValid.lean
+f8bc109368a5b097a51053fe30f5f72533493cf2e0c81f7fdbc9bb4efbe430e7  ../checks/Standalone.lean
+668903877c17f1d100906a55e8a1642108dd862a9e61e1c1a8b0f15aaa3cbbbf  ../checks/Coverage.lean
+Checking Standalone.lean
+'PublicAudit.uniqueParsing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.numberPrefix' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportInjective' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.uniqueCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.tapeInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.evaluator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coverage.lean
+'PublicAudit.residueNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.answerMeaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BitDLPArithmetic.lean
+Checking BitDLPValid.lean
+Checking BitDLPNumbers.lean
+Checking BitDLPTape.lean
+Checking BitDLPReverse.lean
+Checking BitDLPBridge.lean
+Checking BitDLPEquivalence.lean
+'BitDLP.polynomial_time_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDLP.unique_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDLP.unique_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDLP.number_prefix' depends on axioms: [propext, Quot.sound]
+'BitDLP.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDLP.all_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDLP.residue_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BitDLPSolve.lean
+'BitDLP.polynomial_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BitDLPAudit.lean
+BitDLP.polynomial_time : BitDLP.PolynomialTime
+'BitDLP.polynomial_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Imported project modules 744, records 18595, distinct names 18441, unsafe 0, partial 77.
+Direct proof constants [BinaryDLP.polynomial_time, BitDLP.of_polynomial_time]
+BitDLP.PolynomialTime closure 675 names including 146 theorems, project 33 names including 1 theorems.
+Matching project records 33, modules 1.
+Axioms [propext], unsafe 0, partial 0.
+Verified that the statement uses only BitDLPStatement and Init.
+BitDLP.polynomial_time closure 78874 names including 60045 theorems, project 8860 names including 6746 theorems.
+Matching project records 8922, modules 610.
+Axioms [Quot.sound, Classical.choice, propext], unsafe 0, partial 0.
+Includes previous high-level theorem BinaryPT.discrete_logarithm = false
+Required proof dependencies verified.
+The pair matches clean-exports.sha256.
+Lean 4.33.1 export 3.1.0
+Standalone SHA256 cda1fd7b9dd0492c7eaa86d99f3442d60d8f39097774a66d457e9f8463498078
+Proof SHA256 5cd8f3d88f2efa7460271ec86c2d84b1de3d5f3b17d345d1a7c0d6469126ea94
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 715 79816
+Total declaration counts {'axiom': 3, 'ctors': 1483, 'def': 15620, 'opaque': 47, 'quot': 4, 'recs': 1308, 'thm': 60045, 'types': 1306}
+Axioms Classical.choice, Quot.sound, propext
+Final theorem BitDLP.polynomial_time : BitDLP.PolynomialTime
+Bit formulation checks passed.
+	Command being timed: "bash bare/check.sh /tmp/bpt-independent/exporter/.lake/build/bin/lean4export /tmp/bpt-independent/bare-clean"
+	User time (seconds): 101.56
+	System time (seconds): 16.45
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:56.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4316824
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 1012750
+	Voluntary context switches: 17014
+	Involuntary context switches: 5685
+	Swaps: 0
+	File system inputs: 648
+	File system outputs: 1368936
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

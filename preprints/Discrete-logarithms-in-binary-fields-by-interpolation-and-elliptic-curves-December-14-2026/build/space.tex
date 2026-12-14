@@ -1,0 +1,284 @@
+\section{A deterministic algorithm with smaller space}\label{sec:space}
+
+A different use of the small integer system in
+\cref{sec:randomized} avoids keeping a dense matrix. We describe
+it separately because it trades time for space.
+
+\begin{theorem}\label{thm:space}
+On a fixed number of tapes, deterministic bit time
+$\widetilde O(n^{14})$ and working space $\widetilde O(n^4)$
+bits suffice simultaneously for \cref{thm:main}. These bounds
+also suffice for constructing a table as in \cref{thm:table}.
+\end{theorem}
+
+We use $H_0,B_0,c$ of \eqref{eq:odd-square}--\eqref{eq:integerized}.
+Recall $c=\Theta(q^2)$ and $B_0\equiv I\bmod 2$.
+Only $O(c)$ rows will be needed at any one time. Each is stored
+by a short description. The main idea is to solve rational linear
+systems one binary digit at a time. A failed table test will supply
+one replacement row, decreasing a positive integer supported on
+primes of the current modulus.
+
+\subsection{A test using at most three grids}
+
+Use the elements $G_z$ of \cref{sec:digits}, write
+$\beta_z^*=\log_\gamma G_z\bmod L$, and let $i(z)$ be the
+index of $\varphi U_z$ up to sign. Define the short integer rows
+\[
+        f_z(p,w)=w_{i(z),0}-w_{i(z_0),0}.
+\]
+Then $2u^{-1}f_z(x^*)=\beta_z^*$ modulo $L$.
+The $\beta_z^*$ generate the unit ideal. For a rational column
+$y$ put $b_z=L f_z(y)$.
+Two local consequences of \cref{lem:rational-lift} will be useful.
+\begin{enumerate}
+\item If the chain rows for $i(z),i(z_0)$ take integral values
+on $y$, then $b_z$ is integral at every prime of $L$.
+\item If the chains and the grids of \eqref{eq:integerized}
+for $i(z_0),i(z),i(z')$ take integer values on $y$, then
+\begin{equation}\label{eq:local-test}
+        b_z\beta_{z'}^*-b_{z'}\beta_z^*=0\bmod L
+\end{equation}
+at the full precision of every prime power dividing $L$.
+\end{enumerate}
+Indeed the chain argument uses only the specified chains. The
+rational error pairing for two indices uses only those two grids
+and their chains. It gives vanishing of the corresponding two-row
+minor modulo $L$ locally. Taking differences gives
+\eqref{eq:local-test} even if the true entries on these grids
+all vanish at some prime. The argument needs no integrality
+assumption on the auxiliary point coordinates.
+
+\subsection{Finding a replacement row}
+
+At modulus $D$, initially $L$, maintain an integer matrix $P$
+of order $c$ with
+\[
+                 P\equiv I\bmod 2,\qquad P x^*=0\bmod D.
+\]
+Start with $P=B_0$ and retain its exact nonzero odd determinant
+$\delta$. For a nonzero integer $h$ let $\sigma_D(h)$ be the
+largest divisor of $|h|$ supported on primes dividing $D$, and set
+\[
+   g_D(h)=\gcd\left(D,\frac{|\delta|}{\gcd(|\delta|,|h|)}\right).
+\]
+If $|h|<2^B$, then $\sigma_D(h)=\gcd(|h|,D^B)$.
+This can be computed by modular powering. At any prime of $D$
+we compare the valuations of $h$ and $\delta$. In particular
+\[
+ \begin{split}
+   g_D(h)>1&\iff v_\ell(h)<v_\ell(\delta)
+                         \text{ for some prime }\ell\mid D,\\
+   g_D(h)=D&\iff D\,\sigma_D(h)\mid\sigma_D(\delta).
+ \end{split}
+\]
+Whenever $1<g_D(h)<D$, split the current modulus as in
+\eqref{eq:split} using $g_D(h)$ and retain the same $P,\delta$.
+The children have disjoint prime support covering that of $D$,
+although powers of primes can be discarded. Start the round
+again on each nontrivial child.
+
+Choose an index $z$ with $G_z^{M/D}\ne1$, possible by generation.
+Put $f=f_z$, $S=\sigma_D(\delta)$ and $t=f\operatorname{adj}(P)$.
+There is a nonintegral entry of $t/S$. Otherwise
+$(t/S)P=(\delta/S)f$ is an integer equality. Applying this to
+$x^*$ modulo $D$ gives $f(x^*)=0$, against the choice of $z$.
+Choose an index $k$ with $t_k/S$ nonintegral. Then $t_k\ne0$ and
+$g_D(t_k)>1$. After the possible split above we can suppose it
+equals $D$. Put
+\begin{equation}\label{eq:rational-column}
+      a_0=\sigma_D(t_k),\qquad
+      y=\frac{\operatorname{adj}(P)e_k}{D a_0}.
+\end{equation}
+Here $D a_0\mid\delta$ and $D f(y)=t_k/a_0$ is an integer
+coprime to $D$.
+
+Read the $b_j=L f_j(y)$ at all sample indices. If one is
+nonintegral, its denominator has a prime dividing $D$ since
+$D a_0$ has only such primes. The chain test thus supplies a row
+$a$ of $H_0$ with $ay\notin\Z$.
+Otherwise form
+\[
+              g'=\gcd(L,(b_j)_j),\qquad c_j=[b_j/g']_D.
+\]
+We have $g'\mid L/D$ because $b_z=(L/D)(t_k/a_0)$ and
+$t_k/a_0$ is a unit at every prime of $D$. Hence the $c_j$ are
+determined by the residues $b_j\bmod L$ and generate the unit
+ideal modulo $D$. Test all pairs of sample indices for
+\begin{equation}\label{eq:all-pairs}
+             (G_i^{M/D})^{c_j}=(G_j^{M/D})^{c_i}.
+\end{equation}
+If they all pass we have a unit multiple of the true table modulo
+$D$. In fact the pairwise minors of $c$ and $\beta^*$ vanish
+modulo $D$, and each vector generates the unit ideal. A
+B\'ezout combination on one vector proves proportionality, and
+the other proves the multiplier is a unit. Save this table and
+finish the branch. If one pair fails, some row $a$ of its local
+system has $ay\notin\Z$, since otherwise \eqref{eq:local-test}
+and $D\mid L/g'$ give \eqref{eq:all-pairs}. This local system has
+$O(c)$ rows.
+
+In either failure case put $h=(a\operatorname{adj}(P))_k$.
+Then $Da_0\nmid h$, so $h\ne0$ and $g_D(h)>1$.
+Consider replacing row $k$ of $P$ by
+\[
+                (B_0)_{k,:}+2\theta a,\qquad\theta=0,1.
+\]
+Each choice preserves both invariants. The two new determinants
+$\delta_0,\delta_1$ are odd and $\delta_1-\delta_0=2h$.
+At least one of them has $g_D(\delta_\theta)>1$ since $D$ is odd.
+Choose it. If that gcd is less than $D$, split without changing
+the row. Otherwise change the row and its stored determinant.
+In the latter case
+\[
+          D\,\sigma_D(\delta_\theta)\mid \sigma_D(\delta).
+\]
+Every accepted update decreases $\log_2\sigma_D(\delta)$ by
+at least $\log_2 D$. A split preserves its sum over children.
+The number of splits is $O(\log L)$, since each reduces the sum
+of $2\log_2 D-1$ over active branches by at least one.
+Thus there are at most
+$O(\log L+\log|\det B_0|)=\widetilde O(c)$ rounds.
+
+\subsection{How to store and solve the systems}
+
+Every row of $H_0$ has $1$-norm at most $\rho^3$. For
+\eqref{eq:integerized} the point terms cost at most $\rho^2$
+and the scalar terms at most $4\rho$. Put
+\[
+ U_1=3\rho^3,\qquad B=c\lceil\log_2 U_1\rceil+n+3,
+                   \qquad K=2B+2.
+\]
+Every current or proposed row has norm at most $U_1$, since
+a replacement uses a row from $B_0$ itself. All subdeterminants,
+including those with one row replaced by $f_j$, a unit row or
+an original constraint, are bounded by $U_1^c$ in absolute value.
+In particular every fraction for which we test integrality has
+a representation $h/s'$ with $|h|,s'<2^B$, $s'>0$ odd.
+The extra $n$ bits allow multiplication of the numerator by $L$.
+
+For such a fraction, compute the digits of $h/s'$ modulo $2^K$
+in increasing order. The fraction is an integer exactly when
+bits $B$ through $K-1$ are identical. Indeed in that event the
+residue is represented by a signed $v$ with $|v|\le2^B$.
+Then $2^K\mid h-s'v$ and $|h-s'v|<2^K$, hence $h=s'v$.
+The converse is sign extension.
+
+For a square integer matrix $Q\equiv I\bmod 2$, a bit stream
+for $Qv=r$ is particularly simple. Write $r_j,v_j$ for the
+vectors of bits of index $j$. With a carry vector $C$ initially
+zero compute
+\[
+        v_j=[r_j-C]_2,\qquad
+        C\ \longleftarrow\ \lfloor(C+Qv_j)/2\rfloor
+\]
+componentwise. Indeed $Qv_j\bmod 2=v_j$, so the new output
+digit of the product is $r_j$. Induction on the digit gives
+the required solution modulo $2^K$. Each carry is bounded
+in absolute value by the corresponding absolute row sum.
+Multiplication of a stream by another matrix uses the same
+carry rule with a supplied input bit. This works for transposes
+and negative coefficients as well.
+
+A constant number of streams suffices in one round.
+\begin{enumerate}
+\item Solve $P^{\mathsf T}v=(\delta/S)f^{\mathsf T}$ to find
+$k$ by the integrality flags. Repeat with right side
+$\delta f^{\mathsf T}$ to read $t_k$.
+\item Solve $P(Ly)=(L\delta/(Da_0))e_k$. Pass the output
+through the short difference rows $f_j$ with carries. On the
+resulting $b_j$ streams keep the integrality flags and accumulate
+the residues modulo $L$ from the low bits up, using $O(q)$ entries. For a negative result
+subtract $2^K$ modulo $L$ at the end.
+\item On failure solve $Py=(\delta/(Da_0))e_k$ and send
+its digits through the selected chains or local system. Testing each output for integrality
+supplies a row $a$. Solve $Pv=\delta e_k$ and apply the two
+proposed new rows to $v$. This gives the two determinants exactly.
+\end{enumerate}
+
+For the initial determinant, all successive leading blocks
+of $B_0$ are identity modulo 2. When bordering $Q$ by column
+$v$, row $a$ and corner $b$, let $d_Q=\det Q$. Solve
+$Qz=d_Qv$ and take $b d_Q-az$ as the new determinant. The empty
+block has determinant 1. The solution components are minors up
+to sign and the scalar $az$ is bounded by $U_1^c$ by the row
+norm bound. Multiplication of the digits of $d_Q$ by the short
+vector $v$ also uses carries. Retrieve each new row and
+column using $B_0^{\mathsf T}$ and $B_0$ on unit vectors.
+Use zero padding and truncation for the leading blocks.
+This initialization takes $O(c)$ streams.
+
+\subsection{Sequential cost and the two final interpolations}
+
+The geometric data in \cref{sec:records} can be restricted to
+the $O(c)$ descriptions in use. Store the lists of points and
+cosets of size $O(q^2)$, retaining only matching items during
+enumeration. Form each needed row description by a bounded
+number of scans of these lists. Each specifies a bounded number of
+norm or trace circles, exceptional boundary positions, and scalar
+positions with small coefficients. This needs
+$\widetilde O(cq^2)$ time per round. To generate all roots
+of a norm circle of nonzero radius, scale and translate the list
+of $q+1$ norm-one elements as in \cref{sec:records}. All descriptions
+thus expand in $\widetilde O(q)$ time per row.
+
+Generate $q$ rows at a time. This gives $O(c)$ records per batch.
+Sort and merge with the input digits, then sort by output
+position and accumulate. For the transpose exchange the two
+roles and update the partial sums by sequential passes between
+batches. Carries and partial sums have $O(\log n)$ bits, also
+for transposes, since the column sums are bounded by $cU_1$.
+One digit vector therefore costs $\widetilde O(cq)$ bit time and
+$\widetilde O(c)$ working bits. The $O(q)$ long accumulators
+modulo $L$ cost at most $O(qn)$ bits and $\widetilde O(qn^2)$
+time per digit vector. One stream costs $\widetilde O(c^2q)$
+time. The $B$-bit gcds and support computations fit this bound
+even with schoolbook arithmetic. So do the $O(q^2)$ tests in
+\eqref{eq:all-pairs}, allowing $\widetilde O(n^3)$ per group
+power in $J$. Process the smaller child first in every binary
+split. A pending sibling is saved only when descending to a
+modulus of at most half the previous bit length up to rounding.
+Thus at most $O(\log n)$ copies are simultaneous. The tables
+at all leaves together need $O(q\log L)$ bits apart from indices.
+This proves the bounds for the table stage since $c^3q=O(n^{14})$.
+
+The dense binary systems of \cref{sec:cost} for constructing
+fields need only $\widetilde O(n^4)$ bits. The final two
+interpolations over $J$ require a further space saving.
+Maintain row and column indices of a nonsingular square minor
+$P$ of order $r$ and the polynomial $p(T)=\det(I-TP)$.
+Consider each new column in the required order, with restriction
+$v$ to the selected rows. Compute
+\[
+   P^{-1}v=-\frac{[T^{r-1}]\big(p(T)\sum_{j<r}P^jv\,T^j\big)}
+                       {[T^r]p(T)}
+\]
+by the adjugate identity. For $r=0$ use the empty combination.
+Test the resulting combination on all rows. If some row has
+a nonzero discrepancy, append this row $(a,b)$ and the new
+column. The discrepancy is the Schur complement, so the new
+minor is nonsingular. Update the polynomial by
+\[
+ p_{\rm new}(T)\equiv p(T)
+       \left(1-bT-T^2\sum_{j<r}aP^jv\,T^j\right)
+                           \pmod {T^{r+2}},
+\]
+by expanding $(I-TP)^{-1}$ as a power series. Regenerate the
+vector sequence on this second pass, retaining only the scalar
+coefficients. This procedure realizes the ordered column
+selection of \cref{sec:interpolation} and also handles the right
+side once the minor is complete.
+
+Generate entries on each row by geometric progression, scanning
+the selected column vector in the same order, and sorting the
+outputs back into the required row order. Each of $O(q)$
+candidate columns uses $O(q)$ matrix-vector products of $O(q^2)$
+field operations each. The total per interpolation is
+$\widetilde O(q^4 n^3)$ bit time and $\widetilde O(qn)$ bits.
+Use \cref{sec:digits} on both targets or on all $O(q)$ elements
+$G_z$ for the full table. Use the same B\'ezout combination
+for every target at a given leaf, so all the outputs share a
+unit scale after reassembly. Even the latter needs only $O(qn)$
+interpolations, hence $\widetilde O(q^5n^4)=\widetilde O(n^{14})$
+bit time. All other steps fit the stated bounds. This proves
+\cref{thm:space}.

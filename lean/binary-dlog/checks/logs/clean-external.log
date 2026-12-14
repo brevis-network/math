@@ -1,0 +1,55 @@
+The pair matches clean-exports.sha256.
+Lean 4.33.1 export 3.1.0
+Standalone SHA256 64da2241040f59c0e6b9aca49e5906798560ee7313693314c9dd935067e59476
+Proof SHA256 ee1cdfb11a1f9223c724a36750d2002017b14ca6721bde391d2d3f6adde3f267
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 7062 79692
+Total declaration counts {'axiom': 3, 'ctors': 1480, 'def': 15579, 'opaque': 47, 'quot': 4, 'recs': 1307, 'thm': 59967, 'types': 1305}
+Axioms Classical.choice, Quot.sound, propext
+Final theorem BinaryDLP.polynomial_time : BinaryDLP.PolynomialTime
+theorem BinaryDLP.polynomial_time : BinaryDLP.PolynomialTime := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 79692 declarations with no errors
+nanoda accepted the export.
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 76901 declarations (--verified)
+con-ron accepted the export.
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 76901 declarations (--verified)
+con-leche accepted the export.
+Lean default kernel accepts the solution
+leanchecker accepted the export.
+Lean default kernel accepts the solution
+leanchecker-paranoid accepted the export.
+checked 76902 declarations
+lean4lean accepted the export.
+	Command being timed: "bash checks/external.sh /tmp/bpt-independent/fresh-export nanoda con-ron con-leche leanchecker leanchecker-paranoid lean4lean"
+	User time (seconds): 864.70
+	System time (seconds): 11.53
+	Percent of CPU this job got: 129%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:17.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2153708
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 52
+	Minor (reclaiming a frame) page faults: 1671871
+	Voluntary context switches: 4011
+	Involuntary context switches: 14172
+	Swaps: 0
+	File system inputs: 1520
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

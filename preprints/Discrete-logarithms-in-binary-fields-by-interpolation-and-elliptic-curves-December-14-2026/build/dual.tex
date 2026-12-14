@@ -1,0 +1,231 @@
+\section{One set of coordinates for all grids}\label{sec:dual}
+
+The cost of the final column elimination in \cref{sec:batches}
+depends on the number of grid cells one has to inspect. We show
+that every residual belongs to the kernel of the same small integer
+matrix, whose determinant is odd. Here $k=\F_q$ again. Use the
+coordinates of \cref{sec:transfer}.
+
+Let $\partial=\{z_t:t\in T_1\}$ be the boundary, let
+$\Delta=I+q\diag([\partial])$ on the points and retain the diagonal
+weights $W$ on grid cells. Denote by $P$ the projection of a grid
+onto the subspace of zero row and column sums, subtracting both
+means and adding back the grand mean. It has denominator dividing
+$\rho^2$, with $\rho=q+1$. Write $A_r$ for ordinary unweighted
+incidence between grid cells and points. Let $A$ be the transfer
+in \cref{lem:transfer}, with multiplicities.
+
+\begin{lemma}\label{lem:dual}
+There is a symmetric zero-one matrix $K'$ on the grid, common
+to all $r$, such that on $\mathbf 1^{\mathsf T}\Delta^{-1}x=0$
+\[
+         M_r A x=-P K' W M_r x,\qquad PM_r x=M_r x .
+\]
+Consequently the matrix
+\begin{equation}\label{eq:dual-matrix}
+ D_0=(q^3+1)I+q P K'W,\qquad
+ D_1=\rho^4\big(D_0P+I-P\big)
+\end{equation}
+satisfies $D_1(M_r p_b-d_{2r}\Psi)=0$ modulo any $D\mid L$
+whenever $C_0p_b=0$ modulo $D$. Its entries are integers of
+$O(\log q)$ bits and $D_1\equiv I\bmod 2$. Both $D_1$ and its
+transpose have the single-grid product cost of \cref{lem:mixed}.
+\end{lemma}
+
+\subsection{Two polarities}
+
+Write $Q_X,Q_Y$ for the nonsplit and split quadratic forms,
+$B_X,B_Y$ for their polar forms and $X_0,Y_0$ for their rational
+projective zero sets. Thus $X_0=\mathcal P$ and $Y_0=\mathcal D^2$.
+Use $B_Y$ to identify the matrix in \eqref{eq:linear-matrix}
+with a vector on the grid side. Write $F=F_r$ for this isomorphism
+and $F^*$ for its adjoint under the polar forms. Then
+\[
+  A_r(y,x)=[B_Y(y,Fx)=0],\qquad
+  F\jmath(t)\sim(v(t+r),v(t-r))
+\]
+where a pair denotes its Segre image. The adjoint here concerns
+four-dimensional spaces in characteristic two. Products of
+incidence matrices will count points over the integers.
+
+In coordinates $(r_0,s_0,x,\bar x)$ use
+$Q_X=r_0s_0+x\bar x$ and represent a finite point as
+$(1,x\bar x,x,\bar x)$. Put $R_0=R_*$ and take $a,b',h$ from
+\eqref{eq:explicit-circle}. Define $L_0$ by the two diagonal blocks
+\[
+             \begin{pmatrix}h&1\\ B_1&h\end{pmatrix},
+            \qquad a\begin{pmatrix}a&b'\\b'&a\end{pmatrix}.
+\]
+It is self-adjoint under $B_X$. Both blocks are invertible.
+Indeed $b'=a$ would give $2R_0=\pm R_0$, and $h^2=B_1$ would give
+$2R_0=\pm(R_0+Z)$ by the addition formula
+$x_1(U+Z)=\sqrt{B_1}/x_1(U)$. Here $Z$ is the point of order two,
+and the order of $R_0$ is a multiple of $d=2n\ge8$.
+The ordinary transfer is
+$K_0(x,z)=[B_X(L_0x,z)=0]$. By the identities following
+\eqref{eq:explicit-circle}, $L_0$ sends
+$(x_1(U),x_1(U+R_0))$ to $(x_1(U-R_0),x_1(U+2R_0))$
+on the quadric. Verification on the open set of finite coordinates
+suffices by extension of the projective maps.
+
+As the quadrics cutting out the quartic on $Q_X$ restrict to
+proportional sections, for $S=F^*F$ there are $\mu,\nu\in k$ with
+\begin{equation}\label{eq:forms-dual}
+ Q_X(L_0x)=\mu Q_X(x)+\nu Q_Y(Fx),\qquad
+                    L_0^2=\mu I+\nu S .
+\end{equation}
+The second identity follows by polarization. We have $\mu\ne0$
+because the quadrics have different types. Also $\nu\ne0$ since
+the two block scalars of $L_0^2$ differ by
+$h^2+B_1+a^2(a+b')^2=a^2 b'\ne0$. Thus $L_0$ commutes with $S$.
+It follows that $L'=F L_0 F^{-1}$ is self-adjoint under $B_Y$
+and $F^*L'=L_0F^*$. Substituting $y=Fx$ and using
+$B_X(x,Sx)=0$ gives
+\begin{equation}\label{eq:forms-other}
+                   Q_Y(L'y)=\mu Q_Y(y)+\nu Q_X(F^*y).
+\end{equation}
+Indeed compute $Q_X(L_0^2x)$ by the two identities
+\eqref{eq:forms-dual}.
+
+\smallskip\noindent
+\textbf{Independence of the grid index.}
+For a different representative $s$ set $H=F^{-1}F_s$.
+By \eqref{eq:polar}, $H$ is self-adjoint for the form with
+matrix $F^{\mathsf T}B_Y F$. The two forms $Q_Y(F_s x)$ and
+$Q_Y(Fx)$ are proportional modulo $Q_X$. The coefficient of
+$Q_X$ in their difference after scaling is nonzero, since otherwise
+the rulings would give the same unordered pair of pencil sums
+$b\pm 2s$ and $b\pm 2r$. Polarization then gives
+$H^2=\mu' I+\nu' S^{-1}$ with $\nu'\ne0$. Thus $H$ commutes with
+$S$ and preserves the two blocks of $L_0^2$.
+
+On $X$ the involutions $t\mapsto b-t$ and $t\mapsto t+Z$ act
+on the ambient space by
+\[
+ \begin{split}
+   J_1(r_0,s_0,x,\bar x)&=(r_0,s_0,\bar x,x),\\
+   J_2(r_0,s_0,x,\bar x)&=(s_0/\sqrt{B_1},\sqrt{B_1}r_0,\bar x,x).
+ \end{split}
+\]
+These follow from $2\omega=b+R_0$ and the addition formula for $Z$.
+Under every $F_r$ they induce the swap of the pencil factors
+and the simultaneous translation of their arguments by $Z$,
+respectively. These projectivities are independent of $r$.
+Equality on the image of the quartic suffices, since an irreducible
+spanning curve fixed pointwise by a projectivity lies in a single
+eigenspace. In characteristic two the linear representative of a
+projective involution whose square is $I$ is unique. Thus $H$
+commutes with both $J_i$. On the first block $L_0=h I+\sqrt{B_1}J_2$,
+and on the second $L_0=a^2 I+ab'J_1$. Hence $H$ commutes with
+$L_0$ itself, proving that $L'$ is common to all the grids.
+
+\subsection{Counting intersections on both sides}
+
+Define $K'(y,z)=[B_Y(L'y,z)=0]$. By \eqref{eq:forms-dual},
+\eqref{eq:forms-other} and \cref{lem:tangency}, the exceptional sets are
+\[
+ \begin{aligned}
+   X_0\cap L_0^{-1}X_0 &=X_0\cap F^{-1}Y_0=\partial,\\
+   Y_0\cap (L')^{-1}Y_0 &=Y_0\cap (F^*)^{-1}X_0=\mathcal S .
+ \end{aligned}
+\]
+We use projective notation for invertible maps. Thus $A=\Delta K_0$.
+An ordinary row of $K'$ is a graph with $\rho$ cells. At a special
+cell the row is the union of two rulings with $2q+1$ cells.
+
+For $x=z_t\in\partial$ the first coordinate of $L_0x$ is
+$x_1(U-R_0)$, where $U=t-\omega$ satisfies $U+\pi_1U=-R_0$.
+The point trace of $U-R_0$ is $-3R_0$. For $y_t\in\mathcal S$
+the first coordinate of $F^*y_t=P_r(t)$ comes from
+$t-\omega-r$, of point trace $2(t-\omega)\in2G$.
+Equal horizontal coordinates give equal or opposite traces.
+Since $R_0\notin 2G$, the two images are disjoint.
+Also $-3R_0\ne\pm R_0$ implies $L_0\partial\cap\partial$
+is empty, and $F^*\mathcal S$ consists of interior points.
+In particular
+\begin{equation}\label{eq:dual-disjoint}
+         B_Y(L'y,Fx)=B_X(F^*y,L_0x)\ne0
+                \qquad(y\in\mathcal S,\ x\in\partial),
+\end{equation}
+since distinct points on a nonsplit quadric here cannot lie
+on a rational line contained in it. Neither coordinate of
+$L'y$, $y\in\mathcal S$, can be a pair of rational points.
+Indeed each such pair occurs in the corresponding coordinate of
+$F\partial$ and sharing a coordinate contradicts
+\eqref{eq:dual-disjoint}.
+
+For fixed $y,x$ consider $(A_r K_0)_{yx}$ and $(K'A_r)_{yx}$.
+These count zeros in the polar complements of the spans of
+$F^*y,L_0x$ and $L'y,Fx$, respectively. The polar products
+are equal and
+\[
+      Q_X(F^*y)Q_X(L_0x)=Q_Y(L'y)Q_Y(Fx).
+\]
+When the polar product is nonzero the two spans have the same
+type, by the binary quadratic criterion
+$\Tr_{k/\F_2}(Q(v)Q(w)/B(v,w)^2)=0$ for splitting.
+Their orthogonal complements have opposite types. To see this,
+the sum of $(-1)^{\Tr Q}$ on a nondegenerate plane is $q$ or
+$-q$ according as it is split or nonsplit. The sums on the two
+ambient spaces are $-q^2,q^2$. These values follow by counting
+zeros, since all nonzero levels have the same size. The sums
+multiply on orthogonal direct sums. Thus the two counts total
+two. If the polar product vanishes for independent poles, the
+span is its own polar complement and the form on it is a square.
+It cannot vanish identically on the nonsplit side, and on the split
+side that would contradict \eqref{eq:dual-disjoint}. Each such
+count is one.
+
+Proportional poles on the first side occur precisely at
+$(y,x)=(L't,F^*t)$, $t\in\mathcal S$. Indeed put
+$t=(F^*)^{-1}x$ and use \eqref{eq:forms-other} and $\mu\ne0$.
+On the second side they occur at $(y,x)=(Ft,L_0t)$,
+$t\in\partial$, by \eqref{eq:forms-dual}. The parameter is unique
+in each case. The common pole is off the corresponding quadric,
+by the disjointness facts above applied to $L_0F^*t$ or to
+$F L_0t$, respectively. Each such count is therefore $q+1$.
+
+Let the columns of $E'$ and $E_r$ be coordinate vectors at
+$L't$ for $t\in\mathcal S$ and at $Ft$ for $t\in\partial$,
+respectively. We have proved
+\[
+       A_r K_0+K'A_r
+          =2\mathbf1\mathbf1^{\mathsf T}
+            +qE' A_r[\mathcal S,:]+qE_r K_0[\partial,:].
+\]
+Indeed the indicated tangent rows are coordinate rows.
+Project by $P$. A union of rulings projects to the negative
+of its intersection, so $P E'=-P K'[:,\mathcal S]$ and
+$P E_r=-P A_r[:,\partial]$. Moving both terms to the left gives
+\[
+                 P A_r\Delta K_0=-P K'W A_r.
+\]
+Both occurrences of $A_r$ may be replaced by $M_r$. On the left
+this follows from \eqref{eq:boundary-column}. On the right a
+difference column is the sum of a row function and a column
+function, each supported on rational point pairs in its own
+coordinate. It vanishes on $\mathcal S$ and $W$ leaves it
+unchanged. Summing over any graph gives a constant. A union of
+rulings at $L't$ gives that same constant because both functions
+vanish at the respective coordinates of $L't$. Applying $P$
+therefore gives zero.
+
+\begin{proof}[Conclusion of \cref{lem:dual}]
+By its column sums, $M_r$ carries
+$\mathbf1^{\mathsf T}\Delta^{-1}x=0$ into the image of $P$.
+The transfer preserves this condition since $K_0$ is symmetric
+and $A\mathbf1=\rho\mathbf1$. Also
+$\mathbf1^{\mathsf T}\Delta^{-1}C_0=(q-1)^2\rho
+\mathbf1^{\mathsf T}\Delta^{-1}$, with a unit eigenvalue.
+Thus $\ker C_0$ satisfies the condition, and
+$D_0 M_rx=M_r C_0 x$ there. Apply this to the true vector and
+use primitivity of its scalar coordinates to obtain $D_1\Psi=0$.
+This proves the residual assertion. Clearing the two projections
+gives the stated parity and size. The polar condition for $K'$
+is separately of degree at most one in each of four pencil
+coordinates. The grid calculation of \cref{lem:mixed} works with
+four carry chains of length $\log_2 q$, consuming and producing
+two bits at each step. The projections use sorted sums, and $W$
+is diagonal. These operations and their transposes have the
+claimed cost.
+\end{proof}

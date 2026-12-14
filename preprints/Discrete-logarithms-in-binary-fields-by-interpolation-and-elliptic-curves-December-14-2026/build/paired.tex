@@ -1,0 +1,331 @@
+\section{Paired samples in degrees 128 and 256}\label{sec:paired}
+
+These two finite calculations use $q=256$ and work with samples
+over $K_2=\F_{q^2}$ in conjugate pairs. They demonstrate a
+different use of \cref{lem:transfer}. In particular we can
+work directly with the weights $w$ even when $q$ has no square
+root of order dividing $d$ in the coefficient ring. We give
+the certificates for the tables and a proof that the resulting
+interpolation works for every input in the two presentations.
+The computations use smaller fields than the uniform choice
+\eqref{eq:params}.
+
+\subsection{Curves and two finite matrices}
+
+Here $k=\F_q$ and $K_2$ have binary moduli $283$ and $65581$
+in the convention of \cref{sec:40}. We use $F=\F_{q^d}$,
+$N=q^d-1=2^n-1$ and $S=N/L$. The curve and quotient have
+equations $y^2+xy=x^3+B$ and $y^2+xy=x^3+B_1$. The entries
+for $B,B_1,Q,R_*$ in the next table use the power basis of $k$.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & $n=128$ & $n=256$\\
+\midrule
+Binary modulus & $T^{128}+T^7+T^2+T+1$ & $T^{256}+T^{10}+T^5+T^2+1$\\
+$d$ & 16 & 32\\
+$B,\ B_1$ & $2,\ 94$ & $92,\ 225$\\
+$m=\#E(k)$ & 240 & 288\\
+$Q=\pi P-P$ & $(211,246)$ & $(39,206)$\\
+$R_*=\varphi P$ & $(34,138)$ & $(34,30)$\\
+$L$ & $67\,280\,421\,310\,721$ & $2^{128}+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The programs check the displayed fields, the marked fibers,
+the order $d$ of $Q$ and the order $m$ of $R_*$. They give the
+embeddings and the value of $\alpha=x(P)$ in
+\file{tests/binary128.json} and \file{tests/binary256.json}.
+The first $L$ is prime. The second factors as
+\[
+        59\,649\,589\,127\,497\,217\ \cdot\
+        5\,704\,689\,200\,685\,129\,054\,721 .
+\]
+The primes here exceed $2q$, and $q^{d/2}=-1\bmod L$.
+Since $m/d$ is odd, $q^{-m/2}=-1\bmod L$.
+
+Take the horizontal pencil $F_0=x_1$ in \cref{sec:transfer}.
+We detail the substitutions before solving $C_0p=0$ modulo $L$.
+For each point $U\in E_1(K_2)$ use
+\[
+    w(\pi_1 U)=w(U),\qquad w(U+jR_*)=q^{-j}w(U).
+\]
+These rules are available directly from \eqref{eq:weight-change}
+since $q^d=1\bmod L$. On the class $\pi_1 U=U+Z$ put $w(U)=0$,
+as forced by $Z=(m/2)R_*$. Index the remaining weights by
+orbits of these operations, taking $O$ first.
+At a label $y=x_1(U)$ substitute
+$p(y)=w(U)+w(-U)$, counting multiplicities at $0,\infty$.
+For labels without such a point take one variable per orbit
+under $y\mapsto y^q$ and $y\mapsto\sqrt{B_1}/y$, with signs
+$+1,-1$ respectively. The signs follow from the two weight rules,
+applied to the lifts over the quartic extension of $k$.
+
+For the counts put $h_1=2(q+1)-m$. Both curves have $mh_1$
+points over $K_2$. The map $U\mapsto\pi_1 U-U$ indexes the
+$h_1$ classes modulo rational translations on $E_1(K_2)$.
+Frobenius acts by negation, fixing $O$ and $Z$ in this image.
+The latter class gives zero weight, so there are $h_1/2$
+weight variables. There are $q^2-mh_1/2$ labels without a lift
+over $K_2$, by counting the other labels in pairs of opposite
+points with two singletons. Each orbit on these remaining
+labels has size four. Indeed a fixed label of a nonidentity
+operation would imply $\pi_1 U=\pm U$, $2U=Z$ or
+$\pi_1 U=\pm U+Z$. Each would give $\pi_1^2 U=U$.
+In the middle case use $\pi_1 U-U\in\{O,Z\}$.
+
+To see why the true vector survives, use the proof of
+\cref{lem:weight} and \eqref{eq:norm-form}. These use only the
+units $4m,q-1$, the degree $d>4$ of the marked point, the
+rational kernel and $q^d=1\bmod L$. The argument with the two
+functions for \eqref{eq:translate-div} then gives $C_0p=0$,
+without using the scalar columns involving $u$.
+The two computations take one matrix row per orbit outside
+$x_1(E_1(K_2))$ and 512 further rows. In the latter set the
+representative of an orbit is its least binary label, with
+$\infty$ last. For a sorted list of length $l$, use indices
+$\lfloor i l/512\rfloor$, $0\le i<512$. The same convention
+for the least label applies to the other orbits.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & $n=128$ & $n=256$\\
+\midrule
+Weight variables & 137 & 113\\
+Other variables & 8,164 & 8,248\\
+Selected rows & 8,676 & 8,760\\
+Unit pivots & 8,300 & 8,360\\
+All rows checked & 65,537 & 65,537\\
+Tangent planes & 274 & 226\\
+Trace lines & 257 & 257\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each calculation gives one free column. A generator normalized
+by $w(O)=1$ satisfies every row, including the unselected ones.
+Even over the composite ring, the selected unit pivots express
+all other coordinates in terms of the free one. Its value in the
+normalized solution must be a unit since $w(O)=1$.
+The 128-bit calculation uses five products of 16-bit digit
+polynomials with integer-exact binary64 operations. The 256-bit
+calculation obtains all the indicated pivots over the composite
+ring using 43-bit digits and $2^{129}=-2\bmod L$. It also checks
+the selected equations by arbitrary-precision integer dot products.
+
+\subsection{The paired table and its direct certificate}
+
+The map $\nu$ has odd kernel $\langle dR_*\rangle$ of order
+$m/d$. Its horizontal map $y\mapsto z$ is
+\[
+             y+\sum_{V\in(\ker\nu\setminus\{O\})/\{\pm1\}}
+                         \frac{y\,x_1(V)}{(y+x_1(V))^2},
+\]
+with poles sent to infinity. Indeed this is the sum construction
+of \eqref{eq:horizontal} for an odd kernel. The resulting model
+has the stated coefficient $B$, as one checks by the construction
+of \cref{sec:cost}. An origin-preserving isomorphism between
+normalized ordinary equations of this form fixes the horizontal
+coordinate, by comparison of the coefficients of $xy$ and $y$.
+
+For a finite image $z=\nu_x(y)$ put
+\[
+     B_z=(\alpha+z)(\alpha+z^q),\qquad
+     b_z=2\big(p(y)-p(\infty)\big)\pmod L .
+\]
+For the true vector, \eqref{eq:weight-ev} on
+$(x+z)(x+z^q)$ gives $\Lambda(B_z)$, since conjugating the
+two points above $z$ preserves their weights. The computed vector
+gives consistent values on every fiber. Since $\nu$ has odd
+kernel, $\nu_x(0)=0$. Also $p(\infty)=2w(O)$ and
+$p(0)=2w(Z)=-2w(O)$, hence $b_0=-8w(O)$. In the normalization
+above $b_0=-8$.
+The programs form $V=(\alpha^2)^{S[-8^{-1}]_L}$ and verify
+\begin{equation}\label{eq:paired-cert}
+             \ord V=L,\qquad V^{b_z}=B_z^S
+                         \quad\text{for every computed label}.
+\end{equation}
+This is a certificate for using the table independent of the
+matrix computation. It involves 34,848 and 36,608 labels respectively.
+
+Put $a=\sqrt B$, $\xi=\sqrt a$ and
+\[
+       \Omega=\{z\in K_2^\times:
+                     \Tr_{K_2/\F_2}(z+a/z)=1\}.
+\]
+The table contains $\Omega\cup\{0,\xi\}$. Indeed a point $U$
+over $z\in\Omega$ satisfies $\pi^2 U=-U$. For any lift $Y$
+under $\nu$, $\pi_1^2Y+Y\in\ker\nu$. Correct $Y$ by the
+unique kernel element whose double cancels this sum. Its new
+horizontal coordinate lies in $K_2$. The points $(0,a)$ and
+$(\xi,a)$ have orders 2 and 4, respectively. Each has a unique
+lift killed by 4, because $4$ is invertible on the kernel. These
+lifts are rational. The same count of nonsplit labels on $E$
+gives $|\Omega|=q^2-mh_1/2$, namely $32\,656$ and $32\,992$.
+The split images arise from the $dh_1$ points in
+$\nu(E_1(K_2))$. Pairing opposite points and omitting infinity
+gives $dh_1/2$ finite labels. Hence there are exactly
+$|\Omega|+dh_1/2$ labels, also checked by enumeration.
+
+\subsection{A multiplicity estimate at these sizes}
+
+For the two values of $d$, let $W,G$ have degree at most
+$d(q+1)$ with $W\ne0$ and $W(z)=G(z^q)$ on $\Omega$.
+For every $\zeta$ outside $K_2$ we claim
+\begin{equation}\label{eq:pair-order}
+                 [\ord_\zeta W]_q\le 2d+2.
+\end{equation}
+Here is the variation of \cref{lem:interpolate} needed at degree 32.
+Use that proof's $s=q$, field size $q^2$, $c=a$ and $\eta=0$.
+In \eqref{eq:short-indicator} make the same monomial replacements
+and write the resulting right side as $Z=U A+B'$. The exponents
+of $A$ have residues in $[1,d+1]$ modulo $q$, those of $B'$ in
+$[0,d+1]$. Indeed $-q/2\le j\le d(q+1)+q/2<(d+1)q$.
+Moreover the terms of $A$ of residue $d+1$ have degree at most
+$dq+d+1$, since for these $j=dq+i$ with $i\le d$.
+
+The shifts by $\pm q^2/2$ on the left combine modulo $T^{q^2-1}-1$
+to give
+\[
+                 Z_*=T^{q^2/2}(T+\xi)W .
+\]
+The rest of $Z$ is supported in degrees at most
+$q^2/4+d(q+1)+1$ or at least $3q^2/4$. This follows by the
+remaining shifts, all of absolute value at most $q^2/4$.
+The possible negative exponents of $Z$ start at $-q/2$ and
+its upper end is below $q^2-1$, so wrapping misses the middle.
+Here $q^2/4-d(q+1)-1>q$.
+
+Using the projections of \cref{lem:interpolate} now modulo $q$, put
+\[
+ \mathcal P=\operatorname{pr}_{[0,d+1]},\qquad
+ \mathcal Q=T^{-q/2}\operatorname{pr}_{[q/2+1,q/2+d+1]},
+ \qquad \delta=1+a^{q/2}T^{-q}.
+\]
+Only the two shifts $\pm q/2$ in $U$ reach the indicated
+interval from $[1,d+1]$. Thus $\mathcal Q Z=\delta A$ and
+$(1-\mathcal P)(\delta Z-U\mathcal Q Z)=0$. This operator moves
+exponents within $[-q,0]$, so it annihilates $Z_*$ separately.
+The terms of $\delta A$ of residue $d+1$ have degree at most
+$dq+d+1<q^2/2-q/2$. Since $\mathcal Q$ only truncates and shifts,
+none occurs in $\mathcal Q Z_*$. On removing $T^{q^2/2}$ we
+obtain
+\[
+    \delta(T+\xi)W=U A_*+B_*,
+\]
+where $A_*$ has residues in $[1,d]$ and $B_*$ in $[0,d+1]$.
+The local argument of \cref{lem:interpolate} now gives
+$U P+Q$ with $T\mid P$, $\deg P\le d$, $\deg Q\le d+1$.
+Its product with $(U+1)P+Q$ modulo $(T-\zeta)^q$ is a nonzero
+polynomial of degree at most $2d+2$. The factor $T$ used in
+the earlier proof is unnecessary because $T\mid P$. Also
+$\delta(T+\xi)$ is a unit at $\zeta$. This proves
+\eqref{eq:pair-order}.
+
+\subsection{Decoding every exponent in the two examples}
+
+For $w\in F^\times$ the table $w^{S b_z}$ has the form $B_z^{S t}$
+by \eqref{eq:paired-cert}, with $w^S=V^t$, $0\le t<L$.
+Allow an arbitrary extra multiplier $\lambda\in F^\times$ and put
+$R(z)=\lambda B_z^e$, $e=St$. The half-orbit shift is the point
+of order two, so $\alpha^{q^{d/2}}=a/\alpha$.
+Now $(\alpha+\xi)^2/\alpha=\alpha+\alpha^{q^{d/2}}$ lies in
+the field of size $q^{d/2}$, and $q^{d/2}-1\mid e$. Hence
+\[
+      R(0)=\lambda\alpha^{2e},\qquad
+      R(\xi)=\lambda\alpha^e,\qquad
+      \lambda=R(\xi)^2/R(0).
+\]
+The element $\alpha^S$ has order $L$ by \eqref{eq:paired-cert}
+and $b_0=-8$. Thus $R(0)=R(\xi)$ detects $t=0$.
+
+For $0<e<N$ divisible by $q^{d/2}-1$, write
+$e=\sum_{i<d}e_i q^i$. The shift by $d/2$ base-$q$ digits
+gives $N-e$, so $e_{i+d/2}=255-e_i$ for $0\le i<d/2$
+and the sum of digits is $l=255d/2$. Write
+\[
+    \alpha_i=\alpha^{q^i},\qquad f_i=T+\alpha_i,\qquad
+    f=\prod_i f_i,\qquad H=\prod_i f_i^{e_i}.
+\]
+Since $B_z^{q^i}=(\alpha_i+z)(\alpha_i+z^q)$, we have
+$R(z)=\lambda H(z)H(z^q)$. Solve for a nonzero pair $D,A$ of
+degrees at most $l$ with
+\[
+              D(z^q)=R(z)f(z)^{1-q}A(z)\qquad(z\in\Omega).
+\]
+One can include the other computed labels as well.
+A solution is $H,\lambda^{-1}f^{q-1}/H$. Since $|\Omega|>l$,
+conjugation is injective and the multiplier is always nonzero,
+both components of a nonzero solution are nonzero. Set
+\[
+             W=D f^{q+1}/H,\qquad G=\lambda A H f^2.
+\]
+Both are polynomials of degree at most $d(q+1)$ and satisfy
+$W(z^q)=G(z)$, using $1-q+q(q+1)=q^2+1$ and $f(z)\in K_2^\times$.
+Apply \eqref{eq:pair-order} in both directions, using the
+invariance of $\Omega$ under conjugation. With
+$t_i=\ord_{\alpha_i}D$ this gives
+$[t_i+1-e_i]_q\le2d+2$.
+
+Take $c_0=128$ for $d=16$, $c_0=160$ for $d=32$.
+Set $h_i=[c_0-t_i]_q$ for $i<d/2$, complete by complementary
+digits, and form $h=\sum_i h_i q^i$. Then $q^{d/2}-1\mid h$.
+In both cases $[e_i+h_i]_q$ is between 95 and $c_0+1$ for
+$i<d/2$, so $e+h\ne N$. The ordinary cyclic carries show
+$e'=[e+h]_N$ is nonzero with complementary digits, all in
+$[93,162]$. Repeat the homogeneous interpolation on $R(z)B_z^h$.
+The formulas still apply since $q^{d/2}-1\mid e'$.
+Now all orders of $W,G$ at the roots of $f$ are at least
+$\min(257-162,93+2)=95>2d+2$ and hence at least $q$.
+Write $W=f^q C$, $G=f^q C'$. Both remaining degrees are at most
+$d$, and
+\[
+                     f(z) C(z^q)=f(z)^q C'(z)
+\]
+on $\Omega$. The degrees are at most $d(q+1)<|\Omega|$, so this
+is a polynomial identity. It forces $C(T^q)$ to vanish at every
+$\alpha_i$, so $C$ is a nonzero scalar times $f$. Consequently
+$D$ is a scalar times the new $H$. Read the digits of $e'$ by
+multiplicity, subtract $h$ modulo $N$ and divide by $S$.
+
+The implementations exploit the identity
+$T^l H(a/T)=H(0) f(T)^{q-1}/H(T)$.
+Since $R(\xi)=\lambda H(0)$, one may impose
+$A(T)=T^l D(a/T)/R(\xi)$, keeping $l+1$ unknowns.
+For $d=32$, the substitution $T=\xi+\xi/V$ sends the roots
+to $r_i=\xi/(\xi+\alpha_i)$ with $r_{i+16}=r_i+1$. Indeed
+\[
+     V^l H(\xi+\xi/V)=H(\xi)\prod_i(V+r_i)^{e_i}.
+\]
+All $r_i+r_0$ are fixed by the $q^{16}$th power.
+After translating $V$ by $r_0$ the transformed particular
+solution can therefore be scaled to have coefficients in the
+128-bit subfield. The second
+round can remove a known factor of multiplicity 93 at every
+root. See \file{tests/paired128.md} and \file{tests/paired256.md}
+for the implementation of these restrictions and the incremental
+choice of equations. Acceptance always includes a check of all
+the supplied samples.
+
+\subsection{Results}
+
+For $n=128$ the remaining factor $S$ is the product of
+$3,5,17,257,641,65537,274177,6700417$. For $n=256$ the remaining
+factor is $2^{128}-1$. Use the 128-bit algorithm on the norm
+$w\mapsto w^{2^{128}+1}$ with its checked change of basis.
+The two components for $w$ are each normalized by the corresponding
+coordinate of $T$ and combined by the Chinese remainder theorem.
+In both fields $T$ is primitive. For example the results for $T+1$
+are, respectively,
+\begin{center}
+\small\ttfamily
+338793687469689340204974836150077311399\\[3pt]
+22928580326165511958494515843249267194%
+111962539778797914076675796261938307298
+\end{center}
+In each field we used ten elements as both bases and targets.
+The 128-bit example gives 59 least exponents and 41 failures of
+membership. The 256-bit example gives 49 and 51, respectively.
+The programs check exact orders, all positive answers by powering,
+and all negative answers by the period test. The separate program
+\file{tests/check_published.py} checks the displayed logarithms,
+orders, irreducibility and prime certificates using Python integers.

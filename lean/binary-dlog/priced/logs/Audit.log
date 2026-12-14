@@ -1,0 +1,68 @@
+BinaryDLP.Fixed.explicit_time : BinaryDLP.Fixed.Priced BinaryPT.Price.K
+BinaryDLP.Fixed.priced_of_grades {r : ℕ} (hr : 9 ≤ r) (ha : BinaryPT.Raw.computed.snd.fst ≤ BinaryPT.Price.scale r)
+  (hh : BinaryPT.Price.height BinaryPT.Raw.computed.fst ≤ r) : BinaryDLP.Fixed.Priced (BinaryPT.Price.scale (r + 6))
+BinaryDLP.Fixed.recovers : BinaryDLP.PolynomialTime
+def BinaryDLP.Fixed.Priced : ℕ → Prop :=
+fun k =>
+  ∃ a s M,
+    ∀ (w : List Bool),
+      ∃ j ≤ (w.length + 2) ^ k,
+        ∃ q out,
+          (fun z => z.bind (Turing.TM0.step M))^[j] (some { q := 0, Tape := BinaryDLP.tape w }) =
+              some { q := q, Tape := BinaryDLP.tape out } ∧
+            Turing.TM0.step M { q := q, Tape := BinaryDLP.tape out } = none ∧ BinaryDLP.Correct w out
+def BinaryDLP.PolynomialTime : Prop :=
+∃ a s k M,
+  ∀ (w : List Bool),
+    ∃ j ≤ (w.length + 2) ^ k,
+      ∃ q out,
+        (fun z => z.bind (Turing.TM0.step M))^[j] (some { q := 0, Tape := BinaryDLP.tape w }) =
+            some { q := q, Tape := BinaryDLP.tape out } ∧
+          Turing.TM0.step M { q := q, Tape := BinaryDLP.tape out } = none ∧ BinaryDLP.Correct w out
+def BinaryPT.Price.stackDegree : ℕ :=
+BinaryPT.Raw.stack.snd.fst
+def BinaryPT.Price.K : ℕ :=
+2 * max 2 BinaryPT.Price.stackDegree + 3
+'BinaryDLP.Fixed.explicit_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDLP.Fixed.recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Price.arithmeticBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Price.compiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Price.stack_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Price.to_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Price.to_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPT.Price.checked_height : Grade.BinaryPT.Raw.computed.out0 = 23911
+BinaryPT.Price.checked_trace : Grade.BinaryPT.Raw.computed.out1 + (200 + 4 * 23911) + 5 ≤ 2 ^ 1139
+'BinaryPT.Price.checked_height' does not depend on any axioms
+'BinaryPT.Price.checked_trace' depends on axioms: [propext]
+'BinaryDLP.Fixed.priced_of_grades' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pricer.Rules.BinaryPT.Raw.computed :
+  BinaryPT.Price.Guard.code BinaryPT.Raw.computed.1 Grade.BinaryPT.Raw.computed.out0 ∧
+    BinaryPT.Price.Guard.number BinaryPT.Raw.computed.2.1 Grade.BinaryPT.Raw.computed.out1
+BinaryPT.Price.numerical : BinaryPT.Price.K ≤ 2 ^ 2 ^ 1139
+BinaryDLP.Fixed.numerical_time : BinaryDLP.Fixed.Priced (2 ^ 2 ^ 1139)
+BinaryDLP.Fixed.bit_bound :
+  ∃ a s M,
+    ∀ (w : List Bool),
+      ∃ j ≤ (w.length + 2) ^ 2 ^ 2 ^ 1139,
+        ∃ q out,
+          (fun z => z.bind (Turing.TM0.step M))^[j] (some { q := 0, Tape := BinaryDLP.tape w }) =
+              some { q := q, Tape := BinaryDLP.tape out } ∧
+            Turing.TM0.step M { q := q, Tape := BinaryDLP.tape out } = none ∧ BinaryDLP.Correct w out
+BinaryDLP.Fixed.degree_bound :
+  ∃ a s M,
+    ∀ (n : ℕ) (cs xs ys : List Bool),
+      BinaryDLP.Valid n cs xs ys →
+        ∃ j ≤ (3 * n + 3) ^ 2 ^ 2 ^ 1139,
+          ∃ q out,
+            (fun z => z.bind (Turing.TM0.step M))^[j] (some { q := 0, Tape := BinaryDLP.tape (cs ++ xs ++ ys) }) =
+                some { q := q, Tape := BinaryDLP.tape out } ∧
+              Turing.TM0.step M { q := q, Tape := BinaryDLP.tape out } = none ∧
+                BinaryDLP.Answer (BinaryDLP.poly cs) (BinaryDLP.poly xs) (BinaryDLP.poly ys) out
+'Pricer.Rules.BinaryPT.Raw.computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Price.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDLP.Fixed.numerical_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDLP.Fixed.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDLP.Fixed.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Statement closure has 6821 names, 9 project names, 0 generated rule theorems and 0 grade definitions, zero unsafe, partial or generator dependencies
+Statement closure has 6820 names, 8 project names, 0 generated rule theorems and 0 grade definitions, zero unsafe, partial or generator dependencies
+Proof closure has 81958 names, 12046 project names, 556 generated rule theorems and 1516 grade definitions, zero unsafe, partial or generator dependencies

@@ -1,0 +1,298 @@
+\section{A verified randomized construction}\label{sec:randomized}
+
+We next prove the Las Vegas bound in \cref{thm:fast}. Here it
+is useful to keep all matrix entries small. We solve a single
+square system over the rationals. The point coordinates can
+have denominators divisible by primes of $L$. A comparison over
+the rationals will let us read just the scalar coordinates.
+
+\subsection{Small integer rows}
+
+Index $r\in T_0\setminus\{O\}$ up to sign, using one representative
+for each $i=2r$ up to sign. Write $M^{(i)}=M_r$ and let $h$ be
+the number of representatives. Replace each $d_i$ by $d$ variables
+$w_{ij}$ indexed by $j\bmod d$. These will represent $u^{-j}d_i$.
+Let $c=P_0+hd$, so $q^2\le c\le 2q^2$. Begin the integer row
+matrix $H_0$ with the $c$ rows of the square system $B_0$
+\begin{equation}\label{eq:odd-square}
+   C_0p=0,\qquad w_{ij}-s w_{i,j+1}=0\quad(j\bmod d).
+\end{equation}
+In the indicated order $B_0\equiv I\bmod 2$, so it has full
+rational rank. Append, for each $i$ and grid cell $(D,E')$,
+\begin{equation}\label{eq:integerized}
+  \rho(M^{(i)}p)_{D,E'}
+       =\frac{\rho}{W_{D,E'}}(J_i(D)+J_i(E')),
+   \qquad J_i(D)=\sum_{\substack{t\in\mathcal N\\v(t)=D}}
+                            w_{i,[j(t)]_d}.
+\end{equation}
+Here $j(t)$ is the index of \cref{sec:parameters}.
+This is the smaller system at the end of \cref{sec:projection}
+with denominators cleared. There are $O(q^3)$ rows,
+$O(q^4)$ nonzero entries, and every entry has $O(\log q)$ bits.
+The matrix can be generated in $\widetilde O(q^4)$ bit time by
+\cref{sec:records}. There is a true solution modulo $L$,
+\[
+                x^*=(p^*,(u^{-j}d_i^*)_{ij}),
+\]
+whose scalar coordinates at $j=0$ generate the unit ideal.
+
+\subsection{A comparison allowing rational coordinates}
+
+Fix a prime $\ell\mid L$ for the proof, and let
+$\cO=\Z_{(\ell)}$ be the ring of rational numbers with denominator
+prime to $\ell$. Put $\mathfrak a=L\cO$.
+\begin{lemma}\label{lem:rational-lift}
+Let $z=(p,w)$ be a rational vector with $H_0z$ integral over
+$\cO$, meaning here that each entry lies in $\cO$.
+Then $b_i=Lw_{i0}\in\cO$, and $(b_i)_i$ modulo $\mathfrak a$
+is a scalar multiple of $(d_i^*)_i$.
+\end{lemma}
+\begin{proof}
+The closed chains in \eqref{eq:odd-square} give
+$w_{ij}-s^{-j}w_{i0}\in\cO$ and $(s^d-1)w_{i0}\in\cO$.
+Since $(s^d-1)/L$ is a unit at $\ell$, this gives the first
+claim. Lift the values of $h_0$ from \eqref{eq:common} to integers
+modulo $L^2$, and subtract their sum from one of the values.
+The sum was divisible by $L^2$, so this gives lifts with sum
+exactly zero. Use them to form $\Psi'$ as in \eqref{eq:common},
+now over the rationals. Then $(M^{(i)})^{\mathsf T}W\Psi'=0$
+holds exactly by the row and column sum calculation. Likewise
+\eqref{eq:secant-gram} is an identity over the rationals.
+The norm $(\Psi')^{\mathsf T}W\Psi'$ is $L$ times a unit
+of $\cO$ since it has the same reduction modulo $\mathfrak a^2$
+as in \eqref{eq:normexact}.
+
+By \eqref{eq:integerized}, $M^{(i)}(Lp)-b_i\Psi'$ has all
+entries in $\mathfrak a$. Take any integer lifts of the true
+solution. Pair the preceding error with
+$M^{(i')}p^*-d_{i'}^*\Psi'$, also in $\mathfrak a$ componentwise,
+and subtract the pairing with $i,i'$ exchanged. The exact
+rational identities cancel all terms involving $p$, regardless
+of its denominators. The result gives
+\[
+     (b_i d_{i'}^*-b_{i'}d_i^*)(\Psi')^{\mathsf T}W\Psi'
+                       \in\mathfrak a^2 .
+\]
+Cancel $L$ and use primitivity of the true projection.
+\end{proof}
+
+\subsection{Compression and probability of success}
+
+Use independent fair bits. Let $b$ be the least power of two at
+least $64c$. Start with $b$ zero rows. For each row of $H_0$
+choose 16 independent uniform bucket indices with replacement.
+For each choice add the row to the corresponding bucket times
+an independent uniform integer in $[0,q)$. Call the resulting
+$b$-by-$c$ integer matrix $K$. Independently choose the entries
+of a $c$-by-$b$ matrix $U$ uniformly in $[0,q)$. Form
+\[
+                        A=B_0+2UK .
+\]
+It has odd determinant for every choice and its entries have
+$O(\log q)$ bits. Bucket formation uses sorting of $O(q^4)$
+small records and additions. Forming $A$ uses a bounded number
+of square products of order $c$.
+
+\begin{lemma}\label{lem:random-module}
+With probability $1-O(n/q)$, the row modules of $A$ and $H_0$
+agree over $\Z_{(\ell)}$ simultaneously for all primes $\ell\mid L$.
+\end{lemma}
+\begin{proof}
+Fix $\ell$ and let $\cM$ be the row module of $H_0$ over $\cO$.
+It is free of rank $c$ by the structure theorem over a principal
+ideal domain and the nonsingularity of $B_0$. Thus
+$V=\cM/\ell\cM$ has dimension $c$. Generating $V$ suffices, since
+$c$ rows that form a basis modulo $\ell$ have unit determinant
+in any basis of $\cM$. Choose $c$ of the original rows that give
+a basis of $V$. This reduction takes place in the row module itself,
+so it detects directions that could disappear on reducing matrix
+entries modulo $\ell$.
+
+Except with probability at most $2c^{-7/2}$, every $k$ of these
+basis rows hit more than $8k$ buckets, simultaneously for
+$1\le k\le c$. Indeed the bound at $k$ is
+\[
+ \binom ck\binom b{8k}\left(\frac{8k}{b}\right)^{16k}
+ \le\left(\frac{\exp(9)}{8^8}\left(\frac{k}{c}\right)^7\right)^k .
+\]
+Write $\xi=\exp(9)/8^8<2^{-9}$. The sum for $k\le\sqrt c$ is
+at most $\xi c^{-7/2}/(1-\xi c^{-7/2})$ and the remaining
+tail is at most $\xi^{\sqrt c}/(1-\xi)$. Each bound is below
+$c^{-7/2}$, as $c\ge q^2$, $q\ge256$ and $\log_2 c\le2\sqrt c$.
+
+Fix bucket indices with this property. Suppose a functional with
+support $S$ of size $k$ in the chosen basis annihilates the buckets.
+Take the first $8k$ buckets hit by $S$ and project their rows
+to these $k$ coordinates. Some $k-1$ of them span that projection,
+padding a basis by extra rows if needed. For a fixed choice of these
+$k-1$ rows, expose their weights first. If possible choose a functional
+on the $k$ coordinates with all coefficients nonzero annihilating
+these rows. If no such functional exists this choice cannot witness
+failure. If the selected rows span the $8k$ projections, this chosen
+functional must annihilate the rest too. Each remaining bucket has
+at least one independent coefficient from a basis row of $S$, so
+the conditional probability per bucket is at most $1/q$, since
+$q<\ell$. Taking a union bound gives at most
+\[
+       \sum_{k=1}^{c}\binom ck\binom{8k}{k-1}q^{-7k-1}
+                         \le 1024q^{-6}
+\]
+by $c\le2q^2$ and $\binom{8k}{k-1}\le 2^{8k}$.
+This argument avoids a factor depending on the number of
+functionals over the possibly very large field $\F_\ell$.
+
+Conditional on the buckets spanning $V$, expose the rows of $U$
+one at a time. After $j$ independent output rows, choose $c-j$
+buckets giving a basis of the quotient by those rows. After
+all other coefficients in the next row have been fixed, at most
+one tuple of the chosen coefficients gives zero in that quotient.
+The factor 2 is a unit. The failure probability therefore sums to
+less than $1/(q-1)$. There are at most $n$ distinct primes in $L$.
+\end{proof}
+
+Independently sample $y\in[0,q)^c$ and solve $Az=y$ over $\Q$.
+Use the entries $Lw_{i0}$ of \cref{lem:rational-lift} modulo $L$,
+rejecting a trial if any reduced denominator is not invertible.
+On the success event of \cref{lem:random-module}, the lemma applies
+at every prime and for every integer right side. At a fixed
+$\ell\mid L$ the resulting scalar multiplier modulo $\ell$ is
+a nonzero linear functional of $y$. Indeed it is linear by
+integrality on every unit vector. Taking an integer lift of $x^*$
+gives the integer right side $y^*=Ax^*/L$, which recovers the true
+scalar projection itself. Thus, with additional failure probability
+at most $n/q$, we have a unit multiple at all primes.
+
+\subsection{Checking a candidate}
+
+Use \eqref{eq:final-table} with the candidate scalars to obtain
+$\beta_z$. Find integers $e_z$ with $\sum e_z\beta_z=1\bmod L$,
+rejecting if this is impossible. For $G_z$ of \cref{sec:digits}
+form $V_z=G_z^{S_0}$ and $v=\prod V_z^{e_z}$. Require
+\[
+                            v^{\beta_z}=V_z
+                        \qquad(z\in\Omega_C).
+\]
+The $V_z$ generate the order-$L$ subgroup, by generation of the
+ratios in $J$ and surjectivity of the norm. The check therefore
+forces $v$ to generate this subgroup and all the candidate entries
+to be correct up to a common unit. Conversely every correct table
+up to a common unit passes. This test uses $O(q)$ field powers
+and no factorization. It applies even if compression or rational
+reconstruction failed.
+
+\subsection{Solving at an odd determinant}
+
+Here are details of the bit cost. We use the double-plus-one
+lifting method of Pauderis and Storjohann as described
+in~\cite[Sections 3.2--3.3]{BLS}. We include the recurrences and
+the reconstruction argument. Let $U_0$ bound $q,2$ and the absolute
+entries of $A$, with $\log U_0=O(\log c)$. Choose $X$ the least
+power of 2 at least $8c^2U_0$. Compute $D_1=A^{-1}\bmod X$
+by starting from $I$ modulo 2 and applying
+$D\leftarrow D(2I-AD)$ with successively squared moduli, reducing
+the final iterate modulo $X$. The
+error $I-AD$ squares at each step. Put $R_1=(I-AD_1)/X$.
+At $k=1,3,7,\ldots$ set
+\begin{equation}\label{eq:dpo}
+ \begin{aligned}
+   T_k&=D_1 R_k^2\bmod X,\\
+   R_{2k+1}&=(R_k^2-AT_k)/X,\\
+   D_{2k+1}&=D_k(I+X^k R_k)+X^{2k}T_k .
+ \end{aligned}
+\end{equation}
+Use standard representatives for $D_1$ and $T_k$. The division is
+exact since $AD_1\equiv I\bmod X$, and substitution proves
+$AD_k=I-X^k R_k$. With maximum absolute entry norm,
+$\|R_1\|\le cU_0+1\le X/(2c)$ and
+\[
+      \|R_{2k+1}\|\le c\|R_k\|^2/X+cU_0\le X/(2c)
+\]
+by induction. Only $D_1,T_k,R_k$ are stored as matrices.
+
+Put $B=c(cU_0)^c$ and take the first $K=2^a-1$ such that
+$Q'=X^K>8B^2$. Then $K=O(c)$. Evaluate $z_0=D_K y\bmod Q'$
+recursively from the last line of \eqref{eq:dpo}, passing
+$v+X^kR_kv$ down in place of $v$ and adding $X^{2k}T_kv$
+on return. Reduce all vector intermediates modulo $Q'$.
+This uses $O(\log c)$ small-matrix products with long
+vectors. For each one, split the vector into $K$ base-$X$ digits
+per entry. Treat the resulting digits as a $c$-by-$K$ small-integer
+matrix and do the multiplication before propagating carries. The
+entries before carries are bounded in absolute value by $cX^2$.
+Handle signs by Euclidean division and discard overflow. All
+groupings and shifts use sorting and sequential passes. The time
+is $\widetilde O(c^\xi)$ and the space $\widetilde O(c^2)$
+bits. The result $z_0$ represents $z$ modulo $Q'$, since
+$\det A$ is odd.
+
+\subsection{Reading the scalar coordinates}
+
+Let $z_S$ be the $h$ selected coordinates $w_{i0}$ of $z$ and
+$\delta$ their least positive common denominator. It divides
+$|\det A|$ and is odd. By Cramer's rule $\delta$ and all
+$|\delta z_i|$ for $i\in S$ are bounded by $(cU_0)^c$.
+Thus any sum of a subset of these coordinates has reduced numerator
+and denominator bounded by $B$ in absolute value.
+
+Such a fraction $a/b$ is recovered from its residue $x\bmod Q'$
+by the extended Euclidean algorithm on $Q',x$, stopping at the
+first remainder $v\le 2B$. Let $t$ be the coefficient of $x$
+there. For $x\le 2B$ take $v=x,t=1$. Otherwise the determinant
+of adjacent remainders and their coefficients is $\pm Q'$, and
+the coefficients alternate in sign. Hence $0<|t|\le Q'/(2B)$.
+Now $bv-at$ is divisible by $Q'$ and has absolute value at most
+$2B^2+Q'/2<Q'$, so $v/t=a/b$. Reduce to coprime integers with positive denominator.
+Each reconstruction costs
+$\widetilde O(c^2)$ bit time by the quotient-length bound in
+\cref{sec:records}.
+
+Choose $\lceil\log_2(q(1+\lceil\log_2 B\rceil))\rceil$ independent
+uniform subsets. Take the least common multiple $\delta'$ of
+the reconstructed denominators. For each prime dividing $\delta$,
+some $\delta z_i$ is nonzero modulo that prime. Conditional on
+all other membership bits, a subset sum of the $\delta z_i$ is
+zero at that prime with probability at most $1/2$. Thus with
+probability at least $1-1/q$ we have $\delta'=\delta$.
+Take the centered representatives $t_i$ of $\delta'(z_0)_i\bmod Q'$.
+Reject if any $|t_i|>B$. In fact $\delta'\mid\delta$.
+Writing $z_i=a_i/b_i$ in lowest terms, $b_i t_i-\delta'a_i$
+is divisible by $Q'$ and, after this test, has absolute value
+at most $2B^2<Q'$. Thus all $t_i=\delta'z_i$ are integers and
+$\delta'=\delta$. For
+$g'=\gcd(\delta',L)$ test that $D'=\delta'/g'$ is coprime to $L$,
+and use
+\[
+                       (L/g')t_i(D')^{-1}\bmod L .
+\]
+The test succeeds when both the local integrality and reconstruction
+events hold, since $Lz_i$ is then integral at every prime of $L$.
+Using fast integer multiplication, all the long products cost
+$\widetilde O(hc)$ bit time, and even long division for reduction
+to $L$ costs only $\widetilde O(hcn)$ in total.
+
+A trial fails with probability at most
+\[
+ n\left(2c^{-7/2}+1024q^{-6}+\frac{1}{q-1}+\frac1q\right)+\frac1q
+                      < \frac12 ,
+\]
+using $q\ge256$ and $q>8n$. In fact the expression on the left is
+at most
+\[
+   \frac nq\left(2q^{-6}+1024q^{-5}+\frac{q}{q-1}+1\right)+\frac1q
+                   <3/8+1/256 .
+\]
+The bound on random bits per trial can be
+fixed by taking $U_0$ to be a worst-case bound. All sampling ranges
+are powers of two. Repeating independent trials gives constant
+expected trial count. If termination on every random tape is desired,
+let $r$ be the number of random bits per trial. Try up to $r$
+independent seeds, stopping as soon as verification passes. Only
+if all fail, scan the $2^r$ possible seeds in order, again stopping
+at the first success and reusing the seed buffer. Some seed succeeds,
+and the scan contributes at most one trial in expectation.
+The $O(q^4)$ small records, the $O(\log c)$ lifting levels and
+$r$ bits all fit in $\widetilde O(c^2)$ space. The final field
+checks and the two logarithms take at most $\widetilde O(n^9)$
+bit time by \cref{sec:cost}. This proves the Las Vegas assertion
+of \cref{thm:fast}.
+

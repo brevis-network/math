@@ -1,0 +1,9 @@
+216 composite systems, 197 with active restrictions, 144 split readouts
+Dual table, all pairwise relations and projected anchor ideals checked
+4 erroneous preimages corrected, including a prime power and a mixed modulus
+5 nonlifting directions and 5 false primal anchors detected by the dual equations
+q=16, d=8, modulus=257, scalar coordinates=4, components=[(0, 257, 0)]
+q=16, d=10, modulus=41, scalar coordinates=3, components=[(0, 41, 0)]
+q=16, d=12, modulus=241, scalar coordinates=2, components=[(0, 241, 0)]
+q=16, d=16, modulus=16843009, scalar coordinates=4, components=[(0, 16843009, 0)]
+q=16, d=20, modulus=2528921, scalar coordinates=3, components=[(0, 2528921, 0)]

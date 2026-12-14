@@ -1,0 +1,8 @@
+Lean 4.33.1 export 3.1.0
+Standalone SHA256 64da2241040f59c0e6b9aca49e5906798560ee7313693314c9dd935067e59476
+Proof SHA256 c8c4166ae25c535ee436eb9bff526451bf0cab15ea0e5ba2e0a910b4d081a9bf
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 7062 79692
+Total declaration counts {'axiom': 3, 'ctors': 1480, 'def': 15579, 'opaque': 47, 'quot': 4, 'recs': 1307, 'thm': 59967, 'types': 1305}
+Axioms Classical.choice, Quot.sound, propext
+Final theorem BinaryDLP.polynomial_time : BinaryDLP.PolynomialTime

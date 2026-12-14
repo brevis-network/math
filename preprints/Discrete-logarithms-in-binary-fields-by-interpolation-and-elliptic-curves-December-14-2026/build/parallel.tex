@@ -1,0 +1,262 @@
+\section{Parallel evaluation after preparation}\label{sec:parallel}
+
+The degree-dependent table has a further consequence. It isolates
+the part of an online query that uses integer congruences.
+Here the table is an input to a uniform computation. Preparing
+it is a separate, deterministic polynomial-time task.
+
+Write $\oplus\mathrm L$ for the class of predicates computed by
+the parity of the number of accepting paths of a nondeterministic
+logarithmic-space, polynomial-time machine. For an output string
+we give such a predicate for each indexed bit, with the bit
+index as part of the input.
+
+\begin{theorem}\label{thm:parallel}
+For each $n$ one can prepare $O(n^2)$ bits in deterministic
+polynomial time with the following property. On input of this
+table and a valid instance $f,g,h$ of degree $n$, one can
+return a generator $\gamma_f$ of $F^\times$ and two integers
+$a,b\in[0,2^n-1)$ such that
+\[
+                      g=\gamma_f^a,\qquad h=\gamma_f^b .
+\]
+The generator depends just on the table and $f$. These output
+bits, input validation and verification of the table are in
+$\oplus\mathrm L$. In particular all can be computed by
+logarithmic-space uniform Boolean circuits of polynomial size
+and depth $O(\log^2 n)$ with bounded fan-in.
+\end{theorem}
+
+\subsection{Parallel algebra in characteristic two}
+
+We record the details to specify the uniformity and the use of
+rank in small characteristic. A constant number of successive
+computations of this kind can be composed. When a bit of an
+intermediate result is requested, guess the bit and multiply
+the path count by the number of accepting paths of its
+verification. For a zero guess add one path to the count for
+the bit. Modulo two, exactly the correct guess contributes one.
+The suspended configuration and the bit index cost logarithmic
+space, and a constant number of levels keeps time polynomial.
+In particular one can make polynomially many adaptive indexed
+bit requests at a given level. To obtain the circuit bound,
+pad accepting paths uniquely to a common polynomial length.
+Their parity is an entry of a power of a polynomial-sized
+configuration matrix over $\F_2$, with transition multiplicities.
+Repeated squaring with binary XOR trees gives the asserted
+uniform depth.
+
+\smallskip\noindent
+\textbf{Products and powers.}
+An entry of an iterated binary matrix product is a path parity,
+obtained by guessing the intermediate indices. This also works
+over binary polynomials in a fixed number of variables with
+polynomially bounded degrees, by guessing monomials and
+accumulating their exponents. All matrix dimensions, numbers
+of factors and degrees below are polynomial in $n$.
+
+In an explicit algebra over $\F_2$ with a binary basis, replace
+an element by its multiplication matrix. Its entries are
+linear combinations of structure constants. Recover a product
+by applying the matrix product to the unit. For a monic polynomial
+quotient, multiplication by the variable is the companion
+matrix. Its powers give all products of basis monomials.
+This constructs the structure constants even for a constant
+number of successive monic quotients, by working over the
+preceding algebra and using composition. In particular no
+advice about matrix products is needed. In a commutative binary
+algebra the squaring matrix is linear and can be obtained from
+the structure constants. Its powers give all iterated squarings
+up to a polynomial index. For a power with polynomially many
+exponent bits, take the product selected by those bits.
+In fields this also gives inversion of nonzero elements.
+
+\smallskip\noindent
+\textbf{Rank and a nonzero kernel vector.}
+For a binary matrix $A$ let $D_r$ and $D_c$ be diagonal
+matrices on the row and column indices with $i$th entry $Z^i$.
+The rank is the degree in $T$ of
+\[
+                   \det(I+T D_c A^{\mathsf T}D_r A).
+\]
+By principal minor expansion and Cauchy--Binet the coefficient
+at $T^j$ is a sum over minors of size $j$, each squared and
+weighted by $Z$ to the sum of its row and column indices.
+At the true rank every pair of a row basis and a column basis
+gives a nonzero minor, by rank factorization. The earliest
+independent rows in increasing order have componentwise
+minimal indices among row bases, and likewise for columns.
+Thus the least weight occurs just once among the nonzero
+terms. Higher coefficients vanish.
+
+For a division-free determinant calculation use the
+Samuelson--Berkowitz recursion~\cite{Berkowitz}. In block form
+with $u$ scalar,
+\[
+ \det\left(I-X\begin{pmatrix} u&R\\ C&B\end{pmatrix}\right)
+  =\det(I-XB)\left(1-Xu-\sum_{j\ge0} X^{j+2} RB^j C\right)
+\]
+as power series, by the Schur complement at $X=0$. Truncate
+through the matrix dimension and iterate on all trailing
+principal blocks. All the factors on the right attached to the
+successive blocks can be formed independently. Their product
+is computed by iterated multiplication, and the top coefficient
+is the determinant in characteristic two. Thus this calculation
+takes a constant number of parity computation levels.
+
+Ranks for all row and column prefixes select the two earliest
+bases. Cramer's rule on the resulting nonsingular submatrix
+solves any consistent system with the free variables set to zero.
+For a homogeneous system with a free variable, set its first
+free variable to one and the others to zero before solving.
+This works at rank zero as well. Linear systems over any of the
+binary fields may first be expanded to binary systems, including
+when equations and unknowns use different fields.
+
+\subsection{Choosing a common embedding}
+
+Use the table in \cref{cor:verify}. Its size, degree tests and
+all operations on polynomially bounded indices can be checked
+in logarithmic space. In the irreducibility tests, check
+coprimality by invertibility of the multiplication matrix
+modulo the monic polynomial. For the test involving
+$X^{Q_0^a}-X$ use the squaring matrix. This also checks the
+input modulus $f$. The elements of the small field $k$ use
+$O(\log n)$ bits, so its curve can be enumerated. Multiples
+of $Q$ can be found by following translations on the finite
+list of rational points, or by direct iteration using
+logarithmic space. The remaining curve, orbit and norm checks
+of \cref{cor:verify} are products, comparisons and field powers
+of the preceding kind. No integer factorization of $M$ enters
+these checks.
+
+We give an explicit way to choose a root of $f$ in $F_0$.
+It avoids a serial sequence of factor splits. In
+$\mathcal A=F_0[X]/(f)$ form the $n$ elements
+\[
+        T_i=\sum_{j=0}^{n-1} (\theta^i X)^{2^j}
+                          \qquad (0\le i<n).
+\]
+Here $\theta$ is the power-basis element of $F_0$. Evaluating
+these elements at each root of $f$ gives an $n$-bit word.
+Different roots give different words by nondegeneracy of
+the trace pairing. Indeed the trace polynomial has degree
+$2^{n-1}$, so the trace is nonzero on at least one element,
+and multiplication by a nonzero difference is bijective.
+
+Choose a binary field $k'$ of size strictly between $n^3$ and
+$4n^3$ by exhaustive tests on logarithmic-length polynomials.
+For $t\in k'$ the map from words to $k'$ given by
+$\sum_i v_i t^i$ is binary linear. Some $t$ separates all
+the words, since each pair collides for at most $n-1$ values.
+Try every $t$ and every output $b'\in k'$. For each coordinate
+of this map take the corresponding binary combination $H_j$
+of the $T_i$. In $\mathcal A$ put
+\[
+           P=\prod_j (1+H_j+b'_j),\qquad b'_j\in\F_2 .
+\]
+On roots of $f$ it is the indicator of that output. For a
+singleton fiber $P\ne0$ and $XP=\alpha P$, where $\alpha$
+is the selected root, since $f$ splits with distinct roots.
+Use any nonzero coefficient of $P$ to read the candidate
+$\alpha$ by division. Check $f(\alpha)=0$ and take the first
+successful candidate in a fixed order. This process depends
+only on $f$ and the table.
+
+Evaluation at $\alpha$ embeds the entire input field into
+$F_0$, and one binary linear solve expresses the certified
+generator in powers of $\alpha$. It gives the required
+$\gamma_f$.
+
+\subsection{The two coordinates}
+
+\begin{proof}[Proof of \cref{thm:parallel}]
+Use the presentation and the preprocessing in \cref{sec:online}
+and the certificate of \cref{cor:verify}. Bounded degrees
+$n<4$ are immediate. For a target $w$ in the chosen copy
+of $F_0$ form all $w^{b_j}$ and their conjugates to obtain
+the values on $S$. The exponent in the recovery problem is
+$x=(N/M)\chi(w)$. Use the full homogeneous systems
+\eqref{eq:online-system}, one for each required power of two
+of the values. They are independent. The numerator bases and
+denominators displayed before \eqref{eq:online-algebra} give
+the entries by field products, evaluations and powers. Expand
+each equation in $J$ and each unknown in $k$ in binary bases
+and select any nonzero kernel vector as above.
+
+Read the required orders by Taylor expansion through $2ds$,
+as at the end of \cref{sec:online}. The equation for each
+vertical series coefficient $b_j$, $j>0$, is a linear equation
+in binary coordinates, since $b_{j/2}\mapsto b_{j/2}^2$ is
+linear and all multipliers are known. The system is triangular
+with invertible diagonal. Use one solve and then products of
+truncated series to get every coefficient of the numerator.
+The denominator is a unit at each point in question. Select
+the first nonzero coefficient.
+
+The rounding operations for the cyclic word involve only
+logarithmic-length integers. In particular $|y_h|<1$ gives
+$|c_h|\le3$. To sum the resulting small signed
+coefficients times powers of two, one may accumulate positive
+and negative parts separately with logarithmic-length carries.
+Reduction modulo $2^{\ell d}-1$ and taking the canonical
+representative use a constant number of comparisons and
+subtractions with logarithmic workspace. Finally,
+$N/M=1+2^n+\cdots+2^{(\ell-1)n}$ because $d=n$ here. Thus
+the low $n$ bits of $x$ are already $\chi(w)$.
+Applying this construction to $g$ and $h$ completes the proof.
+\end{proof}
+
+\subsection{Which integer task remains}
+
+For $M=2^n-1$ define the congruence problem on $a,b\in[0,M)$
+to return $M/\gcd(a,M)$ and the least nonnegative solution of
+$aX=b\bmod M$, or a failure flag in place of that solution.
+\Cref{thm:parallel} gives a single-call reduction of the
+arbitrary-base problem to this integer problem. Conversely,
+use the field $F_0$ and certified generator $\gamma$ from the
+table and give the field problem the pair
+$(\gamma^a,\gamma^b)$. The returned period and answer are
+exactly the required ones. Powers use the same parity
+computation. Thus both reductions have polynomial-time
+preparable $O(n^2)$-bit tables. The field computation before
+the congruence also works as a uniform table verifier.
+
+\begin{corollary}\label{cor:inverse}
+With unrestricted $O(n^2)$-bit advice per degree, the arbitrary-base
+problem is equivalent under single-call $\mathrm{NC}^2$ reductions
+to inversion of a unit modulo $2^n-1$. With the same advice the
+order and the decision whether a logarithm exists need no
+inversion call.
+\end{corollary}
+\begin{proof}
+For this corollary only, include in the advice the prime powers
+$p^e\parallel M$ and their CRT idempotents $E_p$, equal to $1$
+modulo $p^e$ and $0$ at all other components. This fits in
+$O(n^2)$ bits. We may also list each $p^i$, $1\le i\le e$, since
+$\sum e\le n$. Test divisibility by all these powers to find
+$r=\gcd(a,M)$ by multiplying the largest contributing powers.
+Products and integer division are available in uniform
+constant-depth threshold circuits~\cite{HAB}, hence within
+the stated bound. Return the period $D=M/r$ and fail if $r$
+does not divide $b$. If $D=1$ and the test passes, return zero.
+
+For $D>1$ and $r\mid b$, put
+\[
+       z=a/r,\qquad u=z+(1-z)\sum_{p\nmid D} E_p \pmod M .
+\]
+For each prime dividing $D$ we have $p\nmid z$, and $u$ equals
+$z$ on that full prime-power component of $M$. On every other
+component $u=1$. Thus $u$ is a unit and $u\equiv z\bmod D$.
+A single inverse modulo $M$ gives
+$X=[(b/r)u^{-1}]_D$.
+
+Conversely a unit $u$ gives a full-order base $\gamma^u$.
+Its logarithm problem with target $\gamma$ returns the inverse
+of $u$. Handle $n=1$ directly. This proves both directions.
+\end{proof}
+
+The extra advice in \cref{cor:inverse} is a nonuniform choice.
+We have not used a polynomial-time method for factoring $M$.
+In particular this corollary gives no unconditional parallel
+algorithm for the remaining modular inverse.

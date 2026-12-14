@@ -1,0 +1,383 @@
+\section{Products on selected rows}\label{sec:mixed}
+
+Two deterministic improvements will use products with a prescribed
+subset of the planes. In the small-space calculation the subset
+changes after a row replacement. In the faster calculation we will
+store an invertible minor by just its row and column indices and
+some auxiliary matrices.
+
+Use the parameters of \eqref{eq:params}, and in this section put
+$Q=q^2$. An unweighted incidence row is the indicator that a
+point of the nonsplit quadric lies in the plane, counting a
+point of tangency just once.
+
+\begin{lemma}\label{lem:mixed}
+Given $O(Q)$ planes over $k$, a product of the unweighted
+incidence matrix or its transpose with a binary vector, over
+the integers, takes $Q^{13/10+o(1)}$ bit time and
+$\widetilde O(Q)$ working bits. Without fast matrix
+multiplication the exponent $13/10$ can be replaced by $4/3$.
+On one grid $M_r$, or for the transfer $C_0$, the ordinary
+incidences take $\widetilde O(Q)$ bit time.
+With inputs and outputs modulo a $\lambda$-bit integer,
+the corresponding times are multiplied by
+$\widetilde O(\lambda)$ and the space bound becomes
+$\widetilde O(Q\lambda)$. The weights, boundary corrections
+and scalar positions of the grid or transfer can then be
+included when their denominators are units.
+\end{lemma}
+
+We will give a proof with short polynomial expansions and
+small auxiliary primes. The calculation uses the same
+multiplicative lift and carry rule as the signed sums of
+\cref{sec:fold}. The new feature is that the plane list can be
+arbitrary. Each entry of the list has three parameters over
+the base field, while a point of the quadric has only two.
+
+\subsection{The incidence indicator}
+
+Write $q=2^\ell$, $K=\F_{q^2}$. For finite points write the
+plane condition as
+\[
+ B=cX\bar X+uX+\bar u\bar X+w=0,\qquad
+     X\in K,\quad c,w\in k,\quad u\in K.
+\]
+Here a bar means $q$th powering. Divide by $c$ if $c\ne0$,
+so that $c$ is now $0$ or $1$. We treat these two cases
+separately. The row parameters in each case are $u,\bar u,w$.
+A point at infinity just tests $c=0$.
+
+On a single grid use instead
+$D^{\mathsf T}F_r(X)E'$ from \cref{sec:secants}, with the
+two pencil coordinates in $k$. In affine charts the condition
+has degree at most one in each of $X,\bar X,D,E'$ separately
+and takes values in $k$. Indeed the quadric coordinates can be
+taken to be
+\[
+            1,\quad X+\bar X,\quad \xi X+\bar\xi\bar X,
+                  \quad X\bar X,\qquad \xi\in K\setminus k .
+\]
+The two middle coordinates are obtained by a nonsingular
+change of basis. The transfer in \eqref{eq:explicit-circle}
+has the same property with outputs $Y,\bar Y$.
+Use a bounded number of additional charts for zero and
+infinite values, fixing the corresponding parameters.
+The coefficients for a grid can be retained after the
+constant-size construction in \cref{sec:fold}. They can
+also be recovered by imposing the projective identities
+of \eqref{eq:linear-matrix} at nine distinct rational
+curve points. The exterior product of a proposed and the
+true image has degree eight on the curve, hence vanishes
+identically if it vanishes there. The true map has no base
+point, so the proportionality factor is regular on the
+whole curve and constant. The curve spans the ambient space.
+
+Choose $\tau=3\ell+O(1)$ with $2^\tau$ strictly larger than
+the number of rows and columns. Use
+\[
+           \mathcal R=(\Z/2^\tau\Z)[T]/(f)
+\]
+for a monic integral lift $f$ of a binary defining polynomial
+of $K$ of degree $2\ell$. Denote the multiplicative lift by
+$[x]$. It can be computed by $2\ell\lceil\tau/(2\ell)\rceil$
+squarings of any representative, since each squaring increases
+the precision of agreement by at least one bit, and the final
+residue is $x$. A primitive element of $K$ and the change of
+basis can be obtained in $\widetilde O(Q)$ time by trial
+division of $Q-1$, enumeration and small binary linear systems.
+
+Let $B_j$ denote the same expression with coefficients and
+variables lifted individually and raised to $2^j$. Then
+$Z=\prod_{j=0}^{\ell-1}B_j$ reduces to $B^{q-1}$ in $K$,
+which is zero or one since $B$ takes values in $k$. The
+indicator of $B=0$ is exactly
+\[
+       1-\sum_{h=\tau}^{2\tau-1}
+                   \binom{2\tau-1}{h} Z^h(1-Z)^{2\tau-1-h}
+                 \quad\text{in }\mathcal R .
+\]
+If $Z$ is even the displayed sum vanishes. Otherwise the
+omitted terms of the full binomial expansion vanish. It
+suffices to handle $\prod_j B_j^v$ for one $0\le v<2\tau$
+at a time. At the end the sums are integer counts in the
+constant ring, with no ambiguity by the choice of $\tau$.
+Internal contributions need not be constant elements.
+
+\subsection{One grid or the transfer}
+
+First transform the input to power sums
+$\sum_{x\in K^\times}p_x[x]^a$ for $0\le a<Q-1$.
+A matrix with entries $\zeta^{ij}$ for a multiplicatively
+lifted generator of order $N_0=q-1$ or $Q-1$ acts by a
+single cyclic convolution and two diagonal scalings, since
+\[
+              ij=\binom{i+j}{2}-\binom i2-\binom j2
+\]
+and $\binom{i}2\bmod N_0$ has period $N_0$. The convolution
+uses $\widetilde O(N_0)$ bit time by packing the coefficients
+of $T^i$ at location $j$ in slots $4\ell j+i$ in two integers.
+A slot of $2\tau+\lceil\log_2(2\ell N_0+1)\rceil+2$ bits
+suffices. After multiplication, unpack and reduce in
+$\mathcal R$ and cyclically in the outer index.
+Use the analogous power matrices at the output.
+
+For each $j$ expand the constant number of terms of $B_j$
+to power $v$ in the lifted variables before the exponent
+shift by $2^j$. Each individual exponent $e_j$ lies in
+$[0,v]$. This uses polynomial time in $\ell$ by combining
+like terms at every multiplication. Join the low and high
+halves of the exponent of $[x]$, using $\ell$ positions for
+$X$ and the next $\ell$ for $\bar X$. This gives one chain
+of length $2\ell$. Do the same on the transfer output.
+The two grid variables instead have separate chains of
+length $\ell$. In each chain of length $r$ impose
+\[
+        e_j+c_j=\epsilon_j+2c_{j+1},\qquad c_r=c_0,\quad
+        0\le c_j\le v,\quad \epsilon_j\in\{0,1\}.
+\]
+Here $c_j$ denotes a carry. Exclude the all-ones word separately
+on each chain. The unique allowed word gives the least residue
+of $\sum 2^j e_j$ modulo $2^r-1$. Indeed the initial carry is
+the quotient, at most $v$, and ordinary addition starting with
+it gives that word and the same final carry.
+
+Read the corresponding two input bits at each step and produce
+the two output bits, retaining only the unread input bits,
+the written output bits and the carries. For the two halves
+of one chain retain the initial and middle carries to verify
+both joins at the end. The all-ones condition can be tracked
+by flags, or the corresponding input can be zeroed and the
+output discarded. There are at most $2\ell$ data bits and
+only polynomially many states and transitions in $\ell$.
+The updates multiply by the expansion coefficients and add at
+equal indices by sorting. Thus all steps together take
+$\widetilde O(Q)$ bit time. Transposing reverses the linear
+steps and the direction of the power sums.
+
+\subsection{An arbitrary list of planes}
+
+For selected planes retain the input carry chains only.
+There is no requirement on the distribution of the parameters.
+We give details because a direct expansion in all three
+parameters would have about $q^3$ coefficients.
+
+\smallskip\noindent
+\textbf{Short products.}
+Cut the $\ell$ steps into successive intervals of length at
+most $l=\lceil\sqrt\ell\rceil$ and write $H=2^l$.
+Use full lengths except at a bounded number of specified
+cuts. Fix the states at all interval boundaries. There are
+only $\exp(O(\sqrt\ell\log\ell))=Q^{o(1)}$ choices. For the
+interval starting at step $j$, the three variables become
+\[
+          [u]^{2^j},\qquad [\bar u]^{2^j},\qquad [w]^{2^j}.
+\]
+For fixed boundary states and fixed input bits of this
+interval its contribution is a polynomial in these variables
+of individual degrees at most $v(H-1)$. The factor $2^j$
+has been absorbed in the three variables. One can tabulate
+all such polynomials in $Q^{o(1)}$ time by the preceding
+carry computation, merging terms with equal exponents. The
+number of choices of the input bits of one interval is at
+most $H^2$.
+
+With $J_0=O(\sqrt\ell)$ intervals, the required linear map
+for a fixed choice of boundary states has entries
+\begin{equation}\label{eq:short-product}
+       T_{i,h}=\prod_{\nu=1}^{J_0}
+                  B_\nu(h_\nu,\xi_{i,\nu}).
+\end{equation}
+Here $i$ is a row index, $h$ an input power sum index with
+a fixed permutation of its bits, $h_\nu$ the indicated
+substring, and $\xi_{i,\nu}$ the triple just defined for
+row $i$. We zero the all-ones input as before.
+
+\smallskip\noindent
+\textbf{Reduction to short keys.}
+Make the substitutions defining $\xi_{i,\nu}$ inside
+$\mathcal R$. Now take representatives in $\Z[T]$ for
+these parameters, the polynomial coefficients and the input
+vector. Each degree is below $2\ell$ and each coefficient
+is in $[0,2^\tau)$. For the entire product and sum in
+\eqref{eq:short-product} postpone reduction to the end.
+This integer construction also works with the input on
+the plane side, giving the transpose.
+
+To see the bounds set $D=2\tau H$ and
+$R=1+J_0(1+3D)$. Each expanded term involves at most $R$
+representatives. Its degree is less than $2\ell R$, and the
+sum of its coefficients is at most $(2\ell\,2^\tau)^R$.
+At most $O(Q)(D+1)^{3J_0}$ terms contribute per output.
+Thus the degrees and the coefficient bit lengths are below
+a common $B_*=H\operatorname{poly}(\ell)$, with a sufficiently
+large fixed polynomial. Use primes $B_*<p\le H\operatorname{poly}(\ell)$
+whose product exceeds $2^{B_*}$. For instance the upper endpoint
+$M_*=2\lceil4B_*\log_2(B_*+2)\rceil$ suffices for large $\ell$.
+Indeed $\binom{M_*}{M_*/2}$ divides the least common multiple
+of $1,\ldots,M_*$, by the prime power formula for factorials.
+After discarding the repeated prime powers and the small primes
+the logarithm of the product is at least
+\[
+ M_*-\log_2(M_*+1)-\sqrt{M_*}\log_2 M_*
+                     -B_*\log_2 B_*>B_* .
+\]
+
+For each such prime use $B_*$ distinct specializations of $T$
+over $\F_p$, interpolate in $T$, recover each integer coefficient
+by the Chinese remainder theorem, and then reduce. The primes
+can be found by trial division. There are $Q^{o(1)}$ specializations
+in all, and the reconstruction per output has this cost too.
+Each specialized triple is now in $\F_p^3$. We can even tabulate
+all specialized local functions on all possible triples within
+$Q^{o(1)}$ time. Only the specialized map will use fast
+matrix multiplication.
+
+\smallskip\noindent
+\textbf{Three consecutive parts.}
+Put cuts after $3\ell/5$ and $4\ell/5$ steps, up to rounding.
+In one specialization let $g_i$ be the list of triples for the
+first part in row $i$. Since $\log_2 p\le l+O(\log\ell)$, there
+are at most
+\[
+          p^{3(3\ell/(5l)+O(1))}=Q^{9/10+o(1)}
+\]
+possible such keys. Partition $h$ into indices $a,b,c'$ in
+these three parts, ranging over $Q^{3/5+o(1)}$, $Q^{1/5+o(1)}$
+and $Q^{1/5+o(1)}$ values. Write the corresponding three
+products in \eqref{eq:short-product} as
+$A(g_i,a),B(i,b),C(i,c')$. On input $X$ compute
+\[
+ \begin{aligned}
+          Y_{g,b,c'}&=\sum_a A(g,a)X_{a,b,c'},\\
+          Z_{i,c'}&=\sum_b B(i,b)Y_{g_i,b,c'},\\
+          U_i&=\sum_{c'} C(i,c')Z_{i,c'} .
+ \end{aligned}
+\]
+For the first line process intervals one at a time, replacing
+their input bits by triples. After $j$ steps at an interval
+boundary there are at most
+$2^{3j+O(\sqrt\ell\log\ell)}Q/2^{2j}$
+records. They are updated by copying, multiplying by the
+tabulated entries and adding at equal keys. This uses at most
+$Q^{13/10+o(1)}$ time.
+
+For the second line, sort by $g_i$ and split large groups
+into batches of at most $\lceil Q^{1/10}\rceil$ rows.
+The total number of batches is still $Q^{9/10+o(1)}$,
+since there are $O(Q)$ rows. For each batch use matrix
+multiplication with exponents $1/10,1/5,1/5$ relative to $Q$.
+By \cite[Theorem 1.2]{AVZ} this takes $Q^{2/5+o(1)}$ time.
+Use the uniform recursion of \cref{sec:records} with basic
+dimension ratios $1:2:2$. The small prime exceeds the
+polylogarithmic denominators in the formula search for all
+sufficiently large $Q$. The powers in these ratios refer to
+the sizes of blocks. Padding the last batch, constructing
+the entries, and copying $Y$ once per batch fit the same
+bound. The last line takes $Q^{6/5+o(1)}$ time. The transpose
+uses these three operations in reverse, adding contributions
+at the common keys before reversing the first line.
+
+\smallskip\noindent
+\textbf{Storage.}
+Here are details to keep the space overhead polylogarithmic.
+Work on one specialization and one set of boundary states at
+a time. In the first part fix the triples for its first
+\[
+               \ell/5+C_*\sqrt\ell\log_2\ell
+\]
+steps up to rounding to an interval boundary, for a sufficiently
+large constant $C_*$. Process each of the $Q^{3/10+o(1)}$
+choices separately, scanning the original input and row list
+for each choice. When the triples are fixed the first operations
+only shrink the index set. In the remainder, after $j$ steps
+the record bound for this choice is at most
+\[
+       Q\,2^{\,j-3(\ell/5+C_*\sqrt\ell\log_2\ell)
+                                   +O(\sqrt\ell\log\ell)} .
+\]
+It is at most $Q$ since $j\le3\ell/5+O(1)$. Even during the
+expansion of a single interval the extra factor is
+$2^{O(\sqrt\ell)}$, absorbed by the same slack.
+
+Take one middle batch at a time, rewinding just the matching
+subarray of $Y$ when a group has several batches. The work
+for any such batch is $o(Q)$. Accumulate the final result
+sequentially, sorting into row order as needed. In the transposed
+procedure sum the batch contributions for the current key before
+moving to the next key. Reversing the first line has the same
+intermediate sizes. Add the final vector for each fixed choice
+to a length-$O(Q)$ accumulator. The scans for this schedule take
+$Q^{13/10+o(1)}$ time.
+
+To avoid storing $Q^{o(1)}$ specializations of an entire
+vector for reconstruction, keep only a block of output positions
+at a time. Bound the storage per position for the schoolbook
+interpolation and CRT by a fixed polynomial in $B_*$ and the
+largest prime. Divide the $O(Q)$ positions into that many
+nearly equal blocks. Recomputing the specialized maps for each
+block costs another $Q^{o(1)}$ factor, and the total storage
+is $\widetilde O(Q)$.
+
+For the version without fast matrix multiplication, use two
+parts of lengths $2\ell/3,\ell/3$ up to rounding. In the first
+line above the keys have at most $Q^{1+o(1)}$ possible values,
+and each key has $Q^{1/3+o(1)}$ remaining input positions.
+Process the final sum separately for each row. Fix the first
+$2\ell/9+C_*\sqrt\ell\log_2\ell$ steps of the key in the space
+argument. The same estimates give $Q^{4/3+o(1)}$ time.
+
+\begin{proof}[Completion of the proof of \cref{lem:mixed}]
+For a grid row subtract $q/\rho$ times the two boundary
+indicators of \eqref{eq:boundary-column} from ordinary incidence.
+A point satisfying both indicators is corrected twice.
+Each row has at most four such corrections. A tangent grid
+row counts its single point once. In the transfer instead
+add $q$ copies at a tangent point to obtain $A$ before forming
+$C_0$. For a finite tangent its coordinates satisfy
+$c\ne0$ and $cw=u\bar u$, and its point is $\bar u/c$.
+The tangent at infinity has $c=u=0$, $w\ne0$.
+
+For the scalar and boundary entries, tables indexed by the
+grid and a single pencil coordinate have only $O(Q)$ entries.
+The two indicators, special pairs and $h_0$ can therefore be
+looked up in sorted batches. Repeated rows contribute with
+their given multiplicities on transposition. Process the input
+bits one at a time, recombine the counts by carries, and apply
+the sparse corrections. This gives the asserted bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:mixed-space}
+For the problem of \cref{thm:main}, one can retain
+$\widetilde O(n^4)$ working bits in deterministic
+$n^{66/5+o(1)}$ bit time, or $n^{40/3+o(1)}$ without
+fast matrix multiplication.
+\end{corollary}
+\begin{proof}
+Use the determinant replacements and streams of \cref{sec:space}.
+One stream has $\widetilde O(Q)$ digit steps. At each step
+the densely described part consists of $O(Q)$ specified planes.
+In a row of an integerized grid the plane may have to be
+scaled by $\rho$, with the integer boundary and chain terms
+then added. For a transpose, partition rows by their bounded
+number of ordinary incidence multipliers, apply the transpose
+and multiply the results by those constants. Thus the input
+to the incidence calculation is still binary. Additional
+short terms and the closed chains use only sorted sums.
+Use \cref{lem:mixed} also for the leading blocks in determinant
+initialization, by zero padding. With $\widetilde O(Q)$ streams
+the combined bit time is at most
+\[
+                    Q^{2+13/10+o(1)}=n^{66/5+o(1)} .
+\]
+Replacing $13/10$ by $4/3$ gives the other bound.
+Carry updates, long accumulators, descriptions, gcds and
+group tests fit by \cref{sec:space}.
+
+Finally use the last interpolation procedure of
+\cref{sec:fold} with the original $q=s^2$ in \eqref{eq:params}.
+Its shifted polynomial matrix needs $\widetilde O(s^4)$ field
+operations and $\widetilde O(s^3)$ field elements per recovery.
+Even for all $O(qn)$ recoveries to extend a full table, the
+total is $\widetilde O(qn\,s^4 n^2)=\widetilde O(n^9)$ bit time.
+Storage is reused and one field element has $\widetilde O(n)$ bits.
+\end{proof}

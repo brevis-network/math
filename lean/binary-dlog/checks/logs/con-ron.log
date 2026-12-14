@@ -1,0 +1,41 @@
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 76931 fold records — 76923 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=3.134s (parse 3.134s)
+con-ron: install 0/76931 basis t=3.134s
+con-ron: install 5000/76931 thm completeLatticeOfInf._proof_6 t=4.544s
+con-ron: install 10000/76931 thm Cardinal.toENat_eq_natCast t=5.141s
+con-ron: install 15000/76931 thm maximal_iff_forall_gt t=5.847s
+con-ron: install 20000/76931 thm Units.mul_left_dvd t=6.369s
+con-ron: install 25000/76931 def IsLocalization.mk' t=7.084s
+con-ron: install 30000/76931 thm Pi.single_add t=7.986s
+con-ron: install 35000/76931 thm BinaryCircle.Stream.projector_one t=8.852s
+con-ron: install 40000/76931 thm BinaryCircle.Weight.Descent.frob t=11.164s
+con-ron: install 45000/76931 thm BinaryCircle.Weight.Divisors.Weierstrass.coordinate_unit t=12.367s
+con-ron: install 50000/76931 thm Real.toNNReal_mul t=14.320s
+con-ron: install 55000/76931 def IsAbsoluteValue.abvHom t=16.877s
+con-ron: install 60000/76931 thm disjoint_nhds_nhds_iff_not_inseparable t=18.497s
+con-ron: install 65000/76931 thm _private.Mathlib.MeasureTheory.Integral.MeanInequalities.0.ENNReal.lintegral_Lp_mul_le_Lq_mul_Lr._simp_1_1 t=20.220s
+con-ron: install 70000/76931 thm Monotone.directed_ge t=21.452s
+con-ron: install 75000/76931 thm WeierstrassCurve.a₁_of_isCharNeTwoNF t=22.980s
+con-ron: install done: 76931/76931 declarations installed, 75608 checks pending t=23.628s (install 20.494s)
+con-ron: check 5000/75608 theorem _private.Mathlib.Order.BooleanAlgebra.Basic.0.sdiff_sup_self' t=24.141s
+con-ron: check 10000/75608 definition _private.Mathlib.Algebra.Regular.Defs.0.isRegular_iff.match_1_3 t=24.857s
+con-ron: check 15000/75608 theorem Submodule.disjoint_def' t=25.697s
+con-ron: check 20000/75608 theorem _private.Mathlib.Data.Finset.Filter.0.Finset.filter_eq_self._simp_1_1 t=26.844s
+con-ron: check 25000/75608 theorem Equiv.removeNoneAux_none t=29.021s
+con-ron: check 30000/75608 theorem _private.Mathlib.Data.Set.Image.0.Set.image_preimage_eq_of_subset._proof_1_1 t=31.452s
+con-ron: check 35000/75608 theorem List.dropLast_cons_cons t=35.018s
+con-ron: check 40000/75608 theorem inv_zpow' t=37.952s
+con-ron: check 45000/75608 theorem BinaryCircle.Plane.Form.poly_constant t=43.648s
+con-ron: check 50000/75608 theorem balancedCore_balanced t=45.611s
+con-ron: check 55000/75608 definition Set.projIcc t=46.752s
+con-ron: check 60000/75608 theorem AddMonoidHomClass.lipschitz_of_bound_nnnorm t=47.941s
+con-ron: check 65000/75608 theorem BoxIntegral.Box.coe_subset_coe._simp_1 t=49.651s
+con-ron: check 70000/75608 theorem Summable.sum_add_tsum_subtype_compl t=51.855s
+con-ron: check 75000/75608 theorem BinaryPT.StackVM.RippleVM.rewind_runs t=55.870s
+con-ron: check done: 75608/75608 t=56.280s (check 32.652s)
+con-ron: done: parse 3.134s, install 20.494s, check 32.652s, 4 workers t=56.280s
+con-ron: accepted 76901 declarations (--verified)
+con-ron: environment: 80951 constants from 76931 fold records (8 built-in prelude records, 8 stream copies of them dropped)
+elapsed_seconds 57.44
+peak_resident_kilobytes 2138320
+exit_status 0

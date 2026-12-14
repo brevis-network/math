@@ -1,0 +1,304 @@
+\section{Two interpolations for the common exponent}\label{sec:interpolation}
+
+In this section $s$ is a power of two, $q=s^2$, $k=\F_q$,
+$J=\F_{q^d}$ and $N=q^d-1$. For $c\in k^\times$ and
+$\eta\in\F_2$ use the subset
+\[
+           \Omega_c=\{z\in k^\times:
+                     \eta+\Tr_{k/\F_2}(z+c/z)=1\}.
+\]
+The parameter $\eta$ is fixed when the subscript $c$ varies.
+For integers $b>0$ write $[a]_b\in[0,b)$ for the least residue.
+All field representations and embeddings in the following statement
+are explicit.
+
+\begin{theorem}[Selected linear factors]\label{thm:two}
+Let $d\ge2$, $s\ge32d$, and let $\beta\in J$ have degree $d$ over $k$.
+Given $s,d,\beta,c,\eta$ and the indexed table
+\begin{equation}\label{eq:two-data}
+      R(z)=\lambda(1+\beta z)^x\qquad(z\in\Omega_c),
+       \qquad 0\le x<N,\quad \lambda\in J^\times ,
+\end{equation}
+one can recover $x$ in $O(q^3)$ field operations using two linear
+systems over $J$. The common multiplier $\lambda$ may be unknown.
+For any fixed $z_0\in\Omega_c$ the ratios
+$(1+\beta z)/(1+\beta z_0)$ generate $J^\times$.
+\end{theorem}
+
+We will later use $d=2n$ and $s$ of order $n$. An integer exponent
+can then have order $2^{\Theta(n\log n)}$ possible values. The
+interpolations each have $O(n^2)$ scalar unknowns. The first
+restricts both halves of every digit to short intervals. One
+simultaneous shift of the digits makes the second interpolation
+exact.
+
+\subsection{A restriction on root multiplicities}
+
+We first prove a lemma explaining why a sparse subset of the field
+suffices. For a polynomial or rational function $P$, write
+$\ord_\xi P$ for its order at $\xi$.
+\begin{lemma}\label{lem:interpolate}
+Let $d\ge2$ and $s\ge32d$. Suppose $W,G\in J[T]$, $W\ne0$,
+$\deg W,\deg G\le2ds$ and
+\[
+                   W(t)=G(t^s)\qquad(t\in\Omega_c).
+\]
+Then at every nonzero $\xi$ in the algebraic closure of $J$,
+\begin{equation}\label{eq:mult}
+                  [\ord_\xi W]_s\le 4d+4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $b$ run through $1,2,4,\ldots,s/2$ and write
+\[
+    U(T)=\eta+\sum_b(T^b+c^bT^{-b}),\qquad
+    V(T)=\sum_b(T^b+c^{sb}T^{-b}).
+\]
+Then $U(T)+V(T^s)$ is the indicator of $\Omega_c$ on $k^\times$.
+It follows that
+\begin{equation}\label{eq:short-indicator}
+  T\big(U(T)+V(T^s)\big)W(T)
+     \equiv U(T)\,T G(T^s)+T V(T^s)G(T^s)\pmod{T^{q-1}-1}.
+\end{equation}
+This is an equality of Laurent polynomials modulo $T^{q-1}-1$,
+since the elements of $k^\times$ are its distinct roots.
+
+\smallskip\noindent
+\textbf{Separating one term of the trace.}
+Put $l=2d+2$, and let $\mathcal A$ consist of Laurent polynomials
+whose exponents have residues modulo $s$ in $[0,l)$.
+In each of $T G(T^s)$ and $T V(T^s)G(T^s)$ replace a monomial
+$T^{js+1}$, where $j=hs+i$ with $0\le i<s$, by $T^{is+h+1}$.
+The difference of the exponents is $h(q-1)$. Since
+$-s/2\le j\le2ds+s/2$, we have $-1\le h\le2d$.
+The resulting polynomials $A,B$ belong to $\mathcal A$ and
+have degrees at most $q-s+2d+1$.
+
+Let $Z=UA+B$ and $Z_0=T^{q/4+1}W$. On the interval
+\[
+                    [q/8+2ds+2,\ q/2-1]
+\]
+the coefficients of $Z$ equal those of $Z_0$.
+Indeed the exponents of $Z$ belong to $[-s/2,q-1)$, so any
+wrap modulo $q-1$ misses this interval. On the left side of
+\eqref{eq:short-indicator}, shifts by exponents from 0 through
+$q/8$ end at most at $q/8+2ds+1$. A shift by $q/2$ starts
+at $q/2+1$, and negative shifts either wrap to exponents at
+least $q/2$ or stay below the interval. Only $T^{q/4}$ in the
+indicator contributes in this interval, giving exactly $Z_0$.
+Its support is contained in $[q/4+1,q/4+2ds+1]$, at distance
+more than $s$ from that of $Z-Z_0$ since $q/8-2ds\ge q/16>s$.
+
+\smallskip\noindent
+\textbf{Preserving the form of the sum.}
+Write $\operatorname{pr}_I$ for projection onto exponents with
+residues modulo $s$ in $I$. Define the linear operators
+\[
+       \mathcal P=\operatorname{pr}_{[0,l)},\qquad
+       \mathcal Q=T^{-s/4}\operatorname{pr}_{[s/4,s/4+l)},\qquad
+       \mathcal D(Z)=(1-\mathcal P)\big(Z-U\mathcal Q(Z)\big).
+\]
+For $A,B\in\mathcal A$ one has $\mathcal Q(UA+B)=A$.
+Indeed $l\le s/8$, and of the exponents occurring in $U$ only
+$s/4$ can shift a residue from $[0,l)$ into $[s/4,s/4+l)$.
+Consequently
+\[
+       \ker\mathcal D=\{UA+B:A,B\in\mathcal A\}.
+\]
+For the converse inclusion in this equality, if $\mathcal D(Z)=0$
+use $A=\mathcal Q(Z)$ and $B=Z-UA$. Now $\mathcal D$ moves any
+exponent by an amount in $[-3s/4,s/4]$. It annihilates $Z$, so by
+the separation of supports it also annihilates $Z_0$. It commutes
+with multiplication by $T^{q/4}$ since $s\mid q/4$. We conclude
+\begin{equation}\label{eq:short-decomposition}
+                      TW=UA_1+B_1,\qquad A_1,B_1\in\mathcal A .
+\end{equation}
+
+\smallskip\noindent
+\textbf{The local Artin--Schreier equation.}
+Write each of $A_1,B_1$ in the form
+$\sum_{i<l} T^i P_i(T^s)$, with Laurent polynomials $P_i$.
+For the fixed nonzero $\xi$, let $m$ be the minimum order at $\xi^s$
+among the nonzero $P_i$ in both lists. This minimum exists since
+$W\ne0$. Divide \eqref{eq:short-decomposition} by
+$(T^s-\xi^s)^m=(T-\xi)^{sm}$. Modulo $(T-\xi)^s$ in the local
+ring the result has the form
+\[
+             \frac{TW}{(T-\xi)^{sm}}\equiv U(T)P(T)+Q(T),
+             \quad \deg P,\deg Q<l ,
+\]
+where $P,Q$ are not both zero. This follows by evaluating each
+$P_i(Y)/(Y-\xi^s)^m$ at $Y=\xi^s$ in its own term.
+
+Put $f=T+c/T$. The trace sum satisfies $U^2+U=f^s+f$. Multiply
+the right side of the last congruence by $T((U+1)P+Q)$.
+Modulo $(T-\xi)^s$ this gives the polynomial
+\[
+             T\big(Q^2+PQ+(f(\xi)^s+f)P^2\big).
+\]
+It has degree at most $2l$ and is nonzero. For $P\ne0$ an identity
+to zero would express $f(\xi)^s+f$ as $(Q/P)^2+Q/P$, impossible
+because the former has a simple pole at zero and every pole of $Z^2+Z$ has even order. For $P=0$ use $Q\ne0$. As $2l<s$,
+the product has order at most $2l$ at $\xi$. The multiplier is
+regular there, so $0\le\ord_\xi W-sm\le2l$, proving \eqref{eq:mult}.
+\end{proof}
+
+For later use we note that $|\Omega_c|>2ds$. In fact take $A\in k$
+with absolute trace $\eta$. The ordinary curve
+$y^2+zy=z^3+Az^2+c^2$ has, at any $z\ne0$, an Artin--Schreier
+equation for $y/z$ with right side $z+A+c^2/z^2$. Its absolute
+trace is $\eta+\Tr(z+c/z)$. Thus the quadratic twist has
+$2|\Omega_c|+2$ rational points, including its origin and the point
+over zero. The assertion follows from the Hasse bound.
+
+\subsection{First interpolation and digit estimates}
+
+Define the known factors and their products by
+\[
+ \beta_i=\beta^{q^i},\quad f_i(Y)=1+\beta_iY,\quad
+ g_i(T)=1+\beta_i^s T,\quad F=\prod_{i<d} f_i,\quad
+ F_1=\prod_{i<d} g_i .
+\]
+Both $F$ and $F_1$ have coefficients in $k$. The two lists have
+distinct roots within each list, since $\beta$ has degree $d$ and
+raising to the $s$-th power is an automorphism. No factor has a
+root in $k$.
+
+Solve for two polynomials $D,A$ over $J$ by
+\begin{equation}\label{eq:two-system}
+   D(z^s)=R(z)A(z)\quad(z\in\Omega_c),\qquad
+      D(0)=1,\quad \deg D,\deg A\le ds .
+\end{equation}
+Write $x=\sum_{i<d}x_i q^i$, $x_i=sa_i+b_i$, $0\le a_i,b_i<s$.
+The algorithm does not need these digits in order to set up the
+system. They show consistency, since
+$R(z)=\lambda\prod_i f_i(z)^{x_i}$ and $f_i(z)^s=g_i(z^s)$ give
+the particular solution
+\begin{equation}\label{eq:canonical}
+        D=\prod_i g_i^{a_i+1},\qquad
+        A=\lambda^{-1}\prod_i f_i^{s-b_i}.
+\end{equation}
+
+For any solution of \eqref{eq:two-system} we have $A\ne0$,
+as otherwise $D$ would vanish at $|\Omega_c|>ds$ distinct points.
+Read the multiplicities
+\[
+       \nu_i=\ord_{\beta_i^{-s}}D,\qquad
+       \mu_i=\ord_{\beta_i^{-1}}A .
+\]
+We claim, writing $e_0=4d+4$, that
+\begin{equation}\label{eq:short-estimates}
+                 [\nu_i-a_i]_s\le e_0,\qquad
+                 [\mu_i+b_i+1]_s\le e_0 .
+\end{equation}
+Indeed define
+\[
+      W(T)=D(T)\prod_i g_i(T)^{s-a_i},\qquad
+      G(Y)=\lambda A(Y)\prod_i f_i(Y)^{b_i+1}.
+\]
+They are nonzero and of degrees at most $2ds$.
+For $z\in\Omega_c$ we have
+\begin{equation}\label{eq:WG}
+             W(z^s)=G(z),
+\end{equation}
+because after substituting \eqref{eq:two-system} the extra factors
+are $\prod_i f_i(z)^q=\prod_i f_i(z)$ by cyclic permutation.
+The map $z\mapsto z^s$ interchanges $\Omega_c$ and $\Omega_{c^s}$.
+Apply \cref{lem:interpolate} first to $W$ and then to $G$, using
+\eqref{eq:WG} in the two directions, to get \eqref{eq:short-estimates}.
+
+\subsection{The second interpolation is exact}
+
+Use the known multiplicities to choose the single shift
+\[
+   u_i=[s/2-\nu_i]_s,\qquad v_i=[s/2+\mu_i+1]_s,\qquad
+     H=\sum_{i<d}(su_i+v_i)q^i .
+\]
+Replace $R(z)$ by $R(z)(1+\beta z)^H$, which replaces $x$ by
+$x'=[x+H]_N$. In the base-$s$ addition modulo $N=s^{2d}-1$,
+each digit receives an incoming carry of 0 or 1. More explicitly,
+start with carry 1 if $x+H\ge N$ and 0 otherwise, and drop the
+last carry. This gives the canonical residue since $0\le x<N$
+and $0\le H\le N$. From \eqref{eq:short-estimates} the high and
+low parts of the shifted digits lie respectively in
+\begin{equation}\label{eq:centered}
+         s/2-e_0\le a'_i\le s/2+1,\qquad
+         s/2\le b'_i\le s/2+e_0+1 .
+\end{equation}
+The intervals lie inside $[0,s)$, so these bounds account for
+all carries including the cyclic one.
+
+Run \eqref{eq:two-system} on the new table, this time minimizing
+$\deg D$. For this paragraph use $a_i,b_i,W,G$ for the shifted
+data. For every solution, the orders of $W$ at the roots of the
+$g_i$ are at least $s-a_i>e_0$, and those of $G$ at the roots
+of the $f_i$ are at least $b_i+1>e_0$. By \cref{lem:interpolate}
+all these orders are at least $s$. Thus $F_1^s\mid W$ and
+$F^s\mid G$. On $k$ we have
+\[
+                 F_1(z^s)=F(z)^s,\qquad F_1(z^s)^s=F(z).
+\]
+Consequently both pairs
+\[
+              (W/F_1,\ G/F^s),\qquad (W/F_1^s,\ G/F)
+\]
+still satisfy \eqref{eq:WG}. If any of the preceding orders
+were exactly $s$, one of the two new pairs would give order
+$s-1>e_0$ at that root, contrary to \cref{lem:interpolate}.
+All orders are therefore at least $s+1$. In particular
+\[
+      \prod_i g_i^{a_i+1}\mid D,\qquad
+      \prod_i f_i^{s-b_i}\mid A .
+\]
+The solution \eqref{eq:canonical} achieves both lower bounds.
+Minimizing $\deg D$ and requiring $D(0)=1$ therefore forces $D$
+to equal the indicated product. Then $A$ is determined by its
+values at more than $ds$ points, as the table is nonzero.
+Read $a'_i,b'_i$ from \eqref{eq:canonical} by repeated division,
+form $x'$ and subtract $H$ modulo $N$.
+
+\begin{proof}[Conclusion of the proof of \cref{thm:two}]
+The second linear system can be solved with the desired minimum
+in one elimination. Place the columns for $A$ first, then those
+for $D$ in increasing order of degree. Scan columns from left to
+right, retaining an independent column when it increases the rank,
+and express the right side using this basis. Once the right side
+belongs to the span of a prefix, it uses only columns from that
+prefix, by independence. This achieves the least possible degree
+for $D$. Minimizing $\deg A$ instead also suffices. The divisibility
+bound makes $A$ a scalar multiple of its particular value, so the
+equations force that same multiple of $D$ at more than $ds$ points,
+and $D(0)=1$ fixes the scalar.
+
+Each of the two systems has at most $q$ rows and
+$2ds+2$ columns. Forming their entries, elimination, powers,
+and the polynomial divisions all fit in $O(q^3)$ operations over
+$J$ with elementary arithmetic. All exponents have $O(d\log q)$
+bits.
+
+This proves exact recovery for every table of the stated form.
+If the ratios generated a subgroup of order $m<N$, then
+$(1+\beta z)^m$ would be constant on $\Omega_c$. The same table
+would admit exponent zero with a different choice of multiplier.
+This contradicts recovery and proves generation.
+\end{proof}
+
+\begin{corollary}[A separate advice bound]\label{cor:shortadvice}
+The discrete logarithm problem of \cref{thm:main} lies in
+$\mathrm{FP}/\mathrm{poly}$ with $O(n^3)$ advice bits.
+\end{corollary}
+\begin{proof}
+For $n\ge2$ take $d=n$, the least admissible $s$, and any known
+$\beta$ of degree $d$ over $k$. Fix a copy of $F=\F_{2^n}$ in $J$
+and a generator $\gamma$ of $F^\times$. The advice stores the
+$n$-bit logarithms $b_z$ of $\N_{J/F}(1+\beta z)$ to base $\gamma$,
+indexed in a fixed order on $\Omega_c$. Take $c=1,\eta=0$.
+There are $O(n^2)$ entries. The defining field polynomials and
+$\beta$ fit within the bound. The field elements in the table can
+be recomputed. For $w=\gamma^y$ with $0\le y<2^n-1$, form
+$w^{b_z}=(1+\beta z)^{yN/(2^n-1)}$. The theorem gives $y$ by
+exact division. Apply this to both inputs after embedding the
+given presentation, then solve a linear congruence. The field
+operations and embedding are elementary in fixed characteristic,
+as detailed below. The case $n=1$ is immediate.
+\end{proof}

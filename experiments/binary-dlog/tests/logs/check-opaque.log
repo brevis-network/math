@@ -1,0 +1,7 @@
+1 {'member': 1}
+2 {'member': 7, 'outside subfield': 2}
+3 {'member': 43, 'outside subfield': 6}
+4 {'member': 147, 'outside subfield': 38, 'outside subgroup': 40}
+5 {'member': 931, 'outside subfield': 30}
+6 {'member': 2623, 'outside subfield': 518, 'outside subgroup': 828}
+All 5214 pairs passed {'member': 3752, 'outside subfield': 594, 'outside subgroup': 868}

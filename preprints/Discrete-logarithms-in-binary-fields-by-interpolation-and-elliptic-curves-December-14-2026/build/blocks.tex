@@ -1,0 +1,217 @@
+\section{Block moments and the two initial kernels}\label{sec:blocks}
+
+We need a linear solve that tolerates singular matrices and reduction
+to smaller moduli. We give the details for equal square blocks.
+For background on approximant bases and structured systems over fields
+see \cite{JNV,KN}. In this section $b$ denotes a block width,
+$t$ the number of blocks and $N=bt$. Arithmetic is over the current
+residue ring with the rule of \cref{sec:rounds}.
+
+\subsection{A linear solve even at deficient rank}
+
+Let $W_0$ be block Toeplitz with $(i,j)$ block $F_{t-1+i-j}$,
+$0\le i,j<t$. A block Hankel matrix takes this form upon reversing
+the block columns. Set
+\[
+ F(T)=\sum_{i=0}^{2t-2}F_iT^i,\qquad
+ \mathcal M=\{v\in(\Z/D\Z)[T]^{2b}:
+                 [F(T),-I_b]v=0\bmod T^{2t-1}\}.
+\]
+Use the shift $\sigma=(0^b,1^b)$, giving a vector shifted degree
+$\max_i(\deg v_i+\sigma_i)$, with the last maximizing index
+as leading position. Compute a column basis $U$ of $\mathcal M$
+whose $j$th column has leading position $j$ and leading coefficient
+one. If $\delta_j$ are its shifted degrees, then
+\begin{equation}\label{eq:predictable}
+   \deg_\sigma(Uz)=\max_j(\delta_j+\deg z_j).
+\end{equation}
+Indeed the last leading position contributing at this maximum cannot
+cancel, also over a ring with zero divisors.
+
+For completeness, at order one, take the constant coefficient matrix
+and pivot greedily in order of shift, breaking ties by column index.
+For each pivot column take $T e_j$, for each dependent column take
+$e_j$ minus its expression in earlier pivot coordinates. These
+vectors span exactly the required module, since they give the constant
+kernel and generate all $T e_j$. Their determinant is a power of $T$.
+For order $u+v$, first compute a basis $U_1$ to order $u$ of the
+input $S$. Solve to order $v$ for
+$T^{-u}S U_1\bmod T^v$, with shifts the shifted degrees of $U_1$.
+Return $U_1U_2$. Applying the leading-position argument twice proves
+the asserted normalization. Ordinary polynomial degrees are bounded
+by the order of the subproblem. Halving orders and using column
+elimination gives $\widetilde O(b^\omega t)$ ring operations and
+$O(bt)$ pivot inversions. Every conclusion survives reduction to any
+remaining residue field. All operation estimates here continue to
+allow the $n^{o(1)}$ factor of \cref{sec:rounds}.
+
+Writing vectors as block polynomials, $W_0x=0$ means that for a
+unique $v$ with $\deg v<t-1$ we have $(x,v)\in\mathcal M$ and
+$\deg x<t$. By \eqref{eq:predictable} the nullity is
+\[
+                      h=\sum_j (t-\delta_j)_+ .
+\]
+A free kernel basis is obtained by projecting $T^i U_{*,j}$ onto
+its first $b$ coordinates for $0\le i<t-\delta_j$. We can determine
+the nullity from the degrees alone.
+
+Let $U_x$ be the top $b$ rows of $U$ and $V$ the last $b$ columns of
+$U^{-1}$ at infinity. Use $[\,\cdot\,]_+$ for the polynomial part.
+Define a linear operator on all right hand sides by
+\begin{equation}\label{eq:toeplitz-solve}
+          G y= U_x [ V T^{t-1}y]_+ \bmod T^t,\qquad
+                         W_0 G W_0=W_0 .
+\end{equation}
+To verify the identity, put $z=T^{-1}$. The matrix
+\[
+        U^\#(z)=\diag(z^{-\sigma_i}) U(z^{-1})\diag(z^{\delta_j})
+\]
+is polynomial with unit upper triangular constant term. Thus
+\[
+       U^{-1}(z^{-1})=\diag(z^{\delta_j})(U^\#)^{-1}
+                              \diag(z^{-\sigma_i}).
+\]
+If $y=W_0 x$, the vector $w=(0,-T^{t-1}y)$ differs from a vector
+$u=(x,v)$ of shifted degree below $t$ by a member of $\mathcal M$.
+In coordinate $j$ the negative-power part of $U^{-1}w$ equals that
+of $U^{-1}u$, of degree less than $t-\delta_j$. Hence
+$w-U[U^{-1}w]_+$ is polynomial of shifted degree below $t$, in the
+same class modulo $\mathcal M$ as $w$. Its top block is $Gy$ and
+satisfies $W_0 Gy=y$.
+
+Computing $(U^\#)^{-1}$ modulo $z^{2t+1}$ by triangular inversion
+and Newton doubling costs another $\widetilde O(b^\omega t)$
+operations. The stored coefficients use $\widetilde O(b^2t)$
+ring elements. Applying $G$ to $p$ columns uses two degree-$O(t)$
+polynomial matrix products of shape $O(b),O(b),p$. The transpose
+has the same cost. We transpose each convolution by reversing the
+coefficient order at its input and output and transposing its blocks,
+with the corresponding zero padding and coefficient selection.
+
+There is also an economical dense expansion. Write
+$U_x=\sum D_iT^i$, $V=\sum V_jT^j$. Then
+\[
+   G_{ij}=\sum_{\nu=0}^i D_{i-\nu}V_{\nu-t+1-j},\qquad
+   G_{ij}-G_{i-1,j-1}=D_iV_{1-t-j}\quad(j\ge1),
+\]
+where $G_{-1,j}=0$. Only $V$ in degrees $2-2t$ through zero is
+needed. Obtain the first block column by polynomial convolution.
+One $N$-by-$2b$ times $2b$-by-$N$ product and diagonal prefix sums
+give the rest. No assumption about leading minors of $W_0$ is used.
+
+\subsection{A parity argument for the initial matrices}\label{sec:initial}
+
+Append identity blocks to $C_0\oplus D_1$ to reach order $c$.
+Call the result $A_0$. Choose a power of two $t=\Theta(n^{1/2})$
+and $b=c/t$. Let $\Pi$ cyclically advance a coordinate by one,
+$B=A_0\Pi$ and $E=[e_0,e_t,\ldots,e_{c-t}]$. Put
+\[
+ \begin{aligned}
+ K&=[B^{t-1}E,\ldots,BE,E],\\
+ Y&=[(E^{\mathsf T}B)^{\mathsf T},\ldots,
+                 (E^{\mathsf T}B^t)^{\mathsf T}]^{\mathsf T},
+ &W_0&=YK .
+ \end{aligned}
+\]
+Modulo two both $K$ and $Y$ are permutation matrices, since
+$B\equiv\Pi$. Thus $W_0$ is block Toeplitz with odd determinant.
+The entries have $O(t\log n)$ bits, giving
+$\log_2|\det W_0|=O(ct\log n)$. Compute these integer matrices by
+doubling the lists of powers, squaring the power that advances the
+current list, and one final product. This costs $\widetilde O(c^\omega t)$
+bit time up to $n^{o(1)}$ and $\widetilde O(c^2t)$ bits. The distinct
+blocks of $W_0$ occupy only $\widetilde O(c^2)$ bits.
+
+Apply \eqref{eq:toeplitz-solve} and its dense expansion. For each
+resulting modulus of bit length $\lambda$ and nullity $h$,
+the determinant argument of \eqref{eq:aggregate} yields
+\begin{equation}\label{eq:weight-h}
+                       \sum h\lambda=\widetilde O(ct).
+\end{equation}
+Indeed the kernel columns stay independent over all residue fields.
+One can complete them to an invertible change of basis modulo the
+modulus by completion in each residue field and Chinese remaindering.
+Only existence of the completion is needed.
+
+Form $P_0=I-KGY$ over the residue ring. It fixes $\ker B$ because
+$Y$ has right factor $B$. Also
+\[
+            P_0 K G W_0=0,\qquad Y K G W_0=W_0.
+\]
+Thus $P_0$ has rank at most $h$ over every remaining residue field.
+Compute $GY$ by applying $Y^{\mathsf T}$ to $G^{\mathsf T}$, then
+apply $K$. The two operations use block Horner evaluation with $O(t)$
+products by $B$ or $B^{\mathsf T}$ per column. By
+\cref{lem:mixed,lem:dual} these cost
+$\widetilde O(c^2t\lambda)$ bits of time. Retain $P_0$ for the next
+stage. Take an image basis $Z'$ of $P_0$, compute the kernel of
+$BZ'$ and map it back by $Z'$. This gives exactly $\ker B$. Apply
+$\Pi$, then project onto the two original matrices and take image
+bases. Select $g$ coordinates injective on the second kernel, of
+dimension $g$. Reduction to any further divisor gives full kernel
+bases because the solve identity, the identity on $\ker B$ and
+the unit-pivot decompositions all reduce. Recovering separate bases
+is valid since the direct sum kernel projects onto each summand.
+
+\smallskip\noindent
+\textbf{Cost of the final eliminations.}
+For an array of at most $O(c)$ rows and columns with at most $h$
+pivots, split its rows recursively. Maintain the projector onto the
+kernel of the processed rows in the form $I+FJ$, with inner
+dimension the number of pivots. At a nonzero row $w$ with pivot
+$w_j$ use $I-e_j w/w_j$. Apply the first projector to the right of
+the second group of rows, process that group and return the product
+\[
+ (I+F_1J_1)(I+F_2J_2)=
+ I+[F_1,F_2]\begin{bmatrix}J_1+(J_1F_2)J_2\\J_2\end{bmatrix}.
+\]
+The pivot columns become zero in this product. On the remaining
+coordinates its principal submatrix is the identity, proving that
+the remaining columns give a kernel basis and the original pivot
+columns an image basis. For a node of height $v$ with $r_v$ pivots,
+the product dimensions are bounded by $O(c),O(v),O(r_v)$ in some
+order. An empty thin dimension requires only copying.
+
+Set $\nu=7/8$ and $\epsilon=(\nu-1/2)^2/\nu=9/56$.
+Cut the long dimension into lengths $v$ and the thin one into
+lengths $v^\nu$, padding upward as needed. With a fixed shape
+$8,8,7$ in \eqref{eq:avz-shape}, the cost is bounded by
+\[
+                      O(c v^{1+\epsilon}(1+r_v/v^\nu)).
+\]
+There are $O(c/v)$ nodes of comparable height at each level and
+$\sum r_v\le h$. Summing gives $c^{2+\epsilon+o(1)}(1+h/c^\nu)$.
+The remaining thin products obey this bound too, by cutting the
+dimension bounded by $h$ into lengths $c^\nu$. In the second
+kernel elimination one dimension is already at most $h$.
+Taking image bases after separating the two factors uses at most
+the same budget. This computation can restart from $P_0$ with
+the inherited bound $h$ at all children, as in \cref{sec:rounds}.
+
+Summing over the rounds gives the bit exponents
+\[
+\begin{array}{lc}
+\text{integer matrices and two Horner evaluations}
+      &9+1/2\\
+\text{approximant basis and truncated inverse}
+      &1+1/2+(7/2)\omega=75/8\\
+\text{dense expansion of }G
+      &1+f(4,4,7/2)=135/14\\
+\text{rank-sensitive eliminations}
+      &9+4\epsilon=135/14 .
+\end{array}
+\]
+For the last line use \eqref{eq:weight-h},
+$c^\nu=\Theta(ct/n)$ and $\sum\lambda=\widetilde O(n)$.
+The dominant storage bound is $\widetilde O(c^2n)$ bits.
+The two original determinants have logarithmic size
+$\widetilde O(c)$, and adding $O(q)$ free scalars costs at most
+$O(q n)$ in total weighted dimension. Including the later restarts
+of the selection algorithm, we thus have
+\begin{equation}\label{eq:budget-width}
+        \sum_{\rm rounds}\lambda=\widetilde O(n),\qquad
+        \sum_{\rm rounds}\lambda(k+g)=\widetilde O(c).
+\end{equation}
+By \cref{lem:dual} the same $g$ grid positions suffice to test all
+residuals in each round. The argument requires no comparison of
+$k$ with $g$.

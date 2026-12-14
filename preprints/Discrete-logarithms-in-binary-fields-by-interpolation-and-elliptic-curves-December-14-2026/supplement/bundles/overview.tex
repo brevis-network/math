@@ -1,0 +1,90 @@
+\subsection{The two tasks}
+
+A logarithm modulo $L$ on a finite cyclic group of order divisible
+by $L$ means a surjective homomorphism to $\Z/L\Z$. Any two such
+logarithms differ by multiplication by a unit.
+Suppose we have the logarithms $b_z$ of some elements $B_z$ in
+$F^\times$ up to this ambiguity. For a target $w$, the values
+$w^{b_z}$ encode powers of the $B_z$ with a single common exponent.
+If that exponent can be recovered, the unknown scale cancels in
+the congruence for $g$ and $h$. This observation leaves two tasks.
+We need a family on which common powers can be decoded, and a way
+to construct its logarithm table in polynomial time.
+
+The first task is treated in \cref{sec:interpolation}. Let $s$ be a
+power of two, $q=s^2$ and $J=\F_{q^d}$. For a known element $\beta$
+of degree $d$ over $\F_q$, consider values
+$\lambda(1+\beta z)^x$ on the roughly half of $\F_q^\times$
+selected by an absolute trace condition. The equation
+\[
+                     D(z^s)=\lambda(1+\beta z)^x A(z)
+\]
+is linear in two small polynomials $D,A$ when the displayed
+powers with their multiplier are given. We use a separation between
+exponents in the trace to bound root multiplicities modulo $s$.
+This controls the error in each half of every base-$q$ digit of
+$x$. A second interpolation then gives all digits exactly.
+
+For the second task choose $d=2n$ and $q$ of order $n^2$.
+An ordinary elliptic curve $E$ over $k=\F_q$ with a rational
+point $Q$ of order $d$ supplies an element $\alpha=x(P)$ of
+degree $d$, where $\pi P=P+Q$ for $q$-power Frobenius $\pi$.
+The selected linear factors are $\alpha+x(U)$ for points
+satisfying $\pi U=-U$. Their logarithms come from circular
+sections of the quotient by $\langle Q\rangle$.
+Here are the dependencies of the proof.
+\begin{center}\small
+\begin{tabular}{@{}p{.23\linewidth}p{.69\linewidth}@{}}
+\toprule
+\textbf{Part} & \textbf{Result used later}\\
+\midrule
+\Cref{sec:parameters} &
+The curve, marked point and coefficient ring.\\[3pt]
+\Cref{sec:circles} &
+A finite matrix and a solution whose coordinates give the true
+logarithms. This proves existence without knowing that solution.\\[3pt]
+\Cref{sec:pairing} &
+A self-pairing computed one power of the modulus deeper.
+It controls the ambiguity of simultaneous linear equations.\\[3pt]
+\Cref{sec:bridge} &
+Every solution of the finite matrix gives such simultaneous
+equations. Its scalar projection is therefore free of rank one.\\[3pt]
+\Cref{sec:solution,sec:cost} &
+Construction and elimination over an unfactored composite modulus,
+two scaled logarithms, and the final bit bounds.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Relation to earlier work}
+
+Kleinjung and Wesolowski~\cite{KW} and Lido~\cite{Lido} prove
+quasi-polynomial expected time for fixed characteristic using
+elliptic presentations. The Cogentic preprint~\cite{Cogentic}
+reports the expected bound
+$\exp((2+o(1))(\log n)^2/\log\log\log n)$ for fixed characteristic,
+with natural logarithms. The algorithm here uses an elliptic
+presentation to obtain a fixed family of linear-factor logarithms.
+Its treatment of an arbitrary target uses the two interpolations.
+
+The supplied preprint by Zhang~\cite{Zhang} studies deterministic
+logarithms for arbitrary finite fields. It recovers counts of matching
+exponents by lifting geometric sums to characteristic $2^n$ in the
+binary case. Here the interpolation takes place in characteristic
+two. The extra precision used in the comparison argument is over
+a ring of odd characteristic, for the purpose of determining the
+relations among logarithms.
+
+Hecke operators enter as finite sums over modifications of vector
+bundles. Thomas~\cite{Thomas} describes these operators in the
+unramified setting. Other connections between logarithms and Hecke
+operators include a reduction for prime fields by Mireles and
+Galbraith~\cite{MG} and the results of Darmon, Harris, Rotger and
+Venkatesh~\cite{DHRV} on dihedral weight-one forms. Our proof uses
+a direct count on a genus-one curve. In particular it does not
+require the global Langlands correspondence.
+
+We write $\Tr$ and $\N$ for field trace and norm and $[a]_m$ for
+the least nonnegative residue modulo $m>0$. The notation $[P]$
+for a point on a curve denotes its divisor or associated line
+bundle, as determined by context.

@@ -1,0 +1,166 @@
+0df444a360eaa60ab8c11dca51a86af692955474 mathlib
+b7eb3304aeae834b12dda98993a37f6a41f6f0bb plausible
+5f4d51b81cbd3f6b32b156bfad9056621a040404 LeanSearchClient
+16f02aa7642864af59f1ff0e384a015994db9118 importGraph
+4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 proofwidgets
+3448c0bcc5ce01b2d1546e483ec3620e32df3d0e aesop
+92c15be17b7caf78c2ad767ec40f89052d908d81 Qq
+4488d40d070b9700d4d5a6aa342f0d40c31b2a2d batteries
+6130a47896ce867c6a4a55373441e59e565bad0f Cli
+Checked SHA-256 for 982 distinct files and the stored Lean 4.33.1 logs.
+Library          Modules  Declarations   Theorems
+BinaryLog             48          1499       1084
+BinaryKummer          60          1427       1121
+BinaryHecke          173          5035       3487
+BinaryHermite         71          1894       1412
+BinaryTwo             55          1462       1115
+BinaryCircle         250          7072       4665
+BinarySecant         104          1794       1382
+BinaryCM              41           519        423
+BinaryPT             147          3227       2298
+Total                949         23929      16987
+Distinct names 23737, partial entries 93, unsafe entries 0.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Initial source build interrupted. Last logged job:
+✔ [3348/3602] Built Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks (8.3s)
+Resumed the same build in that directory with LEAN_NUM_THREADS=5.
+Build completed successfully (4163 jobs).
+elapsed_seconds 425.75
+peak_resident_kilobytes 3979764
+exit_status 0
+Build completed successfully (4481 jobs).
+elapsed_seconds 180.77
+peak_resident_kilobytes 3906568
+exit_status 0
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0c603fb32fb4d72d3b9ab100b782889cc8ff511cdec9c9ef84eb9ac30d37c126  BinaryPT/PublicStatement.lean
+a5dcdd2718025594d9a57d845005ece4e4c4161c7ae78d252f29aefdecafb61e  BinaryPT/PublicArithmetic.lean
+2889dc94d8ed5dd00c5763c342b3b19be7bb5af19a898be69ab74ededf3b348d  BinaryPT/TapeRelabel.lean
+6da50c67e7f6a7721b25dc94035f068214976a1d7d31b7f28e0f13a45065160f  BinaryPT/Solve.lean
+'PublicAudit.uniqueParsing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.numberPrefix' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportInjective' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.uniqueCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.tapeInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.evaluator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.residueNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.answerMeaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.totalUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.firstHalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryDLP.polynomial_time : BinaryDLP.PolynomialTime
+'BinaryDLP.polynomial_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Imported project modules 736, records 18390, distinct names 18241, unsafe 0, partial 74.
+Direct proof constants [BinaryDLP.transport, BinaryDLP.arithmetic_correct]
+BinaryDLP.PolynomialTime closure 6823 names including 3812 theorems, project 11 names including 2 theorems.
+Matching project records 11, modules 1.
+Axioms [Quot.sound, Classical.choice, propext], unsafe 0, partial 0.
+Local specification names [BinaryDLP.Answer,
+ BinaryDLP.Correct,
+ BinaryDLP.tape._proof_1,
+ BinaryDLP.poly,
+ BinaryDLP.PolynomialTime,
+ BinaryDLP.poly.match_1,
+ BinaryDLP.poly._f,
+ BinaryDLP.tape,
+ BinaryDLP.Valid,
+ BinaryDLP.PolynomialTime._proof_1,
+ BinaryDLP.number]
+BinaryDLP.polynomial_time closure 78750 names including 59967 theorems, project 8766 names including 6692 theorems.
+Matching project records 8826, modules 602.
+Axioms [Quot.sound, Classical.choice, propext], unsafe 0, partial 0.
+Includes previous high-level theorem BinaryPT.discrete_logarithm = false
+Required proof dependencies verified.
+Public statement checks passed.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0c603fb32fb4d72d3b9ab100b782889cc8ff511cdec9c9ef84eb9ac30d37c126  BinaryPT/PublicStatement.lean
+6da50c67e7f6a7721b25dc94035f068214976a1d7d31b7f28e0f13a45065160f  BinaryPT/Solve.lean
+f8bc109368a5b097a51053fe30f5f72533493cf2e0c81f7fdbc9bb4efbe430e7  Standalone.lean
+668903877c17f1d100906a55e8a1642108dd862a9e61e1c1a8b0f15aaa3cbbbf  Coverage.lean
+582fd1ded37977633777272dc7174e7500c957895be332be258fe0bbd626933f  AbstractField.lean
+65b3d6f23860bf517304748514af2a9aec7ee9a93560c8ed43022b323fbb9127  AbstractApply.lean
+Checking Standalone.lean
+'PublicAudit.uniqueParsing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.numberPrefix' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportInjective' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.uniqueCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.tapeInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.evaluator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coverage.lean
+'PublicAudit.residueNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.answerMeaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AbstractField.lean
+'PublicAudit.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.fieldAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.abstractField' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AbstractApply.lean
+'PublicAudit.abstractPolynomialTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Abstract field checks passed.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0c603fb32fb4d72d3b9ab100b782889cc8ff511cdec9c9ef84eb9ac30d37c126  BinaryPT/PublicStatement.lean
+6da50c67e7f6a7721b25dc94035f068214976a1d7d31b7f28e0f13a45065160f  BinaryPT/Solve.lean
+046ddd05628bd4777519d6a2f40c38ef97c1df4d01dddefbcc0d5d0d3c63313f  BitDLPArithmetic.lean
+ab3f30fb8c4513090d04d6b06c0d291335d34c59e9b063da888bbe1c374d6c7b  BitDLPAudit.lean
+a3e09317615ce1e15cf2ac578d848ca54a818a0a8e78d86d08c2fcfaf6d29169  BitDLPBridge.lean
+304731538aeefdbc6dbaea1d17fced2a37145618e95e1e74e50f9f338ef6d2be  BitDLPEquivalence.lean
+0f39c15a887081b2c4f6bb6cb152e3cb9c61be1f79f54471c6d448a748c5ec00  BitDLPNumbers.lean
+c7adcc2eea5bd22e071f77d2b3e5c88e19f1a906217f38e08a905e9601c60680  BitDLPReverse.lean
+fa01f3a52f26e8da80eb8f089f34357dc48d2f4b37ddfda39b3e3b9539833a63  BitDLPSolve.lean
+9c497a80ff4414f0152ad06584b41a9fa47378a3a3c1bd534ea066c76d65c639  BitDLPStatement.lean
+b2527912292bc5d8623f395ec393e4e4d1d3104d82b0c6c86db8f9d67c89fd94  BitDLPTape.lean
+28e631992b8d8e85719167e8b9f50edc29f4714d1c761a1da3e72b7fbe7bf8c2  BitDLPValid.lean
+f8bc109368a5b097a51053fe30f5f72533493cf2e0c81f7fdbc9bb4efbe430e7  ../checks/Standalone.lean
+668903877c17f1d100906a55e8a1642108dd862a9e61e1c1a8b0f15aaa3cbbbf  ../checks/Coverage.lean
+Checking Standalone.lean
+'PublicAudit.uniqueParsing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.numberPrefix' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportInjective' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.uniqueCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.tapeInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.evaluator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coverage.lean
+'PublicAudit.residueNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.answerMeaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BitDLPArithmetic.lean
+Checking BitDLPValid.lean
+Checking BitDLPNumbers.lean
+Checking BitDLPTape.lean
+Checking BitDLPReverse.lean
+Checking BitDLPBridge.lean
+Checking BitDLPEquivalence.lean
+'BitDLP.polynomial_time_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDLP.unique_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDLP.unique_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDLP.number_prefix' depends on axioms: [propext, Quot.sound]
+'BitDLP.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDLP.all_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitDLP.residue_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BitDLPSolve.lean
+'BitDLP.polynomial_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BitDLPAudit.lean
+BitDLP.polynomial_time : BitDLP.PolynomialTime
+'BitDLP.polynomial_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Imported project modules 744, records 18595, distinct names 18441, unsafe 0, partial 77.
+Direct proof constants [BinaryDLP.polynomial_time, BitDLP.of_polynomial_time]
+BitDLP.PolynomialTime closure 675 names including 146 theorems, project 33 names including 1 theorems.
+Matching project records 33, modules 1.
+Axioms [propext], unsafe 0, partial 0.
+Verified that the statement uses only BitDLPStatement and Init.
+BitDLP.polynomial_time closure 78874 names including 60045 theorems, project 8860 names including 6746 theorems.
+Matching project records 8922, modules 610.
+Axioms [Quot.sound, Classical.choice, propext], unsafe 0, partial 0.
+Includes previous high-level theorem BinaryPT.discrete_logarithm = false
+Required proof dependencies verified.
+Bit formulation checks passed.
+All checks passed.

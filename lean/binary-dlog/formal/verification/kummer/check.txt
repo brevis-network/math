@@ -1,0 +1,653 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (2839 jobs).
+BinaryKummer.FamilyOrbit   84 declarations   67 theorems
+BinaryKummer.FamilyModel   25 declarations   25 theorems
+BinaryKummer.FamilyVector   57 declarations   30 theorems
+BinaryKummer.FamilyField   27 declarations   22 theorems
+BinaryKummer.LiftBasic   42 declarations   24 theorems
+BinaryKummer.GlobalBasic   28 declarations   13 theorems
+BinaryKummer.Lift   21 declarations   21 theorems
+BinaryKummer.Global   15 declarations   15 theorems
+BinaryKummer.FamilyCharacter   24 declarations   20 theorems
+BinaryKummer.FamilyChoose   18 declarations   13 theorems
+BinaryKummer.Cofactor   39 declarations   37 theorems
+BinaryKummer.Counts   13 declarations   0 theorems
+BinaryKummer.GeometryBasic   24 declarations   6 theorems
+BinaryKummer.Geometry   76 declarations   76 theorems
+BinaryKummer.MatrixBasic   8 declarations   0 theorems
+BinaryKummer.Sum   29 declarations   29 theorems
+BinaryKummer.One   49 declarations   49 theorems
+BinaryKummer.Nontrivial   78 declarations   75 theorems
+BinaryKummer.Diagonal   22 declarations   20 theorems
+BinaryKummer.TensorBasic   23 declarations   11 theorems
+BinaryKummer.Correlation   15 declarations   14 theorems
+BinaryKummer.Presentation   34 declarations   28 theorems
+BinaryKummer.Tensor   40 declarations   37 theorems
+BinaryKummer.Rank   18 declarations   16 theorems
+BinaryKummer.System   33 declarations   28 theorems
+BinaryKummer.Local   33 declarations   26 theorems
+BinaryKummer.Orthogonality   18 declarations   17 theorems
+BinaryKummer.Polar   33 declarations   20 theorems
+BinaryKummer.Affine   21 declarations   17 theorems
+BinaryKummer.CircleSplit   9 declarations   9 theorems
+BinaryKummer.CircleCoord   28 declarations   26 theorems
+BinaryKummer.Circle   19 declarations   19 theorems
+BinaryKummer.LogData   14 declarations   14 theorems
+BinaryKummer.Composite   3 declarations   3 theorems
+BinaryKummer.Projection   24 declarations   9 theorems
+BinaryKummer.Readout   12 declarations   9 theorems
+BinaryKummer.Realize   13 declarations   10 theorems
+BinaryKummer.FamilySplit   19 declarations   16 theorems
+BinaryKummer.FamilyLog   64 declarations   31 theorems
+BinaryKummer.FamilyDecoder   15 declarations   12 theorems
+BinaryKummer.FamilyGen   20 declarations   20 theorems
+BinaryKummer.FamilyCRT   9 declarations   7 theorems
+BinaryKummer.FamilyMatrix   13 declarations   11 theorems
+BinaryKummer.Family   6 declarations   4 theorems
+BinaryKummer.FamilyProjection   8 declarations   6 theorems
+BinaryKummer.FamilyProjected   7 declarations   4 theorems
+BinaryKummer.FamilyPH   5 declarations   3 theorems
+BinaryKummer.FamilyMain   7 declarations   4 theorems
+BinaryKummer.Canonical   3 declarations   2 theorems
+BinaryKummer.FamilySolve   41 declarations   31 theorems
+BinaryKummer.FamilyRun   22 declarations   17 theorems
+BinaryKummer.FamilyConcrete   12 declarations   9 theorems
+BinaryKummer.FamilyDegrees   24 declarations   20 theorems
+BinaryKummer.FamilyCost   37 declarations   31 theorems
+BinaryKummer.FamilyBudget   3 declarations   2 theorems
+BinaryKummer.Full   17 declarations   14 theorems
+BinaryKummer.Katz   5 declarations   5 theorems
+BinaryKummer.KatzTable   2 declarations   2 theorems
+BinaryKummer.KatzSolve   7 declarations   5 theorems
+BinaryKummer   12 declarations   10 theorems
+Checked 60 modules, 1427 declarations and 1121 theorems
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinaryKummer.Nontrivial.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.One.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Geometry.weight_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Orthogonality.pn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Affine.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.LogData.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Correlation.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Correlation.tensor_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Tensor.Hyp.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Tensor.Hyp.residual_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Lift.exists_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Global.exists_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Tensor.Hyp.finrank_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Global.Data.local_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Global.Data.exact_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Global.Data.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Full.of_katz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.matrixPair_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.smooth_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Full.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.linear_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.solve_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.quotient_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.Degrees.short_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.Degrees.near_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.Degrees.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.run_embedded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.quotient_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.Cost.preprocessing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.near_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.searched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.runVector_embedded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.Cost.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryKummer.Family.Cost.vector_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kummer matrix reaches the following local declarations [BinaryKummer.Circle.X,
+ BinaryKummer.J,
+ BinaryKummer.Global.character._proof_3,
+ BinaryKummer.Family.Enumerate.mem_points,
+ BinaryKummer.Family.Enumerate.units,
+ BinaryLog.Linear.solve,
+ BinaryLog.Linear.standard,
+ BinaryLog.Linear.kernel.match_1,
+ BinaryKummer.Circle.Y,
+ BinaryKummer.Global.Data.rows,
+ BinaryKummer.Family.Enumerate.asPoint._proof_2,
+ BinaryLog.Linear.save,
+ BinaryLog.Linear.Column.mk,
+ BinaryLog.Linear.gather.match_1,
+ BinaryLog.Linear.Column.read,
+ BinaryKummer.Global.buildData._proof_5,
+ BinaryKummer.Cofactor.stripped,
+ BinaryKummer.Family.chooseData._proof_3,
+ BinaryKummer.Global.buildData,
+ BinaryLog.Linear.pivot.match_1,
+ BinaryKummer.Family.Enumerate.traceAt_spec,
+ BinaryLog.Linear.clearRow,
+ BinaryKummer.Family.Enumerate.traceAt,
+ BinaryLog.Linear.Column.entries,
+ BinaryKummer.Family.chooseScalar,
+ BinaryKummer.Global.character._proof_1,
+ BinaryKummer.Family.part,
+ BinaryKummer.Family.chooseScalar._proof_1,
+ BinaryLog.Linear.kernel._f,
+ BinaryKummer.Global.buildData._proof_8,
+ BinaryLog.Linear.pivot,
+ BinaryKummer.Global.Data.mk,
+ BinaryKummer.Global.buildData._proof_3,
+ BinaryKummer.system.match_1,
+ BinaryLog.Search.elements,
+ BinaryKummer.Global.Data.h,
+ BinaryKummer.jac,
+ BinaryKummer.P,
+ BinaryKummer.Global.buildData._proof_7,
+ BinaryKummer.Circle.mk,
+ BinaryKummer.Global.Data.ε,
+ BinaryLog.Linear.pairing,
+ BinaryKummer.Circle.tr,
+ BinaryKummer.Global.buildData._proof_4,
+ BinaryKummer.μ,
+ BinaryKummer.Family.Enumerate.rows,
+ BinaryKummer.Family.scalarTest,
+ BinaryKummer.Global.Data.χ,
+ BinaryLog.Linear.eliminate,
+ BinaryLog.Linear.Column,
+ BinaryKummer.Global.buildData._proof_6,
+ BinaryKummer.Family.Enumerate.points,
+ BinaryKummer.Global.buildData._proof_2,
+ BinaryKummer.Global.buildData._proof_9,
+ BinaryKummer.Family.quotientPair,
+ BinaryLog.Linear.complement,
+ BinaryKummer.Global.character._proof_2,
+ BinaryKummer.T,
+ BinaryLog.Linear.gather,
+ BinaryKummer.system,
+ BinaryLog.Linear.merge,
+ BinaryKummer.Family.matrixPair,
+ BinaryLog.Linear.Vec,
+ BinaryKummer.H,
+ BinaryKummer.Family.quotientPair._proof_2,
+ BinaryKummer.Family.Enumerate.circle,
+ BinaryKummer.Family.quotientPair._proof_1,
+ BinaryLog.Linear.kernel,
+ BinaryKummer.Realize.inclusion_injective,
+ BinaryKummer.Family.chooseData,
+ BinaryLog.Linear.State,
+ BinaryLog.Linear.gather._f,
+ BinaryKummer.Global.characterAt,
+ BinaryKummer.Family.Enumerate.asPoint,
+ BinaryKummer.Global.buildData._proof_10,
+ BinaryKummer.tau,
+ BinaryKummer.N,
+ BinaryKummer.Row,
+ BinaryKummer.Global.powerIndex,
+ BinaryKummer.Global.buildData._proof_1,
+ BinaryKummer.M,
+ BinaryKummer.Family.Enumerate.asUnit,
+ BinaryKummer.Global.character,
+ BinaryKummer.Realize.inclusion_conj,
+ BinaryKummer.Family.small,
+ BinaryKummer.Family.firstScalar,
+ BinaryKummer.Family.Enumerate.asPoint._proof_1,
+ BinaryKummer.Realize.inclusion,
+ BinaryLog.Linear.pivot._f]
+Kummer readout reaches the following local declarations [BinaryKummer.Family.normCoords,
+ BinaryLog.solveWithAdvice,
+ BinaryLog.solveLinear,
+ BinaryLog.PrimePower.Factors,
+ BinaryKummer.Circle.e,
+ BinaryLog.Reconstruct.decode,
+ BinaryLog.Pipeline.Data.α,
+ BinaryLog.Moment.inputGram,
+ BinaryKummer.Family.shiftCoords,
+ BinaryLog.PrimePower.solve.match_1,
+ BinaryKummer.Family.cut,
+ BinaryLog.Pipeline.readPack,
+ BinaryLog.Reconstruct.solve,
+ BinaryLog.PrimePower.nextDigit,
+ BinaryKummer.Family.Parameters.factors._proof_1,
+ BinaryKummer.Cofactor.stripped,
+ BinaryLog.Pipeline.observed,
+ BinaryLog.PrimePower.table._f,
+ BinaryKummer.Family.smoothTable,
+ BinaryLog.Reconstruct.Equations,
+ BinaryLog.Reconstruct.Reads,
+ BinaryLog.Pipeline.Data.ξ,
+ BinaryKummer.Circle.u,
+ BinaryKummer.Family.solveProjected.match_1,
+ BinaryLog.PrimePower.Factors.casesOn,
+ BinaryLog.Pipeline.Data,
+ BinaryLog.Reconstruct.mix._proof_2,
+ BinaryLog.PrimePower.Factors.below,
+ BinaryLog.Pipeline.Data.u,
+ BinaryLog.Reconstruct.Weights,
+ BinaryKummer.Family.part,
+ BinaryLog.bezoutExponent,
+ BinaryKummer.Family.big,
+ BinaryLog.Search.passScalar,
+ BinaryLog.Mask.mask,
+ BinaryKummer.Family.frac,
+ BinaryLog.Pipeline.Data.mk,
+ BinaryLog.Search.elements,
+ BinaryLog.PrimePower.fromBound,
+ BinaryLog.Pipeline.Data.p,
+ BinaryLog.Pipeline.candidate,
+ BinaryKummer.Family.solve,
+ BinaryLog.Reconstruct.mix,
+ BinaryKummer.Family.prepareData._proof_2,
+ BinaryLog.PrimePower.table,
+ BinaryLog.readExponent,
+ BinaryLog.PrimePower.generator,
+ BinaryLog.PrimePower.table.match_1,
+ BinaryKummer.Family.Parameters.cop,
+ BinaryKummer.Family.prepareData,
+ BinaryKummer.Global.Data.χ,
+ BinaryKummer.Family.prepareData._proof_1,
+ BinaryKummer.Family.beta,
+ BinaryKummer.Family.Parameters.factors._proof_2,
+ BinaryLog.Pipeline.Data.enc,
+ BinaryLog.PrimePower.solve,
+ BinaryLog.Reconstruct.assemble,
+ BinaryLog.Pipeline.Data.e,
+ BinaryKummer.Global.Data.extend,
+ BinaryLog.normBase,
+ BinaryLog.Radix.pack,
+ BinaryLog.Reconstruct.Square,
+ BinaryKummer.Family.solveProjected,
+ BinaryLog.PrimePower.solve._f,
+ BinaryLog.PrimePower.combine,
+ BinaryLog.Reconstruct.readEntry,
+ BinaryKummer.Family.rootsAt,
+ BinaryLog.Reconstruct.mix._proof_1,
+ BinaryKummer.Family.glue,
+ BinaryLog.commonPowers,
+ BinaryLog.PrimePower.Factors.brecOn,
+ BinaryKummer.Family.solvePH,
+ BinaryLog.Reconstruct.firstTraces,
+ BinaryLog.Pipeline.answers,
+ BinaryLog.orbit,
+ BinaryLog.Reconstruct.sqrtOrZero,
+ BinaryLog.Reconstruct.Samples,
+ BinaryLog.PrimePower.Factors.brecOn.go,
+ BinaryLog.relativeLog,
+ BinaryLog.PrimePower.Factors.cons,
+ BinaryKummer.Family.Parameters.factors,
+ BinaryLog.PrimePower.Factors.nil,
+ BinaryKummer.Family.prepareData.match_1,
+ BinaryKummer.Family.small,
+ BinaryKummer.Family.ratio,
+ BinaryLog.PrimePower.Factors.rec,
+ BinaryKummer.Family.projectedTable,
+ BinaryKummer.Family.smooth]
+Full table reaches the following local declarations [BinaryKummer.Circle.X,
+ BinaryKummer.J,
+ BinaryKummer.Global.character._proof_3,
+ BinaryKummer.Full.factors._proof_3,
+ BinaryKummer.Family.Enumerate.mem_points,
+ BinaryKummer.Family.Enumerate.units,
+ BinaryKummer.Full.solve._proof_2,
+ BinaryLog.Linear.solve,
+ BinaryLog.PrimePower.Factors,
+ BinaryLog.Linear.standard,
+ BinaryLog.Linear.kernel.match_1,
+ BinaryKummer.Circle.e,
+ BinaryKummer.Circle.Y,
+ BinaryKummer.Global.Data.rows,
+ BinaryKummer.Family.Enumerate.asPoint._proof_2,
+ BinaryLog.PrimePower.solve.match_1,
+ BinaryLog.Linear.save,
+ BinaryLog.Linear.Column.mk,
+ BinaryLog.Linear.gather.match_1,
+ BinaryLog.Linear.Column.read,
+ BinaryLog.PrimePower.nextDigit,
+ BinaryKummer.Global.buildData._proof_5,
+ BinaryKummer.Cofactor.stripped,
+ BinaryLog.PrimePower.table._f,
+ BinaryKummer.Cofactor.kummerPart,
+ BinaryKummer.Full.table._proof_1,
+ BinaryKummer.Global.buildData,
+ BinaryKummer.Circle.u,
+ BinaryLog.PrimePower.Factors.casesOn,
+ BinaryLog.Linear.pivot.match_1,
+ BinaryKummer.Family.Enumerate.traceAt_spec,
+ BinaryLog.Linear.clearRow,
+ BinaryKummer.Family.Enumerate.traceAt,
+ BinaryLog.Linear.Column.entries,
+ BinaryLog.PrimePower.Factors.below,
+ BinaryKummer.Global.character._proof_1,
+ BinaryLog.Linear.kernel._f,
+ BinaryKummer.Global.buildData._proof_8,
+ BinaryKummer.Full.solve,
+ BinaryLog.Linear.pivot,
+ BinaryKummer.Global.Data.mk,
+ BinaryKummer.Global.buildData._proof_3,
+ BinaryKummer.system.match_1,
+ BinaryLog.Search.elements,
+ BinaryKummer.Global.Data.h,
+ BinaryKummer.jac,
+ BinaryKummer.Full.factors._proof_2,
+ BinaryKummer.P,
+ BinaryKummer.Global.buildData._proof_7,
+ BinaryKummer.Circle.mk,
+ BinaryLog.PrimePower.fromBound,
+ BinaryKummer.Global.Data.ε,
+ BinaryLog.Linear.pairing,
+ BinaryKummer.Full.complement,
+ BinaryKummer.Circle.tr,
+ BinaryLog.PrimePower.table,
+ BinaryKummer.Global.buildData._proof_4,
+ BinaryLog.PrimePower.generator,
+ BinaryLog.PrimePower.table.match_1,
+ BinaryKummer.μ,
+ BinaryKummer.Family.Enumerate.rows,
+ BinaryKummer.Global.Data.χ,
+ BinaryLog.Linear.eliminate,
+ BinaryLog.Linear.Column,
+ BinaryKummer.Global.buildData._proof_6,
+ BinaryKummer.Family.Enumerate.points,
+ BinaryLog.PrimePower.solve,
+ BinaryKummer.Global.buildData._proof_2,
+ BinaryKummer.Full.solveMatrix,
+ BinaryKummer.Global.buildData._proof_9,
+ BinaryKummer.Full.table,
+ BinaryLog.Linear.complement,
+ BinaryKummer.Global.character._proof_2,
+ BinaryKummer.T,
+ BinaryKummer.Global.Data.extend,
+ BinaryLog.Linear.gather,
+ BinaryKummer.system,
+ BinaryLog.Linear.merge,
+ BinaryLog.PrimePower.solve._f,
+ BinaryKummer.Family.matrixPair,
+ BinaryLog.Linear.Vec,
+ BinaryLog.PrimePower.combine,
+ BinaryKummer.H,
+ BinaryKummer.Family.Enumerate.circle,
+ BinaryLog.PrimePower.Factors.brecOn,
+ BinaryLog.Linear.kernel,
+ BinaryKummer.Realize.inclusion_injective,
+ BinaryLog.Linear.State,
+ BinaryLog.Linear.gather._f,
+ BinaryKummer.Full.factors,
+ BinaryKummer.Global.characterAt,
+ BinaryKummer.Family.Enumerate.asPoint,
+ BinaryKummer.Global.buildData._proof_10,
+ BinaryKummer.tau,
+ BinaryKummer.N,
+ BinaryKummer.Row,
+ BinaryLog.PrimePower.Factors.brecOn.go,
+ BinaryLog.PrimePower.Factors.cons,
+ BinaryKummer.Global.powerIndex,
+ BinaryKummer.Global.buildData._proof_1,
+ BinaryKummer.M,
+ BinaryKummer.Family.Enumerate.asUnit,
+ BinaryKummer.Global.character,
+ BinaryKummer.Realize.inclusion_conj,
+ BinaryKummer.Full.solve._proof_1,
+ BinaryLog.PrimePower.Factors.nil,
+ BinaryKummer.Family.Enumerate.asPoint._proof_1,
+ BinaryKummer.Full.retained,
+ BinaryLog.PrimePower.Factors.rec,
+ BinaryKummer.Realize.inclusion,
+ BinaryLog.Linear.pivot._f]
+Executable solver reaches the following local declarations [BinaryLog.Eliminate.clear,
+ BinaryKummer.Family.normCoords,
+ BinaryKummer.Circle.X,
+ BinaryKummer.J,
+ BinaryKummer.Global.character._proof_3,
+ BinaryLog.solveWithAdvice,
+ BinaryKummer.Family.Enumerate.mem_points,
+ BinaryLog.solveLinear,
+ BinaryKummer.Family.Enumerate.units,
+ BinaryKummer.Family.runTable.match_1,
+ BinaryLog.Eliminate.kernel,
+ BinaryKummer.Family.runMatrix,
+ BinaryLog.Linear.solve,
+ BinaryLog.PrimePower.Factors,
+ BinaryKummer.Family.saveTable,
+ BinaryLog.Linear.standard,
+ BinaryLog.Linear.kernel.match_1,
+ BinaryKummer.Circle.e,
+ BinaryLog.Eliminate.Column.read,
+ BinaryLog.Pipeline.Data.α,
+ BinaryKummer.Circle.Y,
+ BinaryKummer.Global.Data.rows,
+ BinaryLog.Moment.inputGram,
+ BinaryKummer.Family.Enumerate.asPoint._proof_2,
+ BinaryKummer.Family.shiftCoords,
+ BinaryLog.PrimePower.solve.match_1,
+ BinaryKummer.Family.cut,
+ BinaryLog.Linear.save,
+ BinaryLog.Linear.Column.mk,
+ BinaryLog.Linear.gather.match_1,
+ BinaryLog.Linear.Column.read,
+ BinaryLog.Reconstruct.ScalarSystem.rows,
+ BinaryLog.PrimePower.nextDigit,
+ BinaryKummer.Family.Parameters.factors._proof_1,
+ BinaryKummer.Global.buildData._proof_5,
+ BinaryLog.Reconstruct.ScalarSystem.coefficients.match_1,
+ BinaryLog.Reconstruct.ScalarSystem.Row,
+ BinaryKummer.Cofactor.stripped,
+ BinaryLog.Pipeline.observed,
+ BinaryLog.PrimePower.table._f,
+ BinaryKummer.Family.smoothTable,
+ BinaryKummer.Family.runTable,
+ BinaryLog.Eliminate.kernel._f,
+ BinaryKummer.Family.chooseData._proof_3,
+ BinaryKummer.Global.buildData,
+ BinaryLog.Execute.candidate,
+ BinaryLog.Pipeline.Data.ξ,
+ BinaryLog.Reconstruct.ScalarSystem.readAt,
+ BinaryKummer.Circle.u,
+ BinaryLog.PrimePower.Factors.casesOn,
+ BinaryLog.Linear.pivot.match_1,
+ BinaryLog.Pipeline.Data,
+ BinaryLog.Reconstruct.mix._proof_2,
+ BinaryKummer.Family.Enumerate.traceAt_spec,
+ BinaryLog.Eliminate.eliminate,
+ BinaryLog.Linear.clearRow,
+ BinaryKummer.Family.Enumerate.traceAt,
+ BinaryLog.Linear.Column.entries,
+ BinaryLog.PrimePower.Factors.below,
+ BinaryLog.Eliminate.solve,
+ BinaryKummer.Family.chooseScalar,
+ BinaryLog.Pipeline.Data.u,
+ BinaryKummer.Family.run._proof_2,
+ BinaryKummer.Global.character._proof_1,
+ BinaryLog.Reconstruct.next,
+ BinaryKummer.Family.part,
+ BinaryKummer.Family.chooseScalar._proof_1,
+ BinaryLog.Linear.kernel._f,
+ BinaryLog.Reconstruct.ScalarSystem.Col,
+ BinaryLog.Reconstruct.first,
+ BinaryLog.bezoutExponent,
+ BinaryLog.Eliminate.Column.entries,
+ BinaryKummer.Family.big,
+ BinaryKummer.Global.buildData._proof_8,
+ BinaryLog.Search.passScalar,
+ BinaryLog.Mask.mask,
+ BinaryKummer.Family.frac,
+ BinaryLog.Linear.pivot,
+ BinaryKummer.Global.Data.mk,
+ BinaryKummer.Global.buildData._proof_3,
+ BinaryLog.Pipeline.Data.mk,
+ BinaryKummer.system.match_1,
+ BinaryLog.Search.elements,
+ BinaryLog.Execute.answers,
+ BinaryKummer.Global.Data.h,
+ BinaryKummer.jac,
+ BinaryLog.Reconstruct.next._proof_3,
+ BinaryLog.Reconstruct.Starts,
+ BinaryKummer.P,
+ BinaryKummer.Global.buildData._proof_7,
+ BinaryKummer.Circle.mk,
+ BinaryLog.PrimePower.fromBound,
+ BinaryKummer.Global.Data.ε,
+ BinaryLog.Reconstruct.ScalarSystem.cols,
+ BinaryLog.Linear.pairing,
+ BinaryLog.Pipeline.Data.p,
+ BinaryLog.Reconstruct.mix,
+ BinaryKummer.Family.prepareData._proof_2,
+ BinaryKummer.Circle.tr,
+ BinaryLog.PrimePower.table,
+ BinaryLog.Reconstruct.ScalarSystem.interval._proof_1,
+ BinaryLog.readExponent,
+ BinaryKummer.Global.buildData._proof_4,
+ BinaryLog.PrimePower.generator,
+ BinaryLog.PrimePower.table.match_1,
+ BinaryKummer.μ,
+ BinaryKummer.Family.Enumerate.rows,
+ BinaryKummer.Family.Parameters.cop,
+ BinaryKummer.Family.chooseOmega,
+ BinaryLog.Reconstruct.ScalarSystem.taylorAt,
+ BinaryKummer.Family.scalarTest,
+ BinaryKummer.Family.prepareData,
+ BinaryLog.Eliminate.save,
+ BinaryKummer.Global.Data.χ,
+ BinaryLog.Linear.eliminate,
+ BinaryLog.Linear.Column,
+ BinaryKummer.Family.prepareData._proof_1,
+ BinaryLog.Eliminate.standard,
+ BinaryKummer.Family.beta,
+ BinaryKummer.Global.buildData._proof_6,
+ BinaryKummer.Family.Enumerate.points,
+ BinaryKummer.Family.Parameters.factors._proof_2,
+ BinaryLog.Pipeline.Data.enc,
+ BinaryLog.PrimePower.solve,
+ BinaryKummer.Global.buildData._proof_2,
+ BinaryLog.Eliminate.Column,
+ BinaryLog.Execute.solve,
+ BinaryLog.Execute.readDigits,
+ BinaryLog.Pipeline.Data.e,
+ BinaryKummer.Global.buildData._proof_9,
+ BinaryKummer.Family.run._proof_1,
+ BinaryKummer.Family.run,
+ BinaryLog.Linear.complement,
+ BinaryKummer.Family.run._proof_3,
+ BinaryLog.Reconstruct.ScalarSystem.readAt.match_1,
+ BinaryKummer.Global.character._proof_2,
+ BinaryKummer.T,
+ BinaryKummer.Global.Data.extend,
+ BinaryLog.Eliminate.pivot,
+ BinaryLog.Linear.gather,
+ BinaryKummer.system,
+ BinaryLog.normBase,
+ BinaryLog.Reconstruct.ScalarSystem.multAt,
+ BinaryLog.Radix.pack,
+ BinaryLog.Reconstruct.ScalarSystem.rhs,
+ BinaryLog.Reconstruct.Square,
+ BinaryLog.Linear.merge,
+ BinaryLog.PrimePower.solve._f,
+ BinaryLog.Reconstruct.ScalarSystem.unpack,
+ BinaryKummer.Family.matrixPair,
+ BinaryLog.Linear.Vec,
+ BinaryLog.PrimePower.combine,
+ BinaryKummer.Family.rootsAt,
+ BinaryKummer.H,
+ BinaryLog.Reconstruct.ScalarSystem.readCoefficients,
+ BinaryLog.Reconstruct.mix._proof_1,
+ BinaryKummer.Family.Enumerate.circle,
+ BinaryKummer.Family.glue,
+ BinaryLog.commonPowers,
+ BinaryLog.PrimePower.Factors.brecOn,
+ BinaryLog.Reconstruct.ScalarSystem.binaryRoot,
+ BinaryLog.Eliminate.Column.mk,
+ BinaryLog.Linear.kernel,
+ BinaryKummer.Realize.inclusion_injective,
+ BinaryKummer.Family.chooseData,
+ BinaryLog.Linear.State,
+ BinaryLog.Linear.gather._f,
+ BinaryLog.orbit,
+ BinaryLog.Reconstruct.Samples,
+ BinaryLog.Eliminate.pivot.match_1,
+ BinaryKummer.Global.characterAt,
+ BinaryLog.Reconstruct.ScalarSystem.reconstructed,
+ BinaryKummer.Family.Enumerate.asPoint,
+ BinaryLog.Eliminate.augment,
+ BinaryKummer.Global.buildData._proof_10,
+ BinaryKummer.tau,
+ BinaryLog.Reconstruct.ScalarSystem.interval,
+ BinaryLog.Reconstruct.ScalarSystem.coefficients,
+ BinaryKummer.N,
+ BinaryKummer.Row,
+ BinaryLog.PrimePower.Factors.brecOn.go,
+ BinaryLog.relativeLog,
+ BinaryLog.PrimePower.Factors.cons,
+ BinaryKummer.Global.powerIndex,
+ BinaryKummer.Global.buildData._proof_1,
+ BinaryKummer.Family.Parameters.factors,
+ BinaryLog.Reconstruct.first._proof_2,
+ BinaryKummer.M,
+ BinaryKummer.Family.Enumerate.asUnit,
+ BinaryKummer.Global.character,
+ BinaryKummer.Realize.inclusion_conj,
+ BinaryLog.PrimePower.Factors.nil,
+ BinaryKummer.Family.prepareData.match_1,
+ BinaryLog.Eliminate.kernel.match_1,
+ BinaryKummer.Family.small,
+ BinaryKummer.Family.firstScalar,
+ BinaryKummer.Family.ratio,
+ BinaryKummer.Family.Enumerate.asPoint._proof_1,
+ BinaryLog.Reconstruct.ScalarSystem.flatWeights,
+ BinaryLog.PrimePower.Factors.rec,
+ BinaryKummer.Family.projectedTable,
+ BinaryKummer.Realize.inclusion,
+ BinaryKummer.Family.smooth,
+ BinaryLog.Linear.pivot._f]
+Required operations reached. No excluded operation reached.
+replaying BinaryKummer.TensorBasic
+replaying BinaryKummer.FamilyCost
+replaying BinaryKummer.System
+replaying BinaryKummer.FamilyProjected
+replaying BinaryKummer.FamilyDegrees
+replaying BinaryKummer.Composite
+replaying BinaryKummer.Sum
+replaying BinaryKummer.FamilyProjection
+replaying BinaryKummer.Affine
+replaying BinaryKummer.Geometry
+replaying BinaryKummer.FamilyLog
+replaying BinaryKummer.CircleCoord
+replaying BinaryKummer.Readout
+replaying BinaryKummer.KatzSolve
+replaying BinaryKummer.FamilyGen
+replaying BinaryKummer.FamilyMain
+replaying BinaryKummer.FamilyField
+replaying BinaryKummer.FamilyCharacter
+replaying BinaryKummer.Projection
+replaying BinaryKummer.Diagonal
+replaying BinaryKummer.FamilyConcrete
+replaying BinaryKummer.FamilyChoose
+replaying BinaryKummer.Realize
+replaying BinaryKummer.Tensor
+replaying BinaryKummer.Counts
+replaying BinaryKummer.GlobalBasic
+replaying BinaryKummer.FamilyDecoder
+replaying BinaryKummer.Local
+replaying BinaryKummer.Canonical
+replaying BinaryKummer.Presentation
+replaying BinaryKummer.Family
+replaying BinaryKummer.Global
+replaying BinaryKummer.Circle
+replaying BinaryKummer.FamilySolve
+replaying BinaryKummer.MatrixBasic
+replaying BinaryKummer.CircleSplit
+replaying BinaryKummer.FamilyCRT
+replaying BinaryKummer.Correlation
+replaying BinaryKummer.Lift
+replaying BinaryKummer.Polar
+replaying BinaryKummer.Nontrivial
+replaying BinaryKummer.KatzTable
+replaying BinaryKummer.Rank
+replaying BinaryKummer.Full
+replaying BinaryKummer.FamilyPH
+replaying BinaryKummer.FamilyRun
+replaying BinaryKummer.FamilyMatrix
+replaying BinaryKummer.LogData
+replaying BinaryKummer.FamilyOrbit
+replaying BinaryKummer.Katz
+replaying BinaryKummer.FamilyVector
+replaying BinaryKummer.LiftBasic
+replaying BinaryKummer.FamilyModel
+replaying BinaryKummer.FamilySplit
+replaying BinaryKummer.FamilyBudget
+replaying BinaryKummer.GeometryBasic
+replaying BinaryKummer.One
+replaying BinaryKummer.Cofactor
+replaying BinaryKummer.Orthogonality
+replaying BinaryKummer
+The axiom audit and kernel replay cover all BinaryKummer modules.

@@ -1,0 +1,6 @@
+✔ [3637/3668] Built BinaryPT.PublicStatement (4.9s)
+✔ [4257/4274] Built BinaryPT.TapeRelabel (5.0s)
+✔ [4266/4274] Built BinaryPT.PublicArithmetic (6.1s)
+✔ [4479/4481] Built BinaryPT.Solve (6.6s)
+✔ [4480/4481] Built BinaryPT (6.8s)
+Build completed successfully (4481 jobs).

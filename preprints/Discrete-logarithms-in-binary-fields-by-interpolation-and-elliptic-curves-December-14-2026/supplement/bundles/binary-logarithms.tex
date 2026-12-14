@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.91]{helvet}
+\usepackage{microtype,booktabs,array,enumitem,xcolor}
+\usepackage[explicit]{titlesec}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
+pdftitle={Discrete logarithms in binary fields by interpolation and elliptic curves},
+pdfauthor={Research manuscript prepared with OpenAI Codex}]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalize]{cleveref}
+\definecolor{ink}{HTML}{152D40}
+\definecolor{teal}{HTML}{00635A}
+\definecolor{muted}{HTML}{526676}
+\color{ink}
+\titleformat{\section}{\large\bfseries\sffamily\color{ink}}{\textcolor{teal}{\thesection}}{.75em}{#1}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily\color{teal}}{\thesubsection}{.65em}{#1}
+\titleformat{\subsubsection}[runin]{\bfseries}{}{0pt}{#1.}
+\titlespacing{\section}{0pt}{2.5ex plus .6ex minus .3ex}{1ex}
+\titlespacing{\subsection}{0pt}{1.9ex plus .5ex minus .3ex}{.7ex}
+\setlist{nosep,topsep=4pt,leftmargin=1.65em}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.4pt plus .25pt}
+\setlength{\emergencystretch}{1.6em}
+\interdisplaylinepenalty=2500
+\linespread{1.045}
+\allowdisplaybreaks[1]
+\pagestyle{empty}
+\widowpenalty=9000 \clubpenalty=9000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\crefname{prop}{Proposition}{Propositions}
+\Crefname{prop}{Proposition}{Propositions}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\galois}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\frakm}{\mathfrak m}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\lceilint}[1]{\lceil #1\rceil}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\file}[1]{{\small\ttfamily\detokenize{#1}}}
+\numberwithin{equation}{section}
+\begin{document}
+\begin{center}
+{\footnotesize\sffamily\bfseries\color{teal} RESEARCH MANUSCRIPT\qquad 13 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries Discrete logarithms in binary fields\\[4pt]
+by interpolation and elliptic curves}\\[9pt]
+{\normalsize\color{muted} A proposed deterministic polynomial-time algorithm}
+\end{center}
+\medskip
+\begin{quote}\small
+\textbf{Abstract.}
+We propose a uniform deterministic classical algorithm for discrete
+logarithms in $\F_{2^n}^{\times}$. It accepts an arbitrary nonzero
+base and returns the least nonnegative logarithm or a witness of
+nonmembership. The proposed bound is $\widetilde O(n^{14})$ bit time
+and $\widetilde O(n^9)$ working bits, including all preparation.
+
+Two polynomial interpolations recover a common exponent from powers of
+selected linear factors, even in the presence of an unknown common
+multiplier. For the required table of logarithms we use a cyclic
+isogeny of elliptic curves. Plane sections of an elliptic quartic
+give linear equations over a composite residue ring. A comparison on
+rank-two bundles shows that the relevant coordinates of all solutions
+are proportional. The key calculation uses commuting modifications
+and a self-pairing at twice the modular precision. The proof uses
+neither GRH nor a conjecture on ranks of relation matrices.
+\end{quote}
+
+\section{Statement and outline}\label{sec:introduction}
+
+\begin{theorem}[Proposed main result]\label{thm:main}
+Let $n\ge1$ and let $f\in\F_2[T]$ be monic irreducible of degree $n$.
+Write $F=\F_2[T]/(f)$. Given $f$ and $g,h\in F^\times$ in the
+power basis, a deterministic classical algorithm returns the least
+$x\ge0$ with $g^x=h$, or $\bot$ together with an integer $e$ such
+that $g^e=1\ne h^e$. Its bit time is $\widetilde O(n^{14})$ and
+its working space is $\widetilde O(n^9)$ bits. It needs no supplied
+generator, order, advice, or factorization.
+\end{theorem}
+
+The input length is $\Theta(n)$. We count bits on a deterministic
+multitape Turing machine with a fixed number of tapes. The symbol
+$\widetilde O$ suppresses fixed powers of $\log(2+n)$. For instance,
+the direct implementation can have a running matrix with $O(n^4)$
+rows and columns of $n$-bit residues. We make no claim of practical
+efficiency at large input sizes.
+
+\smallskip\noindent
+\textbf{Status.} This manuscript was prepared with OpenAI Codex.
+The proposed proof has not undergone external peer review. The
+accompanying Lean development verifies specified parts of the
+argument. The geometry of the bundle comparison and the end-to-end
+bit bound are supplied as mathematical proofs. \Cref{sec:checks}
+distinguishes the formal and numerical checks from the claims
+of the theorem.
+
+\input{overview}
+\input{interpolation}
+\input{parameters}
+\input{circles}
+\input{pairing}
+\input{bridge}
+\input{solution}
+\input{cost}
+\clearpage
+\input{checks}
+\input{references}
+\end{document}

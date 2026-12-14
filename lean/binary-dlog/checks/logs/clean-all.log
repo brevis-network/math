@@ -1,0 +1,421 @@
+✔ [4163/4175] Built Mathlib.Data.Int.Range (720ms)
+✔ [4164/4177] Built Mathlib.Data.Nat.Factorization.PrimePow (1.1s)
+✔ [4165/4178] Built Mathlib.Data.PNat.Prime (1.1s)
+✔ [4166/4178] Built BinaryPT.SmallTac (1.0s)
+✔ [4167/4180] Built Mathlib.NumberTheory.MulChar.Basic (2.5s)
+✔ [4168/4182] Built BinaryCM (2.7s)
+✔ [4170/4183] Built Mathlib.FieldTheory.RatFunc.Defs (1.8s)
+✔ [4171/4183] Built Mathlib.Data.Int.WithZero (1.2s)
+✔ [4172/4183] Built Mathlib.NumberTheory.LegendreSymbol.ZModChar (1.5s)
+✔ [4173/4183] Built Mathlib.RingTheory.KrullDimension.Zero (1.6s)
+✔ [4174/4184] Built BinaryPT (2.8s)
+✔ [4176/4185] Built Mathlib.RingTheory.LocalProperties.IntegrallyClosed (2.1s)
+✔ [4177/4185] Built Mathlib.RingTheory.Valuation.ExtendToLocalization (1.6s)
+✔ [4178/4186] Built Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic (1.7s)
+✔ [4179/4186] Built Mathlib.Algebra.Field.TransferInstance (1.1s)
+✔ [4180/4189] Built Mathlib.Algebra.Order.Hom.Units (869ms)
+✔ [4181/4190] Built Mathlib.Algebra.CharZero.AddMonoidHom (801ms)
+✔ [4182/4190] Built Mathlib.RingTheory.DiscreteValuationRing.TFAE (2.2s)
+✔ [4183/4194] Built Mathlib.NumberTheory.LegendreSymbol.Basic (1.5s)
+✔ [4184/4196] Built Mathlib.LinearAlgebra.BilinearForm.DualLattice (2.5s)
+✔ [4185/4196] Built Mathlib.RingTheory.DedekindDomain.Dvr (2.1s)
+✔ [4186/4198] Built Mathlib.Topology.Algebra.Nonarchimedean.Basic (2.2s)
+✔ [4187/4198] Built Mathlib.Topology.Algebra.UniformFilterBasis (1.5s)
+✔ [4188/4199] Built Mathlib.Topology.Algebra.WithZeroTopology (1.8s)
+✔ [4189/4203] Built Mathlib.RingTheory.DedekindDomain.IntegralClosure (2.5s)
+✔ [4190/4205] Built Mathlib.Topology.Algebra.Nonarchimedean.Bases (2.0s)
+✔ [4191/4205] Built Mathlib.Algebra.Order.Group.Cyclic (1.4s)
+✔ [4192/4205] Built Mathlib.FieldTheory.RatFunc.Basic (10s)
+✔ [4193/4205] Built Mathlib.RingTheory.Ideal.Oka (1.3s)
+✔ [4194/4207] Built Mathlib.RingTheory.Valuation.ValuativeRel.Basic (7.9s)
+✔ [4195/4215] Built Mathlib.RingTheory.PrincipalIdealDomainOfPrime (1.4s)
+✔ [4196/4215] Built Mathlib.RingTheory.Valuation.IsTrivialOn (1.8s)
+✔ [4197/4215] Built Mathlib.NumberTheory.NumberField.Basic (3.7s)
+✔ [4198/4215] Built Mathlib.Tactic.ArithMult.Init (474ms)
+✔ [4199/4215] Built Mathlib.RingTheory.UniqueFactorizationDomain.Nat (984ms)
+✔ [4200/4220] Built Mathlib.Tactic.ArithMult (620ms)
+✔ [4201/4220] Built Mathlib.Topology.Algebra.Valued.ValuationTopology (4.4s)
+✔ [4202/4221] Built Mathlib.RingTheory.RootsOfUnity.Complex (2.1s)
+✔ [4203/4222] Built Mathlib.Data.Nat.Squarefree (2.1s)
+✔ [4204/4222] Built Mathlib.RingTheory.Polynomial.Eisenstein.Criterion (2.2s)
+✔ [4205/4226] Built Mathlib.RingTheory.Valuation.Discrete.Basic (3.9s)
+✔ [4206/4226] Built Mathlib.FieldTheory.KrullTopology (2.7s)
+✔ [4207/4227] Built Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology (4.4s)
+✔ [4208/4227] Built Mathlib.FieldTheory.Galois.GaloisClosure (3.4s)
+✔ [4209/4227] Built Mathlib.RingTheory.Polynomial.Eisenstein.Basic (2.2s)
+✔ [4210/4227] Built Mathlib.NumberTheory.ArithmeticFunction.Defs (4.5s)
+✔ [4211/4227] Built Mathlib.Topology.Algebra.Group.ClosedSubgroup (1.8s)
+✔ [4212/4227] Built Mathlib.Algebra.GCDMonoid.IntegrallyClosed (1.5s)
+✔ [4213/4233] Built Mathlib.NumberTheory.ArithmeticFunction.Zeta (1.6s)
+✔ [4214/4235] Built Mathlib.RingTheory.Adjoin.PowerBasis (2.5s)
+✔ [4215/4238] Built Mathlib.RingTheory.RootsOfUnity.Minpoly (1.9s)
+✔ [4216/4242] Built Mathlib.FieldTheory.Galois.Infinite (2.8s)
+✔ [4217/4242] Built Mathlib.NumberTheory.ArithmeticFunction.Misc (2.0s)
+✔ [4218/4244] Built Mathlib.Analysis.Normed.Module.Ray (1.8s)
+✔ [4219/4244] Built Mathlib.Data.ZMod.Units (1.3s)
+✔ [4220/4246] Built Mathlib.Algebra.CharP.CharAndCard (1.2s)
+✔ [4221/4246] Built Mathlib.FieldTheory.Galois.Abelian (1.6s)
+✔ [4222/4255] Built Mathlib.Topology.Algebra.Valued.ValuedField (10s)
+✔ [4223/4255] Built Mathlib.NumberTheory.MulChar.Lemmas (1.9s)
+✔ [4224/4255] Built Mathlib.NumberTheory.ArithmeticFunction.Moebius (1.6s)
+✔ [4225/4255] Built Mathlib.Analysis.Convex.StrictConvexSpace (1.8s)
+✔ [4226/4255] Built Mathlib.NumberTheory.LucasPrimality (1.2s)
+✔ [4227/4255] Built Mathlib.RingTheory.Fintype (1.2s)
+✔ [4228/4255] Built Mathlib.Tactic.NormNum.Prime (1.3s)
+✔ [4229/4255] Built BinarySecant.PencilTags (1.3s)
+✔ [4230/4255] Built BinarySecant.Solve (2.7s)
+✔ [4231/4255] Built BinarySecant.NormNu (2.5s)
+✔ [4232/4257] Built BinarySecant.NormNewton (3.1s)
+✔ [4233/4261] Built Mathlib.Analysis.Convex.Uniform (1.9s)
+✔ [4234/4262] Built Mathlib.Topology.Algebra.Valued.WithVal (5.5s)
+✔ [4235/4262] Built BinarySecant.Fast (2.3s)
+✔ [4236/4266] Built BinarySecant.ActiveRank (3.4s)
+✔ [4237/4274] Built Mathlib.Analysis.InnerProductSpace.Convex (1.3s)
+✔ [4238/4274] Built BinaryCircle.Updates (2.7s)
+✔ [4239/4274] Built BinaryLog.LinearEuclid (1.3s)
+✔ [4240/4274] Built Mathlib.Analysis.Complex.Arg (1.4s)
+✔ [4241/4302] Built BinarySecant.RankPlan (3.0s)
+✔ [4242/4302] Built BinaryCircle.Sparsity (2.0s)
+✔ [4243/4302] Built BinarySecant.RatioIff (2.7s)
+✔ [4244/4302] Built BinaryLog.LinearCost (2.5s)
+✔ [4245/4302] Built BinaryCircle.OddSupport (2.4s)
+✔ [4246/4302] Built BinaryCircle.FlagTruncate (2.6s)
+✔ [4247/4302] Built BinaryCircle.ChainFrames (2.9s)
+✔ [4248/4302] Built BinaryCircle.LocalStabilizer (2.8s)
+✔ [4249/4302] Built BinaryCircle.PlaneGeometric (2.1s)
+✔ [4250/4302] Built Mathlib.RingTheory.DedekindDomain.AdicValuation (8.7s)
+✔ [4251/4302] Built BinaryCircle.PlaneCech (2.5s)
+✔ [4252/4302] Built BinaryCircle.PlaneUnits (2.5s)
+✔ [4253/4302] Built BinaryCircle.MarkedCost (2.9s)
+✔ [4254/4302] Built BinaryCircle.VectorPower (1.7s)
+✔ [4255/4302] Built BinaryCircle.PlaneSparsity (2.3s)
+✔ [4256/4302] Built BinaryCircle.Work (2.3s)
+✔ [4257/4302] Built BinaryCircle.Universal (4.1s)
+✔ [4258/4302] Built BinaryCircle.MapTruncate (2.4s)
+✔ [4259/4302] Built BinaryCircle.SplitOrbits (2.4s)
+✔ [4260/4302] Built BinaryCircle.FlagFrames (2.7s)
+✔ [4261/4302] Built BinaryCircle.RationalFrames (2.0s)
+✔ [4262/4302] Built Mathlib.FieldTheory.RatFunc.AsPolynomial (2.5s)
+✔ [4263/4302] Built BinaryCircle.SmallFieldCost (2.4s)
+✔ [4264/4302] Built BinaryCircle.CachedWork (2.3s)
+✔ [4265/4302] Built BinaryCircle.PlaneCechContact (3.3s)
+✔ [4266/4311] Built BinaryCircle.Endomorphisms (2.2s)
+✔ [4267/4311] Built BinaryCircle.FlagLattices (2.4s)
+✔ [4268/4311] Built BinaryCircle.BitBudget (3.5s)
+✔ [4269/4311] Built BinaryCircle.RationalPaths (2.5s)
+✔ [4270/4311] Built Mathlib.RingTheory.Polynomial.Cyclotomic.Basic (2.8s)
+✔ [4271/4311] Built BinaryTwo.MixedStep (1.8s)
+✔ [4272/4311] Built BinaryTwo.RotateDigits (1.6s)
+✔ [4273/4311] Built BinaryCircle.IntegerWidth (2.1s)
+✔ [4274/4311] Built BinaryCircle.LatticeDirections (2.3s)
+✔ [4275/4311] Built BinaryCircle.LayoutBudget (3.2s)
+✔ [4276/4311] Built Mathlib.RingTheory.Polynomial.Cyclotomic.Roots (2.4s)
+✔ [4277/4311] Built BinaryCircle.RationalPatches (2.5s)
+✔ [4278/4311] Built BinarySecant.ProjectedCost (2.9s)
+✔ [4279/4311] Built BinaryTwo.MixedScan (1.9s)
+✔ [4280/4311] Built Mathlib.RingTheory.Polynomial.Cyclotomic.Expand (1.9s)
+✔ [4281/4311] Built BinaryTwo.Rotation (2.2s)
+✔ [4282/4311] Built BinaryCircle.LatticePatch (3.1s)
+✔ [4283/4313] Built Mathlib.RingTheory.Polynomial.Cyclotomic.Eval (2.8s)
+✔ [4284/4313] Built BinarySecant.ProjectedLayout (2.7s)
+✔ [4285/4313] Built BinaryTwo.MixedRotation (2.0s)
+✔ [4286/4313] Built BinaryTwo.RotationFit (1.9s)
+✔ [4287/4313] Built BinarySecant.ProjectedLookup (3.4s)
+✔ [4288/4313] Built BinaryHermite.BitCriterion (1.6s)
+✔ [4289/4314] Built Mathlib.NumberTheory.Cyclotomic.Basic (6.1s)
+✔ [4290/4314] Built BinaryCircle.RationalLattices (2.4s)
+✔ [4291/4314] Built BinaryHermite.ScalarPadic (2.4s)
+✔ [4292/4318] Built BinaryTwo.MixedRecovery (2.0s)
+✔ [4293/4318] Built BinarySecant.SampleCost (2.6s)
+✔ [4294/4318] Built BinaryHecke.ExplicitCharacter (2.4s)
+✔ [4295/4318] Built BinaryCircle.LatticeIncidence (2.4s)
+✔ [4296/4319] Built Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots (3.2s)
+✔ [4297/4319] Built BinaryCircle.LocalReduction (2.8s)
+✔ [4298/4319] Built BinaryTwo (1.8s)
+✔ [4300/4319] Built BinaryHecke.GaloisParameters (2.4s)
+✔ [4301/4319] Built BinarySecant.SampleLayout (2.3s)
+✔ [4302/4321] Built BinarySecant.RatioBudget (2.5s)
+✔ [4303/4321] Built BinaryCircle.BundleAtlas (2.9s)
+✔ [4304/4321] Built Mathlib.NumberTheory.LegendreSymbol.AddCharacter (2.3s)
+✔ [4305/4325] Built BinaryHecke.KummerRadical (2.4s)
+✔ [4306/4328] Built BinaryHecke.SplitOrigin (2.4s)
+✔ [4307/4328] Built BinaryHecke.Weak (2.5s)
+✔ [4308/4328] Built BinaryCircle (2.2s)
+✔ [4310/4328] Built BinaryHecke.Reduction (1.6s)
+✔ [4311/4328] Built Mathlib.NumberTheory.GaussSum (2.7s)
+✔ [4312/4328] Built BinaryHecke.Differentiate (1.7s)
+✔ [4313/4329] Built BinaryHecke.LocalFactor (1.9s)
+✔ [4314/4332] Built BinaryHecke.ExplicitComparison (2.6s)
+✔ [4315/4332] Built BinaryHecke.BridgeCurve (2.1s)
+✔ [4316/4332] Built Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum (1.8s)
+✔ [4317/4338] Built BinaryHecke.GaloisDerivations (3.3s)
+✔ [4318/4338] Built Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity (2.3s)
+✔ [4319/4338] Built BinaryHecke.TraceLift (2.0s)
+✔ [4320/4346] Built BinaryHecke.ExplicitReadout (3.3s)
+✔ [4321/4348] Built Mathlib.Algebra.QuadraticAlgebra.Defs (3.3s)
+✔ [4322/4353] Built BinaryHecke.GaloisResidues (2.5s)
+✔ [4323/4361] Built Mathlib.NumberTheory.Fermat (2.3s)
+✔ [4324/4361] Built Mathlib.RingTheory.Henselian (2.3s)
+✔ [4325/4361] Built Mathlib.LinearAlgebra.TensorProduct.Prod (3.2s)
+✔ [4326/4361] Built Mathlib.Algebra.QuadraticAlgebra.Basic (4.2s)
+✔ [4327/4361] Built BinaryHecke.WeakRec (3.1s)
+✔ [4328/4361] Built BinaryHecke.GaloisLocal (3.0s)
+✔ [4329/4361] Built BinaryHecke.Reciprocity (3.0s)
+✔ [4330/4361] Built BinaryHermite.OddTransport (2.6s)
+✔ [4331/4361] Built BinaryHecke.RootOrder (2.7s)
+✔ [4332/4361] Built BinaryHermite.Ratios (2.5s)
+✔ [4333/4361] Built Mathlib.NumberTheory.LucasLehmer (5.1s)
+✔ [4334/4361] Built BinaryHecke.HenselLift (2.7s)
+✔ [4335/4361] Built Mathlib.RingTheory.TensorProduct.IsBaseChangePi (1.6s)
+✔ [4336/4361] Built BinaryHecke.BridgeLocal (2.5s)
+✔ [4337/4361] Built BinaryHecke.Universal (2.6s)
+✔ [4338/4393] Built BinaryHecke.Interpolation (2.1s)
+✔ [4339/4393] Built BinaryHermite.OddHecke (2.6s)
+✔ [4340/4393] Built BinarySecant.DirectDegrees (2.6s)
+✔ [4341/4393] Built Mathlib.RingTheory.TensorProduct.IsBaseChangeFree (1.7s)
+✔ [4342/4393] Built BinaryHecke.TraceClosure (1.9s)
+✔ [4343/4393] Built BinaryHecke.WeakModel (2.4s)
+✔ [4344/4393] Built BinaryHecke.DihedralFibre (3.3s)
+✔ [4345/4393] Built BinaryHecke.Run (2.5s)
+✔ [4346/4393] Built BinaryHecke.LinearSolve (3.1s)
+✔ [4347/4393] Built BinaryHecke.OldPadic (4.1s)
+✔ [4348/4393] Built BinaryHecke.Boundary (1.0s)
+✔ [4349/4395] Built BinaryHecke.Divisor (2.1s)
+✔ [4350/4395] Built BinaryHecke.SphericalValues (2.6s)
+✔ [4351/4395] Built BinaryHecke.SupportIntegral (2.9s)
+✔ [4352/4395] Built BinaryHecke.Definite (2.4s)
+✔ [4353/4395] Built BinaryHecke.TraceDerivative (2.8s)
+✔ [4354/4395] Built BinarySecant (2.3s)
+✔ [4356/4395] Built BinaryHermite.OddCRT (2.6s)
+✔ [4357/4395] Built BinaryHecke.TraceProduct (2.3s)
+✔ [4358/4395] Built Mathlib.RingTheory.TensorProduct.IsBaseChangeHom (3.8s)
+✔ [4359/4395] Built BinaryHecke.WeakArtin (3.1s)
+✔ [4360/4398] Built BinaryHecke.DihedralAction (2.7s)
+✔ [4361/4398] Built BinaryHecke.BridgeSolve (2.4s)
+✔ [4362/4398] Built Mathlib.Algebra.MonoidAlgebra.Cardinal (1.3s)
+✔ [4363/4398] Built BinaryHecke.GaloisClass (3.1s)
+✔ [4364/4398] Built Mathlib.Algebra.Polynomial.Cardinal (1.0s)
+✔ [4365/4400] Built BinaryHecke.DirectInertia (2.0s)
+✔ [4366/4400] Built BinaryHermite.OddRun (2.5s)
+✔ [4367/4419] Built Mathlib.Algebra.MvPolynomial.Cardinal (1.8s)
+✔ [4368/4419] Built Mathlib.LinearAlgebra.Dual.BaseChange (3.2s)
+✔ [4369/4419] Built BinaryHecke.WeakLocal (3.2s)
+✔ [4370/4419] Built Mathlib.RingTheory.Algebraic.Cardinality (1.8s)
+✔ [4371/4419] Built Mathlib.GroupTheory.OreLocalization.Cardinality (1.8s)
+✔ [4372/4419] Built BinaryHecke.BridgeDirect (3.3s)
+✔ [4373/4419] Built BinaryHecke.DihedralPlaces (2.0s)
+✔ [4374/4419] Built BinaryHecke.InertiaBound (4.1s)
+✔ [4375/4419] Built BinaryHecke.MatrixCost (3.9s)
+✔ [4376/4419] Built BinaryHecke.OddCoordinates (2.6s)
+✔ [4377/4427] Built BinaryHecke.MatrixReduction (3.8s)
+✔ [4378/4427] Built BinaryHecke.OldDescent (3.4s)
+✔ [4379/4427] Built BinaryHecke.QuadraticBound (3.7s)
+✔ [4380/4427] Built Mathlib.FieldTheory.IsAlgClosed.Classification (3.3s)
+✔ [4381/4427] Built BinaryHecke.RankOne (5.3s)
+✔ [4382/4427] Built Mathlib.RingTheory.OreLocalization.Cardinality (1.8s)
+✔ [4383/4427] Built BinaryHecke.Neighbors (5.1s)
+✔ [4384/4427] Built BinaryHecke.Change (4.8s)
+✔ [4385/4427] Built Mathlib.GroupTheory.MonoidLocalization.Cardinality (1.2s)
+✔ [4386/4427] Built BinaryHecke.TraceReduced (2.6s)
+✔ [4387/4427] Built BinaryLog.Work (2.0s)
+✔ [4388/4427] Built BinaryHecke.InertiaPadic (3.5s)
+✔ [4389/4427] Built Mathlib.RingTheory.Localization.Cardinality (1.7s)
+✔ [4390/4427] Built BinaryHecke.AllOperators (3.7s)
+✔ [4391/4427] Built BinaryHecke.WeakTame (4.6s)
+✔ [4392/4427] Built BinaryHecke.FinitePair (3.4s)
+✔ [4393/4427] Built BinaryLog.ExecuteCost (3.4s)
+✔ [4394/4427] Built BinaryHecke.ComplexEmbedding (3.4s)
+✔ [4395/4427] Built BinaryHecke.WeakMark (3.3s)
+✔ [4396/4427] Built BinaryHecke.DivisorPair (3.4s)
+✔ [4397/4427] Built BinaryHecke.Perfect (3.4s)
+✔ [4398/4427] Built BinaryHecke.RunCost (2.7s)
+✔ [4399/4427] Built BinaryHecke.OldSystem (6.2s)
+✔ [4400/4476] Built BinaryHecke.ComplexDefinite (3.9s)
+✔ [4401/4476] Built BinaryHecke.GeometricPair (3.2s)
+✔ [4402/4476] Built BinaryHecke.BridgePadic (3.4s)
+✔ [4403/4476] Built BinaryHecke.OldSelf (3.3s)
+✔ [4404/4476] Built BinaryHecke.NeighborPair (4.5s)
+✔ [4405/4476] Built BinaryKummer.GlobalBasic (2.2s)
+✔ [4406/4476] Built BinaryKummer.FamilyVector (2.9s)
+✔ [4407/4476] Built BinaryKummer.Sum (2.8s)
+✔ [4408/4476] Built BinaryKummer.Diagonal (2.9s)
+✔ [4409/4476] Built BinaryKummer.Geometry (3.9s)
+✔ [4410/4476] Built BinaryKummer.One (3.7s)
+✔ [4411/4476] Built BinaryKummer.TensorBasic (2.4s)
+✔ [4412/4476] Built BinaryKummer.Nontrivial (4.7s)
+✔ [4413/4476] Built BinaryKummer.CircleSplit (2.5s)
+✔ [4414/4476] Built BinaryKummer.LogData (2.5s)
+✔ [4415/4476] Built BinaryKummer.FamilySplit (2.5s)
+✔ [4416/4476] Built BinaryKummer.FamilyDegrees (2.4s)
+✔ [4417/4476] Built BinaryKummer.Katz (2.5s)
+✔ [4418/4476] Built BinaryHecke.InertiaDirect (2.9s)
+✔ [4419/4476] Built BinaryHecke.Satake (2.0s)
+✔ [4420/4476] Built BinaryHecke.KummerBridge (3.3s)
+✔ [4421/4476] Built BinaryHecke.OldNorm (2.3s)
+✔ [4422/4476] Built BinaryHecke.BundleRows (2.6s)
+✔ [4423/4476] Built BinaryKummer.Global (2.3s)
+✔ [4424/4476] Built BinaryHecke.CuspCharts (4.6s)
+✔ [4425/4476] Built BinaryKummer.FamilyField (2.6s)
+✔ [4427/4481] Built BinaryKummer.Orthogonality (2.6s)
+✔ [4428/4481] Built BinaryKummer.System (2.7s)
+✔ [4429/4481] Built BinaryKummer.Tensor (2.9s)
+✔ [4430/4481] Built BinaryKummer.Correlation (2.6s)
+✔ [4431/4481] Built BinaryKummer.CircleCoord (2.9s)
+✔ [4432/4481] Built BinaryKummer.FamilyLog (2.9s)
+✔ [4433/4481] Built BinaryHecke.Spectrum (3.5s)
+✔ [4434/4481] Built BinaryKummer.FamilyCharacter (2.5s)
+✔ [4435/4481] Built BinaryHecke.OddOld (3.1s)
+✔ [4436/4481] Built BinaryHecke.KummerGeometry (4.4s)
+✔ [4437/4481] Built BinaryLog.Certified (2.2s)
+✔ [4438/4481] Built BinaryKummer.Affine (2.9s)
+✔ [4439/4481] Built BinaryKummer.Rank (2.7s)
+✔ [4440/4481] Built BinaryKummer.Circle (2.7s)
+✔ [4441/4481] Built BinaryKummer.FamilyDecoder (2.5s)
+✔ [4442/4481] Built BinaryKummer.FamilyChoose (2.4s)
+✔ [4443/4481] Built BinaryHecke.OldSpectrum (4.0s)
+✔ [4444/4481] Built BinaryHecke.Branches (3.8s)
+✔ [4445/4481] Built BinaryLog.PublicReduction (2.5s)
+✔ [4446/4481] Built BinaryHecke.ExplicitBridge (4.3s)
+✔ [4447/4481] Built BinaryHecke.PadicPair (12s)
+✔ [4448/4481] Built BinaryKummer.Local (2.9s)
+✔ [4449/4481] Built BinaryKummer.Family (2.6s)
+✔ [4450/4481] Built BinaryKummer.FamilyGen (2.0s)
+✔ [4451/4481] Built BinaryLog.Offline (2.6s)
+✔ [4452/4481] Built BinaryHecke.BridgeClass (3.8s)
+✔ [4453/4481] Built BinaryHermite.ExplicitBridge (3.0s)
+✔ [4454/4481] Built BinaryHecke.ExplicitFunctions (4.2s)
+✔ [4455/4481] Built BinaryHecke.Arithmetic (3.4s)
+✔ [4456/4481] Built BinaryKummer.Composite (2.9s)
+✔ [4457/4481] Built BinaryKummer.FamilyCRT (2.7s)
+✔ [4458/4481] Built BinaryLog (2.1s)
+✔ [4460/4481] Built BinaryHermite (2.6s)
+✔ [4462/4481] Built BinaryHecke.Checked (2.8s)
+✔ [4463/4481] Built BinaryKummer.Readout (2.9s)
+✔ [4464/4481] Built BinaryKummer.FamilyProjection (2.8s)
+✔ [4465/4481] Built BinaryHecke (3.3s)
+✔ [4467/4481] Built BinaryKummer.Full (2.8s)
+✔ [4468/4481] Built BinaryKummer.FamilyMatrix (2.9s)
+✔ [4469/4481] Built BinaryKummer.FamilyProjected (3.0s)
+✔ [4470/4481] Built BinaryKummer.KatzTable (2.8s)
+✔ [4471/4481] Built BinaryKummer.FamilyPH (2.6s)
+✔ [4472/4481] Built BinaryKummer.FamilyMain (2.6s)
+✔ [4473/4481] Built BinaryKummer.Canonical (2.5s)
+✔ [4474/4481] Built BinaryKummer.FamilySolve (3.9s)
+✔ [4475/4481] Built BinaryKummer.KatzSolve (2.9s)
+✔ [4476/4481] Built BinaryKummer.FamilyRun (3.0s)
+✔ [4477/4481] Built BinaryKummer.FamilyConcrete (2.7s)
+✔ [4478/4481] Built BinaryKummer.FamilyCost (3.4s)
+✔ [4479/4481] Built BinaryKummer.FamilyBudget (2.4s)
+✔ [4480/4481] Built BinaryKummer (2.0s)
+Build completed successfully (4481 jobs).
+	Command being timed: "lake --no-cache build"
+	User time (seconds): 807.80
+	System time (seconds): 294.24
+	Percent of CPU this job got: 575%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:11.36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3910416
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 324
+	Minor (reclaiming a frame) page faults: 24288955
+	Voluntary context switches: 1073954
+	Involuntary context switches: 105543
+	Swaps: 0
+	File system inputs: 193824
+	File system outputs: 1192616
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+BinaryLog   48 modules   1499 declarations   1084 theorems
+BinaryKummer   60 modules   1427 declarations   1121 theorems
+BinaryHecke   173 modules   5035 declarations   3487 theorems
+BinaryHermite   71 modules   1894 declarations   1412 theorems
+BinaryTwo   55 modules   1462 declarations   1115 theorems
+BinaryCircle   250 modules   7072 declarations   4665 theorems
+BinarySecant   104 modules   1794 declarations   1382 theorems
+BinaryCM   41 modules   519 declarations   423 theorems
+BinaryPT   147 modules   3227 declarations   2298 theorems
+Checked 949 modules, 23929 declarations and 16987 theorems
+Distinct declaration names 23737
+Project entries marked partial 93, all ending in ._unsafe_rec
+Project entries marked unsafe 0
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinaryDLP.polynomial_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDLP.arithmetic_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDLP.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.one_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.stack_discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Algorithm.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.run_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.point_at_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Prepared.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.RatioBudget.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0c603fb32fb4d72d3b9ab100b782889cc8ff511cdec9c9ef84eb9ac30d37c126  BinaryPT/PublicStatement.lean
+a5dcdd2718025594d9a57d845005ece4e4c4161c7ae78d252f29aefdecafb61e  BinaryPT/PublicArithmetic.lean
+2889dc94d8ed5dd00c5763c342b3b19be7bb5af19a898be69ab74ededf3b348d  BinaryPT/TapeRelabel.lean
+6da50c67e7f6a7721b25dc94035f068214976a1d7d31b7f28e0f13a45065160f  BinaryPT/Solve.lean
+'PublicAudit.uniqueParsing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.numberPrefix' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportInjective' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.uniqueCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.tapeInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.evaluator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.residueNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.answerMeaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.totalUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.firstHalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryDLP.polynomial_time : BinaryDLP.PolynomialTime
+'BinaryDLP.polynomial_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Imported project modules 736, records 18390, distinct names 18241, unsafe 0, partial 74.
+Direct proof constants [BinaryDLP.transport, BinaryDLP.arithmetic_correct]
+BinaryDLP.PolynomialTime closure 6823 names including 3812 theorems, project 11 names including 2 theorems.
+Matching project records 11, modules 1.
+Axioms [Quot.sound, Classical.choice, propext], unsafe 0, partial 0.
+Local specification names [BinaryDLP.Answer,
+ BinaryDLP.Correct,
+ BinaryDLP.tape._proof_1,
+ BinaryDLP.poly,
+ BinaryDLP.PolynomialTime,
+ BinaryDLP.poly.match_1,
+ BinaryDLP.poly._f,
+ BinaryDLP.tape,
+ BinaryDLP.Valid,
+ BinaryDLP.PolynomialTime._proof_1,
+ BinaryDLP.number]
+BinaryDLP.polynomial_time closure 78750 names including 59967 theorems, project 8766 names including 6692 theorems.
+Matching project records 8826, modules 602.
+Axioms [Quot.sound, Classical.choice, propext], unsafe 0, partial 0.
+Includes previous high-level theorem BinaryPT.discrete_logarithm = false
+Required proof dependencies verified.
+Public statement checks passed.
+'critic_ordinary_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+(8, 285, 2, 65, 255, some 191)
+(8, 285, 8, 2, 85, none)
+(16, 65581, 2, 59544, 65535, some 41353)
+(16, 65581, 8, 2, 21845, none)
+(20, 1048585, 2, 524292, 1048575, some 1048574)
+(40, 1099511627833, 2, 309594906617, 1099511627775, some 507)
+("1111", "0101110001000000", some (1, some 0), 1014)
+("1100101001101", "0101111111110001111111000000", some (15, some 7), 7101)
+("1100100010100", "0101111011000000", some (5, none), 6645)
+("110010100110", "00", none, 6006)
+("1000101001101", "00", none, 7059)
+("1100100001101", "00", none, 6939)
+("", "00", none, 30)
+Success

@@ -1,0 +1,20 @@
+The pair matches clean-exports.sha256.
+Lean 4.33.1 export 3.1.0
+Standalone SHA256 64da2241040f59c0e6b9aca49e5906798560ee7313693314c9dd935067e59476
+Proof SHA256 ee1cdfb11a1f9223c724a36750d2002017b14ca6721bde391d2d3f6adde3f267
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 7062 79692
+Total declaration counts {'axiom': 3, 'ctors': 1480, 'def': 15579, 'opaque': 47, 'quot': 4, 'recs': 1307, 'thm': 59967, 'types': 1305}
+Axioms Classical.choice, Quot.sound, propext
+Final theorem BinaryDLP.polynomial_time : BinaryDLP.PolynomialTime
+theorem BinaryDLP.polynomial_time : BinaryDLP.PolynomialTime := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 79692 declarations with no errors
+nanoda accepted the export.

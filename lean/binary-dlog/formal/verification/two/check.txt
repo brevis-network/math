@@ -1,0 +1,151 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (2582 jobs).
+BinaryTwo.Basic   24 declarations   7 theorems
+BinaryTwo.Divide   10 declarations   9 theorems
+BinaryTwo.BoundCard   13 declarations   13 theorems
+BinaryTwo.Interpolation   27 declarations   23 theorems
+BinaryTwo.Multiplicity   18 declarations   18 theorems
+BinaryTwo.Power   35 declarations   35 theorems
+BinaryTwo.DirectSeparation   21 declarations   21 theorems
+BinaryTwo.DirectPrimitive   10 declarations   9 theorems
+BinaryTwo.MixedStep   29 declarations   25 theorems
+BinaryTwo.RotateDigits   22 declarations   21 theorems
+BinaryTwo.MixedScan   22 declarations   15 theorems
+BinaryTwo.MixedRotation   44 declarations   38 theorems
+BinaryTwo.Isolation   29 declarations   29 theorems
+BinaryTwo.Mask   17 declarations   17 theorems
+BinaryTwo.Fold   31 declarations   29 theorems
+BinaryTwo.Projection   61 declarations   59 theorems
+BinaryTwo.Window   5 declarations   5 theorems
+BinaryTwo.Separation   1 declarations   1 theorems
+BinaryTwo.Norm   27 declarations   23 theorems
+BinaryTwo.Local   7 declarations   7 theorems
+BinaryTwo.Bound   2 declarations   2 theorems
+BinaryTwo.Carry   23 declarations   23 theorems
+BinaryTwo.Cached   44 declarations   25 theorems
+BinaryTwo.FitBasic   4 declarations   2 theorems
+BinaryTwo.FitSystem   34 declarations   20 theorems
+BinaryTwo.Fit   7 declarations   5 theorems
+BinaryTwo.CachedFit   25 declarations   17 theorems
+BinaryTwo.Synthetic   41 declarations   25 theorems
+BinaryTwo.Orders   22 declarations   16 theorems
+BinaryTwo.Recover   9 declarations   6 theorems
+BinaryTwo.MixedRecovery   19 declarations   13 theorems
+BinaryTwo.Parameters   37 declarations   33 theorems
+BinaryTwo.Dense   94 declarations   60 theorems
+BinaryTwo.RootLists   30 declarations   17 theorems
+BinaryTwo.LangLists   27 declarations   19 theorems
+BinaryTwo.Prepare   32 declarations   26 theorems
+BinaryTwo.CurveSearch   6 declarations   4 theorems
+BinaryTwo.Factors   11 declarations   11 theorems
+BinaryTwo.FitMinimum   13 declarations   12 theorems
+BinaryTwo.Direct   8 declarations   7 theorems
+BinaryTwo.Fast   40 declarations   32 theorems
+BinaryTwo.FastDirect   6 declarations   5 theorems
+BinaryTwo.Scalars   4 declarations   4 theorems
+BinaryTwo.Square   4 declarations   4 theorems
+BinaryTwo.Log   4 declarations   2 theorems
+BinaryTwo.PreparedLog   13 declarations   8 theorems
+BinaryTwo.PreparedReport   6 declarations   5 theorems
+BinaryTwo.Cost   69 declarations   49 theorems
+BinaryTwo.ReportCost   95 declarations   72 theorems
+BinaryTwo.VerifyCost   40 declarations   31 theorems
+BinaryTwo.PreparedCost   48 declarations   23 theorems
+BinaryTwo.Rotation   54 declarations   41 theorems
+BinaryTwo.RotationFit   16 declarations   11 theorems
+BinaryTwo.TrialSplit   122 declarations   81 theorems
+BinaryTwo   0 declarations   0 theorems
+Checked 55 modules, 1462 declarations and 1115 theorems
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinaryTwo.Isolation.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Window.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Mask.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Mask.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Norm.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Local.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Divide.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Multiplicity.approximate_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Multiplicity.exact_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Carry.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.fit_eq_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.recover_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.direct_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Fast.direct_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Rotation.recover_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Mixed.recover_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.DirectSeparation.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.PreparedLog.report_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.PreparedLog.report_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.PreparedCost.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.TrialSplit.standard_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTwo.Parameters.q_bound_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified BinaryTwo.Fast.direct, required dependencies [BinaryTwo.Fast.power,
+ BinaryTwo.probe,
+ BinaryTwo.movement,
+ BinaryTwo.Cached.fit,
+ BinaryTwo.Cached.step,
+ BinaryTwo.Synthetic.count,
+ BinaryTwo.reassemble], no excluded operations
+Verified BinaryTwo.PreparedLog.report, required dependencies [BinaryTwo.Fast.direct,
+ BinaryTwo.prepareCurve,
+ BinaryTwo.LangLists.solve,
+ BinaryTwo.RootLists.roots,
+ BinaryHermite.PointDecoder.report,
+ BinaryHermite.Report.ph,
+ BinaryHermite.Normalize.verify], no excluded operations
+replaying BinaryTwo.Fold
+replaying BinaryTwo.Factors
+replaying BinaryTwo.Norm
+replaying BinaryTwo.Carry
+replaying BinaryTwo.Power
+replaying BinaryTwo.TrialSplit
+replaying BinaryTwo.RotateDigits
+replaying BinaryTwo.Fast
+replaying BinaryTwo.ReportCost
+replaying BinaryTwo.PreparedCost
+replaying BinaryTwo.Bound
+replaying BinaryTwo.Rotation
+replaying BinaryTwo.Prepare
+replaying BinaryTwo.VerifyCost
+replaying BinaryTwo.FitBasic
+replaying BinaryTwo.DirectPrimitive
+replaying BinaryTwo.Projection
+replaying BinaryTwo.Interpolation
+replaying BinaryTwo.Cost
+replaying BinaryTwo.Separation
+replaying BinaryTwo.Multiplicity
+replaying BinaryTwo.Local
+replaying BinaryTwo.Orders
+replaying BinaryTwo.Mask
+replaying BinaryTwo.Parameters
+replaying BinaryTwo.Dense
+replaying BinaryTwo.PreparedLog
+replaying BinaryTwo.Log
+replaying BinaryTwo.FitSystem
+replaying BinaryTwo.MixedRecovery
+replaying BinaryTwo.Cached
+replaying BinaryTwo.Square
+replaying BinaryTwo.MixedStep
+replaying BinaryTwo.RootLists
+replaying BinaryTwo.Basic
+replaying BinaryTwo.BoundCard
+replaying BinaryTwo.Scalars
+replaying BinaryTwo.Divide
+replaying BinaryTwo.MixedRotation
+replaying BinaryTwo.DirectSeparation
+replaying BinaryTwo.CachedFit
+replaying BinaryTwo.RotationFit
+replaying BinaryTwo.Synthetic
+replaying BinaryTwo.LangLists
+replaying BinaryTwo.Isolation
+replaying BinaryTwo.Fit
+replaying BinaryTwo.Window
+replaying BinaryTwo.Direct
+replaying BinaryTwo.FitMinimum
+replaying BinaryTwo.MixedScan
+replaying BinaryTwo.CurveSearch
+replaying BinaryTwo.FastDirect
+replaying BinaryTwo.PreparedReport
+replaying BinaryTwo.Recover
+replaying BinaryTwo
+The axiom audit and kernel replay cover all BinaryTwo modules.

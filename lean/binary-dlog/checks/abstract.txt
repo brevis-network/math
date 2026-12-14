@@ -1,0 +1,28 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0c603fb32fb4d72d3b9ab100b782889cc8ff511cdec9c9ef84eb9ac30d37c126  BinaryPT/PublicStatement.lean
+6da50c67e7f6a7721b25dc94035f068214976a1d7d31b7f28e0f13a45065160f  BinaryPT/Solve.lean
+f8bc109368a5b097a51053fe30f5f72533493cf2e0c81f7fdbc9bb4efbe430e7  Standalone.lean
+668903877c17f1d100906a55e8a1642108dd862a9e61e1c1a8b0f15aaa3cbbbf  Coverage.lean
+582fd1ded37977633777272dc7174e7500c957895be332be258fe0bbd626933f  AbstractField.lean
+65b3d6f23860bf517304748514af2a9aec7ee9a93560c8ed43022b323fbb9127  AbstractApply.lean
+Checking Standalone.lean
+'PublicAudit.uniqueParsing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.numberPrefix' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportInjective' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.uniqueCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.tapeInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.evaluator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coverage.lean
+'PublicAudit.residueNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.answerMeaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AbstractField.lean
+'PublicAudit.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.fieldAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.abstractField' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AbstractApply.lean
+'PublicAudit.abstractPolynomialTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Abstract field checks passed.

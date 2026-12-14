@@ -1,0 +1,414 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (4166 jobs).
+BinaryPT.PublicStatement   12 declarations   2 theorems
+BinaryPT.Syntax   230 declarations   61 theorems
+BinaryPT.Types   56 declarations   14 theorems
+BinaryPT.Public   47 declarations   24 theorems
+BinaryPT.Task   48 declarations   17 theorems
+BinaryPT.Small   40 declarations   40 theorems
+BinaryPT.Basic   81 declarations   77 theorems
+BinaryPT.NatBounds   21 declarations   20 theorems
+BinaryPT.Nat   32 declarations   31 theorems
+BinaryPT.Parameters   39 declarations   33 theorems
+BinaryPT.Semantics   108 declarations   70 theorems
+BinaryPT.SemanticsP   6 declarations   6 theorems
+BinaryPT.Specification   11 declarations   8 theorems
+BinaryPT.Branches   13 declarations   11 theorems
+BinaryPT.Loop   5 declarations   5 theorems
+BinaryPT.Pack   47 declarations   47 theorems
+BinaryPT.Container   40 declarations   40 theorems
+BinaryPT.ListBasic   26 declarations   26 theorems
+BinaryPT.VectorPack   8 declarations   7 theorems
+BinaryPT.Integer   43 declarations   43 theorems
+BinaryPT.ResiduesPower   9 declarations   9 theorems
+BinaryPT.Fold   16 declarations   16 theorems
+BinaryPT.Residues   27 declarations   27 theorems
+BinaryPT.Field   38 declarations   31 theorems
+BinaryPT.ListMapBound   13 declarations   12 theorems
+BinaryPT.ListMap   19 declarations   19 theorems
+BinaryPT.Range   15 declarations   15 theorems
+BinaryPT.Dense   22 declarations   20 theorems
+BinaryPT.Vector   13 declarations   13 theorems
+BinaryPT.SmoothSplit   46 declarations   32 theorems
+BinaryPT.InputField   6 declarations   6 theorems
+BinaryPT.PointCode   16 declarations   12 theorems
+BinaryPT.Point   22 declarations   21 theorems
+BinaryPT.Select   17 declarations   16 theorems
+BinaryPT.RabinLoop   4 declarations   4 theorems
+BinaryPT.Rabin   3 declarations   3 theorems
+BinaryPT.Marked   8 declarations   7 theorems
+BinaryPT.TowerBase   18 declarations   16 theorems
+BinaryPT.FoldArithmetic   8 declarations   8 theorems
+BinaryPT.TowerLabels   15 declarations   15 theorems
+BinaryPT.SmallField   4 declarations   4 theorems
+BinaryPT.TowerSmall   8 declarations   8 theorems
+BinaryPT.ChooseCurve   46 declarations   34 theorems
+BinaryPT.GeoInput   62 declarations   44 theorems
+BinaryPT.Prepared   39 declarations   35 theorems
+BinaryPT.EmbedBase   6 declarations   6 theorems
+BinaryPT.DecodeSynthetic   9 declarations   7 theorems
+BinaryPT.Roots   24 declarations   20 theorems
+BinaryPT.Embed   4 declarations   4 theorems
+BinaryPT.TraceGram   2 declarations   2 theorems
+BinaryPT.FitLookup   4 declarations   4 theorems
+BinaryPT.FitColumn   9 declarations   8 theorems
+BinaryPT.FitStep   5 declarations   5 theorems
+BinaryPT.FitBound   3 declarations   3 theorems
+BinaryPT.ListMapDedup   9 declarations   9 theorems
+BinaryPT.FitKernel   6 declarations   6 theorems
+BinaryPT.Fit   6 declarations   6 theorems
+BinaryPT.WithValue   1 declarations   1 theorems
+BinaryPT.Traces   3 declarations   3 theorems
+BinaryPT.Tower   5 declarations   5 theorems
+BinaryPT.Lang   13 declarations   12 theorems
+BinaryPT.CurveInput   2 declarations   2 theorems
+BinaryPT.FinishPoints   5 declarations   5 theorems
+BinaryPT.FinishRatio   10 declarations   10 theorems
+BinaryPT.DecodeProbe   4 declarations   4 theorems
+BinaryPT.DecodeRadix   3 declarations   3 theorems
+BinaryPT.DecodeRows   5 declarations   5 theorems
+BinaryPT.Decode   4 declarations   4 theorems
+BinaryPT.SmoothCRT   11 declarations   9 theorems
+BinaryPT.FindMinimum   1 declarations   1 theorems
+BinaryPT.SmoothPrime   9 declarations   8 theorems
+BinaryPT.SmoothPH   24 declarations   18 theorems
+BinaryPT.Smooth   5 declarations   5 theorems
+BinaryPT.Finish   2 declarations   2 theorems
+BinaryPT.CurveJoin   21 declarations   20 theorems
+BinaryPT.Tiny   4 declarations   4 theorems
+BinaryPT.Validation   1 declarations   1 theorems
+BinaryPT.SmallBranches   2 declarations   2 theorems
+BinaryPT.Sample   9 declarations   9 theorems
+BinaryPT.EntryData   24 declarations   18 theorems
+BinaryPT.EntryLists   4 declarations   4 theorems
+BinaryPT.EntryQuery   11 declarations   11 theorems
+BinaryPT.MatrixBounds   19 declarations   16 theorems
+BinaryPT.ListMapZip   9 declarations   9 theorems
+BinaryPT.MatrixColumn   14 declarations   14 theorems
+BinaryPT.MatrixSweep   8 declarations   7 theorems
+BinaryPT.Matrix   6 declarations   5 theorems
+BinaryPT.Entry   3 declarations   3 theorems
+BinaryPT.SamplePlan   2 declarations   2 theorems
+BinaryPT.GeoCharacter   1 declarations   1 theorems
+BinaryPT.GeoPairs   3 declarations   3 theorems
+BinaryPT.GeoChoices   4 declarations   4 theorems
+BinaryPT.GeoLabels   11 declarations   11 theorems
+BinaryPT.GeoRead   8 declarations   8 theorems
+BinaryPT.Geometry   3 declarations   3 theorems
+BinaryPT.PlanLayout   1 declarations   1 theorems
+BinaryPT.PlaneMinors   19 declarations   11 theorems
+BinaryPT.PlaneJets   4 declarations   4 theorems
+BinaryPT.Plane   3 declarations   3 theorems
+BinaryPT.PlaneChoices   2 declarations   2 theorems
+BinaryPT.Plan   3 declarations   3 theorems
+BinaryPT.SampleLayout   1 declarations   1 theorems
+BinaryPT.Algorithm   6 declarations   5 theorems
+BinaryPT.SemanticsBits   111 declarations   60 theorems
+BinaryPT.SemanticsVM   194 declarations   82 theorems
+BinaryPT.SemanticsStack   86 declarations   50 theorems
+BinaryPT.SemanticsTransfer   45 declarations   19 theorems
+BinaryPT.SemanticsCompiled   27 declarations   22 theorems
+BinaryPT.SemanticsPrim   41 declarations   35 theorems
+BinaryPT.BitRippleDef   1 declarations   0 theorems
+BinaryPT.BitNormalize   28 declarations   24 theorems
+BinaryPT.BitOrder   22 declarations   20 theorems
+BinaryPT.BitCarryCore   31 declarations   23 theorems
+BinaryPT.BitRippleStages   44 declarations   22 theorems
+BinaryPT.BitCarry   26 declarations   19 theorems
+BinaryPT.BitRipple   10 declarations   9 theorems
+BinaryPT.SemanticsEq   50 declarations   39 theorems
+BinaryPT.BitCompare   4 declarations   4 theorems
+BinaryPT.BitWidth   108 declarations   84 theorems
+BinaryPT.BitBasic   82 declarations   48 theorems
+BinaryPT.BitLoop   7 declarations   7 theorems
+BinaryPT.BitDivision   16 declarations   14 theorems
+BinaryPT.BitIndex   4 declarations   4 theorems
+BinaryPT.BitBezoutState   28 declarations   21 theorems
+BinaryPT.BitMultiply   25 declarations   23 theorems
+BinaryPT.BitSigned   21 declarations   21 theorems
+BinaryPT.BitBezout   5 declarations   5 theorems
+BinaryPT.BitOps   4 declarations   3 theorems
+BinaryPT.SemanticsFrame   32 declarations   22 theorems
+BinaryPT.SemanticsLoop   8 declarations   4 theorems
+BinaryPT.Arithmetic   4 declarations   4 theorems
+BinaryPT.SemanticsMachine   7 declarations   7 theorems
+BinaryPT.Raw   24 declarations   18 theorems
+BinaryPT.PackWord   20 declarations   10 theorems
+BinaryPT.Stack   13 declarations   12 theorems
+BinaryPT.TapeColumns   62 declarations   54 theorems
+BinaryPT.TapeWindow   73 declarations   36 theorems
+BinaryPT.TapeControl   85 declarations   44 theorems
+BinaryPT.TapeStatement   9 declarations   6 theorems
+BinaryPT.TapeSweep   16 declarations   13 theorems
+BinaryPT.TapeSimulate   10 declarations   10 theorems
+BinaryPT.Main   4 declarations   3 theorems
+BinaryPT.TapeRelabel   11 declarations   9 theorems
+BinaryPT.PublicArithmetic   17 declarations   16 theorems
+BinaryPT.Solve   1 declarations   1 theorems
+BinaryPT.SmallTac   4 declarations   0 theorems
+BinaryPT   0 declarations   0 theorems
+Checked 147 modules, 3227 declarations and 2298 theorems
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinaryDLP.polynomial_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDLP.arithmetic_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDLP.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.one_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.SingleTape.simulate_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.SingleTape.eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.stack_discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Raw.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Raw.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Raw.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.P.stackMachine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Algorithm.logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Algorithm.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Algorithm.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Algorithm.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.CurveBranch.report_of_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.PGeoInput.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Finish.report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.cachedSolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Request.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.P.machine' depends on axioms: [propext, Quot.sound]
+'BinaryPT.StackVM.Machine.finite_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.StackVM.Machine.Runs.iterate' does not depend on any axioms
+'BinaryCM.discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified all 2 constructors of BinaryPT.Tree
+Verified all 5 constructors of BinaryPT.Prog
+Verified all 8 constructors of BinaryPT.Prim
+Verified all 16 constructors of BinaryPT.Op
+Verified all 6 constructors of BinaryPT.StackVM.Edit
+Verified BinaryPT.Prog.eval uses [BinaryPT.Prog.iterate,
+ BinaryPT.Prim.act,
+ BinaryPT.Op.act,
+ BinaryPT.Prog.primCost,
+ BinaryPT.Prog.controlCost]
+Verified BinaryPT.StackVM.Machine.step uses [BinaryPT.StackVM.Machine.trans,
+ BinaryPT.StackVM.observe,
+ BinaryPT.StackVM.peek,
+ BinaryPT.StackVM.perform,
+ BinaryPT.StackVM.Edit.apply]
+Verified BinaryPT.Tree.bits uses [BinaryPT.Tree.digits, Nat.bits]
+Verified BinaryPT.Algorithm.uniform uses [BinaryPT.Request.check,
+ BinaryPT.Task.tiny_report,
+ BinaryPT.Task.smooth_report,
+ BinaryPT.Algorithm.large,
+ BinaryPT.CurveBranch.curve_fields,
+ BinaryPT.CurveBranch.coefficients,
+ BinaryPT.CurveBranch.inputs,
+ BinaryPT.CurveBranch.bundle,
+ BinaryPT.PField.prepareCurve,
+ BinaryPT.PField.roots,
+ BinaryPT.PField.presentInject,
+ BinaryPT.PGeoInput.samples,
+ BinaryPT.PPlan.projectedSolve,
+ BinaryPT.cachedSolve,
+ BinaryPT.Finish.report,
+ BinaryPT.Decode.direct,
+ BinaryPT.PField.ph,
+ BinaryCM.ready,
+ BinarySecant.Prepared.complete]
+Verified BinaryPT.stack_discrete_logarithm uses [BinaryPT.Raw.stack,
+ BinaryPT.Raw.correct,
+ BinaryPT.Raw.computed,
+ BinaryPT.Algorithm.uniform,
+ BinaryPT.StackVM.PackWord.runs,
+ BinaryPT.P.stackMachine,
+ BinaryPT.StackVM.Compiled.all,
+ BinaryPT.StackVM.Compiled.loop,
+ BinaryPT.arithmetic,
+ BinaryPT.StackVM.implements_op_of_verified]
+Verified BinaryPT.Raw.result uses [BinaryPT.Raw.request, BinaryPT.Raw.solve, BinarySecant.run, BinaryPT.Tree.bits]
+Verified all 6 constructors of BinaryPT.SingleTape.Phase
+Verified BinaryPT.SingleTape.machine uses [BinaryPT.StackVM.Machine.trans,
+ BinaryPT.SingleTape.view,
+ BinaryPT.SingleTape.initial,
+ BinaryPT.SingleTape.advance,
+ BinaryPT.SingleTape.emit]
+Verified all 2 constructors of Turing.TM0.Stmt
+Verified BinaryPT.discrete_logarithm uses [BinaryPT.one_tape,
+ BinaryPT.OneTape.answer,
+ BinaryPT.total,
+ BinaryPT.SingleTape.simulate_tight,
+ BinaryPT.SingleTape.eval_eq,
+ BinaryPT.SingleTape.simulate_step,
+ BinaryPT.Raw.stack,
+ BinaryPT.Algorithm.uniform,
+ BinaryCM.discrete_logarithm]
+Verified BinaryDLP.polynomial_time uses [BinaryDLP.transport,
+ BinaryDLP.arithmetic_correct,
+ BinaryPT.one_tape,
+ BinaryPT.total,
+ BinaryPT.Raw.correct,
+ BinaryPT.Raw.stack,
+ BinaryPT.Algorithm.uniform,
+ BinaryCM.discrete_logarithm]
+Theorem BinaryDLP.polynomial_time has exact type BinaryDLP.PolynomialTime
+Imports of BinaryPT.PublicStatement [Init,
+ Init,
+ Mathlib.Computability.TuringMachine.PostTuringMachine,
+ Mathlib.Algebra.Polynomial.Monic,
+ Mathlib.Data.ZMod.Basic,
+ Mathlib.Data.Nat.Bits]
+Closure BinaryDLP.PolynomialTime   6823 names   11 local   0 unsafe   0 partial
+Closure BinaryDLP.polynomial_time   78750 names   8766 local   0 unsafe   0 partial
+("1111", "0101110001000000", some (1, some 0), 1014)
+("1100101001101", "0101111111110001111111000000", some (15, some 7), 7101)
+("1100100010100", "0101111011000000", some (5, none), 6645)
+("110010100110", "00", none, 6006)
+("1000101001101", "00", none, 7059)
+("1100100001101", "00", none, 6939)
+("", "00", none, 30)
+replaying BinaryPT.PlanLayout
+replaying BinaryPT.Syntax
+replaying BinaryPT.Fold
+replaying BinaryPT.TapeSimulate
+replaying BinaryPT.FitLookup
+replaying BinaryPT.BitLoop
+replaying BinaryPT.Point
+replaying BinaryPT.TowerLabels
+replaying BinaryPT.ListMapBound
+replaying BinaryPT.TowerBase
+replaying BinaryPT.PublicStatement
+replaying BinaryPT.SemanticsVM
+replaying BinaryPT.Public
+replaying BinaryPT.CurveJoin
+replaying BinaryPT.VectorPack
+replaying BinaryPT.Specification
+replaying BinaryPT.TapeStatement
+replaying BinaryPT.Range
+replaying BinaryPT.Geometry
+replaying BinaryPT.CurveInput
+replaying BinaryPT.NatBounds
+replaying BinaryPT.Integer
+replaying BinaryPT.InputField
+replaying BinaryPT.RabinLoop
+replaying BinaryPT.Loop
+replaying BinaryPT.Tiny
+replaying BinaryPT.ListMapDedup
+replaying BinaryPT.Roots
+replaying BinaryPT.SamplePlan
+replaying BinaryPT.SmallBranches
+replaying BinaryPT.TapeWindow
+replaying BinaryPT.ListBasic
+replaying BinaryPT.TapeColumns
+replaying BinaryPT.Container
+replaying BinaryPT.SmallField
+replaying BinaryPT.SemanticsLoop
+replaying BinaryPT.BitWidth
+replaying BinaryPT.BitCompare
+replaying BinaryPT.Matrix
+replaying BinaryPT.ResiduesPower
+replaying BinaryPT.SemanticsEq
+replaying BinaryPT.Rabin
+replaying BinaryPT.Main
+replaying BinaryPT.SmoothCRT
+replaying BinaryPT.Validation
+replaying BinaryPT.SemanticsTransfer
+replaying BinaryPT.Decode
+replaying BinaryPT.ChooseCurve
+replaying BinaryPT.FinishRatio
+replaying BinaryPT.GeoLabels
+replaying BinaryPT.BitCarry
+replaying BinaryPT.BitNormalize
+replaying BinaryPT.FindMinimum
+replaying BinaryPT.SemanticsBits
+replaying BinaryPT.TowerSmall
+replaying BinaryPT.SampleLayout
+replaying BinaryPT.Task
+replaying BinaryPT.Entry
+replaying BinaryPT.ListMap
+replaying BinaryPT.FitBound
+replaying BinaryPT.BitMultiply
+replaying BinaryPT.BitRipple
+replaying BinaryPT.GeoChoices
+replaying BinaryPT.GeoCharacter
+replaying BinaryPT.Parameters
+replaying BinaryPT.Nat
+replaying BinaryPT.DecodeRadix
+replaying BinaryPT.EntryLists
+replaying BinaryPT.SemanticsStack
+replaying BinaryPT.BitBezoutState
+replaying BinaryPT.BitOps
+replaying BinaryPT.Finish
+replaying BinaryPT.SmallTac
+replaying BinaryPT.Dense
+replaying BinaryPT.BitOrder
+replaying BinaryPT.Field
+replaying BinaryPT.WithValue
+replaying BinaryPT.MatrixBounds
+replaying BinaryPT.MatrixColumn
+replaying BinaryPT.Marked
+replaying BinaryPT.Pack
+replaying BinaryPT.Solve
+replaying BinaryPT.BitDivision
+replaying BinaryPT.Vector
+replaying BinaryPT.PointCode
+replaying BinaryPT.BitBasic
+replaying BinaryPT.DecodeRows
+replaying BinaryPT.Algorithm
+replaying BinaryPT.TapeControl
+replaying BinaryPT.SemanticsFrame
+replaying BinaryPT.SemanticsP
+replaying BinaryPT.FitKernel
+replaying BinaryPT.PublicArithmetic
+replaying BinaryPT.Basic
+replaying BinaryPT.PlaneChoices
+replaying BinaryPT.BitSigned
+replaying BinaryPT.PlaneJets
+replaying BinaryPT.Select
+replaying BinaryPT.Tower
+replaying BinaryPT.EntryQuery
+replaying BinaryPT.BitIndex
+replaying BinaryPT.FinishPoints
+replaying BinaryPT.PlaneMinors
+replaying BinaryPT.TapeRelabel
+replaying BinaryPT.TapeSweep
+replaying BinaryPT.BitRippleDef
+replaying BinaryPT.TraceGram
+replaying BinaryPT.BitCarryCore
+replaying BinaryPT.DecodeSynthetic
+replaying BinaryPT.PackWord
+replaying BinaryPT.Plan
+replaying BinaryPT.Stack
+replaying BinaryPT.SmoothPH
+replaying BinaryPT.BitRippleStages
+replaying BinaryPT.Plane
+replaying BinaryPT.Residues
+replaying BinaryPT.SmoothSplit
+replaying BinaryPT.Types
+replaying BinaryPT.Embed
+replaying BinaryPT.Smooth
+replaying BinaryPT.Small
+replaying BinaryPT.Fit
+replaying BinaryPT.MatrixSweep
+replaying BinaryPT.GeoPairs
+replaying BinaryPT.EntryData
+replaying BinaryPT.FitColumn
+replaying BinaryPT.SemanticsCompiled
+replaying BinaryPT.EmbedBase
+replaying BinaryPT.GeoInput
+replaying BinaryPT.FitStep
+replaying BinaryPT.FoldArithmetic
+replaying BinaryPT.GeoRead
+replaying BinaryPT.Raw
+replaying BinaryPT.Semantics
+replaying BinaryPT.SemanticsPrim
+replaying BinaryPT.Traces
+replaying BinaryPT.Prepared
+replaying BinaryPT.BitBezout
+replaying BinaryPT.SmoothPrime
+replaying BinaryPT.ListMapZip
+replaying BinaryPT.Lang
+replaying BinaryPT.DecodeProbe
+replaying BinaryPT.Arithmetic
+replaying BinaryPT.SemanticsMachine
+replaying BinaryPT.Branches
+replaying BinaryPT.Sample
+replaying BinaryPT
+The axiom audit and kernel replay cover all BinaryPT modules.

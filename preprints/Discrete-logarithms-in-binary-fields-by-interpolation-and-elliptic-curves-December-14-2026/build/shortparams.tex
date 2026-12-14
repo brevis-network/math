@@ -1,0 +1,288 @@
+\section{Smaller parameters with the same circle equations}\label{sec:shortparams}
+
+The following change only affects how we interpolate the powers.
+We retain the nonzero parameters of the single grid in
+\cref{sec:circles,sec:secants}. The saving comes from combining
+both signs of a trace term and trying a few upper bounds on the
+degrees before and after a single shift.
+
+\begin{prop}\label{prop:shortparams}
+Fix a positive integer $h$. The recovery and generation conclusions
+of \cref{thm:two} hold for powers of two
+\begin{equation}\label{eq:sp-size}
+                  s\ge (4+4/h)d+8 .
+\end{equation}
+There are at most $h$ first interpolations, each followed by
+at most $\lceil h/2\rceil$ second interpolations.
+The total cost is $O(h^2q^3)$ operations in $J$, including the
+case of an unknown multiplier.
+\end{prop}
+
+For $d=2n$ the choices $h=1,2,4$ give thresholds $16n+8$,
+$12n+8$, $10n+8$ before rounding to a power of two.
+The first choice still needs just two systems.
+For every fixed $\epsilon>0$ we can thus take
+$s\ge(8+\epsilon)n+8$ by choosing $h\ge8/\epsilon$.
+The constants in the cost depend on that choice.
+Alternatively $h=\lceil\log_2 n\rceil$ for $n\ge4$ gives
+the threshold $(8+o(1))n$ with $O((\log n)^2)$ systems.
+
+\subsection{Using the two half-period terms}
+
+Keep $q=s^2$, $k=\F_q$, $J=\F_{q^d}$, $N=q^d-1$ and
+$\Omega_c$ as in \cref{sec:interpolation}. Intervals in the
+next proof include both endpoints.
+
+\begin{lemma}\label{lem:sp-order}
+Let $m\ge2$ and $s\ge4m+4$. Suppose $W,G\in J[T]$ have degrees
+at most $m(s+1)$, $W\ne0$ and $W(t)=G(t^s)$ on $\Omega_c$.
+For every $\xi$ outside $k$ in the algebraic closure of $J$,
+\[
+                         [\ord_\xi W]_s\le 2m+2 .
+\]
+\end{lemma}
+\begin{proof}
+Use $U,V$ and \eqref{eq:short-indicator} from
+\cref{lem:interpolate}. As there, replace $T^{js+1}$ by
+$T^{is+a+1}$ for $j=as+i$, $0\le i<s$, on the right side,
+leaving $U$ untouched. Denote the result by $Z=UA+B$, with
+$A$ from $TG(T^s)$ and $B$ from $TV(T^s)G(T^s)$.
+Since $-s/2\le j\le m(s+1)+s/2<(m+1)s$, the exponent residues
+of $A,B$ modulo $s$ lie in $[1,m+1]$, $[0,m+1]$ respectively.
+In $A$ the terms of residue $m+1$ have degree at most
+$ms+m+1$, since then $a=m$ and $i\le m$.
+
+On the left of \eqref{eq:short-indicator} the terms shifted
+by $q/2$ and $-q/2$ combine modulo $T^{q-1}-1$ to give
+\[
+ Z_* = T^{q/2}(T+\sqrt c)W,\qquad
+ \supp Z_*\subseteq[q/2,q/2+m(s+1)+1].
+\]
+All other shifts have absolute value at most $q/4$, and $Z$
+has exponents in $[-s/2,q-s/2+m+1]$. The latter upper end
+is below $q-1$, and negative exponents on either side wrap
+to at least $3q/4$. Consequently in ordinary Laurent degrees,
+\[
+ \supp(Z-Z_*)\subseteq
+ (-\infty,q/4+m(s+1)+1]\ \cup\ [3q/4,\infty).
+\]
+These ranges miss $\supp Z_*$ since $ms\le q/4-s$.
+
+With $\operatorname{pr}$ denoting projection by residue as in
+\cref{lem:interpolate}, put
+\[
+ \mathcal P=\operatorname{pr}_{[0,m+1]},\qquad
+ \mathcal Q=T^{-s/2}\operatorname{pr}_{[s/2+1,s/2+m+1]},
+ \qquad \delta=1+c^{s/2}T^{-s}.
+\]
+Only the shifts $\pm s/2$ in $U$ can move a residue of $A$
+into the indicated interval, since $m+1\le s/4$. Thus
+$\mathcal Q Z=\delta A$ and
+$\mathcal D Z=0$ for $\mathcal D=(1-\mathcal P)(\delta-U\mathcal Q)$.
+This operator moves exponents by amounts in $[-s,0]$.
+The two resulting support bounds for $\mathcal D Z_*$
+and $\mathcal D(Z-Z_*)$ can overlap only in the intervals
+\[
+          [q/2-s,q/2-s+m+1],\qquad
+          [3q/4-s,3q/4-s+m+1].
+\]
+Both consist of residues removed by $1-\mathcal P$.
+So $\mathcal D Z_*=0$, including when $s=4m+4$.
+
+Moreover $\mathcal Q Z_*$ has no term of residue $m+1$.
+The projection and fixed shift preserve disjointness,
+and the terms of that residue in $\delta A$ have degree
+at most $ms+m+1<q/2-s/2$. Removing $T^{q/2}$ gives
+\[
+         \delta(T+\sqrt c)W=UA_1+B_1
+\]
+with residues in $[1,m]$ for $A_1$ and $[0,m+1]$ for $B_1$.
+Expand $A_1$ and $B_1$ separately by residues with coefficients
+in $J[T^s,T^{-s}]$. Across both lists let $w$ be the least
+order in the variable $T^s$ at $\xi^s$. After division by
+$(T-\xi)^{sw}$ the result is $UP+Q$ modulo $(T-\xi)^s$.
+Here $P,Q$ are not both zero,
+$T\mid P$, $\deg P\le m$, $\deg Q\le m+1$.
+Writing $f=T+c/T$ and multiplying by $(U+1)P+Q$ gives
+\[
+       Q^2+PQ+(f(\xi)^s+f)P^2 .
+\]
+This is a polynomial of degree at most $2m+2<s$, nonzero
+by the simple pole argument there. The factor
+$\delta(T+\sqrt c)$ is a unit at $\xi$, proving the bound.
+\end{proof}
+
+\subsection{Two rounds of degree bounds}
+
+\begin{proof}[Proof of \cref{prop:shortparams}]
+Take $\beta$ of degree $d\ge2$ over $k$ and
+$R(z)=\lambda(1+\beta z)^x$ on $\Omega_c$, with
+$\lambda\ne0$ and $0\le x<N$. The Hasse estimate in
+\cref{sec:interpolation} gives
+$|\Omega_c|\ge(q-1-2s)/2>ds$.
+Use the homogeneous system $D(z^s)=R(z)A(z)$ with separate
+degree bounds $U_0,V_0\le ds$. A nonzero solution has both
+components nonzero. Write $D_*,A_*$ for \eqref{eq:canonical},
+$u=\deg D_*$ and $v=\deg A_*$, so $d\le u,v\le ds$.
+
+Put
+\[
+      m=s/4-2,\qquad e=2m+2=s/2-2,\qquad
+      B=(m-d)(s+1)\ge d(s+1)/h .
+\]
+We use the estimates for any nonzero solution satisfying
+\begin{equation}\label{eq:sp-box}
+            \deg D\le u+B,\qquad \deg A\le v+B .
+\end{equation}
+In fact the two polynomials of \eqref{eq:WG} then satisfy
+\[
+ \deg W=d(s+1)+\deg D-u\le m(s+1),\qquad
+ \deg G=d(s+1)+\deg A-v\le m(s+1).
+\]
+Applying \cref{lem:sp-order} in both directions, with $c$ or
+$c^s$, gives \eqref{eq:short-estimates} with $e_0=e$.
+All relevant roots are outside $k$.
+
+First we check uniqueness independently of the choice of
+bounds. If the ratios generated a proper subgroup, some
+$0<x<N$ would give a constant table of powers. The same is
+true after any cyclic rotation of the $2d\log_2 s$ binary
+digits, by raising to a power of two. The word has both a
+zero and a one. Rotate it so that the two leading bits are
+$01$, making $1\le a_{d-1}<s/2$. Allow the multiplier to
+make the table identically one. At the true degrees the
+solution $D=A=1$ gives $[-a_{d-1}]_s\le e$, a contradiction.
+This proves generation, and hence at most one exponent can
+pass a check of the ratios.
+
+In the first round take $U_0=ds$ and try
+\[
+                  V_0=\min(ds,d+jB),\qquad 1\le j\le h .
+\]
+Skip systems having only the zero solution. In each other
+system choose a nonzero solution minimizing $\deg D$.
+Since $hB\ge d(s+1)$, for some trial $v\le V_0\le v+B$.
+The particular pair is feasible there, so $\deg D\le u$
+and \eqref{eq:sp-box} holds for every such minimizer.
+Using its orders $\nu_i,\mu_i$ from
+\cref{sec:interpolation}, form
+\[
+      u_i=[e-\nu_i]_s,\qquad v_i=[s/2+\mu_i+1]_s,
+      \qquad H=\sum_{i<d}(su_i+v_i)q^i .
+\]
+Multiply the table by $(1+\beta z)^H$.
+For the successful choice of bounds the shifted exponent
+$x'=[x+H]_N$ has digits
+\[
+             0\le a'_i\le s/2-1,\qquad
+             s/2\le b'_i\le s-1 .
+\]
+Indeed before the incoming carries the high residue equals
+$e-[\nu_i-a_i]_s$ and the low residue equals
+$s/2+[\mu_i+b_i+1]_s$. Each receives at most one as in
+\cref{sec:interpolation}, including the carry from the last
+digit to the first. Neither interval can wrap.
+
+For a successful first trial the shifted particular degrees
+are now in $[d,ds/2]$. Take $U_0=ds/2$ and try
+\[
+          V_0=\min(ds/2,d+jB),\qquad 1\le j\le\lceil h/2\rceil .
+\]
+Skip empty kernels and again minimize $\deg D$. Since $\lceil h/2\rceil B\ge d(s+1)/2$,
+some trial satisfies \eqref{eq:sp-box} for the shifted exponent.
+At each relevant root the order of the new $W$ is at least
+$s-a'_i\ge s/2+1$ and that of $G$ is at least
+$b'_i+1\ge s/2+1$. Both exceed $e$, so all these orders
+are at least $s$. The two divisions after \eqref{eq:centered}
+still apply, since they preserve the matching and only decrease
+the degrees. An order exactly $s$ would give a new order $s-1>e$.
+Thus $D_*$ divides $D$ and $A_*$ divides $A$ for the shifted
+particular pair. Minimality forces $D$ to be a scalar multiple
+of $D_*$, and the equations at more than $ds$ points force the
+same scalar for $A$.
+
+Read the shifted digits by multiplicity as before, discard
+invalid digits and the all-ones word, subtract $H$ modulo $N$,
+and check the ratios on the original table. At least one
+trial succeeds and generation proves uniqueness. Each trial
+needs just one elimination by the ordered column method of
+\cref{sec:interpolation}, putting $A$ first and then $D$ in
+increasing degree, and using the first dependence.
+The power and order calculations and checks also fit the
+claimed bound.
+\end{proof}
+
+\subsection{Using the smaller field}
+
+For $n\ge4$ keep $d=2n$ in \cref{sec:parameters} and take the
+least power of two meeting \eqref{eq:sp-size}. The choice
+\eqref{eq:curve-count} still gives $q<m\le q+4d$ and
+$(q+1-m)^2<q$, since $s>4d$. Thus the curve existence
+argument, the odd-order subgroup and all circle equations
+are unchanged. There are more than $6d$ points outside the
+kernel for the quotient construction. The unit arguments of
+\cref{lem:extra} apply verbatim. Generation in
+\cref{sec:projection} and every use of the selected linear
+factors for large-component recovery now follow from
+\cref{prop:shortparams}.
+
+One can also reduce the relative degree without a parity
+split. For $s=2^j$ take any even $6\le d\le2n$ with $n\mid jd$
+and \eqref{eq:sp-size}. For example one can scan $j$ upwards,
+trying the smallest such even degree before testing the size
+condition. The choice $2n$ guarantees termination.
+Now $s^d=(2^n)^{jd/n}$, so $(s^d-1)/L\equiv S_0(jd/n)\pmod L$
+is a unit since $1\le jd/n\le2j<2q$. Also $F\subset J$ and
+$q^{d/2}=s^d\equiv1\pmod L$. These are the only changes in
+the parameter checks. In this search $q=O_h(n^2)$ and
+$n\le jd$, so $q=n^{2+o(1)}$. In both searches $s>2d$ and
+$j=\log_2 s\ge4$, giving $q\ge256$ and $q>2ds\ge8n$ as used
+in \cref{sec:randomized}.
+
+\smallskip\noindent
+\textbf{Absolute values from the ratio table.}
+For $L>1$ no extra grid at the origin is needed. Put
+$w_0=\N_{J/F}(\alpha+z_0)$.
+Apply \eqref{eq:power-table} once with $w=w_0$ and divide
+the recovered exponent by $N/L$. This gives
+$y_0=[\kappa\log_\gamma w_0]_L$. Thus $b_z+y_0$ is the
+absolute label $\kappa\Lambda(\alpha+z)$ for the norm
+logarithm of \cref{sec:solution}. The label at $z=0$ vanishes.
+Indeed
+the point $(d/2)Q$ is the nonzero point of order two, so
+$\alpha^{q^{d/2}}=C/\alpha$ by the addition law.
+Applying $\Lambda$ gives $2\Lambda(\alpha)=0$ since
+$q^{d/2}\equiv1\bmod L$ and $\Lambda$ kills $k^\times$.
+As $L$ is odd this gives $\Lambda(\alpha)=0$. Consequently
+for $x_w$ as in \cref{sec:solution},
+\[
+    w^{S_0(b_z+y_0)}
+       =(\alpha+z)^{(N/L)x_w}
+       =(1+\beta z)^{(N/L)x_w}.
+\]
+One can then append the row $D(0)=A(0)$ in both rounds.
+Every factor used to shift the powers equals one at zero.
+
+\smallskip\noindent
+\textbf{Cost and smaller space.}
+Each system uses the same operations regardless of $h$.
+Ordered column selection also works in \cref{sec:space}.
+For \cref{sec:fold} start the rounding of the binary field
+degree at $l_0=\lceil\log_2(((4+4/h)d+8)^2)\rceil$ using
+$d=2n$. Keep the small-prime threshold of that section.
+Use the two rounds above in place of cyclic rounding in the
+last interpolation step. In its polynomial matrix impose
+each trial's bounds by replacing $ds$ in the two coefficient
+bounds by $V_0$ for $A$ and $U_0$ for $D$, omitting negative
+bounds. For the optional absolute table include zero in the
+sample set defining both the root polynomial and the interpolant.
+The same precision
+$4s$ works. Existence is detected
+by a basis column of shifted degree below $s$, since a solution
+cannot consist of quotient entries alone. In each round
+find the least feasible $U_0$ at fixed $V_0$ by binary search.
+This adds at most a logarithmic factor. All bounds on time
+and working bits are therefore preserved, including the
+preparation of \cref{cor:fold-advice}. The separate translated
+samples for subsequent queries in \cref{sec:online} keep their
+original parameters.

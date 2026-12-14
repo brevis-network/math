@@ -1,0 +1,261 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (3624 jobs).
+BinarySecant.Basic   18 declarations   8 theorems
+BinarySecant.Sample   16 declarations   11 theorems
+BinarySecant.Projected   56 declarations   35 theorems
+BinarySecant.Primitive   7 declarations   6 theorems
+BinarySecant.Biased   4 declarations   3 theorems
+BinarySecant.Shifted   14 declarations   10 theorems
+BinarySecant.ShiftedCost   22 declarations   19 theorems
+BinarySecant.RatioReport   31 declarations   23 theorems
+BinarySecant.Active   93 declarations   81 theorems
+BinarySecant.Parameters   22 declarations   20 theorems
+BinarySecant.TwistOrder   5 declarations   5 theorems
+BinarySecant.Window   18 declarations   17 theorems
+BinarySecant.Reindex   19 declarations   13 theorems
+BinarySecant.Result   4 declarations   2 theorems
+BinarySecant.RulingPairs   18 declarations   16 theorems
+BinarySecant.Grid   9 declarations   4 theorems
+BinarySecant.PencilBasic   43 declarations   30 theorems
+BinarySecant.RowGeometry   11 declarations   4 theorems
+BinarySecant.TangentBasic   31 declarations   23 theorems
+BinarySecant.NormAlgebra   17 declarations   17 theorems
+BinarySecant.EdgeAlgebra   24 declarations   23 theorems
+BinarySecant.Edges   17 declarations   17 theorems
+BinarySecant.Norm   9 declarations   9 theorems
+BinarySecant.RowPairs   8 declarations   7 theorems
+BinarySecant.Pencil   24 declarations   24 theorems
+BinarySecant.NormPencil   41 declarations   21 theorems
+BinarySecant.Tangency   19 declarations   19 theorems
+BinarySecant.TangentPoints   4 declarations   4 theorems
+BinarySecant.Polar   3 declarations   0 theorems
+BinarySecant.Quadric   24 declarations   9 theorems
+BinarySecant.Incidence   7 declarations   6 theorems
+BinarySecant.MatchQuadratic   28 declarations   23 theorems
+BinarySecant.MatchGraph   44 declarations   34 theorems
+BinarySecant.EdgePolar   27 declarations   23 theorems
+BinarySecant.EdgeSwap   7 declarations   7 theorems
+BinarySecant.Match   13 declarations   12 theorems
+BinarySecant.MatchInterior   6 declarations   6 theorems
+BinarySecant.RowReduction   7 declarations   7 theorems
+BinarySecant.Rows   5 declarations   5 theorems
+BinarySecant.NormApplication   4 declarations   1 theorems
+BinarySecant.Mixed   7 declarations   7 theorems
+BinarySecant.Marked   2 declarations   2 theorems
+BinarySecant.TangentPlan   8 declarations   7 theorems
+BinarySecant.Support   6 declarations   6 theorems
+BinarySecant.Dual   80 declarations   46 theorems
+BinarySecant.Tensor   59 declarations   49 theorems
+BinarySecant.TensorBound   10 declarations   9 theorems
+BinarySecant.DualUnique   8 declarations   7 theorems
+BinarySecant.GeoOrbit   64 declarations   38 theorems
+BinarySecant.MatchThree   5 declarations   5 theorems
+BinarySecant.GeoThree   15 declarations   14 theorems
+BinarySecant.GeoDescent   10 declarations   10 theorems
+BinarySecant.Geo   38 declarations   23 theorems
+BinarySecant.GeoChart   31 declarations   23 theorems
+BinarySecant.TensorConfig   12 declarations   6 theorems
+BinarySecant.Direction   24 declarations   10 theorems
+BinarySecant.Interior   18 declarations   18 theorems
+BinarySecant.DualFrames   40 declarations   34 theorems
+BinarySecant.InteriorGrid   4 declarations   4 theorems
+BinarySecant.ChartGrid   14 declarations   8 theorems
+BinarySecant.DirectionCharts   22 declarations   20 theorems
+BinarySecant.GeoDirection   1 declarations   1 theorems
+BinarySecant.DirectionCurve   8 declarations   8 theorems
+BinarySecant.DirectionPlan   15 declarations   12 theorems
+BinarySecant.TensorPlan   2 declarations   2 theorems
+BinarySecant.PencilPlan   6 declarations   5 theorems
+BinarySecant.Coverage   18 declarations   18 theorems
+BinarySecant.ChartRestrict   8 declarations   7 theorems
+BinarySecant.DualDescent   9 declarations   8 theorems
+BinarySecant.FiniteDescent   4 declarations   4 theorems
+BinarySecant.DualLines   11 declarations   10 theorems
+BinarySecant.DualDet   20 declarations   19 theorems
+BinarySecant.DualEval   8 declarations   7 theorems
+BinarySecant.DualBridge   10 declarations   10 theorems
+BinarySecant.Columns   24 declarations   10 theorems
+BinarySecant.DualGrid   3 declarations   3 theorems
+BinarySecant.GeoGrid   5 declarations   5 theorems
+BinarySecant.DualSlice   6 declarations   6 theorems
+BinarySecant.DualPlane   9 declarations   9 theorems
+BinarySecant.GeoPresented   6 declarations   6 theorems
+BinarySecant.PlaneFrame   7 declarations   7 theorems
+BinarySecant.PlaneRow   13 declarations   12 theorems
+BinarySecant.PlaneRowFinite   5 declarations   5 theorems
+BinarySecant.FiniteQuadric   2 declarations   2 theorems
+BinarySecant.Comparison   3 declarations   3 theorems
+BinarySecant.Engine   15 declarations   11 theorems
+BinarySecant.Universal   42 declarations   34 theorems
+BinarySecant.DirectDegrees   18 declarations   17 theorems
+BinarySecant.Existence   12 declarations   11 theorems
+BinarySecant.Solve   10 declarations   8 theorems
+BinarySecant.Fast   4 declarations   3 theorems
+BinarySecant.NormNewton   8 declarations   5 theorems
+BinarySecant.NormNu   5 declarations   4 theorems
+BinarySecant.PencilTags   4 declarations   4 theorems
+BinarySecant.ActiveRank   46 declarations   36 theorems
+BinarySecant.RankPlan   6 declarations   6 theorems
+BinarySecant.ProjectedCost   18 declarations   16 theorems
+BinarySecant.ProjectedLookup   29 declarations   20 theorems
+BinarySecant.SampleCost   30 declarations   21 theorems
+BinarySecant.ProjectedLayout   13 declarations   10 theorems
+BinarySecant.RatioBudget   49 declarations   24 theorems
+BinarySecant.RatioIff   11 declarations   10 theorems
+BinarySecant.SampleLayout   15 declarations   13 theorems
+BinarySecant   0 declarations   0 theorems
+Checked 104 modules, 1794 declarations and 1382 theorems
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinarySecant.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.run_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.run_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.run_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Ready.of_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Ready.of_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Parameters.trace_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Prepared.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Prepared.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Prepared.solution_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Nu.Extension.secant_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Nu.Extension.finite_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Nu.Extension.weighted_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Quadric.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Quadric.controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.RatioBudget.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.DirectDegrees.first_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.DirectDegrees.reduced_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified BinarySecant.run, required dependencies [BinaryCircle.BinaryInput.parse,
+ BinaryCircle.BinaryInput.read,
+ BinaryCircle.fastDispatch,
+ BinaryCircle.Rabin.check,
+ BinaryCircle.SmallField.first,
+ BinaryCircle.MarkedConstruction.modulus,
+ BinaryCircle.Fields.of_modulus,
+ BinaryCircle.FinitePlan.layout,
+ BinaryCircle.FiniteQuotient.target,
+ BinaryCircle.Plane.Covers.through,
+ BinarySecant.activeList,
+ BinarySecant.Projected.solve,
+ BinarySecant.Projected.matrix,
+ BinaryCircle.Stream.Cached.solve,
+ BinaryCircle.Stream.pick,
+ BinarySecant.Sample.withBias,
+ BinarySecant.RatioReport.entries,
+ BinarySecant.RatioReport.report,
+ BinaryTwo.Fast.direct,
+ BinaryTwo.ReportCost.ph,
+ BinaryTwo.VerifyCost.verify,
+ BinaryTwo.LangLists.solve,
+ BinaryTwo.RootLists.roots], no excluded operations
+([4, 2], [34, 34], 20, 9)
+[8, 9]
+{ reads := 4302, products := 2555, gcds := 170 }
+some (1, some 0, true)
+some (15, some 7, true)
+some (5, none, true)
+replaying BinarySecant.Norm
+replaying BinarySecant.Incidence
+replaying BinarySecant.Edges
+replaying BinarySecant.PlaneRowFinite
+replaying BinarySecant.Biased
+replaying BinarySecant.ChartGrid
+replaying BinarySecant.ShiftedCost
+replaying BinarySecant.GeoChart
+replaying BinarySecant.GeoGrid
+replaying BinarySecant.ChartRestrict
+replaying BinarySecant.Dual
+replaying BinarySecant.DirectionPlan
+replaying BinarySecant.PencilBasic
+replaying BinarySecant.Primitive
+replaying BinarySecant.Fast
+replaying BinarySecant.Engine
+replaying BinarySecant.NormApplication
+replaying BinarySecant.NormAlgebra
+replaying BinarySecant.GeoPresented
+replaying BinarySecant.DirectionCurve
+replaying BinarySecant.FiniteQuadric
+replaying BinarySecant.DualEval
+replaying BinarySecant.GeoThree
+replaying BinarySecant.MatchQuadratic
+replaying BinarySecant.NormPencil
+replaying BinarySecant.Grid
+replaying BinarySecant.NormNu
+replaying BinarySecant.Tangency
+replaying BinarySecant.DualGrid
+replaying BinarySecant.Pencil
+replaying BinarySecant.Quadric
+replaying BinarySecant.RowReduction
+replaying BinarySecant.DualFrames
+replaying BinarySecant.Tensor
+replaying BinarySecant.Columns
+replaying BinarySecant.TangentBasic
+replaying BinarySecant.ActiveRank
+replaying BinarySecant.GeoOrbit
+replaying BinarySecant.SampleLayout
+replaying BinarySecant.Match
+replaying BinarySecant.TangentPoints
+replaying BinarySecant.DirectDegrees
+replaying BinarySecant.DualDet
+replaying BinarySecant.Result
+replaying BinarySecant.Parameters
+replaying BinarySecant.NormNewton
+replaying BinarySecant.PencilPlan
+replaying BinarySecant.MatchInterior
+replaying BinarySecant.TwistOrder
+replaying BinarySecant.DualSlice
+replaying BinarySecant.EdgeSwap
+replaying BinarySecant.ProjectedLookup
+replaying BinarySecant.Marked
+replaying BinarySecant.GeoDescent
+replaying BinarySecant.DirectionCharts
+replaying BinarySecant.Direction
+replaying BinarySecant.Solve
+replaying BinarySecant.TangentPlan
+replaying BinarySecant.Coverage
+replaying BinarySecant.RatioReport
+replaying BinarySecant.Polar
+replaying BinarySecant.DualUnique
+replaying BinarySecant.InteriorGrid
+replaying BinarySecant.Reindex
+replaying BinarySecant.Universal
+replaying BinarySecant.Shifted
+replaying BinarySecant.RankPlan
+replaying BinarySecant.Support
+replaying BinarySecant.Basic
+replaying BinarySecant.Rows
+replaying BinarySecant.GeoDirection
+replaying BinarySecant.Geo
+replaying BinarySecant.PencilTags
+replaying BinarySecant.Projected
+replaying BinarySecant.DualPlane
+replaying BinarySecant.EdgePolar
+replaying BinarySecant.EdgeAlgebra
+replaying BinarySecant.TensorConfig
+replaying BinarySecant.Comparison
+replaying BinarySecant.ProjectedCost
+replaying BinarySecant.TensorBound
+replaying BinarySecant.DualLines
+replaying BinarySecant.RatioIff
+replaying BinarySecant.RowPairs
+replaying BinarySecant.Window
+replaying BinarySecant.FiniteDescent
+replaying BinarySecant.Interior
+replaying BinarySecant.RatioBudget
+replaying BinarySecant.PlaneRow
+replaying BinarySecant.Active
+replaying BinarySecant.RowGeometry
+replaying BinarySecant.MatchGraph
+replaying BinarySecant.MatchThree
+replaying BinarySecant.PlaneFrame
+replaying BinarySecant.Existence
+replaying BinarySecant.SampleCost
+replaying BinarySecant.DualDescent
+replaying BinarySecant.RulingPairs
+replaying BinarySecant.ProjectedLayout
+replaying BinarySecant.Mixed
+replaying BinarySecant.TensorPlan
+replaying BinarySecant.Sample
+replaying BinarySecant.DualBridge
+replaying BinarySecant
+The axiom audit and kernel replay cover all BinarySecant modules.

@@ -1,0 +1,30 @@
+BinaryLog   48 modules   1499 declarations   1084 theorems
+BinaryKummer   60 modules   1427 declarations   1121 theorems
+BinaryHecke   173 modules   5035 declarations   3487 theorems
+BinaryHermite   71 modules   1894 declarations   1412 theorems
+BinaryTwo   55 modules   1462 declarations   1115 theorems
+BinaryCircle   250 modules   7072 declarations   4665 theorems
+BinarySecant   104 modules   1794 declarations   1382 theorems
+BinaryCM   41 modules   519 declarations   423 theorems
+BinaryPT   147 modules   3227 declarations   2298 theorems
+Checked 949 modules, 23929 declarations and 16987 theorems
+Distinct declaration names 23737
+Project entries marked partial 93, all ending in ._unsafe_rec
+Project entries marked unsafe 0
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinaryDLP.polynomial_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDLP.arithmetic_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDLP.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.one_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.stack_discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPT.Algorithm.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.run_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.point_at_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Prepared.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.RatioBudget.standard' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,206 @@
+\section{The auxiliary elliptic curve}\label{sec:parameters}
+
+We use the multiplicative group of $F=\F_{2^n}$ and an elliptic
+curve over a different field of polynomial cardinality. The group
+law on an elliptic curve is additive, with origin $O$. All maps
+between elliptic curves that we call isogenies preserve the origins.
+The curve is found by finite enumeration. Its existence can be obtained
+from the ordinary isogeny class theorem or by the construction in
+\cref{sec:cm}.
+
+\subsection{Parameters and the coefficient ring}
+
+Handle $n<4$ by listing the powers of $g$ up to its order.
+For $n\ge4$ set
+\begin{equation}\label{eq:params}
+ \begin{split}
+  d&=2n,\qquad s=2^{\lceil\log_2(32d)\rceil},\qquad q=s^2,\\
+  k&=\F_q,\quad k_i=\F_{q^i},\quad J=\F_{q^d},\quad
+  M=2^n-1,\quad N=q^d-1 .
+ \end{split}
+\end{equation}
+Thus $q=O(n^2)$, $F$ embeds in $J$ and $M\mid N$.
+Write $M=S_0 L$, where $S_0$ is the product of the full prime
+powers of $M$ at primes at most $2q$. Find them by trial division.
+Then $\gcd(S_0,L)=1$. The factor $L$ will not be factored. When
+$L=1$ skip directly to the small-prime calculation in
+\cref{sec:solution}.
+
+For $L>1$ use
+\[
+        R=\Z/L\Z,\qquad \widehat R=\Z/L^2\Z,\qquad u=s\bmod L .
+\]
+We have $u^2=q$ and $u^d=1$ in $R$. The numbers $q$, $q-1$,
+$q+1$, $2d$ and all elliptic curve point counts over $k$ are
+units in both rings. Indeed each count lies in the Hasse interval
+$[q+1-2\sqrt q,q+1+2\sqrt q]$ contained in $(0,2q)$.
+The following extra precision will be used to compare solutions.
+
+\begin{lemma}\label{lem:extra}
+There is a lift $\widehat u\in\widehat R^\times$ of $u$ with
+$\widehat u^d=1$. In $\widehat R$, $q-\widehat u^2$ is $L$ times a
+unit, and $q-\widehat u^{-2}$ is a unit.
+\end{lemma}
+\begin{proof}
+Since $s^d=(2^n)^{\log_2 q}$,
+\[
+       (s^d-1)/L\equiv S_0\log_2 q \pmod L
+\]
+is a unit modulo $L$. The integer quotient here is taken before
+reduction. Set $\widehat u=s-(s^d-1)/(ds^{d-1})$ in $\widehat R$,
+where the denominator is invertible. The binomial expansion proves
+$\widehat u^d=1$. The difference $s-\widehat u$ is $L$ times a unit
+and $s+\widehat u$ is a unit. For the last assertion reduce modulo
+$L$ and use $q-q^{-1}=(q^2-1)/q$.
+\end{proof}
+
+\subsection{A point with a prescribed Frobenius shift}
+
+Use the next multiple of $4d$ above $q$,
+\begin{equation}\label{eq:curve-count}
+        m=4d\left(\left\lfloor\frac q{4d}\right\rfloor+1\right).
+\end{equation}
+We have $q<m\le q+4d$ and $(q+1-m)^2<q$ since $s\ge32d$.
+The condition $4\mid m$ ensures that the twist has precisely
+one factor of two in its point count. The trace $q+1-m$ is odd,
+so an ordinary elliptic curve of cardinality $m$ exists by
+Waterhouse~\cite[Theorem 4.1]{Waterhouse}. Its isogeny class
+contains a curve with cyclic rational point group by
+Voloch~\cite[Lemma 1]{Voloch}. Thus we can find
+\begin{equation}\label{eq:ordinary}
+ E:\quad y^2+xy=x^3+A x^2+B,\qquad B\ne0,\qquad
+       \#E(k)=m,\quad Q\in E(k),\quad \ord Q=d.
+\end{equation}
+In detail, a point of order two on a nonsingular
+Weierstrass equation in characteristic two forces $a_1\ne0$.
+Indeed if $a_1=0$ then $a_3=0$ by the negation formula,
+giving a singular equation over the algebraic closure.
+Put $x=a_1^2X+a_3/a_1$ and $y=a_1^3Y$. The left side becomes
+$Y^2+XY$ after division by $a_1^6$. Translate $Y$ by a constant
+to remove the linear term on the right. Nonsingularity now forces
+the constant term to be nonzero. On the cyclic curve take $Q$
+to be $m/d$ times a generator.
+Enumeration of the two coefficients and the rational points
+with tests by repeated addition suffices. Once the point exists,
+no cyclicity of the whole group is needed. \Cref{sec:cm} gives
+an alternative existence proof for this range of orders. It is
+the route used in the formal verification.
+
+Let $\pi$ be $q$-power Frobenius on $E$. The separable isogeny
+$\pi-1$ is surjective on geometric points. Choose $P$ satisfying
+\begin{equation}\label{eq:lang}
+                   \pi P=P+Q,\qquad \alpha=x(P).
+\end{equation}
+Its orbit has length $d$, so $P\in E(J)$. The element $\alpha$
+has degree $d$ over $k$. In fact $\pi^iP=-P$ would imply
+$2P=-iQ\in E(k)$ and thus $2Q=O$, impossible. Therefore
+$x(\pi^iP)=x(P)$ forces $\pi^iP=P$. This is the elliptic
+presentation also used in~\cite{KW,Lido}. Effective constructions
+of $J$ and $P$ are given in \cref{sec:cost}.
+
+Let $E^{\rm tw}$ be the quadratic twist by negation over $k$,
+identified with $E$ over $k_2$. In these coordinates its Frobenius
+is $-\pi$. The change of model replaces $A$ by $A+a$ for an element
+$a$ of absolute trace one. Use $y\mapsto y+w x$, $w^2+w=a$, to
+identify the models. In particular $x$ is unchanged. Set
+\[
+      T=E^{\rm tw}(k)=\ker(1+\pi),\qquad C=\sqrt B,\qquad
+      \eta=\Tr_{k/\F_2}A .
+\]
+By the Artin--Schreier calculation in \cref{sec:interpolation},
+the nonzero finite horizontal coordinates of $T$ are exactly
+$\Omega_C$ for this $\eta$. The coordinate zero belongs to the
+unique nonidentity point of order two.
+
+\begin{theorem}[Table construction]\label{thm:table}
+For \eqref{eq:params}--\eqref{eq:lang} with $L>1$ one can compute
+a table $b_z\in R$ indexed by $z\in\Omega_C$ in deterministic
+polynomial time. Choose any fixed $z_0\in\Omega_C$. For every
+surjective logarithm $\Lambda:J^\times\to R$ there is a common
+$\kappa\in R^\times$ with
+\begin{equation}\label{eq:targettable}
+          b_z=\kappa\,\Lambda\left(\frac{\alpha+z}{\alpha+z_0}\right)
+                    \qquad(z\in\Omega_C).
+\end{equation}
+Neither $\Lambda$ nor $\kappa$ is needed as input.
+\end{theorem}
+
+\subsection{The quotient and the twist}
+
+Write $H=\langle Q\rangle$ and take the quotient isogeny
+$\varphi:E\to E_1=E/H$. The group of translations acts freely, so
+this is a separable unramified cover of degree $d$, even though $d$
+is even. The quotient and the isogeny are defined over $k$ since
+$H$ is rational~\cite[Theorem 5.11]{Quotient}. Equivalently,
+this is the torsor for the free action of the finite constant
+group $H$~\cite{FreeAction}.
+Let $\pi_1$ denote Frobenius on $E_1$. Define
+\[
+      R_*=\varphi P,\qquad G=E_1(k),\qquad K=\varphi E(k).
+\]
+Then $R_*\in G$, and $G/K$ has order $d$ since isogenous curves
+have equal numbers of rational points. The image of $R_*$ generates
+this quotient. Indeed $jR_*=\varphi V$ with $V\in E(k)$ would give
+$jP-V\in H$, hence $jQ=O$ after applying $\pi-1$.
+In particular $d\mid\ord R_*$. Let
+\begin{equation}\label{eq:iota}
+               \iota:G\longrightarrow\Z/d\Z,\qquad
+                 \iota(jR_*+V)=j\bmod d\quad(V\in K) .
+\end{equation}
+It is tabulated simply by listing the cosets.
+
+One may choose the marked point in the opposite order computationally.
+Start with $E,H,\varphi$, choose any $R_*$ generating $G/K$, then
+choose $P$ over it. Indeed $V\mapsto (\pi-1)\widetilde V$ for
+$\varphi\widetilde V=V\in G$ is well defined since $H$ is rational,
+and has kernel $K$ and image $H$. Thus $Q=\pi P-P$ is a generator
+of the chosen $H$. Relabeling that generator has no effect on the
+point group or the quotient map. This gives the particularly simple
+field construction in \cref{sec:cost}.
+
+Let $X=E_1^{\rm tw}$, using the same convention for its twist.
+Write
+\[
+ \sigma=-\pi_1,\qquad T_1=X(k),\qquad
+ \Gamma=X(k_2)=E_1(k_2),\qquad
+ j(U)=\iota(U-\sigma U)\quad(U\in\Gamma).
+\]
+The symbols $T,T_1,G,\Gamma$ refer to groups of points, with
+$\varphi(T)\subseteq T_1$. On $\Gamma$ the endomorphism $\sigma$
+has square 1, with kernels $\ker(1-\sigma)=T_1$ and
+$\ker(1+\sigma)=G$. We have
+\begin{equation}\label{eq:gammasize}
+       |\Gamma|=|G|\,|T_1|,\qquad
+         (1+\sigma)\Gamma=T_1,\qquad(1-\sigma)\Gamma=G .
+\end{equation}
+For the cardinality use the factorization
+$\pi_1^2-1=(\pi_1-1)(\pi_1+1)$ into separable isogenies and
+multiply their degrees. Both image assertions follow by counting.
+In particular $\sigma R_*=-R_*$. Since $2R_*\ne O$, this point
+does not lie in $T_1$.
+
+\subsection{Restricting to an odd-order group}
+
+The sizes of the two twist groups are equal and given by
+\[
+           |T|=|T_1|=2(q+1)-m\equiv 2\pmod 4.
+\]
+The formula follows also by adding the point counts of an ordinary
+curve and its twist, fiber by fiber. Let $Z$ be the unique
+nonidentity point of order two on $X$, and put
+\[
+                     T_0=2T_1 .
+\]
+This subgroup has odd order, $T_1=T_0\sqcup(Z+T_0)$, and doubling
+is a bijection of $T_0$. We have
+\begin{equation}\label{eq:odd-image}
+       \varphi(T)=T_0,\qquad
+       \varphi U\in T_0\setminus\{O\}
+           \quad\text{if }U\in T,\ x(U)\in\Omega_C.
+\end{equation}
+Indeed $H$ is rational and $d$ is even, so $T\cap H$ consists
+of $O$ and the point of order two on $E$. The image has index
+two in $T_1$ and hence is $2T_1$. The two exceptional points
+have no nonzero finite horizontal coordinate. This restriction
+lets us work with just one degree-two linear system throughout
+the comparison.

@@ -1,0 +1,447 @@
+\section{A comparison by incidences on one quadric}\label{sec:secants}
+
+The following is the main rank argument. It uses the same grid
+$\mathcal D\times\mathcal D$ for every $r\in T_0\setminus\{O\}$.
+A column at an interior point will be the graph of a projectivity.
+Two such graphs usually meet in at most two points. If they coincide,
+the additional contribution to their inner product is exactly
+matched by tangent planes with the two parameters interchanged.
+
+\begin{prop}[Comparison]\label{prop:comparison}
+For any two solutions $(d,p_b)$ and $(d',p'_b)$ of
+\eqref{eq:fiber-row}--\eqref{eq:circle-row}, with the scalar
+symmetries imposed, we have
+\begin{equation}\label{eq:minor}
+               d_a d'_{a'}=d_{a'}d'_a\pmod L
+          \qquad(a,a'\in T_0\setminus\{O\}).
+\end{equation}
+\end{prop}
+
+\subsection{Tangent planes and the common vector}
+
+For a geometric point $t$ define a point of the quadric by
+\begin{equation}\label{eq:special-point}
+              P_r(t)=(f_+(t-r), f_-(b-t-r)).
+\end{equation}
+Call the following pairs of grid coordinates special:
+\[
+          \mathcal S=\{(v(t),v(t-R_*)):t\in\mathcal N\}.
+\]
+Here $t-R_*\in\mathcal N$ since $\sigma R_*=-R_*$. The $m$ pairs
+are distinct. Equality of first entries for different parameters
+would interchange $t$ with $\sigma t=b-t$. Equality of the second
+entries would then force $2R_*=O$.
+
+\begin{lemma}\label{lem:tangency}
+$H_r(D,E')$ is tangent to $\mathcal Q$ exactly for
+$(D,E')\in\mathcal S$. For the pair indexed by $t\in\mathcal N$
+the point of tangency is $P_r(t)$, a rational interior point.
+\end{lemma}
+\begin{proof}
+For any geometric $t$ the plane attached to $v(t),v(t-R_*)$
+cuts out the two rulings through $P_r(t)$ on the quadric. Indeed
+its four intersections with the quartic, grouped by ruling, are
+\begin{equation}\label{eq:two-rulings}
+    \{t-r,\ b+R_*-t+r\},\qquad
+    \{b-t-r,\ t-R_*+r\}.
+\end{equation}
+Together they give \eqref{eq:grid}, with all multiplicities.
+When $t\in\mathcal N$ the two rulings are conjugate, and all four
+points of \eqref{eq:two-rulings} are nonrational. This gives the
+assertion in one direction.
+
+Conversely a rational tangent plane cuts out two conjugate rulings.
+A rational point on the quartic lying on either ruling must lie on
+both, hence occurs at least twice in the section. Neither of the
+two translated divisors in \eqref{eq:grid} has a double point.
+Thus a rational point would belong to both divisors, forcing
+all four points to be rational. This is impossible since the
+two points on the first ruling sum to $b+R_*\notin T_1$.
+It follows that each translated divisor is a conjugate pair.
+One point of $\tau_{-r}D$ lies on the first ruling and its conjugate
+on the second. Write this point $t-r$. Then $t\in\mathcal N$.
+The fiber sums force the other two intersections to be those
+of \eqref{eq:two-rulings}, giving $E'=v(t-R_*)$.
+\end{proof}
+
+Let $W$ be the diagonal matrix on the grid with weights
+$W_{D,E'}=1+q[(D,E')\in\mathcal S]$. We use brackets for indicators.
+Work over $\widehat R$ and put
+\[
+      \chi(t)=\widehat u^{-j(t)},\qquad z_*=\widehat u^2.
+\]
+We have $\chi|_{T_1}=1$, $\chi(\sigma t)=\chi(t)^{-1}$ and
+$\chi(R_*)=z_*^{-1}$, since $j(R_*)=2$. For exponents
+$i=\pm1,\pm2$,
+\begin{equation}\label{eq:charzero}
+                  \sum_{t\in\mathcal N}\chi(t)^i=0 .
+\end{equation}
+Indeed translating by $R_*$ permutes $\mathcal N$ and multiplies
+the sum by $z_*^{-i}$, whose difference from $1$ is a unit
+by \cref{lem:extra} and invertibility of $q^2-1$.
+
+On the pencil and on the grid define
+\begin{equation}\label{eq:common}
+ h_0(D)=\sum_{\substack{t\in\mathcal N\\v(t)=D}}\chi(t),
+ \qquad \Psi(D,E')=\frac{h_0(D)+h_0(E')}{W_{D,E'}}.
+\end{equation}
+Thus $h_0$ is zero on a pair of rational points and is
+$\chi(t)+\chi(t)^{-1}$ on a conjugate pair. In particular
+$\sum_D h_0(D)=0$ and $\sum_D h_0(D)^2=m$. For the square,
+the diagonal terms sum to zero by \eqref{eq:charzero}, and
+each $t\in\mathcal N$ contributes one ordered cross term equal
+to $1$.
+
+\subsection{The matrices of incidences}
+
+Write $M_r$ for the matrix with rows $(D,E')\in\mathcal D^2$
+and columns $x\in\mathcal P$ defined as follows.
+For $x$ interior take the ordinary incidence
+$[x\in H_r(D,E')]$, viewing $x$ as a point of $\mathcal Q(k)$.
+At a boundary point $x=z_t$, $t\in T_1$, take
+\begin{equation}\label{eq:boundary-column}
+    M_r(D,E';z_t)=\frac{I+J'}{\rho}-I J',\qquad
+     I=[D=v(t+r)],\quad J'=[E'=v(t-r)].
+\end{equation}
+These coefficients are in $\widehat R$ and also reduce to $R$.
+The row of a tangent plane has just one $1$, at its point
+of tangency.
+
+\begin{lemma}\label{lem:secant-equation}
+Every solution of the original system satisfies
+\begin{equation}\label{eq:secant-equation}
+                      M_r p_b=d_{2r}\Psi \quad\text{over }R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose the plane is not tangent. Its incidence at $z_t$
+is $I+J'-IJ'$, whereas the multiplicity of $t$ in the quartic
+section is $I+J'$. Each such occurrence contributes
+$d_{b-2t}=q p_b(z_t)/\rho$ on the right of \eqref{eq:circle-row}
+by \eqref{eq:boundary-value}. Moving these terms to the left
+gives exactly \eqref{eq:boundary-column}. If $D=v(t)$ is a
+nonrational pair, the two terms of $\tau_{-r}D$ contribute
+$d_{2r}h_0(D)$. Here $j(t-r)=j(t)$ and
+$b-(t-r)-\sigma(t-r)=2r$. For $E'$ use $d_{-2r}=d_{2r}$.
+This gives the asserted equation. In the tangent case there
+are no boundary terms, and the one root has multiplicity
+$\rho$. Divide that row by $\rho$ to obtain \eqref{eq:secant-equation}.
+\end{proof}
+
+We need the following three identities over $\widehat R$:
+\begin{align}
+      M_r^{\mathsf T}W\Psi&=0,\label{eq:orthogonal}\\
+      \Psi^{\mathsf T}W\Psi
+         &=\frac{2m}{\rho}(q-z_*)(q-z_*^{-1}),\label{eq:normexact}\\
+      M_r^{\mathsf T}W M_{r'}&=M_{r'}^{\mathsf T}W M_r
+                       \qquad(r'\ne\pm r).\label{eq:secant-gram}
+\end{align}
+Their proofs are independent of any assumption on solutions.
+In particular the first identity holds at the higher precision,
+although \eqref{eq:secant-equation} need only hold modulo $L$.
+
+For \eqref{eq:normexact}, summing $(h_0(D)+h_0(E'))^2$ on the
+whole grid gives $2\rho m$. The correction at special pairs is
+\[
+  -\frac q\rho\sum_{t\in\mathcal N}
+      \big((1+z_*)\chi(t)+(1+z_*^{-1})\chi(t)^{-1}\big)^2
+             =-\frac{2qm}{\rho}(2+z_*+z_*^{-1}),
+\]
+by \eqref{eq:charzero}. Addition gives \eqref{eq:normexact},
+which is $L$ times a unit by \cref{lem:extra}. More explicitly,
+setting $a=s^d-1$ gives $a^2=0$ in $\widehat R$ and
+$q-z_*=2qa/d$. Replacing $q-z_*^{-1}$ by $(q^2-1)/q$ modulo $L$
+therefore gives
+\[
+               \Psi^{\mathsf T}W\Psi
+                  =\frac{4m(q-1)}{d}(s^d-1)
+                         \qquad\text{in }\widehat R.
+\]
+
+
+\subsection{The evaluation matrices}
+
+Use homogeneous coordinates on the pencil $\mathcal D$, also over
+the algebraic closure. For each geometric $t$ let $\ell(t)$ be
+the linear form, up to scale, vanishing at $v(t)$. The condition
+that $x$ lie in $H_r(D,E')$ is bilinear in the pencil coordinates
+of $D,E'$. More precisely there is a linear isomorphism $F_r$
+from the four-dimensional coordinate space of the ambient
+$\Pj^3$ to $2$-by-$2$ matrices over $k$ such that
+\begin{equation}\label{eq:linear-matrix}
+ \begin{split}
+ x\in H_r(D,E')&\ \Longleftrightarrow\
+                  D^{\mathsf T}F_r(x)E'=0,\\
+ F_r(\jmath(t))&\ \sim\ \ell(t+r)\otimes\ell(t-r).
+ \end{split}
+\end{equation}
+The symbol $\sim$ on matrices denotes equality up to nonzero scale.
+
+Indeed translate the two copies of the pencil by $-r$ and $r$,
+respectively. The multiplication map on their section spaces has
+as target the four-dimensional space of plane sections of the
+quartic. It is an isomorphism because the two translated pencils
+have different sums $b-2r$ and $b+2r$, just as in \eqref{eq:embed}.
+Both translations and the identification of the product line
+bundle with the hyperplane bundle can be taken over $k$.
+Dualizing gives $F_r$, and evaluating the product at a point
+of the curve gives the second formula.
+
+The smooth quadric $\det F_r=0$ contains $\jmath(X)$ and differs
+from $\mathcal Q$. Otherwise their two rulings would induce the
+same pair of pencils on $X$, impossible since $R_*\notin T_1$.
+Consequently $\det F_r$ restricts on $\mathcal Q$ to a nonzero
+section of bidegree $(2,2)$ with divisor exactly $\jmath(X)$,
+which itself has bidegree $(2,2)$. Thus $F_r(x)$ is invertible
+at every interior point. Its column in $M_r$ is the indicator
+of the graph of a projectivity of the pencil, since each $D$
+specifies a unique $E'$ by \eqref{eq:linear-matrix} and conversely.
+
+This already proves \eqref{eq:orthogonal}. Every interior column,
+regarded as a function on the grid, has row sums and column sums
+equal to $1$. By \eqref{eq:boundary-column} these sums at a boundary
+column are all $1/\rho$. Pairing either column with
+$W\Psi=h_0(D)+h_0(E')$ therefore gives zero.
+
+\subsection{Two symmetric expressions}
+
+For matrices over $k$ or its algebraic closure write
+\[
+         B_0(F,G)=\det(F+G)-\det F-\det G.
+\]
+Take $r,r'\in T_0\setminus\{O\}$ with $r'\ne\pm r$.
+For any fixed linear lifts in \eqref{eq:linear-matrix} we have
+\begin{align}
+ B_0(F_r(x),F_{r'}(y))&=B_0(F_{r'}(x),F_r(y)),\label{eq:polar}\\
+ \det F_r(x)\det F_{r'}(y)&=\det F_{r'}(x)\det F_r(y)
+                  \qquad(x,y\in\mathcal Q).\label{eq:det-cross}
+\end{align}
+The second identity follows since the two determinant sections
+on $\mathcal Q$ have the same divisor, so are proportional.
+
+For the first identity take $x=\jmath(t)$ and $y=\jmath(w)$.
+The polarization of two rank-one matrices vanishes exactly
+when their first factors are proportional or their second
+factors are proportional. By \eqref{eq:linear-matrix} the four
+possibilities are
+\begin{equation}\label{eq:four-tests}
+          t-w=\pm(r-r'),\qquad t+w=b\pm(r+r').
+\end{equation}
+They are unchanged on interchanging $r,r'$. Fix $w\in T_1$.
+The four values of $t$ are distinct and different from $w$:
+$2(r\pm r')\ne O$, and $t-w$ and $t+w$ always have the same
+class modulo $T_0$ whereas $b\notin T_0$. The difference of the
+two sides of \eqref{eq:polar} is a linear form in $x$ vanishing
+at all four points and also at $x=y$ by symmetry of $B_0$.
+A nonzero plane section of the quartic has degree four. Five
+distinct zeros force the form to vanish identically. Finally,
+$\jmath(T_1)$ spans the ambient space for the same reason,
+since $|T_1|>4$ by Hasse's bound. This proves \eqref{eq:polar}.
+
+\subsection{Coincident projectivities and special pairs}
+
+Here the reversal of $r$ and $r'$ on the right is essential.
+\begin{lemma}\label{lem:coincidence}
+For interior points $x,y\in\mathcal Q(k)$ we have
+\begin{equation}\label{eq:coincidence}
+        F_r(x)\sim F_{r'}(y)
+        \quad\Longleftrightarrow\quad
+       (x,y)=(P_{r'}(t),P_r(t))\quad\text{for some }t\in\mathcal N .
+\end{equation}
+Such $t$ is unique.
+\end{lemma}
+\begin{proof}
+For $x=(x_+,x_-)$ put
+\[
+      U_r(x)=\tau_r f_+^*[x_+],\qquad
+      \mathcal R(t)=b-\sigma t .
+\]
+Apply $\mathcal R$ pointwise to divisors, using $\sigma$ as the
+permutation of geometric points from Galois conjugation.
+
+First, the section in the variable $t$ obtained from
+\[
+              v(t)^{\mathsf T} F_r(x) v(t-R_*)
+\]
+has zero divisor
+\begin{equation}\label{eq:matching-divisor}
+                         U_r(x)+\mathcal R(U_r(x)).
+\end{equation}
+To verify the multiplicities, consider the whole family of plane
+equations as $t$ varies geometrically. The bilinear evaluation
+in \eqref{eq:linear-matrix} and the tangent plane at $P_r(t)$
+give the same map to the dual projective space, by
+\eqref{eq:two-rulings}. Both descriptions are base-point free:
+the first uses the isomorphism $F_r$ and two nonzero pencil vectors,
+and the second uses the two nonzero linear forms defining the rulings.
+Thus their local equation vectors differ by units in local frames.
+Evaluating the second description at $x$ gives a product. Its
+zeros come from
+\[
+                 f_+(t-r)=x_+,\qquad
+                 f_-(b-t-r)=x_- ,
+\]
+with their pullback multiplicities. Since $x_-=x_+^q$, the second
+divisor is $\mathcal R(U_r(x))$, proving \eqref{eq:matching-divisor}.
+
+The two pencils $v(t),v(t-R_*)$ have sums $b,b+2R_*$ and hence
+distinct involutions. Their product sections are independent.
+It follows that two nonzero matrices are proportional if and only
+if the corresponding divisors in \eqref{eq:matching-divisor}
+are equal. Indeed equality of divisors makes the two sections
+proportional, and the evaluation map on bilinear forms is injective.
+
+Suppose now that the matrices in \eqref{eq:coincidence} are
+proportional. Write $U=U_r(x)$ and $V=U_{r'}(y)$. Then
+\[
+              U+\mathcal R(U)=V+\mathcal R(V).
+\]
+The sums of $U,V$ are $b+R_*+2r$ and $b+R_*+2r'$, which are
+distinct. If they had no common point, the equality of divisors
+would imply $U=\mathcal R(V)$, with sum $b+R_*-2r'$. This would
+give $r=-r'$, impossible. Thus their common effective part has
+degree one. Writing $h=r-r'$ gives
+\[
+              U=[P]+[w],\qquad V=[P]+[w-2h]
+\]
+for a unique common point $P$. After cancelling $[P]$ and
+$[\mathcal R(P)]$, we get $\mathcal R(w)=w-2h$, since $2h\ne O$.
+Consequently $t=w-h$ satisfies $t+\sigma t=b$ and hence
+$\sigma^2 t=t$. We have $t\in\mathcal N$. The first coordinates
+of $x,y$ are $f_+(t-r')$ and $f_+(t-r)$ respectively. Their
+second coordinates follow by conjugation, giving the right side
+of \eqref{eq:coincidence} and the uniqueness of $t$.
+
+Conversely, for the pair on the right the same formulas for $U,V$
+hold with $w=t+h$ and $P=b+R_*-t+r+r'$. As
+$\mathcal R(w)=t-h$ and $\mathcal R(t-h)=w$, the two divisors in
+\eqref{eq:matching-divisor} agree. This proves the lemma.
+\end{proof}
+
+
+\subsection{Proof of the matrix symmetry}
+
+We verify \eqref{eq:secant-gram} entry by entry, first counting
+with weight one on the grid and then giving each special pair
+its additional weight $q$. Fix columns $x,y\in\mathcal P$ and
+write $F=F_r(x)$, $G'=F_{r'}(y)$ and $B'=B_0(F,G')$.
+The entries of $F,G'$ are in $k$ on choosing rational lifts.
+The counts below are ordinary integers or rationals with
+denominators powers of $\rho$ and therefore hold in $\widehat R$.
+
+\smallskip\noindent
+\textbf{Two interior points.}
+A common point of the two graphs corresponds to a rational
+eigenline of $F^{-1}G'$. Indeed $FE'$ and $G'E'$ must be
+proportional, and then determine the same $D$.
+The trace and determinant of $F^{-1}G'$ are
+$B'/\det F$ and $\det G'/\det F$.
+For $B'\ne0$ the number of eigenlines is the number of roots
+in $k$ of
+\[
+                 Y^2+Y=\det F\det G'/(B')^2,
+\]
+by scaling the characteristic polynomial. This number is invariant
+on interchanging $r,r'$ by \eqref{eq:polar}--\eqref{eq:det-cross}.
+For $B'=0$ there is one eigenline, with $q$ more if $F\sim G'$,
+since a repeated root in characteristic two lies in $k$.
+
+By \cref{lem:tangency}, a special pair is on both graphs just when
+$(x,y)=(P_r(t),P_{r'}(t))$ for its parameter $t\in\mathcal N$.
+By \cref{lem:coincidence}, such a parameter exists exactly when
+$F_{r'}(x)\sim F_r(y)$ and then is unique. This condition implies
+$B'=0$ by \eqref{eq:polar}, because $B_0(B,B)=0$ in characteristic
+two. Hence in the case $B'=0$ the total weighted entry is
+\[
+       1+q[F_r(x)\sim F_{r'}(y)]
+        +q[F_{r'}(x)\sim F_r(y)] .
+\]
+This too is symmetric.
+
+\smallskip\noindent
+\textbf{One boundary point.}
+There is no special-pair contribution. The graph of the interior
+point meets each indicated row and column in
+\eqref{eq:boundary-column} once, so the product sum is
+$2/\rho$ minus the indicator that the graph contains their
+intersection. This last indicator is $[B'=0]$. For example,
+put the rank-one matrix into the form with only the top left
+entry nonzero by common changes of bases. Then the intersection
+has both coordinates $(0:1)$ and $B'$ is a nonzero multiple of
+the bottom right entry of the other matrix. The vanishing test
+is independent of bases. Apply \eqref{eq:polar}.
+
+\smallskip\noindent
+\textbf{Two boundary points.}
+Write $x=z_t,y=z_w$ with $t,w\in T_1$. Let $e_+$ be the
+indicator of $v(t+r)=v(w+r')$ and $e_-$ that of
+$v(t-r)=v(w-r')$. Expanding \eqref{eq:boundary-column} and
+summing over the grid gives
+\[
+                   2/\rho^2-(e_++e_-)/\rho+e_+ e_-.
+\]
+Again special pairs have no effect. At most one of the four
+conditions in \eqref{eq:four-tests} holds. The two choices of each
+sign are distinct, and if $t-w\in T_0$ then $t+w\in T_0$ as
+well, while $b\pm(r+r')\notin T_0$. Thus $e_+e_-=0$ and
+$e_++e_-=[B'=0]$. This proves symmetry in the last case and
+establishes \eqref{eq:secant-gram}.
+
+\subsection{Comparing lifts}
+
+\begin{proof}[Proof of \cref{prop:comparison}]
+Write $a=2r,a'=2r'$ using the bijection of $T_0$ by doubling.
+For $r'=\pm r$ the conclusion holds by symmetry of the scalar
+variables. Otherwise lift the two solutions arbitrarily to
+$\widehat R$. The errors in \eqref{eq:secant-equation} are
+multiples of $L$, so the weighted pairing of two errors vanishes.
+Writing $\langle f,g\rangle_W=f^{\mathsf T}Wg$, we obtain
+\[
+ \begin{split}
+    0&=\langle M_r p_b-d_a\Psi,\ M_{r'}p'_b-d'_{a'}\Psi\rangle_W\\
+     &=\langle M_r p_b,M_{r'}p'_b\rangle_W
+                           +d_a d'_{a'}\langle\Psi,\Psi\rangle_W .
+ \end{split}
+\]
+The two mixed terms vanish by \eqref{eq:orthogonal}. Interchange
+$r,r'$ and subtract. By \eqref{eq:secant-gram} the first term
+cancels, while \eqref{eq:normexact} says that the coefficient
+of $d_a d'_{a'}-d_{a'}d'_a$ is $L$ times a unit in $\widehat R$.
+The annihilator of $L$ in this ring is exactly $L\widehat R$.
+Reduction to $R$ proves \eqref{eq:minor}.
+\end{proof}
+
+\subsection{The projected solution module}\label{sec:projection}
+
+Let $d^*$ be the projection of the true solution from
+\cref{sec:circles} onto the coordinates with
+$a\in T_0\setminus\{O\}$. For each $z\in\Omega_C$ take a point
+$U_z\in T$ with $x(U_z)=z$. By \eqref{eq:odd-image} these
+coordinates include $d^*_{\varphi U_z}$. By \eqref{eq:true-values},
+\begin{equation}\label{eq:ratio-values}
+     2u^{-1}\big(d^*_{\varphi U_z}-d^*_{\varphi U_{z_0}}\big)
+       =\Lambda\left(\frac{\alpha+z}{\alpha+z_0}\right).
+\end{equation}
+The common additive constant $d_O$ has disappeared. By
+\cref{thm:two} with $\beta=\alpha^{-1}$ the ratios in
+\eqref{eq:ratio-values} generate $J^\times$. Since $\Lambda$
+is onto, the entries of $d^*$ generate the unit ideal of $R$.
+
+Take coefficients $c_a$ with $\sum_a c_a d^*_a=1$. For any
+solution with projection $d'$ we have by \cref{prop:comparison}
+\[
+                  d'_{a'}=\sum_a c_a d'_{a'}d^*_a
+                     =\left(\sum_a c_a d'_a\right)d^*_{a'} .
+\]
+Every multiple is also a projection by linearity. The scalar
+projection is therefore free cyclic over $R$, with generators
+exactly the unit multiples of $d^*$. This argument requires
+neither an invertible individual coordinate nor any assertion
+about the dimension of the auxiliary kernel.
+
+In fact the smaller system \eqref{eq:secant-equation} on its own,
+using only $d_a$ on $T_0\setminus\{O\}$ with $d_{-a}=d_a$ and the
+columns $p_b$, has this same projection. It contains the true
+solution, and the comparison proof used only these equations.
+The algorithm may use the unmodified rows of \cref{sec:circles}.
+

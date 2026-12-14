@@ -1,0 +1,5 @@
+lake env lean -DwarningAsError=true BinaryPT/PublicStatement.lean
+lake env lean -DwarningAsError=true BinaryPT/PublicArithmetic.lean
+lake env lean -DwarningAsError=true BinaryPT/TapeRelabel.lean
+lake env lean -DwarningAsError=true BinaryPT/Solve.lean
+All four modules passed strict source checks.

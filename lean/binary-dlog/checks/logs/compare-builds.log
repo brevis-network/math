@@ -1,0 +1,9 @@
+record 11706612 name 477963 a._@.Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno.3101264017._hygCtx._hyg 155 -> 157
+record 11706655 name 477969 n._@.Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno.3101264017._hygCtx._hyg 185 -> 187
+record 11709657 name 477983 h._@.Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno.3101264017._hygCtx._hyg 130 -> 132
+Original c8c4166ae25c535ee436eb9bff526451bf0cab15ea0e5ba2e0a910b4d081a9bf
+Rebuilt  ee1cdfb11a1f9223c724a36750d2002017b14ca6721bde391d2d3f6adde3f267
+Binder name index 477963 used at [('forallE', 11152036), ('forallE', 11152052), ('lam', 11152081), ('lam', 11156427)]
+Binder name index 477969 used at [('lam', 11152073)]
+Binder name index 477983 used at [('lam', 11156595)]
+All differing name records occur only as displayed binder names.

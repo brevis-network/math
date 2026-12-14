@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "For the mathematical claims, cite the preprint. For the Lean proofs and experiments, cite this software release."
+title: "Binary discrete logarithms in Lean and Python"
+type: software
+version: "binary-dlog-v1"
+date-released: 2026-12-14
+authors:
+  - given-names: Kaiyi
+    family-names: Zhang
+repository-code: "https://github.com/kzoacn/math"
+url: "https://github.com/kzoacn/math/tree/binary-dlog-v1/lean/binary-dlog"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Discrete logarithms in binary fields by interpolation and elliptic curves"
+  authors:
+    - given-names: Kaiyi
+      family-names: Zhang
+  year: 2026
+  version: "1"
+  notes: "Preprint, 14 December 2026"
+  url: "https://github.com/kzoacn/math/tree/binary-dlog-v1/preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026"
+  license: CC-BY-4.0

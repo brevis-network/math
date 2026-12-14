@@ -1,0 +1,93 @@
+$ python3 -BS -Werror tests/check_flags.py
+Two bases per degree, all words including zero.
+Paired coordinate checks: 4092
+
+$ python3 -BS -Werror tests/check_opaque.py
+1 {'member': 1}
+2 {'member': 7, 'outside subfield': 2}
+3 {'member': 43, 'outside subfield': 6}
+4 {'member': 147, 'outside subfield': 38, 'outside subgroup': 40}
+5 {'member': 931, 'outside subfield': 30}
+6 {'member': 2623, 'outside subfield': 518, 'outside subgroup': 828}
+All 5214 pairs passed {'member': 3752, 'outside subfield': 594, 'outside subgroup': 868}
+
+$ python3 -BS -Werror tests/check_action.py
+{'planes': 4365, 'grids': [{'q': 16, 'd': 10, 'L': 13981, 'rows': 1008, 'columns': 265, 'checks': 281}, {'q': 16, 'd': 12, 'L': 765, 'rows': 699, 'columns': 263, 'checks': 283}]}
+
+$ python3 -BS -Werror tests/check_columns.py
+{'exhaustive_cases': 4472, 'branches': 4518, 'pivot_blocks': 20, 'large_branches': 466}
+
+$ python3 -BS -Werror tests/check_transfer.py
+{'q': 8, 'd': 6, 'L': 73, 'counts': {'norm': 50, 'trace': 9, 'point': 6}}
+{'q': 16, 'd': 10, 'L': 13981, 'counts': {'norm': 226, 'trace': 17, 'point': 14}}
+{'q': 16, 'd': 20, 'L': 2528921, 'counts': {'norm': 226, 'trace': 17, 'point': 14}}
+
+$ python3 -BS -Werror tests/check_packed.py
+{'lane_products': 1939, 'prefix_ranks': 889, 'taylor': 59852, 'degree_pairs': 1872}
+
+$ python3 -BS -Werror tests/check_compressed.py --extended
+q16 {8: [257], 10: [11, 31, 41], 12: [241]}
+input checks {'rejected': 6}
+mixed radices {'radices': (21, 3), 'coordinates': 63, 'members': 2623, 'outside': 1346}
+branches {'crt_moduli': (9, 7), 'pairs': 5}
+tower {'radices': (2359, 7), 'order': 2097151, 'exponent': 542354}
+
+$ python3 -BS -Werror tests/check_coded.py
+synthetic code minimum distance 3
+terms 482 maximum total degree 12
+all 64 indicator values verified for both repetition counts; too-short failures 0
+canonical polynomial carry paths 800111 frequency/mask keys 22
+8 strata with forward and transposed signed tests passed
+exhaustive short-chain checks 1364
+endpoint: degree-2 inverse gives 1, degree-1 gives 49 mod 64; truncating final product accepts x=0
+layered contraction on nonzero chart matched, merged intermediate records 1704908
+
+$ python3 -BS -Werror tests/check_folding.py
+Conditional directions checked with three odd characteristics: 1620
+Two-stage linear maps, signed sums and exact transposes: 8192
+Encoded indicator checks: 1162 good points needing correction: 128
+Joint carry bounds: 2000
+Mixed 64-row norm pencil, signed folding, boundary and transpose: OK
+
+$ python3 -BS -Werror tests/check_stream.py
+Toeplitz minimal weights verified 240
+Subset reconstructions 640
+Common denominator recovered 546
+Common unit scale verified 516
+Undersampled and missed, requiring a separate final test 94
+
+$ python3 -BS -Werror tests/check_detshort.py
+wrong reversal gives entry -49, expected 1
+defect 1 (rank K, rank Lambda, rank W, correction rank) = (3, 4, 3, 1)
+defect 2 (rank K, rank Lambda, rank W, correction rank) = (4, 3, 3, 1)
+defect 3 (rank K, rank Lambda, rank W, correction rank) = (3, 3, 3, 1)
+a = 2/7, initial kernel = 1417/144, total exponent = 69/7
+a = 2/9, initial kernel = 1417/144, total exponent = 89/9
+Toeplitz checks = 43
+nonzero corrections = 6
+polynomial matrices = 25
+singular W = 6
+stride permutations = 12
+tail minors = 51
+wrong reversals detected = 41
+All exact integer-polynomial and rational matrix checks passed.
+
+$ python3 -BS -Werror tests/check_published.py
+n= 40  g=2  h=3  period=1099511627775  least=5290992207
+n= 40  g=2  h=540673  period=1099511627775  least=77465632428
+n= 56  g=2  h=3  period=72057594037927935  least=36126906666394426
+n= 64  g=2  h=3  period=18446744073709551615  least=9686038906114705801
+n= 80  g=2  h=3  period=1208925819614629174706175  least=117897812873296865002666
+n= 88  g=2  h=3  period=103161669940448356241593685  least=None
+n= 88  g=3  h=2  period=309485009821345068724781055  least=235927095417355643717528826
+n= 96  g=2  h=3  period=15845632502852867518708790067  least=13663480051050738075569469381
+n=128  g=2  h=3  period=340282366920938463463374607431768211455  least=338793687469689340204974836150077311399
+n=128  g=2  h=540673  period=340282366920938463463374607431768211455  least=337945416450131721909778779848037382623
+n=160  g=2  h=3  period=1461501637330902918203684832716283019655932542975  least=1162654873126303090954301615372564537028089975555
+n=200  g=2  h=3  period=1606938044258990275541962092341162602522202993782792835301375  least=1067253840498955209004639593639918831941489064589554676176948
+n=256  g=2  h=3  period=115792089237316195423570985008687907853269984665640564039457584007913129639935  least=22928580326165511958494515843249267194111962539778797914076675796261938307298
+n=256  g=2  h=540673  period=115792089237316195423570985008687907853269984665640564039457584007913129639935  least=9539653792469888078732670094964360863759384894447507386711058903492897274559
+n=256  g=8  h=2  period=38597363079105398474523661669562635951089994888546854679819194669304376546645  least=None
+n=256  g=8  h=64  period=38597363079105398474523661669562635951089994888546854679819194669304376546645  least=2
+n=256  g=1  h=1  period=1  least=0
+17 exact certificates verified

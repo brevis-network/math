@@ -1,0 +1,206 @@
+\section{Expanding only a basis of the kernel}\label{sec:projector}
+
+The image used in \cref{sec:extract-image} can be considerably
+larger than the kernel we seek. We can do the large image
+calculation twice with just the selected indices and short
+square inverses. This lets us store the full columns only for
+the final kernel.
+
+\begin{corollary}\label{cor:projector}
+The deterministic time of \cref{thm:adaptive} is attainable with
+$\widetilde O(n^{8.486})$ working bits on a fixed number of tapes.
+\end{corollary}
+
+\subsection{Two extractions}\label{sec:two-extractions}
+
+Write $B_0=A_0\Pi$ as in \cref{sec:initial}, and let
+$P=P_0=I-KGY$. Both $P$ and $S=B_0P$ annihilate
+$Z=KGW_0$ on the right. Use the blocks of \cref{sec:windows}.
+For a square matrix $T$ with $TZ=0$ we can realize the
+successive extractions of \cref{sec:extract-image} in the form
+\begin{equation}\label{eq:indices}
+          T_{\rm rem}=T-TF(ETF)^{-1}ET .
+\end{equation}
+Here $E$ lists all chosen evaluation rows, and $F$ all chosen
+transposed evaluation rows as columns. Empty lists mean zero
+correction. To append new lists $A,B$, the Schur complement of
+the previous $ETF$ in the enlarged matrix is $AT_{\rm rem}B$,
+a unit-pivot submatrix of the chosen measurement. The block
+inverse formula gives precisely the next residual in
+\cref{sec:extract-image}. This proves \eqref{eq:indices} by
+induction. At termination
+$T=TF(ETF)^{-1}ET$, and $(ETF)^{-1}E$ is a left inverse
+of the columns $TF$. In each extraction the order of the
+retained square is at most the original bound $h$.
+
+First do this for $S$. From the resulting lists $E_1,F_1$ put
+\[
+     U_1=E_1 S F_1,\qquad
+     R=P-P F_1 U_1^{-1}E_1 S .
+\]
+Now $B_0R=0$ by the identity at termination. Moreover $R$ fixes
+$\ker B_0$, since $P$ does and $S$ vanishes there. Thus $R$ is
+a projection onto exactly $\ker B_0$ and $RZ=0$ still holds.
+The identities also hold after reduction to every later divisor,
+including the assertion about fixing the kernel, which follows
+directly from the right factor $B_0$ of $Y$.
+
+Do the second extraction for $R$. If its final lists are
+$E_2,F_2$, expand just $R F_2$. Its columns form a free basis
+of $\ker B_0$. In particular if their number is $v$, then
+$\lambda v=\widetilde O(c)$ by the determinant bound for $A_0$,
+using the modulus at completion as in \cref{sec:panels}.
+This last bound is for $v$, and need not hold for $h$.
+Multiplication by $\Pi$ and taking the two separate images
+give the required bases. If $h=0$, both lists are empty and
+$P=0$.
+
+\subsection{A schedule for the two extractions}\label{sec:group-schedule}
+
+Set
+\[
+          \tau=0.486,\qquad \gamma=1-\tau=0.514,\qquad
+          \sigma=\gamma-\tau=0.028 .
+\]
+At starting length $\lambda\le n^{2\tau}$ use block count
+$t_0=\Theta(n^\tau)$, and otherwise use $t_0=\Theta(n^\gamma)$.
+Use powers of two and $b_0=c/t_0$. For each of these two choices
+we prepare the distinct integer moments once. Starting with the
+coordinate block in \cref{sec:initial}, successively apply $B_0$
+and keep just the requested rows of each power. Compute each
+step by the single-column procedure at a modulus exceeding twice
+the absolute entry bound, chosen coprime to $2\rho$. Such a modulus
+is obtained by adding one to a large enough multiple of $2\rho$.
+There are $O(t_0b_0)=O(c)$ column products, each costing
+$\widetilde O(ct_0)$ bits of time. At most one current block
+and the moment list are needed, using $\widetilde O(c^2)$ bits.
+
+Write $t_0=\Theta(n^d)$ with $d=\tau$ or $\gamma$, local to
+this calculation. As before, for each choice of $d$ we have
+\[
+             \sum\lambda=\widetilde O(n),\qquad
+             \sum\lambda h=\widetilde O(c n^d).
+\]
+Restarting from the appropriate integer list preserves these
+estimates. The compact coefficients cost
+$\widetilde O(c b_0\lambda)$ bits of space, within the target
+because $\lambda\le n^{2\tau}$ for $d=\tau$ and $1-\gamma=\tau$
+for $d=\gamma$. Their time exponent is at most
+$1+d+(4-d)\omega\le9.3925$.
+If $\lambda\le n^\tau$ use the dense procedure of
+\cref{sec:initial}. Its space fits, and the rank-sensitive
+elimination bound with $\nu=7/8$ still applies since
+$\sum\lambda h=\widetilde O(c n^\tau)$ and $\tau<1/2$.
+The time exponent of the dense expansion in these rounds is
+$1+f(4,4,4-\tau)<9.65231$.
+
+For larger lengths let $G_*=1$ when $d=\tau$ and
+$G_*=\lceil n^\sigma\rceil$ when $d=\gamma$. Make consecutive
+groups of at most $\lceil J/G_*\rceil$ windows. They have
+$O(c/G_*)$ rows per group. Indeed in the second case
+$h=\widetilde O(c n^{\gamma-2\tau})=O(c/G_*)$.
+In either case
+\begin{equation}\label{eq:group-size}
+          (ch/G_*+h^2)\lambda=\widetilde O(c^2 n^\tau).
+\end{equation}
+
+We specify the entries needed for one group. For every window
+$V_l$ in it, the first extraction needs
+\[
+        V_l S V_l^{\mathsf T},\qquad V_l S F,\qquad
+                   E S V_l^{\mathsf T},
+\]
+as well as the common $ESF$. These matrices give the
+measurements of \eqref{eq:indices}. The second extraction needs
+the same rectangles for $R$. For every such rectangle compute
+\[
+      A R B=A P B-(A P F_1)U_1^{-1}(E_1 S B).
+\]
+Every left or right list in these requests has length $O(h)$.
+For updated inverses use the same rule on the enlarged lists.
+Thus we only need entries of the transforms of $P$ and $S$,
+in total $O(ch/G_*+h^2)$ per group. Recompute the required
+rectangles for each group, retaining just the best choice and
+the previous lists and inverses between groups. In a final
+pass $A$ may instead consist of coordinate rows to output
+$A R F_2$. Divide these rows into groups of size
+$O(c/G_*)$ and then into pieces of length $O(h)$.
+The assembled final basis needs $\widetilde O(c^2)$ bits.
+
+Use the integer representatives and auxiliary moduli of
+\cref{sec:short-width} to form these rectangles, with auxiliary
+bit lengths now $\Theta(n^\tau\log n)$. Only the products involving
+$P$ and $S$ go through this step. Form $\widetilde P$ by the
+displacement expansion and Horner passes, and
+$\widetilde S=B_0\widetilde P$ by one more application to each
+column. Over each auxiliary modulus form the two full evaluation
+transforms, or the required one-sided transforms for the final
+pass. Read off just the entries for the current group. The bit
+length for signed reconstruction is $O(\lambda+t_0\log n)$,
+which is $\widetilde O(\lambda)$ in these rounds. In particular
+the bit length of the auxiliary moduli need not reach $t_0$.
+Only after reconstruction and reduction to the working modulus
+do we apply the short inverses and form the corrections.
+This order avoids a full dense product with inner dimension
+$h$ at each auxiliary modulus.
+
+Including all repetitions, the bit exponents for the large
+displacement products are at most
+\[
+ \begin{aligned}
+  1+f(4,4,4-\tau)&<9.65231,\\
+  1+\sigma+f(4,4,4-\gamma)&<9.66145 .
+ \end{aligned}
+\]
+The Horner and evaluation passes have total exponent at most
+$9+\gamma+\sigma=9.542$. By \eqref{eq:group-size} the conversions
+per group even at quadratic cost per long integer take
+$\widetilde O(c^2 n^\tau\lambda)$ bit time, including conversion
+of the compact coefficients. Summing gives exponent at most
+$9+\tau+\sigma=9.514$. Across all groups of an extraction step,
+multiplication, pivoting and inversion on the small squares cost
+$O(c h^{\omega-1})$ operations up to subpolynomial factors.
+Indeed there are $O(c/h)$ windows or row pieces and
+$G_*=O(c/h)$. The weighted exponent is at most $9+\gamma$
+as in \cref{sec:short-width}. The $O(c)$ pivot inversions
+per step fit too. The logarithmic number of steps,
+the separate image computations and restarts are all covered.
+
+\subsection{Changing the selection thresholds}\label{sec:group-end}
+
+Use $K_*=\lceil c n^{-\tau}\rceil$ for the explicit branches and
+$p=\lceil n^{1.864}\rceil$ there. The high-rank exponent from
+\cref{sec:narrow} becomes
+\[
+         4-1.864+\tau+f(3.514,3.514,1.864)<9.65615.
+\]
+To keep the actual width $k$ in space, on branches with $k\ge p$
+cut the long dimension into lengths $k$ and the batch into widths
+of order $k^\theta$, where $\theta=1.864/3.514$. The cost per batch
+is at most $c k^{1+\epsilon}(1+p/k^\theta)$ up to subpolynomial
+factors, with $\epsilon=f(1,1,\theta)-2$. Both powers of $k$
+are positive. Substituting $K_*$ gives the bound just displayed.
+There are no full batches for $k<p$. The arrays of shape $c,k$
+take $\widetilde O(c^2)$ bits by \eqref{eq:budget-width}.
+For low rank we have $(3.514+1.864)/4<1.345$. Use this last
+upper bound as $w$ in \cref{sec:narrow}, keeping $B_*$ and the
+three fractions there. The per-column exponent
+$16145609/11460800$ exceeds $1.345+1/16$, so includes elimination.
+The total exponent is below $9.636$. The leaf arrays and the
+smaller batch products fit in the target space.
+
+On the compact branches $\sum\lambda=\widetilde O(n^\tau)$.
+The initial selection and the right intervals thus fit by
+\cref{sec:condensed-end}, since $(2+18/31)\eta<2$ and
+$18a/31<\tau$. For the short extension merge switch to the
+resolvent at $G_0\ge t^{0.282}$ and otherwise use $r=0.435$
+with grouped left pieces. The space multiplier on $c^2$ has
+exponent at most
+\[
+        a\max(1-0.282,\,0.282+0.435)\le0.48571264<\tau.
+\]
+The time exponent for these merges is at most
+$9+a(1+0.282-0.435\cdot13/18)<9.655$.
+The other time estimates in \cref{sec:balance} are unchanged.
+This proves \cref{cor:projector}. The rational comparisons
+for both space reductions are included in \file{extra/Budget.lean}.

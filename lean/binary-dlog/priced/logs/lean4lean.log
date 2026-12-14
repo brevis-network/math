@@ -1,0 +1,22 @@
+statement.ndjson.zst: OK
+solve.ndjson.zst: OK
+The pair matches clean-exports.sha256.
+Lean 4.33.1 export 3.1.0
+Standalone SHA256 791e93098584d159e9e86fe3b44548ddb53d593fa917884c7a24ef1cb395061b
+Proof SHA256 901371f408686f5d0040b69587eac01517e951feb296721deb58654508ffcf6d
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 7063 82903
+Total declaration counts {'axiom': 3, 'ctors': 1477, 'def': 17949, 'opaque': 47, 'quot': 4, 'recs': 1305, 'thm': 60815, 'types': 1303}
+Axioms Classical.choice, Quot.sound, propext
+Final theorem SingleDLP.polynomial_time : SingleDLP.PolynomialTime
+[anonymous]:thmDecl BinaryPT.Price.checked_height._proof_1: lean4lean took 13240
+[anonymous]:thmDecl Pricer.Rules.BinaryPT.Decode.directOnList: lean4lean took 2421
+[anonymous]:thmDecl BinaryPT.Price.checked_trace._proof_1: lean4lean took 96745
+[anonymous]:thmDecl Pricer.Rules._private.QuantPT.Finish.0.BinaryPT.Finish.retained: lean4lean took 11259
+[anonymous]:thmDecl Pricer.Rules.BinaryPT.Finish.report: lean4lean took 20930
+[anonymous]:thmDecl Pricer.Rules.BinaryPT.Algorithm.large: lean4lean took 2501
+checked 80118 declarations
+lean4lean accepted the export.
+elapsed_seconds 360.90
+peak_resident_kilobytes 8447348
+exit_status 0

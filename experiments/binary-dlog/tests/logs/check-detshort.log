@@ -1,0 +1,14 @@
+wrong reversal gives entry -49, expected 1
+defect 1 (rank K, rank Lambda, rank W, correction rank) = (3, 4, 3, 1)
+defect 2 (rank K, rank Lambda, rank W, correction rank) = (4, 3, 3, 1)
+defect 3 (rank K, rank Lambda, rank W, correction rank) = (3, 3, 3, 1)
+a = 2/7, initial kernel = 1417/144, total exponent = 69/7
+a = 2/9, initial kernel = 1417/144, total exponent = 89/9
+Toeplitz checks = 43
+nonzero corrections = 6
+polynomial matrices = 25
+singular W = 6
+stride permutations = 12
+tail minors = 51
+wrong reversals detected = 41
+All exact integer-polynomial and rational matrix checks passed.

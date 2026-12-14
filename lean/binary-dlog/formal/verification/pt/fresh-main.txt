@@ -1,0 +1,8 @@
+Entry BinaryPT.Main, isolated build, same local proof sources and pinned dependency versions.
+The command ran in an independent Lake build directory.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ LEAN_NUM_THREADS=1 nice -n 12 /usr/bin/time -f 'elapsed_seconds %e\npeak_resident_kilobytes %M' lake env leanchecker --fresh --verbose BinaryPT.Main
+replaying BinaryPT.Main with --fresh
+elapsed_seconds 981.83
+peak_resident_kilobytes 4178864
+exit_status 0

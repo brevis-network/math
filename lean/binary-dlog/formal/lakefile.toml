@@ -1,0 +1,35 @@
+name = "binarylog"
+version = "0.1.0"
+defaultTargets = ["BinaryPT", "BinaryCM", "BinarySecant", "BinaryCircle", "BinaryTwo", "BinaryHermite", "BinaryHecke", "BinaryKummer", "BinaryLog"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "BinaryLog"
+
+[[lean_lib]]
+name = "BinaryKummer"
+
+[[lean_lib]]
+name = "BinaryHecke"
+
+[[lean_lib]]
+name = "BinaryHermite"
+
+[[lean_lib]]
+name = "BinaryTwo"
+
+[[lean_lib]]
+name = "BinaryCircle"
+
+[[lean_lib]]
+name = "BinarySecant"
+
+[[lean_lib]]
+name = "BinaryCM"
+
+[[lean_lib]]
+name = "BinaryPT"

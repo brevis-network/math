@@ -1,0 +1,120 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (4011 jobs).
+BinaryCM.Base   32 declarations   5 theorems
+BinaryCM.Periods   8 declarations   2 theorems
+BinaryCM.Path   32 declarations   12 theorems
+BinaryCM.ODE   21 declarations   21 theorems
+BinaryCM.AnalyticGerm   8 declarations   7 theorems
+BinaryCM.PolyBasic   22 declarations   22 theorems
+BinaryCM.PolyComp   17 declarations   16 theorems
+BinaryCM.HalfSeries   20 declarations   18 theorems
+BinaryCM.Addition   25 declarations   22 theorems
+BinaryCM.Half   2 declarations   2 theorems
+BinaryCM.TorusDefs   22 declarations   21 theorems
+BinaryCM.TorusRoots   3 declarations   3 theorems
+BinaryCM.TorusCurve   1 declarations   1 theorems
+BinaryCM.Coeff   11 declarations   11 theorems
+BinaryCM.Maps   13 declarations   11 theorems
+BinaryCM.Poly   2 declarations   2 theorems
+BinaryCM.Dup   23 declarations   21 theorems
+BinaryCM.Torus   19 declarations   17 theorems
+BinaryCM.Analytic   6 declarations   6 theorems
+BinaryCM.Cycle   9 declarations   5 theorems
+BinaryCM.BadCycle   4 declarations   4 theorems
+BinaryCM.Chain   17 declarations   16 theorems
+BinaryCM.GoodModelChange   30 declarations   26 theorems
+BinaryCM.DescendFinite   7 declarations   7 theorems
+BinaryCM.Descend   11 declarations   10 theorems
+BinaryCM.Lattice   31 declarations   24 theorems
+BinaryCM.Transfer   14 declarations   13 theorems
+BinaryCM.Place   5 declarations   5 theorems
+BinaryCM.FixedPoint   12 declarations   11 theorems
+BinaryCM.Gauss   8 declarations   8 theorems
+BinaryCM.ReduceMap   2 declarations   2 theorems
+BinaryCM.ReducePoint   20 declarations   13 theorems
+BinaryCM.GoodModel   11 declarations   11 theorems
+BinaryCM.ReduceGroup   3 declarations   3 theorems
+BinaryCM.Special   10 declarations   10 theorems
+BinaryCM.Frob   26 declarations   24 theorems
+BinaryCM.Reduction   1 declarations   1 theorems
+BinaryCM.RootsChoice   3 declarations   3 theorems
+BinaryCM.Realize   4 declarations   4 theorems
+BinaryCM.Main   4 declarations   3 theorems
+BinaryCM   0 declarations   0 theorems
+Checked 41 modules, 519 declarations and 423 theorems
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinaryCM.discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.run_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCM.point_at_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.Ready.of_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.run_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySecant.run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Nu.Extension.weighted_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Nu.Extension.finite_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified BinarySecant.run, required dependencies [BinaryCircle.BinaryInput.parse,
+ BinaryCircle.BinaryInput.read,
+ BinaryCircle.fastDispatch,
+ BinaryCircle.Rabin.check,
+ BinaryCircle.SmallField.first,
+ BinaryCircle.MarkedConstruction.modulus,
+ BinaryCircle.Fields.of_modulus,
+ BinaryCircle.FinitePlan.layout,
+ BinaryCircle.FiniteQuotient.target,
+ BinaryCircle.Plane.Covers.through,
+ BinarySecant.activeList,
+ BinarySecant.Projected.solve,
+ BinarySecant.Projected.matrix,
+ BinaryCircle.Stream.Cached.solve,
+ BinaryCircle.Stream.pick,
+ BinarySecant.Sample.withBias,
+ BinarySecant.RatioReport.entries,
+ BinarySecant.RatioReport.report,
+ BinaryTwo.Fast.direct,
+ BinaryTwo.ReportCost.ph,
+ BinaryTwo.VerifyCost.verify,
+ BinaryTwo.LangLists.solve,
+ BinaryTwo.RootLists.roots], no excluded operations or BinaryCM dependencies
+replaying BinaryCM.Descend
+replaying BinaryCM.FixedPoint
+replaying BinaryCM.Frob
+replaying BinaryCM.PolyComp
+replaying BinaryCM.Chain
+replaying BinaryCM.ReduceGroup
+replaying BinaryCM.Half
+replaying BinaryCM.Periods
+replaying BinaryCM.AnalyticGerm
+replaying BinaryCM.Main
+replaying BinaryCM.Transfer
+replaying BinaryCM.Realize
+replaying BinaryCM.Special
+replaying BinaryCM.Reduction
+replaying BinaryCM.Gauss
+replaying BinaryCM.PolyBasic
+replaying BinaryCM.GoodModel
+replaying BinaryCM.HalfSeries
+replaying BinaryCM.Place
+replaying BinaryCM.ODE
+replaying BinaryCM.Dup
+replaying BinaryCM.TorusDefs
+replaying BinaryCM.Maps
+replaying BinaryCM.TorusRoots
+replaying BinaryCM.Torus
+replaying BinaryCM.Coeff
+replaying BinaryCM.Base
+replaying BinaryCM.Poly
+replaying BinaryCM.RootsChoice
+replaying BinaryCM.DescendFinite
+replaying BinaryCM.ReducePoint
+replaying BinaryCM.TorusCurve
+replaying BinaryCM.Analytic
+replaying BinaryCM.Lattice
+replaying BinaryCM.ReduceMap
+replaying BinaryCM.BadCycle
+replaying BinaryCM.Path
+replaying BinaryCM.Addition
+replaying BinaryCM.Cycle
+replaying BinaryCM.GoodModelChange
+replaying BinaryCM
+The axiom audit and kernel replay cover all BinaryCM modules.

@@ -1,0 +1,383 @@
+\section{Compact inverses and their extension}\label{sec:compact}
+
+We now construct the inverse used in \cref{sec:cache}.
+Its matrix $T$ is a selected square submatrix with unit leading
+minors, padded with an identity. Padding does not change the
+desired product if the new coordinates are set to zero.
+First pad to $c$ and subsequently append the actual pivot rows
+and columns after the padding, with zero cross terms at the
+dummy positions. Thus the old matrix is always a leading
+submatrix and the order never exceeds $2c$.
+
+\subsection{Interleaving with diagonal shifts}\label{sec:shift}
+
+Take a block size $b$ dividing the orders to be used. We will use
+ordinary block leading minors and the minors with the row blocks
+advanced by one. A unit lower bidiagonal block matrix $L_0$ makes
+both kinds units for $T'=L_0T$. Its subdiagonal blocks $C_i$ may
+be chosen diagonal. Here $L_0$ is unrelated to the polarity.
+
+First, for any square matrix $U$ over $\Z/D$ with $D$ odd, one
+can choose an invertible diagonal $C$ with $U+C$ invertible.
+For a scalar $x$ put
+\[
+        h=\gcd(D,(x+1)^{\lceil\log_2 D\rceil}).
+\]
+Choose the shift two modulo $h$ and one modulo $D/h$, ignoring
+modulus one. The moduli are coprime and both the shift and the
+new scalar are units. For example, at $x=8$ modulo 15 the shift
+is 11. For a matrix, first shift the leading half. Apply the rule
+recursively to the Schur complement on the remaining half. The
+second shift is also a diagonal shift of the original trailing
+block. This proves the assertion and gives cost $O(b^\omega)$
+operations and $O(b)$ scalar gcd computations at order $b$.
+This construction needs no factorization. The assertion about the
+existence of $C$ is also proved in \file{extra/DiagonalShift.lean}.
+
+Number blocks from zero. From block elimination obtain
+\[
+ H_{i,:}=T_{i,[0,i)}T_{[0,i),[0,i)}^{-1}\qquad (i>0).
+\]
+These rows, with a minus sign, are the strictly lower blocks of
+the unit lower triangular elimination multiplier, so they can be
+computed together in $O(c^\omega)$ operations. Put $D_0'=I_b$,
+$D_i'=-C_iD_{i-1}'$. Choose $C_i$ successively to make
+\begin{equation}\label{eq:offset}
+           C_i+\left(\sum_{j<i}H_{ij}D_j'\right)(D_{i-1}')^{-1}
+\end{equation}
+invertible by the preceding rule. In fact on inputs supported on
+the first $i$ blocks let $u_j=(Tx)_j$. The first $i$ values
+$u_0,\ldots,u_{i-1}$ are independent coordinates. Vanishing of
+$(T'x)_j$ for $1\le j<i$ forces $u_j=D_j'u_0$. The last condition
+$(T'x)_i=0$ is precisely \eqref{eq:offset} times $D_{i-1}'u_0$
+equal to zero. This proves the shifted minor claim in every residue
+field. Unshifted leading block determinants are unchanged. Each
+choice depends only on the prefix then present and persists after an
+extension. Forming the sums costs $O(c^2)$ operations, since the
+$D_j'$ are diagonal. Keep the rows of $H$ in order, replaying the
+list of earlier diagonal blocks as each new block is read.
+
+Form the symmetric matrix
+\[
+              B=\begin{bmatrix}0&T'\\(T')^{\mathsf T}&0\end{bmatrix}
+\]
+in the interleaved block order $X_0,Y_0,X_1,Y_1,\ldots$.
+After deleting the first block row, every leading square block
+minor is a unit. Indeed the first $j$ remaining rows of blocks
+against the first $j$ columns of blocks use, up to permutations,
+an ordinary leading block minor of length $\lceil j/2\rceil$ and
+a shifted one of length $\lfloor j/2\rfloor$. To recover $T^{-1}v$
+solve with right hand side $(L_0v,0)$ and take the $Y$ part.
+All additional factors and their transposes cost linear time up to
+logarithms for one vector.
+
+\subsection{Using a deficient Krylov matrix}\label{sec:correction}
+
+Let $t=c/b$ and let $u$ be the current number of interleaved
+blocks, so $2t\le u\le4t$. For a matrix $S$ and a block of
+columns $E$ write
+$\mathcal K_v(S,E)=[E,SE,\ldots,S^{v-1}E]$.
+Take $E$ to be the first coordinate block and $R$ block diagonal
+with unit scalar blocks, the first one equal to the identity.
+Set
+\[
+ \begin{gathered}
+ A=RB,\qquad K=\mathcal K_u(A,E),\qquad
+ \Lambda=K^{\mathsf T}R^{-1},\\
+ W_0=\Lambda A K=K^{\mathsf T} B K,\qquad
+ (W_0)_{ij}=E^{\mathsf T}A^{i+j+1}E .
+ \end{gathered}
+\]
+The moment formula follows from $A^{\mathsf T}R^{-1}=R^{-1}A$.
+If the corank of $K$ is at most $h$ over each residue field,
+the corank of $W_0$ is at most $2h$. Here corank means dimension
+minus rank. Apply \eqref{eq:toeplitz-solve} after reversal,
+including the reverse permutation on its output. Put
+\[
+           Q=KG\Lambda,\qquad C_1=I-QA,\qquad C_2=I-AQ .
+\]
+Since $C_1 K G W_0=0$ and $\Lambda A K G W_0=W_0$, the rank of
+$C_1$ is at most $2h$. Select pivot indices $I,J$ of $A C_1$
+with invertible $U=E_J^{\mathsf T} A C_1 E_I$. Then
+\begin{equation}\label{eq:fix-inverse}
+             A^{-1}=Q+C_1 E_I U^{-1} E_J^{\mathsf T} C_2 .
+\end{equation}
+Indeed $A C_1=A C_1 E_I U^{-1}E_J^{\mathsf T} A C_1$ by
+elimination. Multiplying the proposed inverse on the left and
+right by $A$ proves the formula since $A C_1=C_2 A$.
+Omit a correction of width zero.
+
+Once the scales are selected, the dense preprocessing costs
+$O(c^\omega)$ ring operations. Use doubling for the constant
+Krylov matrix, the dense expansion of $G$ and ordinary products
+and unit-pivot eliminations. During batches retain the labels,
+the scales, the compact coefficients of $G$ and the small inverse
+in \eqref{eq:fix-inverse}. Horner evaluation and its transpose
+use $O(t)$ applications of $A$ or $A^{\mathsf T}$ per block of
+right hand sides. All other long operations in $Q$ are the two
+polynomial products of \eqref{eq:toeplitz-solve}.
+
+There is a useful economy when only the initial projector is needed.
+Let $T^{-1}=P_L A^{-1}P_R$ denote the embeddings, scaling and
+extraction just described, including $B^{-1}=A^{-1}R$. Denote
+the initial rows by $H_{\rm old}$ and let $F_0$ index the $k$
+free columns of $Z_0=I-E_S T^{-1} H_{\rm old}$ in
+\cref{sec:cache}. Its other columns
+vanish. In place of the square $U^{-1}$ retain
+\begin{equation}\label{eq:free-fix}
+                U^{-1}E_J^{\mathsf T} C_2 P_R H_{\rm old} E_{F_0},
+\end{equation}
+of area at most $2hk$. To apply $Z_0$ take the free input
+coordinates, use $Q P_R H_{\rm old} E_{F_0}$ for the first part and apply
+$C_1 E_I$ after \eqref{eq:free-fix} for the correction. Then
+extract and subtract as in the definition of $Z_0$. The transpose
+reverses these operations. All products forming the retained
+matrix can be made during the dense preprocessing.
+
+\subsection{Combining intervals of scales}\label{sec:merges}
+
+The following lemma is the main selection argument. Its extra
+first block row is used only during a rank test. All claims about
+generic rank can be checked over a single residue field at a time.
+
+Delete the first block row of $B$. More generally let $C$ have
+$u$ block rows and $u+1$ block columns of width $b$, with all
+leading square block minors units. Include any scales already
+chosen in its rows. Its Krylov matrix is formed by adjoining an
+arbitrary first block row and using input $E$ and $u+1$ powers
+starting at zero. Its rank is independent of that row. In fact
+replacing a matrix $A$ by $A+EV$ adds to each power block
+$A^jE$ only combinations of earlier ones.
+
+Cut the $u$ rows of $C$ into nonempty consecutive intervals of
+lengths $u_i$, $0\le i<g$. The local problem for an interval is
+formed by eliminating the preceding square prefix of $C$ and
+retaining its next $u_i$ block rows and $u_i+1$ block columns.
+It still has unit leading block minors. Row scalings before the
+interval cancel in the Schur complement. Suppose the local Krylov
+coranks are at most $h_i$.
+
+\begin{lemma}\label{lem:merge}
+Multiply row blocks of interval $i$ by $z^i$. Over the rational
+function field, the combined Krylov corank is at most $\sum_i h_i$.
+One can choose a constant first block row and a constant block row
+$F$, with $O(((u+1)b)^\omega)$ ring operations, so that for the
+augmented and scaled matrix $A(z)$ the block Hankel matrix
+\[
+             [F A(z)^{j+l} E]_{0\le j,l\le u}
+\]
+has generic corank at most $2\sum_i h_i$. At any tested value its
+corank is an upper bound on the right Krylov corank.
+\end{lemma}
+\begin{proof}
+Write $C=L'V$, where $L'$ is invertible block lower triangular
+and $V$ is block upper echelon, with identity pivot blocks and an
+extra last column. Take as first row $P$ the sum of the block
+rows of $V$ plus $I_b$ in the last block. Denote the augmented
+constant matrix by $B'$. For every $j=0,\ldots,u$,
+\[
+        P_j-P_{[0,j)} C_{[0,j),[0,j)}^{-1} C_{[0,j),j}=I_b .
+\]
+Indeed the term subtracted is the sum of the first $j$ blocks in
+column $j$ of $V$. This proves invertibility of every leading
+block submatrix of $B'$.
+
+Group the extra block with interval zero, giving sizes
+$v_0=u_0+1$, $v_i=u_i$ for $i>0$. Use a block factorization
+$B'=L\,\diag(D_i)\,U$ in these groups with $L,U$ unit triangular.
+Write $H=L^{-1}E$. Then $\mathcal K_{v_i}(D_i,H_i)$ has corank at
+most $h_i$. For $i=0$ this follows from first-row independence.
+For $i>0$ eliminate the preceding rows of $C$ first. Write the
+local problem as $[G_i,S_i]$, with initial block $G_i$.
+The remaining first row on these positions is $[I_b,Y_i]$.
+Eliminating its initial identity gives
+$D_i=S_i-G_iY_i$ and $H_i=-G_i$. Adjoining a zero first row
+to $[G_i,S_i]$ gives, after removing the initial identity in its
+Krylov matrix, precisely $\mathcal K_{u_i}(S_i,G_i)$.
+The same invariance under input feedback proves the claim.
+
+We pass from powers to shifted inverses. For any square matrix
+$T$ and $m$ distinct shifts $x_l$ with $T-x_lI$ invertible, the
+matrices $(T-x_lI)^{-1}$ have the same linear span as
+\[
+          P(T)^{-1}T^j,\quad 0\le j<m,\qquad
+          P(X)=\prod_l (X-x_l).
+\]
+Indeed $P(X)/(X-x_l)$ form a basis of polynomials of degree
+below $m$, by evaluation at the shifts. All matrices commute
+with $P(T)$. Consequently the horizontal concatenation of
+$(T-x_lI)^{-1}E$ has the rank of $\mathcal K_m(T,E)$, and stacking
+$F(T-x_lI)^{-1}$ gives the analogous left rank. These statements
+use a common invertible multiplier on the outside and an
+invertible change of polynomial basis on the inside. The span
+calculation is verified in \file{extra/Resolvent.lean}.
+
+Choose $v_i$ shifts $x=z^i\lambda$ per group $i$, using independent
+indeterminates $\lambda$. This field extension is for the proof
+only. For a shift in group $i$ write
+\[
+ A(z)-z^i\lambda I=\diag(z^{\min(j,i)}I)_j\,N_i,\qquad
+ N_i=\diag(z^{(j-i)_+}I)_j B'
+                    -\lambda\diag(z^{(i-j)_+}I)_j.
+\]
+At $z=0$ the rows of $N_i$ before group $i$ are unchanged
+from $B'$, the diagonal block of group $i$ is reduced by
+$\lambda I$, and the rows below it come from $-\lambda I$.
+Eliminating the preceding groups gives the invertible block
+$D_i-\lambda I$. Thus $N_i^{-1}$ is regular at zero. Moreover
+\[
+      (A(z)-z^i\lambda I)^{-1}E=N_i^{-1}E .
+\]
+At zero this has no entries below group $i$ and has group $i$
+equal to $(D_i-\lambda I)^{-1}H_i$, by the same elimination.
+Concatenate the columns in group order. At zero the result is
+block upper triangular and its diagonal blocks have ranks
+at least $b v_i-h_i$ by the local change of basis. Choosing
+minors on the diagonal proves the right rank bound. Specializing
+a matrix of rational functions regular at zero cannot raise rank.
+Extending the field of scalars has not changed the rank of the
+original Krylov matrix.
+
+To choose a left block row for a local pair $D_i,H_i$, retain
+independent columns of its Krylov matrix greedily in power order,
+breaking ties by input index. On each input $j$ these form a prefix
+of length $\ell_j$. Indeed multiplying a dependence by $D_i$
+gives a dependence on earlier columns at the next power.
+For row $j$ of $F_i$ take the row of a left inverse on the
+retained columns dual to the last retained power of $j$, or zero
+for an empty prefix. The rows
+$(F_i)_{j,:}D_i^{\ell_j-1-u'}$ for $0\le u'<\ell_j$ pair with
+the retained columns in a unit upper triangular matrix in order
+of $(u',j)$. A column at an earlier power or earlier input of the
+same power has zero pairing, by the greedy order. Consequently
+the corresponding left Krylov matrix has corank at most $h_i$ too.
+Take $F=[F_0,\ldots,F_{g-1}]U$. For the left test use
+\[
+ z^i F(A(z)-z^i\lambda I)^{-1}
+            = F N_i^{-1}\diag(z^{(i-j)_+}I)_j .
+\]
+The row scaling is invertible at the generic point. At zero all
+blocks before $i$ vanish. Block $i$ is
+$F_i(D_i-\lambda I)^{-1}$ because eliminating the preceding
+columns replaces $F$ in this block by $(F U^{-1})_i=F_i$.
+Stacking the rows now proves the left bound in exactly the
+same way. The product of the two Krylov matrices is the stated
+Hankel matrix. Constant power doubling, block elimination and
+the local left inverses fit the claimed cost. No auxiliary
+indeterminate or shifted inverse is needed in the computation.
+\end{proof}
+
+\subsection{A binary tree of rank tests}\label{sec:binary}
+
+We detail the allowance for rank loss. In particular the smallest
+intervals will not need exact polynomial determinant computation.
+In a family of square matrices of order $N$ and entry degree $d'$
+over a field, an excess corank of $e$ at a point, relative to
+generic corank, makes any nonzero maximal generic minor vanish
+there to order at least $e$. Apply constant row operations on that
+minor to make $e$ rows zero at the point. Thus among $J$ distinct
+points the smallest excess corank is at most $Nd'/J$.
+A proof over an arbitrary field, given a nonzero minor, is in
+\file{extra/RankLoss.lean}.
+The stopping test can use any known upper bound on generic corank,
+plus $\lfloor Nd'/J\rfloor$. A failure of that test after unit-pivot
+elimination persists in every remaining residue field. Consequently
+the same trial count suffices along each path, even if different
+prime divisors need different successful points. The procedure
+splits at nonunit pivots, without ever assuming a simultaneous
+good point in advance.
+
+Use a balanced binary tree on $U$ block rows of a local problem.
+For any $1\le w\le t$ we can make its right Krylov corank
+$O(bU/w)$ using
+\begin{equation}\label{eq:binary-cost}
+    \widetilde O\big((bU)^\omega U^{2/3}
+                         +b^\omega U^2 w\big)
+\end{equation}
+ring operations for the ranges below. A single block row needs
+only scale one, since its first block is a unit matrix in the
+sense of invertibility. At each internal node of length $u$ apply
+\cref{lem:merge} with two children, using a common number
+$J=\lceil 16 Uw\log_2(2U)\rceil$ of nonzero test points.
+Their number will be less than every remaining characteristic.
+With $N=(u+1)b$ the entry degree of the Hankel matrix is at most
+$2u$. Give the parent twice the sum of its children's allowances
+plus $\lfloor 2Nu/J\rfloor$. Contributions from depth $i$
+are amplified by $2^i$, but there are at most $2^i$ nodes there
+and each has $u=O(U/2^i)$. Hence the total allowance at the root
+is $O(bU^2\log(2U)/J)$, as claimed. After the test retain just
+the chosen scales for the next merge.
+
+Here is how to achieve \eqref{eq:binary-cost}. The different
+moments of the test are $FA(z)^jE$, $0\le j\le2u$, with $A(z)$
+affine in $z$. Put $l=\lceil u^{2/3}\rceil$ and suppose
+$l^2=O(N)$, as will hold here. By polynomial matrix doubling
+form $A(z)^l$. Form the blocks $A(z)^jE$ for $0\le j<l$ by
+successive multiplications. At one step stack their current
+coefficient columns, at most $O(bl)=O(N)$, and use the two
+constant coefficient matrices of $A(z)$. These operations cost
+$\widetilde O(N^\omega l)$ in total.
+
+Form the left blocks $F A(z)^{il}$ successively, up to
+$i=\lfloor2u/l\rfloor$. Cut each polynomial row into pieces of
+length $l$ and stack them, obtaining $O(bu/l)=O(N/l)$ rows.
+Multiply this stack by $A(z)^l$ and shift and add the overlapping
+pieces. A constant-coefficient product of shape $N/l,N,N$
+costs $O(N^\omega/\sqrt l)$ using outer block counts $l,l^2,l^2$
+with exponent four by \eqref{eq:avz-shape}, and inner square
+products of size $O(N/l^2)$, with rounding. Polynomial coefficients
+cost another $\widetilde O(l)$. With $O(u/l)$ steps this is
+$\widetilde O(N^\omega u^{2/3})$. Finally stack all left pieces
+at once, of total height $O(b(u/l)^2)=O(N)$, and multiply by
+the short right blocks. Recombining their coefficients gives
+all the moments. Space is $\widetilde O(N^2u^{2/3})$ ring
+elements. This computation uses only the affine dependence of
+the rows and the stated dimensions.
+
+Evaluate the distinct blocks at all $J$ points by monic remainder
+trees, and test each Hankel corank by the shifted degrees in
+\cref{sec:blocks}. This costs $\widetilde O(b^\omega u J)$ operations
+at the node, including evaluation since $J\ge u$, and
+$\widetilde O(b^2 u J)$ elements for the tables. At each tree
+level node lengths sum to $U$. The dense Schur complements and
+left rows can be formed within the first term of
+\eqref{eq:binary-cost}. Summing levels proves that bound with
+$\widetilde O((bU)^2 U^{2/3}+b^2 U^2 w)$ elements of storage.
+
+\subsection{A short appended interval}\label{sec:short-merge}
+
+One further speedup concerns a merge at total length $O(t)$ with
+only $O(t/G_0)$ new blocks, $1\le G_0\le\sqrt t$. The right
+interval rows alone are multiplied by the parameter, so the
+trial matrix has form $A(z)=A_0+zUV^{\mathsf T}$ with inner
+dimension $r=O(c/G_0)$. One can pad that dimension to
+$\Theta(c/G_0)$. To obtain the moments put
+$H=(I-xA_0)^{-1}\bmod x^e$ with $e=O(t)$ large enough for all
+the powers required. Over this truncated ring the resolvent
+identity gives
+\begin{equation}\label{eq:resolvent}
+ \sum_{j<e} x^j F A(z)^j E =
+ FHE+\sum_{i=1}^{e-1}(xz)^i FHU(V^{\mathsf T}HU)^{i-1}V^{\mathsf T}HE .
+\end{equation}
+This follows by expanding in the number of occurrences of
+$zUV^{\mathsf T}$.
+
+First obtain all four series involving $H$ as constant-matrix
+moments between blocks of width $O(r)$. Take $\lceil\sqrt e\rceil$
+short powers on the right and the corresponding giant steps
+on the left, concatenating by doubling. The largest concatenation
+has width $O(r\sqrt t)$. Cutting it into lengths $c$ costs
+$\widetilde O(c^\omega (1+r\sqrt t/c)^2)=
+\widetilde O(c^\omega t/G_0^2)$ operations, including the final
+product forming all pairs. Next work over the truncated ring
+with the fixed matrix $V^{\mathsf T}HU$ of order $r$, using
+the same construction on blocks of width $b$. Now
+$b\sqrt t=O(r)$, so the cost including polynomial arithmetic is
+$\widetilde O(r^\omega t)$, no larger. The working space is
+$\widetilde O(c^2t/G_0^2)$ elements, including the $O(b^2t^2)$
+output coefficients. Together with the general affine computation
+of \cref{sec:binary} this gives the time
+\begin{equation}\label{eq:two-moments}
+         \widetilde O\big(c^\omega
+                       \min(t/G_0^2,t^{2/3})\big).
+\end{equation}

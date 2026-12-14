@@ -1,0 +1,325 @@
+\section{Recovering an image in smaller space}\label{sec:condensed}
+
+We can save more space by using a deterministic rank condenser on
+both sides of a matrix. The large products will now take place over
+auxiliary moduli. The point of choosing the condenser carefully is
+that it too admits a fast product over \emph{each} auxiliary modulus,
+even though its rank guarantee is over the original residue fields.
+
+\begin{theorem}\label{thm:condensed}
+For binary discrete logarithms as in \cref{thm:main}, the deterministic
+time bound of \cref{thm:adaptive} holds with
+$\widetilde O(n^{17/2})$ working bits.
+\end{theorem}
+
+We keep the fast selection algorithm, with a different initial
+kernel computation in place of \cref{sec:panels} and changes in the
+scheduling of polynomial products in \cref{sec:compact}.
+We take full small prime powers through $\max(2q,12c)$, still
+$O(q^2)$. This fits even the larger cutoff and small-prime
+budget of \cref{sec:fold}. Replacing $L$ by the remaining
+cofactor preserves the lift argument of \cref{lem:extra} because
+the additional factors removed are coprime to it.
+
+\subsection{A short list of two-sided measurements}\label{sec:windows}
+
+Use the folded Wronskian construction of
+\cite{FS,FG}. We include the needed estimate because its use for
+the row and column spaces simultaneously, and the treatment of
+nonreduced residue rings below, are important here.
+
+Fix $1\le h\le c$ and put $J=\lceil 4c/h\rceil$. Let $V$ have
+$2hJ\le10c$ rows and $c$ columns with entries
+\[
+              V_{ij}=\theta^{ij},\qquad i,j\ge0.
+\]
+Denote its consecutive blocks of $2h$ rows by $V_l$,
+$0\le l<J$. Work first over a field where the multiplicative
+order of $\theta$ is at least $12c$.
+\begin{lemma}\label{lem:windows}
+If $T$ has order $c$ and rank $r\le h$, some matrix
+$V_l T V_l^{\mathsf T}$ has rank at least $r/2$.
+\end{lemma}
+\begin{proof}
+We may suppose $r>0$. For an $r$-dimensional subspace identify
+its vectors with coefficient columns of polynomials of degree
+below $c$. Eliminate from the constant term upwards and normalize
+the pivots to choose a basis $f_j=X^{d_j}g_j$ with $g_j(0)=1$
+and distinct $d_j$. The polynomial
+\[
+             \det[f_j(X\theta^i)]_{0\le i<r,\ 1\le j\le r}
+\]
+is nonzero. Indeed after factoring $X^{d_j}$ out of column $j$
+and setting $X=0$ we obtain the transpose of the Vandermonde
+matrix on the distinct $\theta^{d_j}$. The original determinant
+has degree at most $r(c-1)$.
+If block $l$ loses $e_l$ dimensions on the subspace, each
+of the $2h-r+1$ windows of $r$ successive rows inside that
+block loses at least $e_l$. Each starting point gives a distinct
+power of $\theta$. By the multiplicity bound of \cref{sec:binary},
+\[
+                     \sum_l e_l\le\frac{r(c-1)}{2h-r+1}.
+\]
+Apply this to the image and transpose image of $T$. For each $V_l$, the dimension lost on the subspace
+$\operatorname{im}(T V_l^{\mathsf T})$ is at most that lost
+on $\operatorname{im} T$, by intersecting with $\ker V_l$.
+Consequently the two one-sided losses sum to an upper bound for
+the two-sided rank loss. Their mean sum is below $r/2$ since
+$J(2h-r+1)>4(c-1)$.
+\end{proof}
+
+\smallskip\noindent
+\textbf{Choosing the ratio.}
+We need this order condition in every remaining residue field
+of $\Z/D$. Put $m=12c$. Maintain an element with the same known
+order $e<m$ in every such field, initially $1$ of order one.
+Scan the integers $a=2,\ldots,m$. Skip $a$ if $a^e=1$.
+Otherwise compute its order up to $m-1$ by successive powers.
+Use the split rule of \eqref{eq:split} whenever a difference
+from one is a nonzero nonunit. If no power tested equals one,
+use $a$ as $\theta$. Otherwise, for the new order $e'$, replace
+the maintained element by one of order $\operatorname{lcm}(e,e')$.
+Indeed, assign each prime power in this least common multiple to
+one of the two orders containing it. Power the two elements down
+to the assigned relatively prime orders and multiply. Factoring
+the small integers $e,e'$ by trial is sufficient.
+Return when the order reaches $m$. Each replacement at least
+doubles the order. If the scan ended without success, all the
+$m$ distinct nonzero residues $1,\ldots,m$ would be roots of
+$X^e-1$ with $e<m$ in a remaining residue field, which is
+impossible. One can even start this search afresh at every split.
+With $O(n)$ starts, $\widetilde O(c)$ scalar tests per start and
+$\widetilde O(n^2)$ bits of time per test the cost fits easily.
+This search does not factor the working modulus.
+
+\subsection{Successive extraction over a residue ring}\label{sec:extract-image}
+
+Return to the construction of \cref{sec:initial}. Write
+$t_0=\Theta(\sqrt n)$, $b_0=c/t_0$ and let $h$ be the nullity
+given by the approximant basis. Put $T=P_0=I-KGY$ initially.
+Every subsequent residual $T$ will satisfy
+\begin{equation}\label{eq:invisible}
+                     T Z=0,\qquad Z=K G W_0 .
+\end{equation}
+In every remaining residue field $Z$ has rank at least $c-h$,
+since $YZ=W_0$. If $h=0$ the initial $T$ is zero.
+
+Otherwise compute the list of $J$ measurements
+$V_l T V_l^{\mathsf T}$ over the current ring. Perform elimination
+with unit pivots, splitting as in \cref{sec:rounds}. Completed
+decompositions and the ratio condition on $\theta$ persist on
+a continuing child. Choose a measurement of greatest achieved
+rank $s$. If $s>0$, take its pivot rows and columns. This gives
+a selection $A$ of $s$ rows of $V_l$ and a selection $B$ of
+$s$ columns of $V_l^{\mathsf T}$ with $U=ATB$ invertible. Retain
+\[
+                   X=TB,\qquad Y'=U^{-1}AT,
+                   \qquad T\ \gets\ T-XY' .
+\]
+All old factors are retained. The update preserves
+\eqref{eq:invisible}. In each residue field the rank decreases
+by exactly $s$, by splitting the image into the span of $X$ and
+the kernel of $A$ on that image. The chosen $s$ is at least half
+the current rank in each field by \cref{lem:windows}. Hence there
+are only $O(\log(2c))$ positive updates on a continuing path and
+the sum of their widths is at most $h$.
+
+It remains to justify the stopping test $s=0$. In that case all
+measurements are zero in the current ring. This must imply that
+$T$ itself is zero, even modulo prime powers. If $T$ is nonzero
+at a component $p^e$ of $D$, let $p^a$, $a<e$, be the largest
+common power dividing its entries there. Divide by $p^a$ before
+reducing modulo $p$. The resulting nonzero matrix $\bar T$
+still satisfies $\bar T\bar Z=0$, so has rank at most $h$.
+All its measurements vanish, contradicting \cref{lem:windows}.
+This use of \eqref{eq:invisible} avoids inferring a ring identity
+from a field rank bound alone.
+
+At termination $P_0=\sum XY'$. The collected $X$ columns span
+its image, since they all belonged to that image. They are
+independent with a left inverse. Indeed the selected rows $A$
+from previous updates annihilate the later columns, with diagonal
+blocks $U$ on the matching columns. Thus we have exactly the image
+basis needed for the two final eliminations.
+
+\subsection{Computing the measurements without the full matrix}\label{sec:short-width}
+
+If the round starts at bit length $\lambda\le\sqrt n$, use
+\cref{sec:initial} as written. Its dense arrays already fit.
+Otherwise store the compact coefficients of $G$ and its first
+block column. A round begins with the integer moments. Smaller
+children restart from these moments. As in \cref{sec:panels},
+\[
+               \sum\lambda=\widetilde O(n),\qquad
+               \sum\lambda h=\widetilde O(c t_0).
+\]
+For a large round both $c b_0\lambda$ and $c h\lambda$ are
+$\widetilde O(c^2\sqrt n)$. We describe two passes per positive
+update. One obtains all measurements, the other the two thin
+arrays $TB,AT$. At the last update only the first pass is needed.
+
+\smallskip\noindent
+\textbf{Integer representatives.}
+Take bounded nonnegative representatives of $D_i,V_j$ from
+the dense expansion of $G$ in \cref{sec:blocks}, as well as of
+its first block column. Here $V_j$ are the Laurent coefficients
+in that formula, distinct from the evaluation matrix $V$ in
+\cref{sec:windows}. Use the displacement recurrence over the
+integers, producing a representative $\widetilde G$ without
+intermediate modular reductions. The entries have
+$O(\lambda+\log n)$ bits, as they are sums of polynomially many
+products. Use the exact integer $K,Y$ and representatives of the
+retained factors to give
+\[
+               \widetilde T=I-K\widetilde GY
+                                    -\sum\widetilde X\widetilde Y'.
+\]
+The entries have $O(\lambda+t_0\log n)$ bits. This formula
+represents the residual modulo the current divisor even when
+earlier data came from larger moduli.
+
+To represent the evaluation matrix use
+\[
+          ij=\binom{i+j}{2}-\binom{i}{2}-\binom{j}{2}.
+\]
+Take integer representatives of the three corresponding powers
+of $\theta$ separately, using its inverse for the two minus signs.
+Their ordinary product is an integer representative of $V_{ij}$.
+This particular lift is essential. It has two diagonal scalings
+and a Hankel product over the integers and therefore admits
+quasi-linear multiplication by convolution over every auxiliary
+residue ring. There is no need for the order condition, or even
+invertibility of these lifted coefficients, in those rings.
+The same assertion holds for the transpose.
+
+Consequently all the requested entries of one pass are bounded
+in absolute value by $2^B$ for an effectively computable
+$B=O(\lambda+t_0\log n)$. For instance bound each matrix
+product by the inner dimension times the product of the entry
+bounds, using the sum of absolute values for each displacement
+sum. For the powers defining $K,Y$ use $(c\max(1,\|B_0\|_\infty))^{t_0}$
+where $B_0=A_0\Pi$ and the norm here is the maximum absolute entry.
+
+\smallskip\noindent
+\textbf{One auxiliary modulus at a time.}
+Choose distinct small primes not dividing $2\rho$, raising each
+to a power of bit length $\Theta(t_0\log n)$ until the product
+exceeds $2^{B+1}$. The total bit length is
+$O(\lambda+t_0\log n)=\widetilde O(\lambda)$.
+Primes of $O(\log n)$ bits suffice. One may precompute primes
+up to $n^3$ by trial division, using the elementary lower bound
+on the prime product in \cref{sec:mixed}. For the finitely many
+small sizes use the elementary algorithm.
+
+Over each auxiliary modulus form the whole $\widetilde G$ by
+its displacement formula. Apply $Y$ on the right and $K$ on the
+left by Horner evaluation, using the single-column procedure
+for the integer matrix $B_0$ and its transpose. The denominators
+in the projected transfer divide powers of $\rho$ and are units.
+Subtract the retained products and perform the required evaluation
+transforms on the full residual. Retain only the entries of the
+diagonal blocks of the two-sided transform on the first pass, or
+the selected columns and rows of the one-sided transforms on the
+second. There are $O(ch)$ retained entries in either case. Use
+centered Chinese remaindering on these entries, then reduce the
+reconstructed integers to the working modulus. One must not test
+a rank over the auxiliary moduli in place of a rank over the
+working modulus.
+
+\smallskip\noindent
+\textbf{Cost of the initial step.}
+At auxiliary bit length $\ell'$ the dense expansion costs
+$n^{f(4,4,7/2)+o(1)}\ell'$ in bit time. The retained products
+cost at most this times $O(1+h/b_0)$ by cutting the common
+dimension into lengths $b_0$. The rational formulas may use
+integer products first as in \cref{sec:records}, with $O(\ell'+
+\log n)$ bits per temporary residue. The two Horner passes cost
+$\widetilde O(c^2 t_0\ell')$ and the evaluation transforms
+$\widetilde O(c^2\ell')$. Reuse the large workspace after each
+auxiliary modulus. It has size $\widetilde O(c^2\sqrt n)$ bits.
+Splitting the compact data and reconstructing the retained
+entries takes at most $\widetilde O(c(b_0+h)\lambda^2)$ bit
+time per pass, even with schoolbook conversion and sorted records.
+The total exponent of this last bound is at most $9.5$.
+
+The ranks, inverse and application of $U^{-1}$, and the final
+thin eliminations, cost $O(c h^{\omega-1})$ ring operations per
+pass when $h>0$, by square blocking. There are $O(c)$ pivots
+per pass. Summing the operation counts with their bit lengths
+uses $\sum\lambda h^{\omega-1}\le c^{\omega-2}\sum\lambda h$,
+so gives bit exponent at most $9.5$. The larger products have
+total exponent at most $1+f(4,4,7/2)=135/14$, since
+$\sum\lambda(1+h/b_0)=\widetilde O(n)$. The initial kernel
+step therefore keeps its previous time exponent.
+
+\subsection{Space for the selection steps}\label{sec:condensed-end}
+
+We give the remaining changes to \cref{sec:budget}.
+First evaluate the trial polynomials in groups no larger
+than their degree bound plus one, testing each group before
+the next. With degree bound $O(u)$ and $J\ge u$ this leaves
+the total evaluation time unchanged up to logarithms. The
+evaluation tables in \cref{sec:binary} now require only
+$\widetilde O(b^2u^2)$ elements per node. The same change
+applies in \cref{sec:short-merge}. The top merge of
+\cref{sec:firstcompact} already works one point at a time.
+
+For the affine moments of \cref{sec:binary} take $l=\lceil u^r\rceil$
+with $r=18/31$. A product of shape $N/l,N,N$ costs
+$O(N^\omega/l^{13/18})$ ring operations, up to subpolynomial
+factors. Indeed use outer block counts $l^9,l^{10},l^{10}$
+and square products of order $O(N/l^{10})$ inside, since
+\[
+           10\omega-f(10,10,9)=13/18 .
+\]
+Rounding is allowed since $l^{10}=O(N)$ for $N=(u+1)b$ and
+$u=O(t)$. Indeed $u^{10r-1}=O(t^{10r-1})=O(b)$ by
+$10ra<4$. The cost of constructing the short powers
+is $\widetilde O(N^\omega l)$. The successive left products
+cost $\widetilde O(N^\omega u/l^{13/18})$, counting $O(u/l)$
+steps at $\widetilde O(l)$ times the constant product cost.
+The final concatenation of height $O(b(u/l)^2)$ still fits in
+one product as $r>1/2$. Thus the former exponent
+$2/3$ on $u$ becomes $18/31$ in both time and space. In
+particular the initial interval space has bit exponent at most
+\[
+               8+\tfrac12 + a\big((2+18/31)\eta-2\big)
+                  < 8+\tfrac12
+\]
+since $\eta=0.774$. The right intervals in \cref{sec:prefix}
+use at most $\widetilde O(c^2t^{18/31})$ bits as
+$\lambda=\widetilde O(G_0)$ and their order is $O(c/G_0)$.
+
+For a short extension merge with $G_0\ge t^{4/15}$ use
+\eqref{eq:resolvent} with $\widetilde O(c^2 t/G_0^2)$ elements.
+For $G_0<t^{4/15}$ use the affine computation with $r=7/15$.
+Now the final stack of left pieces can exceed $N$ rows.
+Process it in consecutive groups of at most $N$ rows, storing
+only the current left power and the short right powers. There
+are $O(1+u/l^2)$ groups and the final cost is
+$\widetilde O(N^\omega(l+u/l))$. This fits the construction cost
+$\widetilde O(N^\omega(l+u/l^{13/18}))$. Coefficients are
+accumulated by sorted indices, with $O(b^2u^2)$ output slots.
+Thus on both sides of the threshold the space in bits is at
+most $\widetilde O(c^2 t^{11/15})$, since
+$\lambda=\widetilde O(G_0)$. At one level the sum of starting
+bit lengths is also $\widetilde O(G_0)$. In units of
+$c^{\omega+o(1)}$ the two total costs are bounded by
+\[
+     t^{11/15},\qquad
+     t^{\,1-(7/15)(13/18)+4/15}=t^{251/270},
+\]
+respectively. The second bound gives exponent $9+251a/270<9.63$.
+The remaining extension terms have the same time bounds as before.
+
+\begin{proof}[Conclusion of \cref{thm:condensed}]
+Both $11a/15<1/2$ and $18a/31<1/2$. All dense arrays on compact
+branches have $\lambda=\widetilde O(n^{1/2})$. The explicit
+branches use at most $O(c K_*)$ residues apart from the leaf
+workspace, which also fits. The pending restart data, initial
+integer moments and field operations are covered by the preceding
+bounds and \cref{sec:panels}. The largest arrays now use
+$\widetilde O(c^2\sqrt n)$ bits. The two-sided measurements and
+the revised affine products preserve the time bound, proving the
+theorem.
+\end{proof}

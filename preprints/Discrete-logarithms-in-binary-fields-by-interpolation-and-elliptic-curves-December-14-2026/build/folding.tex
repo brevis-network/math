@@ -1,0 +1,771 @@
+\section{A faster randomized algorithm in small space}\label{sec:fold}
+
+We can improve the randomized bound while reducing the space
+to nearly the number of columns in the circle matrix. The
+following argument needs no fast matrix multiplication.
+
+\begin{theorem}\label{thm:fold}
+There is a uniform Las Vegas algorithm for \cref{thm:main}
+using $n^{8+o(1)}$ expected bit time and $n^{4+o(1)}$ working
+bits on a fixed number of tapes. The same bounds suffice for
+preparing the full table of \cref{thm:table} at the parameters
+used in this section.
+\end{theorem}
+
+Here is the idea. The rational comparison of
+\cref{lem:rational-lift} lets us solve just one square system
+of order $c=\Theta(q^2)$ over the rationals. We will read the
+answer one binary digit at a time, using $c^{1+o(1)}$ such
+steps. Each step needs one integer matrix-vector product.
+The relevant matrix has $c^{3/2+o(1)}$ original rows before
+compression. We describe two tools to avoid even listing those
+rows during a product.
+
+\begin{enumerate}
+\item An exact evaluation method for polynomial conditions
+over a small field computes many sums in nearly the time needed
+to read the input and write the output. A distance argument
+keeps the total polynomial degrees manageable when lifting to
+a power of two.
+\item Random signed sums along affine lines preserve the rank
+needed over odd residue fields. The signs and the output
+indices are simple enough to include in the first method.
+\end{enumerate}
+
+\subsection{Parameters}
+
+In this section $b,H$ are binary and relative degrees.
+We write $Z$ for the point of order two formerly denoted by $b$
+and $\langle Q\rangle$ for the kernel of $\varphi$.
+Put $l_0=\lceil\log_2((32d)^2)\rceil$ for $d=2n$ and take
+\[
+ b=\max(2,\lfloor(\log_2 l_0)/3\rfloor),\quad a=2^b,\quad
+ H=2\left\lceil l_0/(2b)\right\rceil,\quad l=bH .
+\]
+Let $q=a^H=2^l$ and $s=2^{l/2}$. Thus $s\ge32d$,
+$q=\widetilde O(n^2)$, $a=\Theta(l^{1/3})$ and
+$H=\Theta(l/\log l)$. We use $k_0=\F_a$ inside $k=\F_q$.
+We take full small prime powers through $q^3$ in place of $2q$.
+All unit and divisibility arguments of \cref{sec:parameters}
+still apply. If $L=1$ we need only the small components.
+Any bounded list of exceptional degrees can use enumeration.
+
+\subsection{Exact sums defined by polynomial conditions}
+
+\begin{lemma}\label{lem:coded}
+Let $x,y,t$ be lists of coordinates over $k_0$, of total
+length $O(H)$. The lengths of $x$ and $y$ are each at most
+$2H+o(H)$. Let $P_j(x,y,t)$ be $O(H)$ polynomials over $k_0$
+of bounded total degree, and let $v$ be an integer array on
+the $x$ coordinates with entries of $O(l)$ bits. All the sums
+\[
+        w(y)=\sum_{x,t} v(x)\,[P_j(x,y,t)=0\text{ for all }j]
+\]
+can be computed exactly in deterministic $q^{2+o(1)}$ bit time
+and working bits. The same holds with an extra sign
+$(-1)^{\Tr_{k_0/\F_2}\theta(x,y,t)}$ for any polynomial $\theta$ of
+bounded total degree.
+\end{lemma}
+\begin{proof}
+For a sign use
+\[
+   (-1)^{\Tr_{k_0/\F_2}\theta}
+        =\#\{z\in k_0:z^2+z=\theta\}-1
+\]
+and subtract two unsigned sums. Choose $\tau=O(l)$ large enough
+that every unsigned-transform result with signed input is
+strictly between $-2^{\tau-1}$ and $2^{\tau-1}$. For example
+multiply the largest absolute input by the number of $(x,t)$
+and use two more bits than its bit length. We work in
+\[
+       S=(\Z/2^\tau\Z)[T]/(\widetilde f)
+\]
+where $\widetilde f$ is a monic lift of a degree-$b$ binary
+polynomial defining $k_0$. The constant ring embeds, reduction
+modulo 2 gives $k_0$, and each operation takes
+$\operatorname{poly}(l)$ bit time.
+
+Let $\langle z\rangle$ be the multiplicative lift of a nonzero
+$z\in k_0$. One construction takes an arbitrary lift $z_0$ to
+$z_0^{2^{b\tau}}$. Its reduction is $z$ and its $(a-1)$st power
+is 1, since $z_0^{a-1}\in1+2S$ and each squaring adds at least
+one bit of precision. Uniqueness follows by dividing two lifts.
+Their ratio is in $1+2S$, a group of power-of-two exponent.
+Put $\langle0\rangle=0$.
+
+\smallskip\noindent
+\textbf{Encoding simultaneous tests.}
+For $m_0$ conditions, regard their values as the coefficients
+of a polynomial of degree less than $m_0$ over $\F_{a^6}$.
+Evaluate it at $m_0+H$ distinct points of that field, possible
+for all sufficiently large $l$, and write each result in six
+$k_0$ coordinates. If any input value is nonzero, at least
+$H$ of the new coordinates are nonzero by the polynomial root
+bound. Conversely, all the new coordinates are zero when all
+conditions hold. Denote these new polynomials by $B_1,\ldots,B_m$.
+This elementary evaluation code has $m=O(H)$ and preserves
+the degree bound. The field of relative degree six can itself be constructed
+by trial in $\operatorname{poly}(l)$ time.
+
+Write $X=(x,y,t)$. From each $B_j$ form $B_{ji}$ by raising
+its coefficients to $2^i$ in $k_0$ and lifting them arbitrarily
+to $S$. Define
+\[
+    Z_j(X)=\prod_{i=0}^{b-1}B_{ji}(X^{2^i}),\qquad
+    r=\lceil\tau/H\rceil,\qquad p=\lceil\tau/b\rceil .
+\]
+Powers of a list apply to each coordinate. At lifted arguments
+$Z_j$ reduces to $B_j^{a-1}$. Moreover when $B_j$ vanishes,
+\emph{every} factor of $Z_j$ reduces to zero, so $Z_j\in2^b S$.
+Consequently the following expression is exactly the required
+indicator in $S$.
+\begin{equation}\label{eq:coded-mask}
+ \prod_{j=1}^{m}(1-Z_j)^r
+       \sum_{\substack{\nu_j\ge0\\\sum_j\nu_j<p}}
+          \prod_{j=1}^m\binom{r+\nu_j-1}{\nu_j} Z_j^{\nu_j}.
+\end{equation}
+On failure at least $H$ factors $1-Z_j$ are even and
+$rH\ge\tau$. On success the sum is the inverse of the product,
+since all terms of total degree at least $p$ in the $Z_j$
+vanish. This proves the formula in both cases.
+
+Expand each power $(1-Z_j)^r$ by a single binomial expansion.
+There are at most
+\[
+            (r+1)^m\binom{m+p}{m}=q^{o(1)}
+\]
+terms in all, using $r=O(b)$ and $p=O(H)$. In each term the
+sum of the $Z_j$ exponents is $O(l)$. Apart from a scalar, the
+term is therefore
+\begin{equation}\label{eq:coded-layers}
+              \prod_{i=0}^{b-1} C_i(X^{2^i}),
+              \qquad \deg C_i\le D=O(l).
+\end{equation}
+In $u=O(H)$ variables even the full list of coefficients of
+each $C_i$ has length at most
+$\binom{D+u}{u}=\exp(O(H\log(2+b)))=q^{o(1)}$.
+Enumerate nonnegative exponent lists recursively by the
+remaining total degree budget. Ordinary polynomial products
+and coefficient joins on these lists cost $q^{o(1)}$ bit
+time and space. The same enumeration works for the
+carry vectors used below.
+
+\smallskip\noindent
+\textbf{Converting values to powers.}
+Partition the arguments by the set of coordinates that are
+zero, using $2^{O(H)}=q^{o(1)}$ cases. Substitute zero for
+those coordinates and now let $X$ run over nonzero entries.
+For the input array compute all power sums
+\[
+                \widehat v(e)=\sum_x v(x)\langle x\rangle^e,
+       \qquad 0\le e_j<a-1,
+\]
+with multi-index notation. Apply the one-coordinate power
+matrices in succession. Even ordinary dense multiplication
+by these matrices costs just $\operatorname{poly}(l)$ per
+entry per axis. A monomial of \eqref{eq:coded-layers} with
+exponent vector equal to $(e,f,g)$ modulo $a-1$ contributes
+$\widehat v(e)\langle y\rangle^f$ times its coefficient and
+$\sum_t\langle t\rangle^g$. The last factor is zero unless
+every index of $g$ is zero, in which case it equals
+$(a-1)^{\#t}$ for the nonzero internal coordinates. Indeed,
+a multiplicative generator gives a geometric series whose
+denominator is a unit whenever its reduction is nonzero.
+Summing on the output indices $f$ is another sequence of
+one-coordinate power matrices.
+
+\smallskip\noindent
+\textbf{Computing the intervening linear map.}
+It remains to sum the coefficients with prescribed residue
+indices while applying them to $\widehat v$. For a monomial
+path in \eqref{eq:coded-layers}, let $\alpha_i$ be the vector of
+exponents chosen in $C_i$ and $z_i$ the vector of $i$th bits of
+$(e,f,0)$. Use nonnegative integer carries $s_i$ satisfying
+\[
+       \alpha_i+s_i=z_i+2s_{i+1},\qquad s_b=s_0,\qquad
+                         \|s_i\|_1\le D .
+\]
+In one coordinate the cyclic equations give
+\[
+              \sum_i2^i(\alpha_i-z_i)=(2^b-1)s_0 .
+\]
+Conversely, for the least residue on the left before subtraction,
+the quotient $s_0$ is nonnegative and unique. Ordinary binary
+addition starting with it produces the prescribed bits and closes
+the carry cycle. The initial vector has 1-norm at most $D$ by
+summing the quotients, since $\|\alpha_i\|_1\le D$. The recurrence
+preserves this bound. Thus only $\binom{D+u}{u}=q^{o(1)}$ possible
+carry vectors are needed. In any one coordinate, an all-ones bit string is the duplicate
+representative of zero. Fill an input slot with zero if any
+coordinate has this form. Discard such output slots. For the internal indices use only
+the all-zero bits.
+
+Fix $s_0$. Process the $b$ positions from low to high, retaining
+the current carry, the output bits already produced and the input
+bits still to be read. At a step consume the next input bits,
+try all new output bits and next carries, and multiply by the
+coefficient of $X^{z_i+2s_{i+1}-s_i}$ in $C_i$, taking an absent
+coefficient as zero. Add records with equal new indices. At the
+end retain only $s_b=s_0$. This implements the desired sum by
+distributivity, counting each monomial path once.
+
+If the input and output dimensions are $d_x,d_y$, after $i$
+steps there are at most
+$2^{(b-i)d_x+i d_y}\le q^{2+o(1)}$ index strings before
+including the carry. The number of choices per transition, the
+number of initial carries and all the other outer loops above
+are $q^{o(1)}$. Records may be sorted and joined sequentially,
+as in \cref{sec:records}. At each output the result lies in the
+constant ring by \eqref{eq:coded-mask}. Take the signed integer
+representative there. This gives the claimed exact values and
+costs on a fixed number of tapes.
+\end{proof}
+\subsection{Signed sums that preserve column rank}
+
+Let $\mathbb K$ be a field of characteristic different from two.
+All vector spaces and ranks in this subsection are over $\mathbb K$.
+Only the indices use the small binary field $k_0$. Write
+$\psi(z)=(-1)^{\Tr_{k_0/\F_2}z}$.
+
+\begin{lemma}\label{lem:fold}
+Let $\mathcal X=k_0^j$ have size $N_0=a^j$ with $j\ge1$.
+Take $v\ne0$ uniformly in $\mathcal X$, $u$ uniformly in
+$v^\perp$, and $\lambda$ independently uniformly in $k_0$.
+Choose a linear complement of $k_0v$ and identify it with
+$k_0^{j-1}$. For $z$ in this complement, put
+\[
+             (Pf)(z)=\sum_{t\in k_0}
+                       \psi(t(\lambda+u\cdot z)) f(z+tv) .
+\]
+For any fixed $r$-dimensional $V\subseteq\mathbb K^{\mathcal X}$,
+\[
+       \mathbf E\big(r-\dim PV\big)
+                   \le 10a r (r/N_0)^{1/(a-1)} .
+\]
+\end{lemma}
+\begin{proof}
+Put $\mathcal E=\mathbb K^{\mathcal X}$,
+$\mathcal Y=\mathcal X\oplus\mathcal X$. For
+$x=(v,u)\in\mathcal Y$ use the signed translation
+\[
+              (g_x f)(z)=\psi(u\cdot z) f(z+v).
+\]
+Then $g_x g_y=\pm g_{x+y}$, hence $g_xg_y A=g_{x+y} A$ on
+subspaces. Initially sample $x$ uniformly on all of
+$\mathcal Y$, without restrictions.
+
+First, for any two subspaces $A,B$,
+\begin{equation}\label{eq:fold-intersection}
+     \mathbf E_x\dim(A\cap g_x B)\le\frac{\dim A\dim B}{N_0}.
+\end{equation}
+For fixed $B$ let $f(A)$ be the left side. This function is
+supermodular, meaning
+$f(A)+f(A')\le f(A+A')+f(A\cap A')$. Indeed for any fixed $W$
+the sum of $A\cap W$ and $A'\cap W$ lies in $(A+A')\cap W$.
+We also have $f(g_y A)=f(A)$. Among nonzero $A$ maximize
+$f(A)/\dim A$, which takes only finitely many values.
+The dimension identity and supermodularity show that the sum
+of two maximizers is a maximizer. Thus there is a unique largest
+one, invariant under all the $g_y$. Linear combinations of the
+sign operators $g_{(0,u)}$ include each single-coordinate projection
+by character orthogonality, since $N_0$ is invertible. Translations
+act transitively, so the largest maximizer is $\mathcal E$.
+Evaluating there proves \eqref{eq:fold-intersection}.
+
+To deal with one common direction for all $a$ translates,
+consider a family $\mathcal U=(U_t)_{t\in k_0}$ of subspaces
+and define
+\[
+   \Phi(\mathcal U)=\mathbf E_x\left(
+           \sum_t\dim U_t-\dim\sum_tg_{tx}U_t\right).
+\]
+This is jointly supermodular for componentwise sum and
+intersection. For fixed $x$ the expression is the intersection
+dimension of $\bigoplus U_t$ with the kernel of the fixed map
+$(w_t)\mapsto\sum_t g_{tx}w_t$. Choose a label $i\in k_0$.
+Set $U'_t=g_{(t-i)y}U_t$ for any $y\in\mathcal Y$. Then
+$\Phi(\mathcal U')=\Phi(\mathcal U)$ by replacing $x$ by $x+y$
+and factoring out $g_{-iy}$ on subspaces. In particular,
+\[
+  2\Phi(\mathcal U)\le\Phi(\mathcal U+\mathcal U')
+                              +\Phi(\mathcal U\cap\mathcal U').
+\]
+The $i$th component stays fixed. In any kernel relation that
+component is determined by all the others. Thus the last term
+is at most $\sum_{t\ne i}\dim(U_t\cap g_{(t-i)y} U_t)$.
+For uniform $y$, each $(t-i)y$ with $t\ne i$ is uniform.
+By \eqref{eq:fold-intersection} there is a common $y$ making
+this bound at most $\sum_{t\ne i}(\dim U_t)^2/N_0$.
+
+Start with $U_t=V$ for every $t$, replace $\mathcal U$ with
+$\mathcal U+\mathcal U'$ at each step using such a $y$,
+and cycle through all $a$ choices of $i$. Let $\Phi_s$ and
+$R_s$ denote the resulting value of $\Phi$ and the largest
+component dimension after $s$ steps. Every component at most
+doubles and stays fixed once per cycle, giving
+\[
+ R_s\le r\,2^{s-\lfloor s/a\rfloor},\qquad
+ \Phi_s\le \tfrac12\Phi_{s+1}+\frac{a-1}{2N_0}R_s^2 .
+\]
+Assume $r>0$, the other case being immediate. Take
+$m=\lfloor\log_2(N_0/r)/(a-1)\rfloor$. Iterate for $am$
+steps and use $\Phi_{am}\le aR_{am}$. Since $a\ge4$,
+\begin{align*}
+ \frac{\Phi_0}{a}
+ &\le r\,2^{-m}+
+       \frac{(a-1)r^2}{2aN_0}
+                 \sum_{s=0}^{am-1}2^{s-2\lfloor s/a\rfloor}\\
+ &=r\,2^{-m}+
+       \frac{(a-1)r^2}{2aN_0}
+                (2^a-1)\frac{2^{(a-2)m}-1}{2^{a-2}-1}
+ \ \le\ 5r(r/N_0)^{1/(a-1)} .
+\end{align*}
+For the last inequality use $(2^a-1)/(2^{a-2}-1)\le5$.
+
+Now condition on $v\ne0$ and $u\cdot v=0$. This event has
+probability $(1-1/N_0)/a\ge1/(2a)$. The operators $g_{tx}$
+then represent the additive group of $k_0$. The maps
+$P_\lambda=a^{-1}\sum_t\psi(t\lambda)g_{tx}$ are mutually
+orthogonal idempotents summing to the identity. Fourier inversion
+gives
+\[
+             \sum_{t\in k_0}g_{tx}V
+                     =\bigoplus_{\lambda\in k_0}P_\lambda V .
+\]
+On each affine line parallel to $v$, a vector in the image
+of $P_\lambda$ is determined by its value on the complement.
+Consequently $\dim PV=\dim P_\lambda V$. The mean loss over
+$\lambda$ is precisely $r-a^{-1}\dim\sum_tg_{tx}V$.
+This last expression is nonnegative for every $x$, with
+unconditional mean $\Phi_0/a$. Dividing its upper bound by
+the probability of the conditioning event proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:stack-fold}
+For an array indexed by at most $6H$ coordinates over $k_0$,
+there is a random integer matrix $S_*$ with $q^{2+o(1)}$ rows
+which is injective on any fixed subspace of dimension
+$r\le c\le 2q^2$ over $\mathbb K$ with probability
+$1-O(q^{-6})$. The matrix stacks $O(l)$ blocks. Each block has
+one nonzero entry per column $x$, at row $Jx$ with sign
+$\psi(\theta(x))$, for a $k_0$-linear map $J$ and a polynomial $\theta$
+of degree at most two.
+\end{corollary}
+\begin{proof}
+Apply \cref{lem:fold} successively, stopping when the number
+of coordinates reaches the least nonnegative integer $d_*$ with
+\[
+              a^{d_*}\ge c(240aH)^{a-1}.
+\]
+If already at or below $d_*$ use the identity. We have
+$d_*\le2H+o(H)$. Each step, conditional on the earlier choices,
+loses at most an expected fraction $1/(24H)$ of the current
+dimension. Thus the total expected loss is at most $r/4$.
+Each column follows a unique path through the linear projections
+on the index sets. The eliminated line coordinate and the
+representative $z$ are linear functions of the original index.
+The signs therefore multiply to the indicated quadratic phase.
+
+Stack $5l$ independent copies of the whole sequence. Conditional
+on the previous blocks, apply the same estimate to their
+remaining kernel inside $V$. Its final expected dimension is
+at most $r4^{-5l}$. This bounds the failure probability.
+To sample $v$ with a fixed budget of random bits, draw $10l$
+candidates at each step, taking the first nonzero one and
+using a fixed nonzero one if none succeeds. The exceptional
+probability is at most $30lH\,4^{-10l}$. The conditional $u$
+is sampled by solving one equation using a nonzero coordinate
+of $v$. All parameters together use $\operatorname{poly}(l)$
+random bits, padding unused choices.
+\end{proof}
+
+\subsection{Compressing the integer rows without listing them}
+
+Use the small integer system $H_0$ of \cref{sec:randomized}.
+The integer $c$ denotes the number of columns as there. Retain
+the square part $B_0$. For the other rows use a padded array
+$H_1$ with the following indexing. Let $A$ range over finite
+points of $X(k)=T_1$, using two $k$ coordinates, and put
+$r=2A$. Use the row \eqref{eq:integerized} for $r$ when $r\ne O$,
+using its actual plane $H_r(D,E')$ and the scalar chain
+indexed by $2r$ up to sign. Allow both signs of $r$.
+The two pencil coordinates $D,E'$ are in $\Pj^1(k)$.
+For each use one $k$ coordinate and a $k_0$ flag for infinity,
+setting the coordinate to zero in that case. Set all invalid
+rows to zero. This gives $4H+2$ coordinates over $k_0$.
+Every $r\in T_0\setminus\{O\}$ occurs, since $2T_1=T_0$.
+Each such $r$ has two finite preimages $A$.
+Changing the sign of $r$ just exchanges the two pencils,
+$M_{-r}(D,E')=M_r(E',D)$ as row vectors. The special pairs
+are also closed under exchange, by $t\mapsto\sigma t+R_*$.
+Thus each original grid constraint has four labeled copies.
+All copies are retained during compression.
+
+Take $S_*$ from \cref{cor:stack-fold} and form implicitly
+\[
+                            K=\begin{pmatrix}B_0\\ S_* H_1\end{pmatrix}.
+\]
+We claim that a product of $K$ with a binary column can be
+computed over the integers in $q^{2+o(1)}$ bit time and space.
+All output entries have $O(l)$ bits. The same assertion holds
+for the transpose and for inputs with $O(l)$-bit entries.
+
+\smallskip\noindent
+\textbf{Field conditions.}
+Use fixed $k_0$ bases of $k$ and $k_2$. A bounded number of
+field operations, equality tests and branches in these fields
+can be expressed by $O(H)$ equations of bounded total degree
+over $k_0$ with $O(H)$ internal coordinates and unique witnesses.
+Indeed multiplication is bilinear in the coordinates.
+To take a reciprocal with a zero case, use
+\[
+        \epsilon^2=\epsilon,\quad z\epsilon=0,\quad
+                  zv=1-\epsilon,\quad \epsilon v=0.
+\]
+This uniquely records both the test and the reciprocal, set to
+zero at zero. Frobenius over $k$ on $k_2$ is $k_0$-linear.
+The group law, projective coordinates and all infinity cases
+can therefore be used in these equations. Fix all unused registers
+to zero in each branch, or handle finitely many disjoint charts
+separately.
+
+The bases and multiplication tables are inexpensive. Construct
+the small fields by enumeration as in \cref{sec:cost}. Find the
+image of a defining root of $k_0$ in $k$ by search. A generator
+of $k^\times$ can be found by enumeration, factoring the small
+integer $q-1$ by trial division. Its first $H$ powers starting
+with 1 give a relative basis, since the generator is in no proper
+subfield. Change of coordinates uses binary linear algebra of
+dimension $O(l)$. Extend the basis to the quadratic tower.
+This also gives the fixed linear maps used in the equations.
+
+\smallskip\noindent
+\textbf{The varying plane.}
+In the following, use the horizontal choice of
+\cref{sec:transfer} and the ordinary model of $X$ over $k$.
+For the $k$-rational quadric in \eqref{eq:embed} take a rational
+basis of ambient coordinates, for example the coordinates
+\[
+  1,\quad x+x^q,\quad z x+z^q x^q,\quad x^{q+1}
+                    \qquad (z\in k_2\setminus k)
+\]
+at a finite label $x$, with the last coordinate alone at infinity.
+Select five points of $\jmath(T_1)$ forming a projective frame.
+First choose four independent lifts. Each of the four coordinate
+planes in this basis meets the quartic in at most four points,
+so one can choose a fifth point outside all four planes since
+$|T_1|>16$.
+
+At a variable $r$, the images of these five points under
+$F_r$ in \eqref{eq:linear-matrix} are known projectively from
+the five products $\ell(t+r)\otimes\ell(t-r)$.
+The pencil $v$ and its vanishing forms are found by the
+degree-two maps in \cref{sec:circles}. In particular, for
+$p$ in the cubic model the pencil label is the line through
+$p,-Z$, using the tangent if $p=-Z$. These constructions use
+a bounded number of operations, including the change between
+the twisted and untwisted models. The five images form a frame
+because $F_r$ is an isomorphism. Express the fifth point in
+the first four on each side. Scaling the first four images by
+the ratios of the two lists of nonzero coordinates gives $F_r$
+up to scale. More explicitly, write $P,V$ for the matrices
+of the first four source and image columns, $p_5,v_5$ for
+the fifth lifts and $e=P^{-1}p_5$. Use
+$V\diag((V^{-1}v_5)_i/e_i)P^{-1}$. This is constant-size
+linear algebra.
+Hence the test
+\[
+                     D^{\mathsf T}F_r(x)E'=0
+\]
+has the required field description for every valid $r$ and $x$.
+
+\smallskip\noindent
+\textbf{Point and scalar contributions.}
+For each block of $S_*$ use the full row index
+$\zeta=(A,D,E')$ as \emph{internal} coordinates of
+\cref{lem:coded}. In every sum enforce the valid point and flag
+conditions, including the unique encoding of infinity. Add
+the output condition $y=J\zeta$ and sign $\psi(\theta(\zeta))$
+of \cref{cor:stack-fold}. For point coordinates the input
+label $x\in\Pj^1(k_2)$ uses $2H+1$ coordinates, with a flag
+as above. By \cref{lem:coded} the signed sums of the plane
+indicators applied to all $p_Z(x)$ have the required cost.
+Multiply by $\rho$. On a boundary column $z_t$ the unmodified
+indicator is $I+J'-IJ'$ in the notation of
+\eqref{eq:boundary-column}. Thus we must subtract $q(I+J')$.
+For each of these two terms make the input an array indexed by
+$t\in X(k)$, storing $p_Z(z_t)$ in ordinary point coordinates.
+Allow one extra flag for $O$. Test $D=v(t+r)$ or $E'=v(t-r)$
+in the signed sum. This gives exactly the correction, including
+both terms at an intersection.
+
+For the chains construct at each application a short array indexed by the
+horizontal coordinate of $r$ on $X$ and a pencil coordinate
+$D$, with entry $J_i(D)$ for $i=2r$ up to sign, as defined in
+\eqref{eq:integerized}. This is well defined since $r,-r$
+give the same chain. Form the array by enumerating
+$\mathcal N$ and the indices $i$ and joining on the pencil
+labels, in $\widetilde O(q^2)$ time and bits. Count both
+summands even when their chain indices agree. It accounts for
+the arbitrary lookups $j(t)$ without requiring a low-degree
+formula for these indices. Read from this array in two signed
+sums by equating the input coordinates with the horizontal
+coordinate of $r$ and respectively $D$ or $E'$. Multiply the
+sum by $-\rho$. On the special pairs the desired multiplier is
+$-1$, so add back $q$ times the corresponding terms. There are
+only $O(q^2)$ valid combinations of $A$ and a special pair,
+and their contributions can be sorted directly by signed output
+index.
+
+Finally, $B_0$ consists of the short chains and $C_0$.
+Use \eqref{eq:explicit-circle} and \cref{lem:coded} for the
+ordinary transfer incidences. The coefficient $a$ of that
+formula means $x_1(R_*)$. For each tangent plane add $q$
+extra copies of its root to the transfer sum, before applying
+the factor $-q$ of $C_0$. The rank-one bilinear form identifies
+this root. There are at most $q^2+1$ such corrections. The
+sparse correction lists and input arrays have $\widetilde O(q^2)$
+records. Joining them with the compressed outputs takes
+$q^{2+o(1)}$ bit time. To transpose, reverse
+the short operations, accumulating all repetitions, and
+interchange input and output lists in the integer sums. This proves the claim. No set of $q^3$ plane
+rows needs to be stored.
+
+\subsection{One small square system}
+
+Let $b_*$ be the row count of $K$. Choose $b_*+c-1$ independent
+uniform integers $t_i\in[0,q^3)$ and take a $c$-by-$b_*$ Toeplitz
+matrix $U_{ij}=t_{j-i}$. Put
+\[
+                   A=B_0+2UK .
+\]
+All entries have magnitude $q^{O(1)}$, and $A\equiv I\bmod 2$.
+Every row kills $x^*$ modulo $L$. A product of $A$ with a
+binary vector costs $q^{2+o(1)}$ time and space. Indeed
+multiplying by $U$ is one integer convolution. Use positive and
+negative parts and base-$2$ slots of $O(l)$ bits to avoid
+cross-slot carries, then apply integer multiplication~\cite{HH}.
+All parameters used by a product can be retained for reuse.
+
+\begin{lemma}\label{lem:fold-module}
+With probability $1-O(n/q)$ the rows of $A$ generate the row
+module of $B_0,H_1$ over $\Z_{(\ell)}$ simultaneously for all
+primes $\ell\mid L$.
+\end{lemma}
+\begin{proof}
+Work at one such $\ell$. As in \cref{lem:random-module}, use a
+basis of the free local row module $\mathcal M$ of rank $c$.
+All reductions for this proof are in $\mathcal M/\ell\mathcal M$,
+using coordinates in that basis. Apply \cref{cor:stack-fold}
+over $\F_\ell$ to the column space of the coordinate matrix
+of $H_1$. Injectivity preserves its rank and hence the entire
+row space, since each new row is a linear combination. Thus the
+coordinate matrix $\bar K$ of $K$ has rank $c$ except with
+probability $O(q^{-6})$.
+
+Conditional on this, the degree-$c$ homogeneous part of the
+determinant of the new rows in these coordinates is
+$2^c\det(U\bar K)$. This polynomial is nonzero. To see it,
+give the variable $t_j$ weight $(c+j)^2$ and apply
+Cauchy--Binet. For any row set $s_1<\cdots<s_c$ of $\bar K$ with
+nonzero minor, the corresponding determinant of $U$ has unique
+minimum weight term pairing $i$ with $s_i$. Indeed, uncrossing
+any inversion strictly decreases the sum of the squares.
+The greedy earliest independent rows of $\bar K$ have their
+$i$th index at most $s_i$ for every such set. As $c+s_i-i>0$,
+the greedy set gives the unique overall minimum. Its coefficient
+is a nonzero minor. The determinant is consequently a nonzero
+polynomial of degree $c$.
+
+The sampling range has distinct residues since $\ell>q^3$.
+The probability of a zero is at most $c/q^3\le2/q$ by the
+polynomial root bound in several variables. For example, use
+induction on the variables, first testing the leading coefficient
+in the last variable and then applying the univariate bound.
+A nonzero determinant gives a basis of the local row module.
+Take the union bound over at most $n$ primes.
+\end{proof}
+
+\subsection{Two passes through the low-order bits}
+
+Draw $y\in[0,q^3)^c$ independently and write $z=A^{-1}y$
+over $\Q$. Under \cref{lem:fold-module}, every original row
+takes integral values on $z$ locally at every prime of $L$.
+By \cref{lem:rational-lift} the selected coordinates
+\[
+                    b_i=Lz_{i0}
+\]
+are integral at those primes and reduce to a common multiple
+of $d_i^*$. As in \cref{sec:randomized}, the multiplier at
+each prime is a nonzero linear functional of $y$ after
+reduction. Indeed the integer input $Ax^*/L$, using any
+integer lift of $x^*$, would give the true projection.
+Thus, except with additional probability at most $n/q^3$,
+the multiplier is a unit at every prime of $L$.
+
+Let $\Delta$ be the least common denominator of the $b_i$.
+It is odd and, on the row-module success event, coprime to $L$.
+If $U_0\ge q^3$ bounds the absolute entries of $A$, take
+\[
+        B=cL(cU_0)^c,\qquad
+        e=\lceil\log_2(16B^2)\rceil,\qquad P=2^e .
+\]
+For example one can use $U_0=3(q+1)^3(1+2q^3 b_*q^4a^2)$.
+Indeed the padded array $H_1$ has $q^4a^2$ rows, the entries
+of $B_0,H_1$ are bounded by $3(q+1)^3$, and $S_*$ has entries
+$0,\pm1$. Cramer's rule bounds $\Delta$
+and every $|\Delta b_i|$ by $B$ and also bounds the numerator
+and denominator of any subset sum in lowest terms by $B$.
+We have $e=\widetilde O(c)$.
+
+For an integer multiplier $t$ equal to $L$ or to a product
+specified below, compute the successive bit vectors $v_j$ of
+$tz\bmod P$ by
+\begin{equation}\label{eq:fold-carry}
+    r_0=0,\qquad v_j=[r_j+t_j y]_2,\qquad
+                r_{j+1}=(r_j+t_j y-A v_j)/2
+                      \quad (0\le j<e),
+\end{equation}
+where $t_j$ are the bits of $t$ and the residues are
+componentwise. The division is exact since $A\equiv I\bmod2$.
+Multiplying by $2^j$ and summing gives
+$A\sum 2^jv_j=ty\bmod P$. Each $r_j$ is bounded in maximum norm
+by $\|y\|_\infty$ plus the largest absolute row sum of $A$.
+Each step thus uses $q^{2+o(1)}$ bit time and space.
+
+In the first pass set $t=L$. Accumulate only
+$\lceil\log_2(q(1+\lceil\log_2 B\rceil))\rceil$ uniform independent
+subset sums of the selected coordinates modulo $P$, using carries.
+Each sum needs a short carry and an append-only stream of bits.
+They can be interleaved by bit position and sorted at the end.
+Recover the sums as rational numbers and take the least common
+multiple $\Delta'$ of their denominators, exactly as in the
+rational reconstruction argument of \cref{sec:randomized}.
+Thus $\Delta'\mid\Delta$ and
+$\Pr(\Delta'=\Delta)\ge1-1/q$. There are only $O(l)$ sums.
+Ordinary long division and extended gcds use
+$\widetilde O(c^2)$ bit time and $\widetilde O(c)$ bits.
+
+In the second pass set $t=L\Delta'$. Retain, for each of the
+$O(q)$ selected entries, the residue of its centered representative
+modulo $L$. Add each successive bit times $2^j\bmod L$ and
+subtract $P\bmod L$ if the high bit is one. This needs $O(qn)$
+bits and $\widetilde O(qn)$ bit time per step. On success these
+entries represent precisely $\Delta b_i$ modulo $L$, since
+$|\Delta b_i|\le B<P/2$. The common scale remains a unit. Use these entries directly
+in place of the $d_i$ in \eqref{eq:final-table}, with no further
+factor of $L$. Use the candidate test of \cref{sec:randomized},
+including its B\'ezout and power checks, and retry on failure.
+Keep all B\'ezout coefficients reduced modulo $L$ throughout
+since the tested group elements have $L$th power one. The test guarantees
+a correct table on every accepting trial, whatever happened in
+either pass. The total failure probability is $O(n/q)<1/2$
+for sufficiently large $n$. Sample the folds, Toeplitz diagonals, $y$ and subsets
+independently. The two passes use the same $A$ and $y$.
+The random-bit budget is $\operatorname{poly}(l)$ for the folds,
+$3l(b_*+2c-1)$ for the diagonals and $y$, and $O(ql)$ for the
+subsets. The bounded-seed fallback of \cref{sec:randomized}
+again gives termination on every random tape if required.
+
+\subsection{Field and interpolation costs}
+
+The field, group and geometric data used above can be prepared
+in $\widetilde O(q^4)$ time and $\widetilde O(q^2)$ bits.
+Use the enumeration in \cref{sec:records}, retaining just the
+point labels, a projective frame, the short lists and special pairs.
+The full incidence lists of that section are unnecessary.
+The field construction in \cref{sec:cost} needs at most
+$\widetilde O(n^8)$ bit time and $\widetilde O(n^4)$ bits,
+with polylogarithmic changes in $q$ absorbed. Trial division
+through $q^3$ uses $\widetilde O(nq^3)$ time since each divisor
+has $O(l)$ bits. To find a small-prime digit in
+\cref{sec:solution}, write $j=i+v\lceil\sqrt p\rceil$,
+$i,v<\lceil\sqrt p\rceil$. Equate the baby powers indexed by
+$i$ with the target multiplied by the inverse giant powers
+indexed by $v$, by sorting both lists. Reduce a match modulo
+$p$. Each list of length $O(\sqrt p)$ is generated by repeated
+multiplication. Even schoolbook field products take only
+$\widetilde O(n^2)$ each. At most $n$ digits give total
+$\widetilde O(n^3 q^{3/2})$ time and
+$\widetilde O(nq^{3/2})$ bits including the ordinary powers.
+
+For the last two targets use the order estimates of
+\cref{sec:interpolation} and the cyclic rounding argument of
+\cref{sec:online}. Here we only need homogeneous solutions
+of $D(z^s)=R(z)A(z)$ on $\Omega_C$ with the same degree
+bounds. Both entries of a nonzero solution are nonzero by
+$|\Omega_C|>ds$ and the nonzero multiplier. The estimates
+\eqref{eq:short-estimates} hold unchanged, since their proof
+does not use the normalization. Take $l$ rounds of successive
+squaring and use the orders of $D$ with $e_0=4d+4$.
+The multiplier in each round is still nonzero, and
+$3(e_0+1)<s$. The rounding formula therefore recovers the
+exponent. This avoids minimum-degree selection.
+
+For the space bound, let $T(X)$ be the monic root polynomial
+of $\Omega_C$ and let $R$ also denote the polynomial interpolating
+the table, of degree below $\deg T$. Put $U=X^s$,
+\[
+          A(X)=\sum_{j<s}X^j a_j(U),\qquad
+          D(Y)=\sum_{i\le d}Y^{is}d_i(Y).
+\]
+As in \cref{sec:online}, enforce the individual upper degrees
+$\lfloor(ds-j)/s\rfloor$ and $\min(s-1,ds-is)$ respectively.
+Since $X^q=X\bmod T$, solve
+\[
+       \sum_{i\le d} X^i d_i(U)-R(X)\sum_{j<s}X^j a_j(U)
+                     = T(X)\sum_{j<s}X^j b_j(U),
+                  \qquad \deg b_j<s.
+\]
+Indeed the left side has degree less than $\deg T+q$.
+Grouping by degree modulo $s$ gives a polynomial matrix with
+$s$ rows, $O(s)$ columns and degree at most $s+1$. Use the
+shifted approximant basis at precision $4s$ as before, now
+over $J$, taking ordinary numerical matrix products. A column
+of shifted degree below $s$ exists and cannot consist solely
+of quotient entries. This takes $\widetilde O(s^4)$ field
+operations and $\widetilde O(s^3)$ field elements of storage,
+using polynomial products, evaluation and interpolation as
+in \cref{sec:online}. The field $k$ already contains more than
+$8s+1$ distinct evaluation points. Even allowing
+$\widetilde O(n^2)$ time per field operation suffices. Ordinary
+interpolation of $R$ by successively adding one sample uses
+$O(q^2)$ operations and $O(q)$ field elements. The multiplicities
+in a polynomial of degree at most $ds$ can be read by successive
+divisions by the distinct monic linear factors, also within
+these costs. All operations can use sequential scans and sorting.
+
+\begin{proof}[Conclusion of the proof of \cref{thm:fold}]
+Each of the two passes has $\widetilde O(c)$ steps costing
+$q^{2+o(1)}$ each, with $c=\Theta(q^2)$. The preparation,
+rational reconstruction, final field operations and table
+verification are within $q^{4+o(1)}$ time and $q^{2+o(1)}$
+bits. Trial count has constant expectation. Since $q=n^{2+o(1)}$
+the claimed bounds follow.
+\end{proof}
+
+\begin{corollary}\label{cor:fold-advice}
+One can prepare the $O(n^2)$-bit table and its generator in
+\cref{thm:online,cor:verify} by a Las Vegas algorithm in
+$n^{8+o(1)}$ expected bit time and $n^{4+o(1)}$ working bits.
+\end{corollary}
+\begin{proof}
+Construct the orbit representatives and the field $F_0$ with
+the original parameters of \cref{sec:online}, in particular
+$d=n$. The enumerations can use the searches from
+\cref{sec:records} with the restricted storage of \cref{sec:space}.
+The binary linear algebra in the ambient field for constructing
+$\theta$ has dimension $O(n\log n)$. These steps and the
+$O(n)$ norms fit the bounds.
+
+Use a single preparation of \cref{thm:fold}, now with $d=2n$,
+and a common embedding of $F_0$ as before. For all $O(n)$
+elements $B_j$ use the same large-component table, and for each
+small component choose one full-order projection of a $B_j$
+as in \cref{sec:online}. The last interpolation bound above is
+$n^{6+o(1)}$ per element, as is the small-component bound.
+Reuse the working storage and combine the coordinates to compute
+the generator as in \cref{cor:verify}. The product of the
+bounds for the number of targets and for their individual costs
+is smaller than the cost of preparation.
+\end{proof}

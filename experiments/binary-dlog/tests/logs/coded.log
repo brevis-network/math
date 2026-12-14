@@ -1,0 +1,8 @@
+synthetic code minimum distance 3
+terms 482 maximum total degree 12
+all 64 indicator values verified for both repetition counts; too-short failures 0
+canonical polynomial carry paths 800111 frequency/mask keys 22
+8 strata with forward and transposed signed tests passed
+exhaustive short-chain checks 1364
+endpoint: degree-2 inverse gives 1, degree-1 gives 49 mod 64; truncating final product accepts x=0
+layered contraction on nonzero chart matched, merged intermediate records 1704908

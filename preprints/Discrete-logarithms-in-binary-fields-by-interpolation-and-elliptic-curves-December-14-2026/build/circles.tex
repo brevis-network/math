@@ -1,0 +1,279 @@
+\section{Equations for the logarithm table}\label{sec:circles}
+
+We give the entire matrix used for \cref{thm:table}. All entries
+can be found on the small curves over $k$ and $k_2$. Write $b=Z$
+for the nonidentity point of order two on $X$. There is a scalar
+variable $d_a=d_{-a}$ for each $a\in T_1$, and a variable $p_b(x)$
+for each $x\in\mathcal P=\Pj^1(k_2)$. All equations are homogeneous
+over $R$. The projection we need consists only of the $d_a$ for
+$a\in T_0\setminus\{O\}$.
+
+\subsection{An elliptic quartic and a grid of sections}
+
+Use additive notation for divisor classes on $X$, and put $[t]$
+for the divisor of a point. A divisor class is specified by the
+degree and the group sum of the points with multiplicities.
+Indeed the line and vertical-line divisors give
+$[P]+[Q]\sim[P+Q]+[O]$. Repeated use reduces the assertion to
+uniqueness in degree one, which follows from Riemann--Roch.
+More generally on a genus-one curve the dimension of the space
+of sections of a line bundle of positive degree is that degree,
+by Riemann--Roch and duality~\cite{Duality}.
+We write $\tau_V$ for translation of all the points of a divisor
+by $V$. For any geometric point $e$, let $f_e$ denote a degree-two
+map to a projective line with fiber involution $t\mapsto e-t$.
+The pencil, or complete linear system of effective divisors of
+degree two and sum $e$, gives such a map. Its fibers are
+$[t]+[e-t]$. One can use the lines through $-e$ in a plane cubic,
+removing the fixed intersection there, with the horizontal
+coordinate when $e=O$. This is a separable double cover even in
+characteristic two, since the fiber involution is nontrivial.
+
+Take the two pencils with sums $b+R_*$ and $b-R_*$, in conjugate
+coordinates. The following choice is convenient for evaluation.
+Choose $\omega\in\Gamma$ with $\omega+\sigma\omega=b$ and set
+$c_b=\omega-\sigma\omega\in G$. On the untwisted curve $E_1$ take
+the pencil $F_b$ through $c_b-R_*$, defined over $k$. Its fiber
+involution is $U\mapsto R_*-c_b-U$. With $U=t-\omega$ we have
+\begin{equation}\label{eq:embed}
+  \jmath(t)=\big(f_+(t),f_-(t)\big)=
+     \big(F_b(U),F_b(U+R_*)\big)\ \in\
+     \Pj^1\times\Pj^1\ \subset\ \Pj^3 ,
+\end{equation}
+where the last inclusion is the Segre embedding. The fiber sums
+in the $t$ variable are as claimed, since $2\omega=b+c_b$.
+In these coordinates the rational structure of the quadric
+$\mathcal Q=\Pj^1\times\Pj^1$ is $(x,y)\mapsto(y^q,x^q)$.
+Indeed $\sigma t-\omega=-\pi_1 U-c_b$ and
+$F_b(-U-c_b)=F_b(U+R_*)$.
+
+The two double covers have distinct involutions since $2R_*\ne O$.
+Hence they separate distinct points and have no common ramification
+point. Their product is an embedding. The four product sections are
+linearly independent, since a bilinear relation would make the two
+maps differ by a projectivity or one of them constant. By
+Riemann--Roch they give the complete degree-four linear system with
+sum $2b$. Thus $\jmath(X)$ is a smooth curve of bidegree $(2,2)$
+on $\mathcal Q$. We identify $\mathcal P$ with $\mathcal Q(k)$
+by $x\mapsto(x,x^q)$ and distinguish the boundary points
+\[
+                z_t=f_+(t),\qquad t\in T_1.
+\]
+The remaining rational points of the quadric are called interior
+points. The boundary labels are all distinct by injectivity of
+$\jmath$.
+
+For the rows we use the single pencil of sum $b$. Write
+\begin{equation}\label{eq:pencil}
+ \begin{split}
+     v(t)&=[t]+[b-t],\qquad
+     \mathcal D=\{v(t):v(t)\text{ is rational over }k\},\\
+     \mathcal N&=\{t\in\Gamma:t+\sigma t=b\},\qquad
+     \rho=q+1 .
+ \end{split}
+\end{equation}
+The notation $v(t)$ is used both for the divisor and for the
+corresponding point of this projective line. We have
+$|\mathcal D|=\rho$ and $|\mathcal N|=m$ by
+\eqref{eq:gammasize}. As $b\notin2T_1$, there are no double
+points in $\mathcal D$. Each divisor consists either of two
+rational points or of a nonrational conjugate pair $v(t)$
+with $t\in\mathcal N$. Each has two labels in its indicated set.
+
+\subsection{Rows of the matrix}
+
+Define the linear forms
+\begin{equation}\label{eq:theta}
+       \theta_b(t)=u^{-j(t)}d_{b-t-\sigma t}\qquad(t\in\Gamma).
+\end{equation}
+There are two families of equations.
+
+\smallskip\noindent
+\textbf{Fibers.} For every $t\in\Gamma$ impose
+\begin{equation}\label{eq:fiber-row}
+         p_b(f_+(t))=\theta_b(t)+\theta_b(b+R_*-t).
+\end{equation}
+If the points coincide the summand is repeated. For $t\in T_1$
+the formula gives
+\begin{equation}\label{eq:boundary-value}
+           p_b(z_t)=(1+q^{-1})d_{b-2t}.
+\end{equation}
+Indeed $j(t)=0$, $j(b+R_*-t)=2$ and $d_{-a}=d_a$.
+
+\smallskip\noindent
+\textbf{Plane sections.} Take $r\in T_0\setminus\{O\}$ and any pair
+$D,E'\in\mathcal D$. The divisor
+\begin{equation}\label{eq:grid}
+              C'=\tau_{-r}D+\tau_r E'
+\end{equation}
+has degree four and sum $2b$. It is cut out by a unique plane
+$H_r(D,E')$ on the quartic. The two parts have distinct sums
+$b-2r,b+2r$ because $4r\ne O$. They can share a point, in which
+case its multiplicity must be included. The equation of the
+plane on $\mathcal Q$ is bilinear in the two projective coordinates.
+It is fixed up to scale by coefficient conjugation and interchange.
+One may choose the bilinear form $B$ fixed under this involution.
+Indeed the equation can be taken over $k_2$, and for such an
+equation and its image $B^*$ use $B+B^*$ if nonzero. Otherwise
+$B=B^*$.
+
+Substituting $X_2=X_1^q$ gives a homogeneous form of degree $q+1$
+whose finite part is
+\[
+       e X_1^{q+1}+\lambda X_1+\bar\lambda X_1^q+f,\qquad
+       e,f\in k,\quad \lambda\in k_2,\quad\bar\lambda=\lambda^q.
+\]
+All roots lie in $\mathcal P$. If $e\ne0$, completing the norm
+gives either $q+1$ distinct roots or a single root of multiplicity
+$q+1$. If $e=0$ and $\lambda\ne0$, the trace gives $q$ distinct
+finite roots and one at infinity. If $e=\lambda=0$, the sole
+root is infinity with multiplicity $q+1$. We call the resulting
+divisor a circle. The single-root case is exactly a tangent plane
+to $\mathcal Q$, since then and only then $B$ has rank one.
+Writing $n_x$ for the multiplicities, impose
+\begin{equation}\label{eq:circle-row}
+           \sum_{x\in\mathcal P} n_x p_b(x)
+                     =\sum_{t\in C'}\theta_b(t).
+\end{equation}
+The right side also counts multiplicities. This completes the
+description of the system. The number of columns is at most
+$q^2+1+|T_1|$ and the number of rows at most
+$|\Gamma|+(|T_0|-1)(q+1)^2+|T_1|$, including symmetry equations.
+Each row has at most $q+5$ nonzero entries.
+
+\subsection{Existence of a solution from actual logarithms}
+
+Fix a surjective logarithm $\Lambda:J^\times\to R$. It vanishes
+on $k^\times$, since $q-1$ is a unit modulo $L$. We now construct
+a solution in terms of $\Lambda$ to prove that the equations contain
+the desired table. This construction is not needed to fill the matrix.
+
+\begin{lemma}\label{lem:weight}
+There is a function $w_E:E(k_4)\to R$ with
+\begin{align}
+ w_E(\pi U)&=w_E(U),&
+          w_E(U+Q)&=q^{-1}w_E(U),\label{eq:weight-rule}\\
+ \Lambda(f(P))&=\sum_{U\in E(k_4)}\ord_U(f)w_E(U)
+                   \label{eq:weight-ev}
+\end{align}
+for all $f\in k(E)^\times$ with divisor supported on $E(k_4)$.
+\end{lemma}
+\begin{proof}
+For each $U$ choose $f_U\in k(E)^\times$ with divisor
+\[
+        m\left(\sum_{i=0}^3[\pi^i U]-4[O]\right),
+              \qquad m=\#E(k).
+\]
+Indeed the degree-zero divisor in parentheses is rational, so
+its class in $E(k)$ is killed by $m$. A rational divisor of
+trivial class admits a defining function over $k$, for instance
+by Riemann--Roch. All evaluations at $P$ are nonzero and finite,
+since its degree $d$ exceeds four. Put
+$w^0(U)=\Lambda(f_U(P))/(4m)$. It is Frobenius invariant and
+satisfies \eqref{eq:weight-ev}, since the product of
+$f_U^{\ord_U f}$ has the same divisor as $f^{4m}$.
+
+The divisor of $f_U(\,\cdot+Q)$ is that of $f_{U-Q}/f_{-Q}$.
+Evaluating at $P$ and using $P+Q=\pi P$ gives
+$w^0(U-Q)-w^0(-Q)=q w^0(U)$. Thus
+$w_E(U)=w^0(U)+w^0(-Q)/(q-1)$ has both properties in
+\eqref{eq:weight-rule}. Adding a constant preserves
+\eqref{eq:weight-ev} because a principal divisor has degree zero.
+\end{proof}
+
+Since $\pi-1$ kills $H$, it factors through $\varphi$ as
+$\pi-1=\nu\varphi$, where $\nu:E_1\to E$ is separable and defined
+over $k$. Composing on the left by $\varphi$ and using surjectivity
+gives $\varphi\nu=\pi_1-1$. In particular
+\[
+         \ker\nu=K,\qquad \nu(V)=\iota(V)Q\quad(V\in G).
+\]
+For the kernel use $K\subseteq\ker\nu$ and $\deg\nu=m/d=|K|$.
+The other identity follows from $\nu(R_*)=Q$.
+Define $w(U)=w_E(\nu U)$ on $E_1(k_4)$. We obtain
+\begin{equation}\label{eq:weight-change}
+ w(\pi_1 U)=w(U),\qquad
+ w(U+V)=q^{-\iota(V)}w(U)\quad(V\in G).
+\end{equation}
+For any $g\in k(E_1)^\times$ with divisor supported on $E_1(k_4)$
+we also have
+\begin{equation}\label{eq:norm-form}
+ \sum_U\ord_U(g)w(U)
+        = \Lambda\left(\prod_{\nu Y=P}g(Y)\right).
+\end{equation}
+To see this, the divisor $\nu_*\Div(g)$ on $E$ has degree zero
+and point sum $O$ by the group homomorphism property. It is
+rational, so take $f\in k(E)^\times$ with this divisor. Pullback
+by the unramified $\nu$ gives
+\[
+ \Div(f\circ\nu)=\Div\left(\prod_{V\in K}g(\,\cdot+V)\right).
+\]
+The functions differ by a constant in $k^\times$. Apply
+\eqref{eq:weight-ev} to $f$ and use that $\Lambda$ kills this
+constant. This also proves
+that the argument on the right of \eqref{eq:norm-form} belongs to
+$J^\times$, even if the individual factors lie in a larger field.
+Every point $Y$ in this fiber satisfies
+\begin{equation}\label{eq:lift-orbit}
+                 \pi_1Y-Y=\varphi P=R_* .
+\end{equation}
+Its degree is $\ord R_*\ge d>4$, so the evaluations are defined.
+
+For $a\in T_1$ choose $U\in\Gamma$ with $\pi_1 U-U=a$, possible
+by \eqref{eq:gammasize}. Define
+\[
+                d_a=u^{1+j(U)}w(U) .
+\]
+Changing $U$ by $V\in G$ changes $j(U)$ by $2\iota(V)$.
+This cancels the multiplier in \eqref{eq:weight-change}, so $d_a$
+is well defined. Replacing $U$ by $\pi_1 U$ gives $d_{-a}=d_a$.
+For $t\in\Gamma$ and $U=t-\omega$, the identities
+\[
+     \pi_1 U-U=b-t-\sigma t,\qquad j(U)=j(t)-\iota(c_b)
+\]
+give $\theta_b(t)=u^{1-\iota(c_b)}w(t-\omega)$.
+Define $p_b(x)$ by summing $u^{1-\iota(c_b)}w(U)$ over
+$F_b(U)=x$, with multiplicities. Both points lie in $E_1(k_4)$,
+since $x\in\Pj^1(k_2)$ and the map has degree two.
+This proves \eqref{eq:fiber-row}.
+
+To prove \eqref{eq:circle-row}, compare the two rational functions
+on $E_1$ obtained by using affine coordinates in
+\[
+       B(F_b(U),F_b(U)^q),\qquad B(F_b(U),F_b(U+R_*)).
+\]
+They agree at every $Y$ in \eqref{eq:lift-orbit}.
+The same holds for their coefficient conjugates over $k_2/k$,
+since $F_b$ and $R_*$ are defined over $k$. Multiply each expression
+by its coefficient conjugate and apply \eqref{eq:norm-form}.
+Here are the divisor details. Let $Z_\infty$ be the pole divisor
+of $F_b$ and denote pointwise translation of a divisor by $\tau_V$.
+Before multiplying by the conjugates, the two divisors are
+\[
+ \begin{split}
+     &\sum_x n_x F_b^*[x]-(q+1)Z_\infty ,\\
+     &\tau_{-\omega} C'-Z_\infty-\tau_{-R_*}Z_\infty .
+ \end{split}
+\]
+These are differences of section divisors, so the formulas include
+roots at infinity and cancellations at poles. All their points are
+defined over $k_4$. The subtracted divisors have the same total
+weight, since translation by $-R_*$ multiplies weight by $q$.
+Conjugating preserves total weight by \eqref{eq:weight-change}.
+Thus division by 2 and multiplication by $u^{1-\iota(c_b)}$
+give precisely \eqref{eq:circle-row}.
+
+Finally let $U_0\in T\setminus\{O\}$ and take $\nu U=U_0$.
+Then $\pi_1 U-U=\varphi U_0\in T_1$, so $\pi_1^2 U=U$.
+Also $U+\pi_1 U\in K$ since $U_0+\pi U_0=O$.
+Thus $j(U)=0$ and $d_{\varphi U_0}=u w_E(U_0)$.
+The same formula holds at $O$. Applying \eqref{eq:weight-ev}
+to $x+x(U_0)$, whose divisor is $[U_0]+[-U_0]-2[O]$, yields
+\begin{equation}\label{eq:true-values}
+          2u^{-1}(d_{\varphi U_0}-d_O)
+              =\Lambda(\alpha+x(U_0)).
+\end{equation}
+We used $w_E(-U_0)=w_E(\pi U_0)=w_E(U_0)$, also valid when the
+two zeros coincide. This proves existence of a solution giving the
+true logarithms. To complete \cref{thm:table} we must control the
+projections of \emph{all} solutions.

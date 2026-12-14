@@ -1,0 +1,9 @@
+BinaryPT.Request.check  grade=485  depth=264
+BinaryPT.Task.tiny_report  grade=682  depth=364
+BinaryPT.Task.smooth_report  grade=1814  depth=983
+BinaryPT.CurveBranch.coefficients  grade=12257  depth=6433
+BinaryPT.CurveBranch.coordinates  grade=16169  depth=8478
+BinaryPT.Raw.computed  grade=45705  depth=23911
+closed result for exponent: at most 2^(2^45711)
+specializations 15145 reuses 114424
+primitive rules used: BinaryPT.Op.casesOn, BinaryPT.PChoices.mk, BinaryPT.PField.mk, BinaryPT.PGeoInput.mk, BinaryPT.PGeometry.mk, BinaryPT.PPlan.mk, BinaryPT.Params.mk, BinaryPT.Plane.JetData.mk, BinaryPT.Prog.branch, BinaryPT.Prog.loop, BinaryPT.Prog.pair, BinaryPT.Prog.prim, BinaryPT.Prog.seq, Eq.ndrec, Eq.rec, Fin.casesOn, Fin.succAbove, HAdd.hAdd, HMul.hMul, Max.max, Nat.casesAuxOn, Nat.size, OfNat.ofNat, PSigma.casesOn, PSigma.mk, Prod.casesOn, Prod.fst, Prod.mk, Prod.snd, id

@@ -1,0 +1,18 @@
+n=40  modulus=X^40 + X^5 + X^4 + X^3 + 1  g=2  h=3  verified
+n=40  modulus=X^40 + X^5 + X^4 + X^3 + 1  g=2  h=540673  verified
+n=56  modulus=X^56 + X^7 + X^4 + X^2 + 1  g=2  h=3  verified
+n=64  modulus=X^64 + X^4 + X^3 + X + 1  g=2  h=3  verified
+n=80  modulus=X^80 + X^7 + X^5 + X^3 + X^2 + X + 1  g=2  h=3  verified
+n=88  modulus=X^88 + X^5 + X^4 + X^3 + X^2 + X + 1  g=2  h=3  verified
+n=88  modulus=X^88 + X^5 + X^4 + X^3 + X^2 + X + 1  g=3  h=2  verified
+n=96  modulus=X^96 + X^6 + X^5 + X^3 + X^2 + X + 1  g=2  h=3  verified
+n=128  modulus=X^128 + X^7 + X^2 + X + 1  g=2  h=3  verified
+n=128  modulus=X^128 + X^7 + X^2 + X + 1  g=2  h=540673  verified
+n=160  modulus=X^160 + X^5 + X^3 + X^2 + 1  g=2  h=3  verified
+n=200  modulus=X^200 + X^5 + X^3 + X^2 + 1  g=2  h=3  verified
+n=256  modulus=X^256 + X^10 + X^5 + X^2 + 1  g=2  h=3  verified
+n=256  modulus=X^256 + X^10 + X^5 + X^2 + 1  g=2  h=540673  verified
+n=256  modulus=X^256 + X^10 + X^5 + X^2 + 1  g=8  h=2  verified
+n=256  modulus=X^256 + X^10 + X^5 + X^2 + 1  g=8  h=64  verified
+n=256  modulus=X^256 + X^10 + X^5 + X^2 + 1  g=1  h=1  verified
+17 Sage checks passed

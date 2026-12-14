@@ -1,0 +1,252 @@
+\section{Recovering scalars from a singular grid}\label{sec:stationary}
+
+There is another use of the precision $L^2$ in the comparison
+argument. Suppose we solve just one grid, with right hand side
+$\Psi$. Reading the other scalars from an arbitrary preimage can
+give wrong answers. We give linear conditions that correct this
+problem. This section is independent of the time bound in
+\cref{thm:adaptive}.
+
+Index the grids by $i$, using $M_i$ for the map and $d_i$ here
+for its true scalar, so $M_i v=d_i\Psi\bmod L$ for the true point
+vector $v$. Put $R=\Z/L$, $\widehat R=\Z/L^2$ and write
+$\langle x,y\rangle=x^{\mathsf T}Wy$. Retain the actual lift
+$\widehat\Psi$ and a unit $\kappa$ modulo $L$ such that
+$\langle\widehat\Psi,\widehat\Psi\rangle=L\kappa$ in $\widehat R$.
+The two other inputs to the argument are
+\eqref{eq:orthogonal} and \eqref{eq:secant-gram}. We do not assume
+that the kernel of any grid is free.
+
+\subsection{A divided pairing}
+
+Fix an anchor $C=M_j$ and put $r=d_j$. More generally the same
+calculation works with a linear combination of grids and the same
+combination of scalars. Use
+\[
+ \mathcal V_C=\{(x,a):Cx=a\Psi\bmod L\},\qquad
+ K_C=\{t:Ct=0\bmod L\}.
+\]
+For $z=(x,a)$ and $z'=(y,b)$ in $\mathcal V_C$ put
+\begin{equation}\label{eq:div-pair}
+       B_i(z,z')=
+       \frac{\langle C\widetilde x,M_i\widetilde y\rangle}{L}
+                           \pmod L.
+\end{equation}
+Division means the canonical map $L\widehat R\to R$.
+The numerator is divisible by $L$ by orthogonality.
+Changing the lift of $y$ leaves the result unchanged for the same
+reason. The cross identity makes the numerator symmetric, which
+proves independence of the first lift too. The $B_i$ are therefore
+symmetric bilinear forms over $R$. To compute them one needs
+only the lifted matrix entries, the weights and the two point
+vectors.
+
+Let $z_*=(v,r)$. An exact identity is
+\begin{equation}\label{eq:paired-true}
+                      B_i(z,z_*)=-\kappa a d_i .
+\end{equation}
+Indeed write $C\widetilde x=a\widehat\Psi+L u$.
+Orthogonality to $\widehat\Psi$ gives
+$\langle u,\widehat\Psi\rangle=-a\kappa\bmod L$.
+The term in $\widehat\Psi$ pairs to zero with
+$M_i\widetilde v$, leaving $d_i\langle u,\widehat\Psi\rangle$
+after division. In particular $B_j(z,z)=-\kappa a^2$.
+
+\begin{prop}\label{prop:stationary}
+Impose the homogeneous linear conditions
+\begin{equation}\label{eq:stationary}
+       z\in\mathcal V_C,\qquad
+       B_i((t,0),z)=0\quad(t\in K_C,\ \text{all }i).
+\end{equation}
+The true vector $z_*$ satisfies them. Every solution satisfies
+\[
+              r B_i(z,z)=-\kappa a^2 d_i \qquad(\text{all }i).
+\]
+On every divisor of $L$ where $a$ is a unit, $r$ is also a unit
+and the ratios $B_i(z,z)/B_j(z,z)$ give exactly $d_i/r$.
+\end{prop}
+\begin{proof}
+The first claim follows by setting the first scalar to zero in
+\eqref{eq:paired-true}. Take $t=rx-av\in K_C$. By linearity,
+\[
+    0=B_i(rz-a z_*,z)=rB_i(z,z)+\kappa a^2 d_i .
+\]
+Since the $d_i$ generate the unit ideal, so do the right hand
+sides $-\kappa a^2d_i$ on the indicated divisor. Their common
+factor $r$ is a unit there. This proves the ratio formula.
+\end{proof}
+
+The conditions require just a generating set of $K_C$. For a
+generator $t$ the row applied to $x$ is
+$((C\widetilde t)/L)^{\mathsf T}W M_i\bmod L$. The division is
+entrywise. Equivalently, after a normalized preimage $z_0$
+is available, \eqref{eq:stationary} solves for the correction
+$z=z_0+(t,0)$ inside the anchor kernel. The terminology
+\emph{stationary} refers to setting all directional derivatives
+of $B_i(z,z)$ along the kernel to zero. Two is a unit.
+
+For a factorization-free algorithm, process the individual anchors.
+For each one compute generators of \eqref{eq:stationary} using
+\cref{sec:solution}. For a generator with last coordinate $a$ and
+remaining modulus $D$, take
+$D'=D/\gcd(D,a^{\lceil\log_2 D\rceil})$. Use the ratios on $D'$
+and replace $D$ by $D/D'$. Skip $D'=1$. All discarded or retained
+components are full prime powers. For each prime of $L$ some $d_j$
+is a unit locally. For that anchor some generator must have a last
+coordinate nonzero at the prime, since the solution module contains
+$z_*$. Thus the procedure finishes. Chinese remaindering the
+ratios gives all scalars up to a common unit, sufficient for
+\eqref{eq:ratio-values}. The algorithm uses only polynomially
+many rows, including when generators are redundant. This supplies
+an alternative deterministic construction with no new general
+speed assertion.
+
+\subsection{Dual row equations at reduced precision}\label{sec:stationary-dual}
+
+One can also dispense with the weights and the lift in the
+\emph{computation}. We give a second system whose unknowns are
+rows $\ell_i$ on the grid. All equations in the system are over
+$R_D=\Z/D$ for an arbitrary divisor $D>1$ of $L$.
+\begin{prop}\label{prop:dual-rows}
+The projection $y_i=\ell_i\Psi$ of the solutions of
+\begin{equation}\label{eq:dual-rows}
+                     \ell_j M_i=\ell_i M_j\qquad(i,j\ \text{arbitrary})
+\end{equation}
+is precisely $R_D d$. If we retain only the equations incident
+with a fixed $j$, the ideal of possible $y_j$ is exactly $(d_j)$.
+Whenever $y_j$ is a unit the full list $y_i/y_j$ equals $d_i/d_j$.
+\end{prop}
+\begin{proof}
+Choose one lift $\widetilde v$ of the true vector and write
+$M_i\widetilde v=d_i\widehat\Psi+L u_i$ modulo $L^2$.
+For any column $t$, symmetry and orthogonality give
+\[
+ L u_j^{\mathsf T} W M_i t
+ =\langle M_j\widetilde v,M_i t\rangle
+ =\langle M_i\widetilde v,M_j t\rangle
+ =L u_i^{\mathsf T} W M_j t\pmod {L^2}.
+\]
+Also $u_i^{\mathsf T}W\widehat\Psi=-\kappa d_i\bmod L$.
+Cancel $L$ first and then reduce to $D$. Thus the rows
+$u_i^{\mathsf T}W$ solve the system and give a unit multiple
+of the whole true vector.
+
+In the other direction apply each retained equation to $v$.
+This gives $d_i y_j=d_j y_i$. Fix coefficients $w_i$ such that
+$\sum_i w_i d_i=1$. For a retained center $j$ it follows that
+\[
+                       y_j=d_j\sum_i w_i y_i .
+\]
+This proves the ideal assertion, and imposing all pairs gives
+one and the same multiplier for all $j$. The ratio assertion
+follows from the individual identities.
+\end{proof}
+
+\smallskip\noindent
+\textbf{Keeping just the central row.}
+Let $C=M_j$ and $r=d_j$. We need only solve for a single row $\ell$
+in the space
+\begin{equation}\label{eq:dual-test}
+ \mathcal L_j=\{\ell:\ell M_i t=0
+                 \text{ for all }t\in\ker(C\bmod D)\text{ and all }i\}.
+\end{equation}
+Again its possible values on $\Psi$ form exactly $(r)$.
+Indeed the lifted row just constructed is in $\mathcal L_j$,
+including on kernel directions that do not lift to the kernel
+modulo $L$. Conversely take $b=D/\gcd(D,r)$ using any integer
+representative of $r$. Since $bv$ belongs to the indicated
+kernel, $b d_i\ell\Psi=0$ for all $i$. Primitivity gives
+$b\ell\Psi=0$, which says precisely $\ell\Psi\in(r)$.
+This argument needs no extension of a linear map from a submodule.
+
+Thus $r$ is a unit if and only if some $\ell\in\mathcal L_j$
+satisfies $\ell\Psi=1$. In that case $Cx=\Psi$ has a solution,
+since $v/r$ is one. For \emph{every} such preimage we obtain
+\[
+                    \ell M_i x=d_i/r ,
+\]
+by applying the test to $rx-v$. More generally compute generators
+of $\mathcal L_j$, retain the full prime powers where each
+$\ell\Psi$ is a unit by the gcd rule above, and normalize there.
+Only on these factors is the preimage needed. Reduction to a
+coprime factor projects the kernel onto the full kernel by the
+Chinese remainder theorem. Repeat with the other anchors on the
+uncovered part. This computes the ratios without any factorization.
+
+Solvability of $Cx=\Psi$ alone can give a false positive. For
+example take $L=9$, $W=\diag(1,8,1)$, $\widehat\Psi=(1,1,0)^{\mathsf T}$,
+$a=(-8,1,0)^{\mathsf T}$ and $e_3=(0,0,1)^{\mathsf T}$. The two grids
+$C=[9e_3,a]$ and $M=[a,-e_3]$ obey the pairing identities modulo
+$81$, with $v=(1,0)^{\mathsf T}$ and $d=(0,1)^{\mathsf T}$.
+The second coordinate column solves the primal equation modulo
+nine. The first belongs to its kernel and maps to $\Psi$ under
+$M$, so no dual row can be normalized at this anchor.
+
+\subsection{One test direction over a field}
+
+Suppose $L$ is prime and $r\ne0$. Write $H_i$ for the symmetric
+matrices of $B_i$ on $K_C$ in a common basis.
+Suppose $H=\sum u_i H_i$ attains the generic rank of the pencil
+$\sum T_i H_i$ over the rational function field in independent
+variables. It suffices to impose stationarity for
+$\sum u_i B_i$ alone, with $a=1$.
+
+To see this, split off a nonsingular block of $H$ by a change of
+basis, leaving its radical. Every $H_i$ vanishes as a bilinear
+form on that radical. Otherwise an enlarged minor of $H+z H_i$
+using the nonsingular block and one extra row and column would
+have nonzero linear coefficient, contradicting generic maximality.
+The difference of the computed point and $z_*/r$ is in the
+radical. Its self-pairings vanish for every $i$, and its cross
+terms with $z_*/r$ vanish by \eqref{eq:paired-true}. Hence all the
+readings are correct. This criterion assumes the indicated rank
+condition. The full linear system \eqref{eq:stationary} requires
+no such choice.
+
+\subsection{A failure of arbitrary choice and its correction}
+
+The following small grid tests the linear correction. It does
+not require the general interpolation size bound. Use
+$\F_{64}=\F_2[T]/(T^6+T+1)$ with the coefficient bits as labels,
+$E_1$ of \eqref{eq:ordinary} with coefficients $0,33$ and
+$R_*=(48,31)$ of order 60. Encode the quadratic extension by
+$w^2+w=32$, writing $x+wy$ as $x+64y$. Work modulo $331$,
+a factor of $2^{30}-1$. Take the grids of $(38,2450)$ and
+$(47,3012)$ respectively, with the former as anchor.
+Scale the grids and common vector by $65$. Use orbit sums
+on the point columns under conjugation and translation by $Z$.
+The two actions correspond to interchanging the two grid coordinates
+and translating them both by $Z$, so the positive orbit space
+is preserved. The products in \eqref{eq:div-pair} still use every
+grid cell.
+
+On these 1,057 point variables the anchor has corank one.
+For a correct normalized preimage $x_*$ and kernel generator $t$
+with first nonzero coordinate one, the readings for the partner
+using $x_*+j t$ are
+\[
+                  112+279j^2/60\bmod331.
+\]
+Thus $j=1$ gives 67 and $j=2$ gives 263. The linear condition
+on the kernel direction has slope 279. Starting from any
+preimage $x$, subtract
+$B_i((t,0),(x,1))/279$ times $t$ to obtain the corrected point.
+The check in \file{tests/check_singular.py} computes the correction
+before an independent solve with the partner matrix. All 331
+preimages give 112 after correction. The reverse ratio is 133,
+with $112\cdot133=1\bmod331$. For all 17 labels together the
+images of the anchor kernel span one dimension. A dual row with
+just two nonzero entries recovers all 17 ratios. The same script
+checks another instance modulo 151, where the image span contains
+$\Psi$ and the anchor has no normalized preimage. These rank
+and sparsity observations are specific to the tested inputs.
+
+The Lean module \file{extra/Stationary.lean} proves the algebra of
+\cref{prop:stationary}, including lift independence and reduction
+to divisors, assuming the displayed pairing identities and the
+existence of a primitive true projection. It also proves the lifted
+row identities, the divisibility and the ratio calculation in
+\cref{prop:dual-rows}. Its proofs do not depend on the
+experimental matrices. The tests in
+\file{tests/check_stationary.py} include composite rings with
+nonfree kernels and five small elliptic examples.

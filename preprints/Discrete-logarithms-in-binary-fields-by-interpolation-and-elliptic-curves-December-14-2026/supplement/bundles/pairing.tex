@@ -1,0 +1,337 @@
+\section{A comparison principle on the twist}\label{sec:pairing}
+
+Here and in \cref{sec:bridge} we use rank-two vector bundles on $X$
+to prove a property of the matrix in \cref{sec:circles}. The algorithm
+itself only enumerates plane sections and points of curves. The
+comparison will come from a vector $h$ killed by a commuting family
+of self-adjoint operators. Its self-pairing in $\widehat R$ will be
+exactly $L$ times a unit.
+
+\subsection{Bundles and modifications}
+
+We recall the bundle facts used below. On a genus-one curve the
+canonical bundle is trivial. Riemann--Roch and Serre duality~\cite{Duality} give
+$h^0(V)-h^1(V)=\deg V$ and $h^1(V)=h^0(V^\vee)$ for any bundle $V$.
+We work over $k$ unless discussing geometric fibers or geometric
+sublines. A subline is saturated, so its quotient is locally free.
+The saturation of the image of a nonzero map from a line can only
+increase its degree. Stability for a rank-two bundle means that
+every geometric subline has degree strictly less than half its
+degree. Semistability allows equality. We spell out the small
+part of the genus-one classification~\cite{Atiyah} needed here.
+
+\begin{lemma}\label{lem:classes}
+An unstable rank-two bundle splits into two rational lines of
+different degrees. A stable degree-one bundle with determinant
+$\mathcal D$ is the unique nonsplit extension of $\mathcal D$ by
+$\cO_X$, up to isomorphism. It has only scalar automorphisms and
+each degree-zero line embeds in it uniquely up to scale, also
+geometrically. The possibilities for a semistable degree-zero bundle are
+\begin{enumerate}
+ \item two rational degree-zero lines in direct sum, possibly equal,
+ \item a nonsplit self-extension of a rational degree-zero line,
+ \item a pair of distinct conjugate nonrational degree-zero lines
+       after extension to $k_2$, exchanged by descent.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A subline of degree greater than half the total is unique, since
+two distinct ones have a nonzero wedge of negative degree. Thus
+it descends to $k$. The extension splits by vanishing of $H^1$ of
+the higher line tensored with the inverse of the lower line.
+
+A stable degree-one bundle $V$ has a section by Riemann--Roch.
+It is nowhere zero by stability, and $h^0(V)=1$ since the dual has
+no sections. The resulting extension is nonsplit and its extension
+space $H^1(\mathcal D^{-1})$ is one-dimensional. Conversely a
+positive-degree subline in a nonsplit extension would map
+isomorphically onto $\mathcal D$, a contradiction. An endomorphism
+acts on the unique subline of class $\cO_X$ and on the quotient
+by scalars. They must agree since the extension class is nonzero,
+and the difference from that scalar map factors through
+$\Hom(\mathcal D,\cO_X)=0$. Twisting by the inverse of any
+degree-zero line proves the embedding assertion.
+
+For semistable degree zero, twist by $\mathcal L=[O]$.
+Two independent sections exist and are generically independent,
+since a line of degree at most one cannot contain them. Their
+wedge has a geometric zero, so a combination of the sections
+vanishes there. Saturating and untwisting gives a geometric
+degree-zero subline. Distinct degree-zero factors have no
+extensions between them, whereas self-extensions form a space
+of dimension one. The two factors, counted with multiplicity,
+are permuted by Frobenius. A fixed line class has a rational
+representative by $\Pic^0 X=X$. The Hom spaces commute with
+field extension, so fixed classes give the indicated rational
+types. For distinct conjugate factors the two summands are
+interchanged and the bundle is the pushforward of either one
+from $k_2$. Indeed an identification of the first summand and
+its conjugate gives an equivariant isomorphism.
+\end{proof}
+
+Consider functions on isomorphism classes of bundles, with or
+without a flag $\mu\subset V|_D$, a line over $k_2$. Require
+finite support in degrees 0 and 1 and impose the rule
+\begin{equation}\label{eq:center}
+         f(V\otimes B)=(-1)^{\deg B} f(V)
+\end{equation}
+for all rational line bundles $B$, transporting flags as well.
+Each degree can be normalized to 0 or 1 by a twist by a multiple
+of $\mathcal L$. We work over $\widehat R$ and also use reduction
+to $R$. For a closed point $v$, the operator $T_v$ is
+\[
+        (T_v f)(V)=\sum_{l\in\Pj(V|_v)} f(V_l),\qquad
+           V_l=\ker(V\to V|_v/l).
+\]
+On flagged bundles we use $v\ne D$ and transport the flag.
+Every line counts once. The $V_l$ are lower modifications, and
+$V_l(v)$ are the corresponding upper modifications of $V$.
+At $D$ define $W_D$ on flagged bundles by taking $V_\mu$ and
+the flag $\ker(V_\mu|_D\to V|_D)$. Then $W_D^2=1$, since repeating
+the procedure tensors by $-D$. Modifications at distinct places
+commute. These operations preserve finite support modulo twists,
+as each target has only finitely many reverse modifications.
+
+On each space use the symmetric pairing
+\begin{equation}\label{eq:pair}
+       (f,g)=\sum_V\frac{(-1)^{\deg V}}{|\Aut V|}f(V)g(V),
+\end{equation}
+over all classes of normalized degrees 0 and 1, retaining all
+degree-zero twists. A flag, if present, is part of $V$ and is
+preserved by the automorphisms. These denominators are units.
+Indeed the kernel of the action on the fiber at $O$ is a 2-group.
+The successive congruence quotients in the completed local ring
+embed into additive matrix groups, and a sufficiently deep
+congruence separates the finite group. The image in $\GL_2(k)$
+has order dividing $q(q-1)^2(q+1)$.
+
+All the $T_v$ are self-adjoint for this pairing. For a modification
+$V_l\subset V$, the reverse is $V(-v)\subset V_l$.
+The paired objects with a choice of line have equal stabilizers
+in the two orientations, since the same lattice chain is recorded.
+Summing over choices with weight $1/|\Aut V|$ gives reciprocal
+stabilizer weights on the orbits of the choices. In the unsigned sum
+the reversed operation contributes $(-1)^{\deg v}$ by
+\eqref{eq:center}. The degree sign cancels it. Explicitly, if the
+source degree is $i$, the new degree after normalization is
+$i'=i-\deg v+2t$, and the reverse normalization uses
+$t'=\deg v-t$. Then $i+t=i'+t'$, and the two-step normalization
+changes the source only by the fixed degree-zero twist
+$(\deg v)[O]-v$, with the chosen line and any flag transported
+along it. Tensoring by this line bundle is invertible. Consequently
+reversal, whose square is this twist on the data with a chosen
+line, is a bijection on their normalized isomorphism classes.
+This is why we retain all degree-zero twists.
+The same count proves self-adjointness of $W_D$.
+
+Let $j_0$ be pullback from bundles to flagged bundles. Its adjoint
+sums over flags. Thus, with $T_D$ acting on unflagged functions,
+\begin{equation}\label{eq:degeneracy}
+       j_0^*j_0=(q^2+1)\mathrm{id},\qquad j_0^*W_D j_0=T_D .
+\end{equation}
+
+\subsection{An explicit function killed by all rational operators}
+
+Put $\chi(t)=\widehat u^{j(t)}$ on $\Gamma$. For any $\delta\in T_1$
+the set $\mathcal N_\delta=\{t\in\Gamma:t+\sigma t=\delta\}$
+is a coset of $G$. We have
+\begin{equation}\label{eq:zero-sum}
+     \sum_{t\in\mathcal N_\delta}\chi(t)=0,\qquad
+     \sum_{t\in\Gamma}\chi(t)^{\pm2}=0 .
+\end{equation}
+In each sum translation by $R_*$ multiplies the summands by
+$\widehat u^2$ or $\widehat u^{\pm4}$. The differences from 1
+are units, since $q-1$ and $q^2-1$ are units modulo $L$.
+
+Let $L_t$ denote the degree-zero line of class $t$, and let
+$m_t(W)=\dim\Hom(L_t,W)$ over the algebraic closure. Define
+\[
+  f_*(r)=\frac{1-(-q)^r}{q+1},\qquad
+  q f_*(r)+f_*(r+1)=1,\qquad
+  f_*(r+i)=f_*(r)+(-q)^r f_*(i).
+\]
+For a degree-zero bundle $W$ with $\det W=L_\delta$ set
+\begin{equation}\label{eq:phi}
+       \Phi(W)=-\sum_{t\in\mathcal N_\delta}
+                         \chi(t) f_*(m_t(W)).
+\end{equation}
+Set $\Phi=0$ in odd degree and extend by \eqref{eq:center}.
+The formula is invariant under degree-zero twists since $j$ kills
+$T_1$. For unstable $W$, the number $m_t(W)$ is the degree of the
+higher line for every $t$, so $\Phi(W)=0$ by \eqref{eq:zero-sum}.
+For semistable $W$ we obtain the following table from
+$f_*(0)=0$, $f_*(1)=1$ and $f_*(2)=1-q$.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Type in degree zero & $\Phi(W)$\\
+\midrule
+Direct sum of a rational line with itself & $q-1$\\
+Nonsplit self-extension of a rational line & $-1$\\
+Two distinct rational lines in direct sum & $0$\\
+Distinct conjugate nonrational lines $t,\sigma t$ &
+                         $-\chi(t)-\chi(t)^{-1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a geometric bundle $W$ write $W^\sigma$ for its Galois
+conjugate. This action sends $L_t$ to $L_{\sigma t}$ and preserves
+degrees. Suppose $W$ has degree zero and fixed rational determinant
+$L_\delta$. Duality, Riemann--Roch and
+$W^\vee=W\otimes(\det W)^{-1}$ give
+$m_t(W)=m_{\delta-t}(W)$. Hence for $t\in\mathcal N_\delta$,
+\begin{equation}\label{eq:sym-dim}
+                  m_t(W^\sigma)=m_{\sigma t}(W^\sigma)=m_t(W).
+\end{equation}
+
+\begin{lemma}\label{lem:phi-operators}
+For every rational point $a$ one has $T_a\Phi=0$, and
+$T_D\Phi=q(\widehat u^2+\widehat u^{-2})\Phi$.
+\end{lemma}
+\begin{proof}
+Only a degree-one source $V$ needs to be considered for $T_a$.
+Write $L_\delta=(\det V)\otimes\cO_X(-[a])$.
+For $t\in\mathcal N_\delta$ let $r$ be the dimension of the kernel
+of evaluation at $a$ on $H^0(V\otimes L_t^{-1})$.
+By duality and the rationality of $V$,
+\[
+ h^0(V\otimes L_t^{-1})=1+m_{\delta-t}(V(-[a]))
+                    =1+m_t(V(-[a]))=1+r.
+\]
+Thus the image of evaluation is one line. For the lower modification
+$V_l$, the dimension $m_t(V_l)$ is $r+1$ in just this direction
+and $r$ otherwise. The direction is rational by \eqref{eq:sym-dim},
+since $\sigma$ permutes the geometric choices and fixes the unique
+exception. Summing $f_*(m_t(V_l))$ over the rational directions
+gives $q f_*(r)+f_*(r+1)=1$. Use \eqref{eq:zero-sum} to conclude.
+
+For $T_D$ take a degree-zero source $V$, with $\det V=L_\delta$.
+Write $A=A_*$, so $\overline A=-A$, and use conjugate bases on the
+two geometric fibers. Given geometric directions $\mu,\nu$, let
+$W_{\mu,\nu}$ be the lower modification at those directions,
+tensored with $\mathcal L$. It has degree zero and determinant
+$L_\delta$, since $D\sim2[O]$. A rational flag is the pair
+$(\mu,\bar\mu)$, where $\mu\in\Pj^1(k_2)$ and $\bar\mu=\mu^q$.
+
+Fix $t\in\mathcal N_\delta$. On $H^0(V([O])\otimes L_t^{-1})$
+consider the two evaluations at $A,-A$. Their common kernel has
+dimension $c=m_t(V(-[O]))$ because $[O]-D\sim-[O]$.
+The full space has dimension $2+c$ by duality, since
+$\delta-t=\sigma t$ and $V(-[O])$ is rational. After dividing
+by the common kernel let the two maps be $e_+,e_-$ from a
+two-dimensional space to the two fibers. Their kernels intersect
+trivially. Write
+\[
+ \begin{split}
+        r_\pm&=\dim\ker e_\pm=m_{t\pm A}(V)-c,\\
+        b(\mu,\nu)&=\dim(e_+^{-1}\mu\cap e_-^{-1}\nu)
+                      =m_t(W_{\mu,\nu})-c.
+ \end{split}
+\]
+The first formula uses $\mathcal L-[\pm A]=L_{\mp A}$ in
+additive notation. By \eqref{eq:sym-dim}, the dimension $b$
+is invariant under $(\mu,\nu)\mapsto(\nu^q,\mu^q)$, whether or
+not this is a rational flag.
+
+We claim
+\begin{equation}\label{eq:rank-sum}
+  \sum_{\mu\in\Pj^1(k_2)} f_*(b(\mu,\bar\mu))
+                =q+1-q\big(f_*(r_+)+f_*(r_-)\big).
+\end{equation}
+There are four possibilities up to interchange.
+\begin{enumerate}
+\item If both maps are invertible, then $b>0$ precisely on the
+graph $\nu=C\mu$ of a projectivity, where $b=1$.
+The symmetry just proved gives $\bar C C=1$ in the projective group.
+The equation $\mu^q=C\mu$ has $q+1$ distinct geometric roots.
+Indeed for a matrix representative $U$ of $C$ the homogeneous
+polynomial $\det(v^{(q)},Uv)$ has degree $q+1$ and nonzero
+differential at every nonzero $v$. Each root satisfies
+$\mu^{q^2}=\bar C C\mu=\mu$, so they all lie in $\Pj^1(k_2)$.
+\item If one map is zero the other is invertible, and $b=1$ for
+every pair. This gives $q^2+1$.
+\item If $(r_+,r_-)=(1,0)$, put $x=\operatorname{im}e_+$ and
+$y=e_-(\ker e_+)$. Then $b>0$ just when $\mu=x$ or $\nu=y$.
+These two coordinate lines are interchanged by the symmetry, so
+$x^q=y$ and $y^q=x$. There is only one rational pair in the
+union, namely $(x,y)$, and there $b=1$.
+\item If $(r_+,r_-)=(1,1)$, the kernels are distinct. The same
+union describes $b>0$, with $x,y$ now the two image lines.
+The sole rational pair gives $b=2$, contributing $1-q$.
+\end{enumerate}
+These values prove \eqref{eq:rank-sum}. Restore the common kernel
+using $f_*(c+i)=f_*(c)+(-q)^c f_*(i)$. The result is
+\begin{equation}\label{eq:rank-sum-restored}
+  \sum_\mu f_*(m_t(W_{\mu,\bar\mu}))
+       =q+1-q\big(f_*(m_{t+A}(V))+f_*(m_{t-A}(V))\big).
+\end{equation}
+Indeed the left side is $(q^2+1)f_*(c)$ plus $(-q)^c$ times the
+right side of \eqref{eq:rank-sum}. Multiply by $\chi(t)$ and
+sum over $\mathcal N_\delta$. The constant term vanishes and each
+of the shifts $t\mapsto t\pm A$ permutes the indexing set. The
+two character multipliers are $\widehat u^{\pm2}$.
+As $\Phi(V_\mu)=-\Phi(W_{\mu,\bar\mu})$, this gives
+$T_D\Phi=q(\widehat u^2+\widehat u^{-2})\Phi$.
+\end{proof}
+
+\subsection{A norm and a determinant}
+
+Set $h=j_0\Phi-W_D j_0\Phi$. By \cref{lem:phi-operators} and
+commutation, $T_a h=0$ for every $a\in T_1$. We compute its
+self-pairing. In normalized degrees
+\begin{align*}
+ (\Phi,\Phi)_0
+ &=|T_1|\left(\frac{(q-1)^2}{|\GL_2(k)|}
+                          +\frac1{q(q-1)}\right)
+       +\frac{\sum_{t\in\Gamma\setminus T_1}
+                    (\chi(t)+\chi(t)^{-1})^2}{2(q^2-1)}
+   =\frac{|\Gamma|}{q^2-1}.
+\end{align*}
+Here the automorphism order for a nonsplit self-extension is
+$q(q-1)$, since the two diagonal scalars must agree and there
+is one additive parameter. The nonrational pairs have automorphism
+group $k_2^\times$ and are counted twice by their two labels.
+For the last equality use \eqref{eq:zero-sum} and $\chi|_{T_1}=1$.
+By \eqref{eq:degeneracy},
+\begin{equation}\label{eq:normexact}
+     (h,h)_D=2\big((q^2+1)\Phi-T_D\Phi,\Phi\big)_0
+       =2(q-\widehat u^2)(q-\widehat u^{-2})\frac{|\Gamma|}{q^2-1}.
+\end{equation}
+This is $L$ times a unit of $\widehat R$ by
+\cref{lem:extra} and \eqref{eq:gammasize}.
+More explicitly, let $r=s^d-1$. We have $r^2=0$ in $\widehat R$,
+so the formula for the lift gives
+$q-\widehat u^2=2qr/(ds^d)=2qr/d$. The other factor can be
+replaced by $(q^2-1)/q$ modulo $L$. Hence in $\widehat R$ we have
+\begin{equation}\label{eq:normshort}
+        (h,h)_D=\frac{4|\Gamma|}{d}(s^d-1)
+                 =L\,\frac{4|\Gamma|}{d}\,S_0\log_2 q.
+\end{equation}
+
+\begin{prop}[Comparison]\label{prop:comparison}
+Let $v,v'$ be two flagged functions over $R$, of finite support
+modulo twists and satisfying \eqref{eq:center}. Suppose
+$T_a v=d_a h$ and $T_a v'=d'_a h$ for every $a\in T_1$,
+with $h$ reduced to $R$. Then
+\begin{equation}\label{eq:minor}
+                        d_a d'_b=d_b d'_a\quad(a,b\in T_1).
+\end{equation}
+\end{prop}
+\begin{proof}
+Lift $v,v'$ and the scalars arbitrarily to $\widehat R$, retaining
+the support and center condition. This is possible by choosing
+one lift per twist orbit, since twists preserving a degree have
+sign $+1$. Use the precise $h$ in \eqref{eq:normexact}.
+Each error $T_a v-d_a h$ has values divisible by $L$, and likewise
+for the second lift. Hence in $\widehat R$
+\[
+    0=(T_a v-d_a h,T_b v'-d'_b h)_D
+         =(v,T_a T_b v')_D + d_a d'_b(h,h)_D .
+\]
+The mixed terms vanish by self-adjointness and $T_a h=T_b h=0$.
+The first term on the right is symmetric in $a,b$. Subtraction
+and \eqref{eq:normexact} prove \eqref{eq:minor} upon reduction
+to $R$, since the annihilator of $L$ in $\widehat R$ is exactly
+$L\widehat R$.
+\end{proof}

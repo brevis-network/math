@@ -1,0 +1,62 @@
+some (15, some 7)
+some (5, none)
+BinaryDLP.polynomial_time : BinaryDLP.PolynomialTime
+'BinaryDLP.polynomial_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryCM.discrete_logarithm {n : ℕ} {cs xs ys : BinaryCircle.BinaryInput.Bits} (hlen : List.length cs = n + 1)
+  (hmon : (BinaryTwo.Synthetic.poly cs).Monic) (hdeg : (BinaryTwo.Synthetic.poly cs).natDegree = n)
+  (hirr : Irreducible (BinaryTwo.Synthetic.poly cs)) (hx : List.length xs = n) (gx : 1 ∈ xs) (hy : List.length ys = n)
+  (gy : 1 ∈ ys) :
+  have g := (AdjoinRoot.mk (BinaryTwo.Synthetic.poly cs)) (BinaryTwo.Synthetic.poly xs);
+  have h := (AdjoinRoot.mk (BinaryTwo.Synthetic.poly cs)) (BinaryTwo.Synthetic.poly ys);
+  ∃ r,
+    BinarySecant.run n cs xs ys = some r ∧
+      BinaryCircle.BinaryInput.check n cs xs ys r = true ∧
+        r.period = orderOf g ∧
+          match r.answer with
+          | some x => g ^ x = h ∧ ∀ (y : ℕ), g ^ y = h → x ≤ y
+          | none => (¬∃ x, g ^ x = h) ∧ g ^ r.period = 1 ∧ h ^ r.period ≠ 1
+BinaryCM.run_domain {n : ℕ} {cs xs ys : BinaryCircle.BinaryInput.Bits} :
+  (BinarySecant.run n cs xs ys).isSome = true ↔ BinaryCircle.BinaryInput.WellFormed n cs xs ys
+BinaryCM.run_correct {n : ℕ} {cs xs ys : BinaryCircle.BinaryInput.Bits}
+  (hw : BinaryCircle.BinaryInput.WellFormed n cs xs ys) :
+  ∃ r,
+    BinarySecant.run n cs xs ys = some r ∧
+      BinaryCircle.BinaryInput.check n cs xs ys r = true ∧
+        ∃ M,
+          cs = M.cs ∧
+            BinaryHermite.Report.Valid (BinaryCircle.BinaryInput.residue M xs) (BinaryCircle.BinaryInput.residue M ys) r
+BinaryPT.discrete_logarithm :
+  ∃ Λ x M k,
+    Finite Λ ∧
+      ∀ (n : ℕ) (cs xs ys : BinaryPT.Bits),
+        List.length cs = n + 1 →
+          (BinaryTwo.Synthetic.poly cs).Monic →
+            (BinaryTwo.Synthetic.poly cs).natDegree = n →
+              Irreducible (BinaryTwo.Synthetic.poly cs) →
+                List.length xs = n →
+                  1 ∈ xs →
+                    List.length ys = n →
+                      1 ∈ ys →
+                        have g := (AdjoinRoot.mk (BinaryTwo.Synthetic.poly cs)) (BinaryTwo.Synthetic.poly xs);
+                        have t := (AdjoinRoot.mk (BinaryTwo.Synthetic.poly cs)) (BinaryTwo.Synthetic.poly ys);
+                        ∃ r,
+                          BinaryPT.ComputesWithin M (BinaryPT.Raw.message cs xs ys) (BinaryPT.output (some r)).bits
+                              ((n + 2) ^ k) ∧
+                            BinarySecant.run n cs xs ys = some r ∧
+                              BinaryCircle.BinaryInput.check n cs xs ys r = true ∧
+                                r.period = orderOf g ∧
+                                  match r.answer with
+                                  | some j => g ^ j = t ∧ ∀ (l : ℕ), g ^ l = t → j ≤ l
+                                  | none => (¬∃ j, g ^ j = t) ∧ g ^ r.period = 1 ∧ t ^ r.period ≠ 1
+BinaryPT.total :
+  ∃ Λ x M k,
+    Finite Λ ∧
+      ∀ (w : BinaryPT.StackVM.Word),
+        BinaryPT.ComputesWithin M w (BinaryPT.Raw.result w) ((List.length w + 2) ^ k) ∧
+          Turing.TM0.eval M (List.map BinaryPT.SingleTape.embed w) =
+              Part.some (Turing.ListBlank.mk (List.map BinaryPT.SingleTape.embed (BinaryPT.Raw.result w))) ∧
+            (BinaryPT.Raw.result w = [false, false] ↔
+              ¬∃ n cs xs ys, BinaryCircle.BinaryInput.WellFormed n cs xs ys ∧ w = BinaryPT.Raw.message cs xs ys)
+BinaryPT.alphabet :
+  Finite BinaryPT.SingleTape.Column ∧
+    Function.Injective BinaryPT.SingleTape.embed ∧ ∀ (b : Bool), BinaryPT.SingleTape.embed b ≠ default

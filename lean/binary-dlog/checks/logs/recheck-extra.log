@@ -1,0 +1,38 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+89c96a29cc3725a78271475645005a116532f0de882c0c5019f4a85a427b7076  Pauli.lean
+b6dbdddcacb7d9bf578492bfd2a76a29caa53af7b027d6cbce6c051b17787b13  PauliAudit.lean
+baeb668310a55dd61e67d7e214ee17e17dceed91def3556ea872846479e55b25  PauliBasic.lean
+0305c9cbf1b9c6fddc0d6843e7843fcd87fa34f345053da018535e025aaaa258  PauliBound.lean
+02183da8790fda11c35de87a1bdcde911977b67952702725983a3c5465d65224  PauliCycle.lean
+fb696782f507353bd4d2894696c2b50a348b54eff593e4b98a0cf3663a4789e4  PauliDefect.lean
+a925bf103d6857a51c53f9ca261e606f823e2113de2155a00526903633f94724  PauliIntersection.lean
+c8952ce3bb628068c74f0534b7fef850c5d2c9b935b13aeaf6b44eeb9fd6942d  PauliNumeric.lean
+de99c2a305c9e9a85d30ea865e98eaa8b84600b13b6daab27baed2f2b85a754c  PauliProjection.lean
+3d2b32366f1f36a33b964407b8cc766da051c51b29e1a2e054c0093debc3885e  PauliSampling.lean
+fe303116cba5491c105b4315344e815f64bb1bff8719538671458a5b51162efa  PauliTwo.lean
+9289829afe20bfc9a3143549edc895044e2f013d28f60578101188ecb2eef380  PauliWalsh.lean
+Checking PauliBasic
+Checking PauliIntersection
+Checking PauliTwo
+Checking PauliDefect
+Checking PauliCycle
+Checking PauliNumeric
+Checking PauliBound
+Checking PauliWalsh
+Checking PauliProjection
+Checking PauliSampling
+Checking Pauli
+Checking PauliAudit
+Checked 11 modules, 215 declarations, 179 theorems
+'Pauli.intersection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.defect_supermodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.common_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.StepRule.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.project_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.sample_eq_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.expected_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.expected_fold_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.expected_loss_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.expected_loss_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pauli.expected_fold_loss_all' depends on axioms: [propext, Classical.choice, Quot.sound]

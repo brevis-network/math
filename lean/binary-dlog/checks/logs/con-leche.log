@@ -1,0 +1,41 @@
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: parse done: 76931 fold records — 76923 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=2.8s (parse 2.8s)
+con-leche: install 0/76931 basis block ConLeche.BasisKind.eqK t=2.8s
+con-leche: install 5000/76931 theorem completeLatticeOfInf._proof_6 t=4.4s
+con-leche: install 10000/76931 theorem Cardinal.toENat_eq_natCast t=4.9s
+con-leche: install 15000/76931 theorem maximal_iff_forall_gt t=5.3s
+con-leche: install 20000/76931 theorem Units.mul_left_dvd t=5.7s
+con-leche: install 25000/76931 def IsLocalization.mk' t=6.1s
+con-leche: install 30000/76931 theorem Pi.single_add t=6.7s
+con-leche: install 35000/76931 theorem BinaryCircle.Stream.projector_one t=7.2s
+con-leche: install 40000/76931 theorem BinaryCircle.Weight.Descent.frob t=8.3s
+con-leche: install 45000/76931 theorem BinaryCircle.Weight.Divisors.Weierstrass.coordinate_unit t=9.0s
+con-leche: install 50000/76931 theorem Real.toNNReal_mul t=9.8s
+con-leche: install 55000/76931 def IsAbsoluteValue.abvHom t=10.4s
+con-leche: install 60000/76931 theorem disjoint_nhds_nhds_iff_not_inseparable t=10.8s
+con-leche: install 65000/76931 theorem _private.Mathlib.MeasureTheory.Integral.MeanInequalities.0.ENNReal.lintegral_Lp_mul_le_Lq_mul_Lr._simp_1_1 t=11.5s
+con-leche: install 70000/76931 theorem Monotone.directed_ge t=12.0s
+con-leche: install 75000/76931 theorem WeierstrassCurve.a₁_of_isCharNeTwoNF t=12.7s
+con-leche: install done: 76931/76931 declarations installed, 75608 checks pending t=13.0s (install 10.1s)
+con-leche: check 5000/75608 theorem IsCompl.le_sup_right_iff_inf_left_le t=14.3s
+con-leche: check 10000/75608 definition _private.Mathlib.Algebra.Regular.Defs.0.isRegular_iff.match_1_3 t=14.9s
+con-leche: check 15000/75608 theorem _private.Mathlib.Data.Finset.Basic.0.Finset.filter_or._proof_1_1 t=15.7s
+con-leche: check 20000/75608 theorem _private.Mathlib.Data.Finset.Filter.0.Finset.filter_eq_self._simp_1_1 t=16.9s
+con-leche: check 25000/75608 theorem Option.some_get t=18.9s
+con-leche: check 30000/75608 theorem _private.Mathlib.Data.Set.Image.0.Set.image_preimage_eq_of_subset._proof_1_1 t=21.2s
+con-leche: check 35000/75608 theorem List.dropLast_cons_cons t=24.4s
+con-leche: check 40000/75608 theorem inv_zpow' t=27.4s
+con-leche: check 45000/75608 theorem BinaryCircle.Plane.Form.poly_constant t=33.3s
+con-leche: check 50000/75608 theorem norm_inv t=35.2s
+con-leche: check 55000/75608 definition Set.IccExtend t=36.3s
+con-leche: check 60000/75608 theorem ContinuousLinearMap.le_opNNNorm t=37.5s
+con-leche: check 65000/75608 theorem BoxIntegral.Box.coe_subset_coe t=39.2s
+con-leche: check 70000/75608 theorem Summable.sum_add_tsum_subtype_compl t=41.3s
+con-leche: check 75000/75608 theorem BinaryPT.StackVM.Operands.sizes._proof_1_1 t=45.9s
+con-leche: check done: 75608/75608 t=46.3s (check 33.3s)
+con-leche: done: parse 2.8s, install 10.1s, check 33.3s, 4 workers t=46.3s
+con-leche: environment: 80951 constants from 76931 fold records (8 built-in prelude records, 8 stream copies of them dropped)
+con-leche: accepted 76901 declarations (--verified)
+elapsed_seconds 46.55
+peak_resident_kilobytes 1178740
+exit_status 0

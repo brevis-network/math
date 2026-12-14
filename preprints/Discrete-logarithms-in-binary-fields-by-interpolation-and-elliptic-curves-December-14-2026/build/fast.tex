@@ -1,0 +1,434 @@
+\section{A small integer matrix and faster elimination}\label{sec:fast}
+
+The elementary algorithm is complete. We give two optional
+refinements. Both begin by adding a square matrix of particularly
+simple relations. Its determinant is odd and small enough to bound
+how many variables can remain after the first elimination. In the
+randomized algorithm the same odd determinant permits lifting at 2.
+
+\begin{theorem}\label{thm:fast}
+On a fixed number of tapes, including the initial table construction,
+the following bounds suffice for the problem of \cref{thm:main}.
+Here $\omega_0>2$ is any upper bound for the rational matrix
+multiplication exponent.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Algorithm & Bit time & Working bits\\
+\midrule
+Deterministic & $n^{\max(10,4\omega_0+1)+o(1)}$ &
+$\widetilde O(n^9)$\\
+Las Vegas & $n^{\max(9,4\omega_0)+o(1)}$ in expectation &
+$\widetilde O(n^8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $\omega_0=9/4$ gives $n^{10+o(1)}$ and $n^{9+o(1)}$
+respectively.
+\end{theorem}
+
+We use the all-fields upper bound of Amanov, van den Berg and
+Zuiddam~\cite[Theorem 1.1]{AVZ}. With a fixed bilinear formula
+of exponent below $19/8$, available already from~\cite{AVW},
+the same arguments give $\widetilde O(n^{21/2})$ and
+$\widetilde O(n^{19/2})$ respectively. Neither matrix multiplication
+bound is used for the polynomial-time existence result.
+
+\subsection{The additional relations}\label{sec:transfer}
+
+The following convenient coordinates can always be used in the
+standard parameters. In \eqref{eq:embed} arrange $c_b=R_*$.
+In fact $c_b\notin 2G$, since $c_b=2V$ for $V\in G$ would imply
+$\omega-V\in T_1$ and $b=2(\omega-V)$. Also $R_*\notin 2G$ by
+its image in the cyclic quotient of even order $d$. The ordinary
+curve has exactly two rational points killed by 2, hence $[G:2G]=2$.
+Replace $\omega$ by $\omega+V$ with $2V=R_*-c_b$.
+Then $F_b$ may be taken to be the horizontal coordinate $x_1$
+of the quotient. In the sum model of \cref{sec:cost}, negation
+sends $(x_1,y_1)$ to $(x_1,y_1+x_1)$ by permutation of the
+summands. Translate $y_1$ by the coefficient of $x_1$ on the
+right of the equation, removing this term. The equation now has
+the form \eqref{eq:ordinary} with coefficients $A_1,B_1$.
+
+Write $R_0=R_*$, $F_0=x_1$, $P_0=q^2+1$, and use the untwisted
+coordinate $U=t-\omega$. For each $y\in\mathcal P$ form the plane
+whose divisor on the quartic is
+\begin{equation}\label{eq:translate-div}
+             \tau_{R_0} F_0^*[y]+\tau_{-2R_0}F_0^*[\bar y].
+\end{equation}
+The sum is $-2R_0$ as required in this coordinate. The permutation
+$U\mapsto-R_0-\pi_1 U$ exchanges the two parts, so the plane
+gives a circle as in \cref{sec:circles}. Let $A_{yx}$ be the
+multiplicity of $x$ in that circle. Each row has nonnegative
+entries with sum $\rho=q+1$.
+
+\begin{lemma}\label{lem:transfer}
+For the true point vector $p^*$ of \cref{sec:circles} we have
+\[
+      Ap^*=(q^{-1}+q^2)p^*\pmod L .
+\]
+The integer matrix
+\[
+         C_0=(q^3+1)I-qA
+\]
+is congruent to the identity modulo 2 and satisfies
+$\log_2|\det C_0|=O(P_0\log q)$.
+\end{lemma}
+\begin{proof}
+For these coordinates $p^*(x)$ is the sum of the weights $w$
+on $F_0^*[x]$, and $p^*(\bar x)=p^*(x)$ by Frobenius invariance.
+The comparison of rational functions following \eqref{eq:lift-orbit}
+applies to \eqref{eq:translate-div}. All points in this divisor
+and in the circle fibers lie over $k_4$, since the fibers have
+degree two over $k_2$. The pole corrections agree as before.
+By \eqref{eq:weight-change} the weights of the two translated
+parts sum to $q^{-1}p^*(y)+q^2 p^*(\bar y)$. This proves the
+relation including at repeated roots. The parity claim follows
+from $2\mid q$. Each row has 1-norm at most $q^3+1+q\rho$,
+so Hadamard's bound gives the determinant estimate.
+\end{proof}
+
+For clarity we give the entries without any need to work over
+$k_4$. Put $a=x_1(R_0)$, $b'=x_1(2R_0)$, $h=ab'$. For a
+finite $y$ use the form
+\begin{equation}\label{eq:explicit-circle}
+   \big(\N y+h\big)\N X+
+       \Tr\big(a(a\bar y+b'y)X\big)+B_1+h\N y,
+\end{equation}
+and for $y=\infty$ use $\N X+h$, with trace and norm from $k_2$
+to $k$. Homogenize to degree $\rho$.
+To verify the formula, let $X=x_1(U)$, $Y=x_1(U+R_0)$,
+$X_-=x_1(U-R_0)$, $X_+=x_1(U+2R_0)$ and $P'=XY+h$.
+If $\lambda$ is the slope through $U$ and $R_0=(a,w_0)$, the
+line and the addition law give
+\[
+ X+Y=\lambda^2+\lambda+a+A_1,\qquad
+ XY=a\lambda^2+a(a+A_1)+w_0.
+\]
+Here $a\ne0$. Eliminating the slope gives
+$(XY)^2+a^2(X+Y)^2+aXY+B_1=0$. In particular $P'$ is $a$ times
+the square of the difference of $\lambda$ from the tangent slope
+at $R_0$. Thus its divisor is $2[R_0]+2[-2R_0]-2[O]-2[-R_0]$.
+From $X_-+Y=aX/(X+a)^2$ and $a^2 b'=a^4+B_1$ we obtain
+\[
+ P'X_-=a(aX+b'Y),\quad P'X_+=a(b'X+aY),\quad
+ P'X_-X_+=B_1+hXY.
+\]
+For the second equality substitute $-R_0-U$ in the first, then
+use the eliminated relation for the third. For finite $y$ the
+section $P'(X_-+y)(X_++\bar y)$, with pole allowance
+$2[O]+2[-R_0]$, therefore has divisor \eqref{eq:translate-div}.
+Substitution of $Y=X^q$ gives \eqref{eq:explicit-circle}.
+At infinity use $P'$ alone.
+
+\subsection{Records and arithmetic}\label{sec:records}
+
+We specify some implementation details used by both refinements.
+Throughout this section, exponents of $n$ refer to bit operations
+on a fixed number of tapes. Fixed-length records can be sorted
+and joined in sequential passes with logarithmic overhead. In
+particular one can answer a batch of table lookups by sorting
+queries and table entries by key, merging, and sorting back by
+query number.
+
+The curve search takes $\widetilde O(q^4)$ bit time. Enumerate
+coefficients and points, tally the group order, and test the
+order of a candidate $Q$ by $dQ=O$ and $(d/p)Q\ne O$ for the
+primes $p\mid d$. Trial division of the small integer $d$ is
+done just once. Each scalar multiplication takes $O(\log d)$
+additions. The point, quotient and field tables of \cref{sec:cost}
+take $\widetilde O(q^4)$ bit time, allowing even a full scan
+of $\Gamma$ for each point of $\Gamma$. To list all needed
+plane equations, join the point coordinates, translated pairs,
+boundary indices, and character indices $j(t)$ in batches.
+Indeed each pair is selected in a list of $\rho$ elements, each
+translation uses one small-field point addition, and the three-point
+plane computation takes only a bounded number of small-field
+operations. Thus the $O(q^3)$ descriptions, each with $O(\log q)$
+bits, can be prepared within this bound.
+
+The complete list of sparse incidences uses $O(q^4)$ small
+records. Precompute the elements of norm one and an element of
+relative trace one. A norm circle of nonzero radius is obtained
+by scaling the norm-one list by a square root and translating.
+For a trace equation, scale and translate the list of $k$ and
+include infinity. A tangent is stored once with its multiplicity.
+This costs $\widetilde O(q^4)$ bit time including rewinds.
+The boundary modification \eqref{eq:boundary-column} affects at
+most four positions per row and can be made by merging the lists.
+The transfer matrix requires only $O(q^3)$ nonzero entries.
+No list of $n$-bit residues is required for this preparation.
+
+We charge $\widetilde O(b)$ bit time for a modular product at a
+fixed modulus with $b$ bits, using fast integer multiplication
+\cite{HH}. Precompute $\lfloor 2^{2b}/D\rfloor$ for the modulus
+$D$ by long division. Multiplying a product of two representatives
+by the reciprocal and dropping the low $2b$ bits gives a quotient
+that is exact or one too small. Modular reductions to a smaller
+modulus use the same argument with a reciprocal computed to twice
+the length of the dividend. We may charge $O(b^2)$ bit time for
+an extended gcd. Successive quotient bit lengths sum to $O(b)$,
+by telescoping logarithms of positive remainders and the decrease
+by a factor two every two steps. Each division and coefficient
+update with a quotient of $j$ bits costs $O(bj)$. In the coefficient
+recurrences, the product of the factors $1+|\text{quotient}|$
+has $O(b)$ bits, which bounds all intermediate coefficient sizes.
+
+Here are details ensuring uniformity in the fast matrix exponent.
+For a fixed rational bilinear formula of size $v$ and rank $r$
+one recurses on square blocks, with exponent $\log_v r$. A formula
+can be checked by expanding coefficients of the bilinear map.
+To attain the infimum up to $o(1)$, at length $n$ enumerate all
+explicit formulas of description length at most
+$\lfloor\log_2\log_2(n+4)\rfloor$, allowing $v$ and $r$ that are
+powers of two, and including a schoolbook formula as a default.
+Use an explicit list of all linear-form coefficients in binary.
+Choose the smallest ratio $\log_2 r/\log_2 v$ for $v\ge2$.
+For each $\epsilon>0$, the definition of tensor rank exponent
+supplies a fixed such formula below $\omega_0+\epsilon$, by
+taking $v$ sufficiently large and padding the rank. Eventually
+it is included. Formula testing and the dimensions and coefficient
+heights of the selected formula are bounded by fixed powers of
+$\log n$. All denominators are units modulo divisors of $L$ for
+large $n$, since each prime divisor exceeds $2q$. The finitely
+many smaller cases may use schoolbook operations. For exact
+small-integer matrix products use a modulus larger than twice
+the maximum absolute output and congruent to one modulo the
+product of the formula denominators. It has $O(\log n)$ bits
+when the input entries and dimensions are polynomial in $n$.
+In particular, to work modulo a small power of two, compute the
+exact integer product first and then reduce. This also handles
+formulas with even denominators.
+
+For $v$-by-$v$ blocking the additions, scalar multiplications and
+record moves at a node are bounded by its input and output size
+times a fixed power of $\log n$. There are $r\ge v^2$ children.
+Padding to a power of $v$ loses only a polylogarithmic factor.
+Process children successively, accumulating each subproduct
+into the output, and store pending parent blocks on a stack tape.
+Copying, rewinding and permuting the active blocks by sorting costs
+at most a logarithmic number of passes per permutation. Thus a
+$t$-by-$t$ product at a $b$-bit modulus uses
+$\widetilde O(t^\xi b)$ bit time and $\widetilde O(t^2 b)$ bits
+of space, with $\xi\le \omega_0+o(1)$. We may keep $\xi$ bounded
+away from 2 by taking $\max(\xi,9/4)$ for costing when
+$\omega_0\ge9/4$.
+
+
+\subsection{Applying all circle equations to one vector}\label{sec:walsh}
+
+Let $H$ denote the original homogeneous system, with scalar
+symmetry imposed by identifying columns. Write $c=P_0+c_1$
+with $c_1=O(q)$ scalar columns. Over $\Z/D\Z$ with $1<D\mid L$,
+put $\lambda_D=\log_2 D$. The time to apply $H$ to a single
+vector can be reduced to
+\begin{equation}\label{eq:action}
+              \widetilde O(q^3\lambda_D).
+\end{equation}
+Indeed, for every nonzero $h\in k$, form the additive convolution
+on $k_2$
+\[
+        y\longmapsto
+        \sum_{x\in k_2}[\N(x-y)=h]\,p_b(x).
+\]
+For this radius all centers are computed together. In binary
+coordinates the character matrix of the additive group is a
+tensor power of the two-by-two matrix with rows $(1,1),(1,-1)$.
+It takes convolution to pointwise product by the character law,
+and its square is $q^2 I$, invertible since $D$ is odd. Applying
+one two-by-two factor at a time costs $O(q^2\log q)$ operations
+per radius. Each stage uses only a fixed permutation and pairwise
+sums and differences. The two operands are the same point vector
+and one indicator list, so rewinding for all radii has the same
+cost bound.
+
+A zero radius gives $\rho p_b(y)$. There are only the $q(q+1)$
+affine lines in the trace case. Their sums, including infinity,
+can be tabulated by listing $O(q^3)$ incidences. Sort the computed
+answers by center and radius or by line, and join them to the
+plane descriptions of \cref{sec:records}. The scalar, fiber and
+tangent terms are individual lookups. This proves \eqref{eq:action},
+including coefficient preparation from $j(t)$ and the known $u$
+by powering modulo $D$. The small descriptions used at each call
+have total length $\widetilde O(q^3)$, so a call need not scan
+the full incidence list.
+
+\subsection{Reduced precision is sufficient}\label{sec:support}
+
+For \emph{every} divisor $D>1$ of $L$, the system $H$ modulo $D$
+has the same projection onto $d_a$ for $a\in T_0\setminus\{O\}$
+as the reduction of the system modulo $L$. This remains true if $C_0p_b=0$ is imposed as well.
+Indeed pair the errors of a candidate modulo $D$ with those of
+the true vector modulo $L$ in \cref{sec:secants}. The product
+now vanishes modulo $DL$, a divisor of $L^2$. The coefficient
+of the scalar minor is still $L$ times a unit. Hence the minors
+vanish modulo $D$. The true vector exists at both precisions and
+its projected coordinates generate the unit ideal, proving the
+assertion. This use of two different precisions will let us
+discard repeated factors during elimination.
+
+Suppose that an elimination at current modulus $D$ asks for
+the inverse of a nonzero nonunit $z$. Put
+\begin{equation}\label{eq:split}
+    g=\gcd(D,z),\qquad D_1=g,\qquad
+    D_2=D/\gcd(D,g^{\lceil\log_2 D\rceil}).
+\end{equation}
+Discard $D_2$ if it is 1. The retained moduli are strictly
+smaller, are pairwise coprime, and cover all prime divisors of $D$. Compute the power modulo $D$. Continue separately at those
+moduli starting with the current operation. Earlier zero tests that
+gave zero, and all earlier unit inversions, remain valid after
+reduction. The same holds for all linear identities already obtained.
+If the current entry becomes zero, search the current column again.
+Starting at $L$, the terminal moduli are pairwise coprime and
+collectively contain all its prime divisors. Their product can be
+a proper divisor of $L$.
+
+\subsection{Column elimination with a prescribed family of vectors}
+
+Let $A'$ be a linear map and let $X$ have $t$ independent columns
+in an ambient space with at most $c$ coordinates. In this argument
+the columns are part of a basis. We seek an invertible change of
+these columns to $[P\ Z]$, together with a list $J'$ of output
+indices, such that
+\[
+                  A'_{J'} P=I,\qquad A' Z=0.
+\]
+Here $A'_{J'}$ selects the indicated output rows. Consequently
+the columns of $Z$ are a basis of $\operatorname{im} X\cap\ker A'$.
+For a single column $x$, if $A'x=0$ return it in $Z$. Otherwise
+use the first nonzero entry of $A'x$ to normalize $x$ into $P$,
+splitting by \eqref{eq:split} if necessary.
+
+For larger $t$, divide the columns into nearly equal halves
+$X_1,X_2$. Process $X_1$ recursively, obtaining $P_1,Z_1,J_1$.
+Process the adjusted second half
+\[
+                     X'_2=X_2-P_1(A'_{J_1}X_2)
+\]
+to obtain $P_2,Z_2,J_2$. Return
+\[
+   P=[P_1-P_2(A'_{J_2}P_1)\ \ P_2],\qquad
+   Z=[Z_1\ \ Z_2],\qquad J'=J_1\mathbin{\|}J_2 .
+\]
+Every adjustment is a triangular column operation. The new pivot
+columns vanish on $J_1$ since $A'_{J_1}X'_2=0$. The stated
+identities follow by multiplication, also when either pivot list
+is empty. This recursion is valid on each continuation after a
+split.
+
+Use it in two stages.
+\begin{enumerate}
+\item Start with $A'=C_0$ and $X=I_{P_0}$. Retain $C_0X$ together
+with $X$ and make every column change to both arrays. The output
+row samples then only require selection, with no new applications
+of $C_0$.
+\item For each terminal modulus $D$ of the first stage let $h_D$
+be the number of columns of $Z$. Append the $c_1$ free scalar
+coordinates as separate columns, padding the point columns by
+zeros. With this new $X$ of width $t_D=h_D+c_1$ take $A'=H$.
+Compute a requested submatrix $H_{J_i}Y$ one column of $Y$ at a
+time by \eqref{eq:action}, retaining just the selected entries.
+In particular a tall dense matrix of all the outputs is never
+needed. At the end obtain a primitive scalar projection from
+the resulting columns as in \cref{sec:solution}.
+\end{enumerate}
+
+The key bound on the total width of the second stages is
+\begin{equation}\label{eq:aggregate}
+       \sum_D t_D\lambda_D
+         \le \log_2|\det C_0|+c_1\log_2 L
+         =\widetilde O(q^2).
+\end{equation}
+Indeed lift the final change-of-basis matrix $[P\ Z]$ at $D$ to
+an integer matrix $U$. Its determinant is coprime to $D$, whereas
+the last $h_D$ columns of $C_0U$ are divisible by $D$. Thus
+$D^{h_D}\mid\det C_0$. Use coprimality across the first-stage
+outputs and \cref{lem:transfer}.
+
+\subsection{Time and space of the two stages}
+
+First consider one path of modulus choices starting at $D$,
+excluding the repeated searches charged separately below. At a
+node with $t$ columns the
+matrix updates take $\widetilde O(ct^{\xi-1}\lambda_D)$ bit time,
+by blocking the long dimension at length $t$. At most $O(t)$
+calls to the map on individual columns are needed there. Summing
+over a path of modulus choices and all recursive column blocks
+on that path gives, for initial width $t$,
+\[
+       \widetilde O\left(
+       ct^{\xi-1}\lambda_D+t\lambda_D^2
+          + [\text{second stage}]\, q^3 t\lambda_D \right).
+\]
+Here the middle term counts gcds and inversions at the leaves.
+The first term sums by a geometric series, or with one extra
+logarithm at exponent 2. In the second stage the total number
+of individual map calls is $O(t\log(2t))$.
+
+For the aggregate estimate, charge the work between splits by
+the current weight $\lambda_D$, using $\lambda_D^2\le n\lambda_D$.
+The sum of child weights is at most the parent weight. Equivalently,
+send the excess weight down a dummy branch that stops immediately.
+Each unit of initial weight then pays for at most one entire path
+of modulus choices. Repeating a search at a split, reducing the
+pending records and saving a copy for the second branch can instead
+be charged to the split itself. There are $O(n)$ splits. In fact
+there are at most $n$ terminal moduli, and every one-child split
+loses at least one unit of weight. Each split costs at most
+$\widetilde O(c^2 n)$ bit time by the reciprocal method in
+\cref{sec:records}, plus a polynomial in $n$ of degree at most
+three for its scalar computations.
+
+The first stage thus costs $\widetilde O(c^\xi n+cn^2)$ before
+the split charges. By \eqref{eq:aggregate} the second stages
+together cost
+\[
+        \widetilde O\big((c^{\xi-1}+n+q^3)q^2\big).
+\]
+Primitive selection fits the same total bound. For example it
+may scan $O(qt_D)$ entries per terminal modulus with
+$\widetilde O(\lambda_D^2)$ work per entry. We process branches
+depth first. At active modulus $D$ the column recursion uses
+$\widetilde O(c^2\lambda_D)$ bits, including the saved parent
+blocks. Waiting siblings have disjoint prime supports, and can
+be stored reduced to their own moduli. Their total weight together
+with the current modulus is at most $\log_2 L$. These estimates
+give $\widetilde O(n^9)$ working bits and a time bound
+$n^{\max(10,4\omega_0+1)+o(1)}$.
+
+\subsection{Recovering discarded prime powers}\label{sec:digits}
+
+Let $D$ now range over the final moduli of the second stage. Set
+$B_D=\gcd(L,D^{\lceil\log_2 L\rceil})$, again using modular
+powering. These coprime integers have product $L$. Write
+\[
+       G_z=\N_{J/F}\left(\frac{\alpha+z}{\alpha+z_0}\right).
+\]
+A branch gives $b_z=\kappa\log_\gamma G_z\bmod D$ with $\kappa$
+a unit at all primes of $D$. Choose integers
+$0\le e_z<D$ with $\sum e_z b_z=1\bmod D$ and put
+$v=\prod G_z^{e_z}$. Such a
+combination exists by the generation argument in
+\cref{sec:projection}. Then $\kappa\log_\gamma v=1\bmod D$,
+so $\log_\gamma v$ is a unit modulo $B_D$.
+
+For $w=g,h$ find $x$ such that $\log_\gamma w=x\log_\gamma v$
+modulo $B_D$. Begin at $x=0,r=1$, and maintain
+$r\mid B_D$, $r\mid a$ where $a=\log_\gamma(wv^{-x})$.
+Until $r=B_D$, take $E=\gcd(B_D/r,D)>1$. Compute
+\[
+       (wv^{-x})^{M b_z/(rE)}
+         =\left(\frac{\alpha+z}{\alpha+z_0}\right)^{(N/E)t},
+       \qquad t=[\kappa a/r]_E .
+\]
+The equality follows as in \eqref{eq:power-table}, since
+$rE\mid M$ and $E\mid D$. Decode by \cref{thm:two} and divide
+by $N/E$ to get $t$. Replace $x$ by $x+rt$ and $r$ by $rE$.
+The invariant follows from $\kappa\log_\gamma v=1\bmod E$.
+The two final coordinates modulo $B_D$ have the same unit scale.
+Use Chinese remaindering to obtain the pair modulo $L$ for
+\eqref{eq:large-cong}. The total number of digits per target is at
+most $\log_2 L$, so \cref{sec:cost} gives at most
+$\widetilde O(n^{10})$ bit time. This proves the deterministic
+part of \cref{thm:fast}.
+

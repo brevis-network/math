@@ -1,0 +1,3 @@
+Toeplitz {'accepted': 2220, 'singular': 560, 'composite': 1893, 'nonunit': 2811, 'reductions': 5177}
+Interleaved 72 with nonempty correction 29
+Initial solves 180 with nontrivial kernel 26

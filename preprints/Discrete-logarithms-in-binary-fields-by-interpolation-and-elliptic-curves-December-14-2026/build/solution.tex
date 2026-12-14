@@ -1,0 +1,131 @@
+\section{Solving the systems and the input problem}\label{sec:solution}
+
+\subsection{Elimination over the composite ring}
+
+The system \eqref{eq:fiber-row}--\eqref{eq:circle-row} is
+homogeneous. We give a direct algorithm to compute generators of
+its solution module. With $c$ columns, maintain a $c$-by-$c$
+matrix $B$ whose image is the solution module of all rows processed
+so far. Initially $B$ is the identity. For an incoming row $a$ form
+$w=a B$.
+
+By invertible column operations write $wU=(r,0,\ldots,0)$.
+In detail, if two coordinate representatives are $a_1,a_2$, not
+both zero, use the integer extended Euclidean algorithm to get
+$v a_1+w' a_2=g=\gcd(a_1,a_2)$. Multiply those two columns by
+\[
+                  \begin{pmatrix}
+                      v&-a_2/g\\ w'&a_1/g
+                  \end{pmatrix}.
+\]
+It has determinant 1. The pair of entries becomes $(g,0)$.
+Apply the same operations to $B$, reducing entries modulo $L$.
+After processing the row, replace $B$ by
+\[
+                 B U\diag(L/\gcd(r,L),1,\ldots,1)
+\]
+using the original $B$ in this expression. If the row on the
+current parametrization was zero there is no change. The update is
+exact because the first new parameter is required precisely to be
+a multiple of $L/\gcd(r,L)$. This argument requires no independence
+of the columns of $B$.
+
+Project the final columns to the scalar coordinates $d_a$ with
+$a\in T_0\setminus\{O\}$. Their span is free of rank one by
+\cref{sec:projection}, with a
+generator whose entries generate the unit ideal. To obtain such
+a generator, start with $m=L$. On encountering an entry $b$ of a
+projected column, put
+\[
+          m'=\gcd(m,b^{\lceil\log_2 L\rceil}),
+\]
+computing the power modulo $m$. This retains in $m'$ all the full
+prime-power factors of $m$ at primes dividing $b$. On $m/m'$
+the entry $b$ is a unit, so that column generates the projection
+there. Save this column on the latter modulus if it is greater
+than 1, and continue with $m=m'$. Eventually $m=1$, since no prime
+of $L$ divides every entry of every projected column. Assemble the
+saved vectors by the Chinese remainder theorem on the coprime
+moduli. This selection works also when the projection has no
+coordinate that is a unit on every component.
+
+\begin{proof}[Proof of \cref{thm:table}]
+Form the circle system and take a generator $d$ of the scalar
+projection by the preceding calculation. Return
+\begin{equation}\label{eq:final-table}
+           b_z=2u^{-1}(d_{\varphi U_z}-d_{\varphi U_{z_0}})\pmod L.
+\end{equation}
+By \eqref{eq:ratio-values} and \cref{sec:projection}, these are the
+required logarithms to one common unit. \Cref{sec:cost} bounds
+all construction and elimination costs.
+\end{proof}
+
+\subsection{Common powers and the large component}
+
+Embed the input field in $J$ and put $\beta=\alpha^{-1}$.
+The table in \eqref{eq:final-table} is independent of choices
+of signs for the $U_z$ by the scalar symmetries.
+Take an abstract primitive element $\gamma$ of $F^\times$.
+The function
+\[
+           \Lambda=\log_\gamma\circ\N_{J/F}\pmod L
+\]
+is a surjective logarithm since the finite-field norm is onto.
+Use the common unit $\kappa$ of \cref{thm:table} for this logarithm.
+For either $w=g$ or $w=h$ write
+$x_w=[\kappa\log_\gamma w]_L$. We have
+\begin{equation}\label{eq:power-table}
+ \begin{split}
+     w^{S_0 b_z}
+       &=\N_{J/F}\left(\frac{\alpha+z}{\alpha+z_0}\right)^{S_0 x_w}
+       =\left(\frac{\alpha+z}{\alpha+z_0}\right)^{(N/L)x_w}\\
+       &=(1+\beta z_0)^{-(N/L)x_w}(1+\beta z)^{(N/L)x_w}.
+ \end{split}
+\end{equation}
+For the first equality compare logarithms in $F^\times$ modulo
+$M=S_0 L$. In particular any integer representatives of the
+$b_z$ may be used. The second equality uses $\N_{J/F}(t)=t^{N/M}$.
+
+The algorithm knows the left side without $\gamma,\kappa$ or
+$x_w$. By \cref{thm:two} it recovers the integer $(N/L)x_w$
+in $[0,N)$. Exact division by $N/L$ gives $x_w$. Thus the
+condition on the large component is the linear congruence
+\begin{equation}\label{eq:large-cong}
+                         x_g X\equiv x_h\pmod L .
+\end{equation}
+The same $\kappa$ occurs on both sides and is invertible, even
+when the original base is not primitive. Set
+$r=\gcd(x_g,L)$ and $e_L=L/r$, including in the failure case.
+If $r\nmid x_h$ the component fails. On success, if $e_L>1$,
+divide by $r$ and invert $x_g/r$ modulo $e_L$ to obtain the
+residue class. If $e_L=1$ the successful component imposes
+no constraint. For $L=1$ take
+$e_L=1$ and no constraint.
+
+\subsection{Small components and the least solution}
+
+For each $p^a\parallel S_0$ project $g,h$ by raising them to
+$M/p^a$, obtaining $G_p,H_p$. Let $e_p=p^b$ be the order of
+$G_p$, found by successively taking $p$-th powers until reaching
+one. The component fails if $H_p^{e_p}\ne1$. Otherwise $H_p$
+is in the unique subgroup of order $e_p$ and we compute its
+logarithm to base $G_p$ by digits~\cite{PH}.
+If the first $i<b$ digits give $v\bmod p^i$, compare
+\[
+              (H_p G_p^{-v})^{p^{b-1-i}}
+                 \quad\text{with}\quad
+              (G_p^{p^{b-1}})^j,\qquad 0\le j<p .
+\]
+The unique match gives the next digit. The case $b=0$ imposes
+no constraint.
+
+Set $e_g=e_L\prod_{p\mid S_0}e_p$. This is $\ord g$, since these
+are the orders in the corresponding cyclic projections, whose
+orders are pairwise coprime. When all components succeed, the
+Chinese remainder theorem gives one class modulo $e_g$, and its
+least residue is the least nonnegative solution. If any component
+fails, still compute all the $e_p$ and return $e_g$ with the
+failure verdict. The elements killed by $e_g$ in $F^\times$
+form exactly $\langle g\rangle$, proving $g^{e_g}=1\ne h^{e_g}$
+in that case. This also explains the direct enumeration for
+$n<4$, including the trivial group when $n=1$.

@@ -1,0 +1,5 @@
+uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'
+Command exited with non-zero status 1
+elapsed_seconds 20.65
+peak_resident_kilobytes 1037532
+exit_status 1

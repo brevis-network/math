@@ -1,0 +1,15 @@
+Checked SHA-256 for 982 distinct files and the stored Lean 4.33.1 logs.
+Library          Modules  Declarations   Theorems
+BinaryLog             48          1499       1084
+BinaryKummer          60          1427       1121
+BinaryHecke          173          5035       3487
+BinaryHermite         71          1894       1412
+BinaryTwo             55          1462       1115
+BinaryCircle         250          7072       4665
+BinarySecant         104          1794       1382
+BinaryCM              41           519        423
+BinaryPT             147          3227       2298
+Total                949         23929      16987
+Distinct names 23737, partial entries 93, unsafe entries 0.
+Both public dependency closures record zero partial and zero unsafe entries.
+The recorded source, audit and replay lists agree. This did not rerun Lean.

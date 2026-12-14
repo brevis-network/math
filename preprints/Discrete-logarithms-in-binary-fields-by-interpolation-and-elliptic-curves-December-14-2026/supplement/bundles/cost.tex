@@ -1,0 +1,233 @@
+\section{Effective construction and bit bounds}\label{sec:cost}
+
+We give a conservative implementation bound. We use $\widetilde O$
+to suppress fixed powers of $\log(2+n)$. The point of this estimate
+is uniformity, including the preparation of the logarithm table.
+
+\subsection{Constructing the fields and the auxiliary point}
+
+Find a defining polynomial for $k$ by testing binary monic
+polynomials of degree $\log_2 q$ in a fixed order. Testing
+divisibility by all monic polynomials up to half that degree
+already suffices, at cost $\widetilde O(q^{3/2})$. A quadratic
+extension to $k_2$ is obtained from $w^2+w=a$ with $\Tr a=1$.
+Enumeration finds $a$. Arithmetic in both fields takes
+$\operatorname{polylog}(n)$ bit time. The search in
+\eqref{eq:ordinary} can test every coefficient pair and every
+point in $k^2$, with group additions and order tests, in
+$\widetilde O(q^5)$ bit time.
+
+After constructing the quotient as below choose $R_*$ by enumerating
+$G/K$ as at the end of \cref{sec:parameters}. Write $C=\sqrt B$
+and $Z_2=(0,C)$, the unique nonidentity point of order two.
+Since $d$ is even, $Z_2\in H$. For $Z=x(U)$ the horizontal
+coordinate of $\varphi U$ in the model below is
+\begin{equation}\label{eq:horizontal}
+     R_H(Z)=Z+C/Z+
+      \sum_{h\in(H\setminus\{O,Z_2\})/\{\pm1\}}
+                          \frac{Z x(h)}{(Z+x(h))^2}.
+\end{equation}
+Indeed translation by $Z_2$ gives $C/Z$, and the addition slopes
+for $h$ and $-h$ differ by $x(h)/(Z+x(h))$, giving the displayed
+paired term in the sum of horizontal coordinates.
+Clearing denominators in $R_H(Z)=x_1(R_*)$ gives a monic
+degree-$d$ polynomial. It has a root $\alpha=x(P)$ for
+$\varphi P=R_*$, of degree $d$ over $k$ by \eqref{eq:lang}.
+It is therefore irreducible. Use it to present $J$ and its
+residue $Z$ as $\alpha$. Either sign above $\alpha$ is available
+by solving the quadratic and checking the marked image. The
+algorithm only needs $\alpha$. The input polynomial in
+$\F_2[T]$ splits over $J$ since $n\mid d\log_2 q$.
+A root in $J$ specifies the required embedding of $F$.
+
+Root finding here uses the following elementary procedure
+in characteristic two, a version of Berlekamp's method~\cite{Berlekamp}.
+In the quotient by a squarefree polynomial the equation $v^2=v$
+is linear over $\F_2$. Its solutions are the independent choices of
+0 or 1 in each field factor. If there is more than one factor,
+some basis vector is neither 0 nor 1. Split using its gcd with the
+modulus. Repeating gives the irreducible factors. The assertion
+also shows that we need no search in $J$ or factorization of its
+multiplicative group order.
+
+For detail on costs, the quotient algebras used in these
+factorizations have binary dimension
+$O(q\log q+n d\log q)=\widetilde O(n^2)$. Use schoolbook
+polynomial arithmetic and binary linear algebra. A product in these
+quotients costs at most $\widetilde O(n^4)$ bits of work.
+Multiplication in $J$ itself takes $\widetilde O(n^2)$ bit time
+and inversion by powering takes $\widetilde O(n^3)$.
+For a split, form the binary squaring matrix by columns, use
+cubic elimination, and perform the polynomial gcd. In a quotient
+of polynomial degree $l$ over a field of binary dimension $b_0$,
+a gcd costs at most $O(l^3)$ coefficient operations by ordinary
+long division, each costing at most $\widetilde O(b_0^3)$ bit
+time. Thus a split costs at most $\widetilde O(n^6)$.
+There are $O(q+n)$ splits, so $\widetilde O(n^8)$ bit time
+suffices, including construction of the defining polynomials. This procedure
+also works for constructing any of the field embeddings in
+\cref{cor:shortadvice} when the defining polynomials are supplied.
+
+\subsection{The quotient and the circle matrix}
+
+Here is an explicit construction of $\varphi$. On $E$ form
+\[
+             x_1(U)=\sum_{h\in H}x(U+h),\qquad
+             y_1(U)=\sum_{h\in H}y(U+h).
+\]
+These functions are invariant under $H$. At each pole exactly one
+summand has a pole. On the quotient their only poles are at the
+origin, of orders two and three respectively. By Riemann--Roch
+the functions $1,x_1,y_1,x_1^2,x_1 y_1,x_1^3$ form a basis for
+poles bounded by $6[O]$ on the quotient. Express $y_1^2$ in this
+basis. The coefficient of $x_1^3$ is 1 by comparison at the origin.
+The equation gives a Weierstrass model of $E_1$, since
+$1,x_1,y_1$ form the complete system for $3[O]$.
+
+Find the coefficients by evaluation at $6d+1$ distinct points of
+$E(k)\setminus H$, available by the Hasse bound. A difference
+vanishing at all those points has more zeros than the degree of
+its pole divisor on $E$. This proves uniqueness even if some
+sample points have the same image. The sums on $E(k)$ give $K$, with all poles assigned the origin.
+This is enough to choose $R_*$ before the construction of $J$.
+For a general Weierstrass equation with left side
+$y^2+a_1xy+a_3 y$, use $y\mapsto y+w(a_1x+a_3)$, $w^q=w+1$,
+to identify the twist over $k_2$.
+
+List $T,T_1,G,\Gamma$ by enumerating affine coordinates over $k_2$
+and using the Frobenius tests, including the origins separately.
+All scalar weights in \eqref{eq:theta} are known by coset enumeration.
+For each $b$ and $a$, enumerate the two lists of divisors by choosing
+the first label $t$ in $\Gamma$. The sum specifies the second label.
+Check invariance of the unordered pair and discard duplicates.
+To find the plane of \eqref{eq:circle-row} impose vanishing to the
+indicated orders at the four points, using local parameters for
+repetitions. This is linear in the four plane coefficients.
+The necessary expansions have bounded length. Indeed the group law,
+a degree-two pencil and the Segre map are given by rational maps
+of bounded degrees. At a base point of the pencil remove its
+fixed zero, using a nonvanishing projective coordinate after
+cancellation. At a pole use the reciprocal coordinate. The smooth
+Weierstrass equation supplies local parameters and the required
+jets by solving for a coordinate with nonzero partial derivative,
+including in a chart at infinity. After removing any fixed zero
+of a pencil one needs coefficients only through order three,
+even for a fourfold intersection. Use the coefficients of local
+power series directly, as ordinary derivatives of order two and
+above vanish in characteristic two. For the circle roots enumerate
+$\Pj^1(k_2)$ and use the norm and trace cases following
+\eqref{eq:fiber-row} to account for any repeated root.
+
+Each of these constructions is deterministic. With the points listed
+sequentially, even $O(q^3)$ small-field operations per row are more
+than enough. For instance the two lists for a given sum require a
+scan of $O(q^2)$ labels and at most $O(q)$ pair comparisons per
+label. Finding and testing a plane from a selected pair of divisors
+uses bounded-degree linear algebra followed by $O(q^2)$ root checks.
+The $O(1)$ labels on the right can use full scans of the coset table.
+Allowing $\widetilde O(n^2)$ cost per operation for modular entries
+and their powers, all $O(q^3)$ rows can be supplied in
+$\widetilde O(q^6 n^2)$ bit time. At no stage is it necessary to
+list vector bundles, construct a function $w_E$, or find an
+arbitrary point of a large isogeny fiber.
+
+\subsection{Time and space}
+
+Write $a=O(q^3)$ for the row count, including fiber and symmetry
+equations, and $c=O(q^2)$ for the column count. Each row has at
+most $p=q+5$ nonzero entries. For an $n$-bit residue, multiplication
+with reduction costs $O(n^2)$ bit operations by schoolbook arithmetic.
+We can charge $O(n^3)$ per extended gcd. We describe two savings
+over repeatedly multiplying and updating dense matrices.
+
+\smallskip\noindent
+\textbf{Cost of all changes of generators.}
+For a row with nonzero $w$ in the calculation of
+\cref{sec:solution}, put
+\[
+       g_w=\gcd(L,w_1,\ldots,w_c),\qquad k_w=L/g_w .
+\]
+The row acting on the current solution module has image the ideal
+generated by the $w_i$, of cardinality $k_w$. The size of the
+solution module therefore drops by this factor, even if its
+generators have relations. Hence
+$\sum_{w\ne0}\log_2 k_w\le c\log_2 L\le cn$.
+
+In each pair operation on this row the two nonnegative representatives
+$a_1,a_2$ are original entries or gcds of entries. Both are less than
+$L$ and divisible by $g_w$. For two positive entries choose
+$|v|\le a_2/g$, $|w'|\le a_1/g$, by the extended Euclidean algorithm.
+A zero entry needs only a swap or no operation. Thus every signed
+coefficient in a pair operation has absolute value at most $k_w$,
+as does the final scaling factor. Keep these coefficients as small
+signed integers. A product of a standard residue by such a coefficient
+with reduction costs $O(n\log k_w)$ bit operations. The product
+before division is less than $L k_w$ in absolute value, so long
+division needs only $O(\log k_w)$ quotient bits. Applying the
+$O(c)$ pair operations and the scaling to the matrix therefore costs
+$O(c^2 n\log k_w)$ on this row. Over all rows the cost is
+$O(c^3 n^2)$, with an additional $O(acn^3)$ allowed for gcds.
+
+\smallskip\noindent
+\textbf{Sequential access to sparse rows.}
+Precompute the products for batches of $b=n$ incoming rows.
+At the start of a batch let $A$ be its sparse matrix and compute
+$W=AB$. On processing a row, apply to the pending rows of $W$
+every column operation and scaling made on $B$. Thus those rows
+continue to equal their products with the current $B$. There are
+at most $b\le c$ extra entries per updated column, so the preceding
+bound still applies. When the current row in $W$ is zero, skip it
+without scanning $B$.
+
+Store both matrices by columns. To compute $AB$, sort the at most
+$bp$ nonzero triples of $A$ by column index. For each column of
+$B$ scan its entries against this list. Sort the resulting products
+by output row index and add them. Multitape merge sort uses only
+logarithmically many sequential passes on these fixed-length
+records, giving cost $\widetilde O(c^2n+bpcn^2)$ per batch.
+Even a complete scan of $W$ for each next row costs only
+$O(bcn)$ per row. For a nonzero row the list of pair operations
+can be applied in column order with the first column on a separate
+work tape. These scans are covered by the update cost.
+
+Combining the estimates gives the modular solution time
+\begin{equation}\label{eq:time}
+ \widetilde O\big((a/b+1)c^2 n + apc n^2 + abc n
+                        + c^3 n^2 + ac n^3\big)
+                    =\widetilde O(n^{14}).
+\end{equation}
+The final projection has at most $|T_1|c$ entries. Modular powering,
+gcd tests and Chinese remainder combinations on this list take
+less time than \eqref{eq:time}.
+
+The two interpolations for each target involve $O(q^3)$ operations
+on $O(d\log q)$-bit field elements. Charging $\widetilde O(n^3)$
+bit time per operation gives $\widetilde O(n^9)$ time.
+For a sequential implementation, find the next pivot by scanning
+the rows, copy its row onto a work tape, and scan again to subtract
+a multiple from each remaining row. Rewinding the pivot tape for
+each row costs no more than copying that row. Back substitution
+can use one scan of the matrix per pivot. This gives the same
+cubic bound on record visits, also for the smaller field systems
+used in the construction. The exponentiations in \eqref{eq:power-table} take polynomially
+many squarings and products with $O(n\log n)$-bit exponents.
+There are at most $n$ small-prime digits and at most $2q$ trials
+per digit. Even charging a full exponentiation for each trial
+leaves this cost below \eqref{eq:time}.
+
+Each batch may be discarded after use. The running solution matrix
+needs $O(c^2 n)=O(n^9)$ bits, the field systems need
+$O(q^2d\log q)$ bits, and the other enumerations, arithmetic
+and counters fit within the larger bound.
+
+\begin{proof}[Conclusion of the proof of \cref{thm:main}]
+All choices in the algorithm may use a fixed ordering of bit
+representations. By \cref{thm:table} the equations give the
+correct table up to a common unit. Equation \eqref{eq:power-table}
+and \cref{thm:two} determine the two scaled logarithms. The
+component and membership calculations of \cref{sec:solution}
+then give the claimed output. Including all preparation, the
+conservative bounds are $\widetilde O(n^{14})$ bit time and
+$\widetilde O(n^9)$ working bits. The construction uses no
+unproved hypothesis.
+\end{proof}

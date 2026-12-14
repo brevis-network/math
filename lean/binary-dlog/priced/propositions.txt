@@ -1,0 +1,79 @@
+BitBasic Run.in_width
+BitBezoutState Inv.step Inv.width correct finish half initial remainder_step result_step row_width trace_succ trace_width two_steps
+BitCarry add_column borrow column correct correct_words normalize raw_spec sub_column value_bits
+BitCarryCore raw_length
+BitDivision divState_end divState_step div_start div_step div_width
+BitLoop size_mul_two_pow_le
+BitMultiply mulState_end mulState_init mulState_step mulState_width rounds_le rounds_pow rounds_width
+BitNormalize asNum_width projections_width run_asNum run_normalize sizes
+BitOrder difference_eq le_width run_leTest run_ltTest
+BitRipple run run_linear time_bound
+BitRippleStages boundary_runs capture_runs complete_runs consume_runs erase_all finish_length prepare_runs rewind_runs walk_runs write_runs
+BitSigned mul_parts
+BitWidth compute_runs cost count_runs prefixOne_runs read_runs scan_bits scan_digits ticks_add
+Branches test_iff
+ChooseCurve cardK cardK_binary curve_eq dvd_binary hd hd' selected
+DecodeSynthetic fold_divide iterate_bound iterate_count step_length
+Dense divideOnce_remAux euclid_gcdAux euclid_lengths fold_mul fold_top tabulate_add
+EmbedBase horner_eq
+FindMinimum find_minimum
+FinishPoints position_iff
+FinishRatio checked_eq input_eq
+FitBound cachedRun_foldr cachedRun_shape
+FitColumn encode_column
+FitLookup lookup_eq_foldr
+InputField cardinal input_power
+Integer chineseRemainder_val div_nat div_sign mul_parts
+ListBasic count_step drop_min_length width_drop_count_le width_state_le
+ListMap foldr_append_eq_flatten
+ListMapBound encode_list_map_val width_encode_append width_encode_flatten_le width_encode_reverse
+ListMapDedup width_encode_sublist
+Main discrete_logarithm one_tape total
+Marked fold_eq_accumulate
+Matrix foldr_selectNext
+MatrixBounds clear_shape labels_combine labels_le labels_save pick_shape process_shape sweep_shape width_column width_pick width_process
+MatrixSweep foldl_advance width_advance
+NatBounds BezoutColumn.step bezout_abs_le clog_two_eq_size_pred log2_le_size size_add_le size_div_le size_gcdA_le size_gcdB_le size_gcd_le size_log2_le size_max_one_le size_mod_le size_mul_le size_pow_le size_size_le size_sub_le size_toNat_le xgcdAux_bound
+Pack encode_inj encode_injective encode_int encode_unit length_le_width_encode width_encode_bool width_encode_cons width_encode_drop_le width_encode_fin width_encode_inl width_encode_inr width_encode_int width_encode_list width_encode_list_le width_encode_nat width_encode_nil width_encode_none width_encode_of_mem width_encode_prod width_encode_some width_encode_subtype width_encode_unit width_encode_zmod
+PackWord cell_runs pack_word rebuild_runs reverse_runs runs terminator_runs
+PlanLayout layout_eq
+PointCode encode_point_some encode_point_zero pointCode_injective
+Prepared accepted correct
+Public bit_width bits_width encode_report input_width input_width_valid output_injective output_negative output_none output_positive
+PublicArithmetic arithmetic_correct number_eq one_pack order_positive period_dvd poly_eq power_dvd raw_message raw_valid valid_iff
+RabinLoop square_add visit_succ
+Range ofFn_step
+Raw domain encode_pack length length_valid pack_unpack reconstruct request_message solve_message unpack_pack
+Residues inv_eq_gcdA width_encode_zmod_le
+ResiduesPower binary_step
+Roots advance_bounds advance_spec children_bounds children_spec gcd_degrees gcd_width traversal_bound traversal_spec
+Select curveCount_eq orderTest_eq selected_tuple
+SemanticsBits P.binary bits_injective bits_length bits_unique complete digits_length readBits_append readBits_digits readBits_single step_bits step_digits
+SemanticsCompiled reset_runs truth_one truth_zero
+SemanticsEq bank_empty compare_bound compare_empty compare_runs extract_runs onPairs_runs popBoth_step scan_step slot_nil write_slot
+SemanticsFrame check_run data_width finish_run le_cap left_run right_run start_run update_run
+SemanticsLoop move_le
+SemanticsP machine polynomial_cost same_input
+SemanticsPrim pairHead_num pairHead_pair replaceTree_runs
+SemanticsStack control_budget copy drop emit_sim input_bound input_step join pending_before run scan_sim stopped
+SemanticsTransfer Executes.flip Runs.flip discard_runs duplicate_runs emit_loop loop_series pairTag_runs pushWord_runs restore_runs scan_atom scan_loop stash_runs transfer_runs unpairTag_runs
+SemanticsVM Executes.iterate Executes.mono Executes.redirect_to Runs.iterate Runs.loop_go Runs.mono Runs.no Runs.seq Runs.unique Runs.yes atom_runs finite_tables loop_stop perform_idle
+SmallField find_scan
+SmoothPH fits_merge fits_prime fold_eq fold_fits mem width
+SmoothPrime low_succ
+SmoothSplit divide_le divide_next step_width sweep_first sweep_scan sweep_width
+Solve polynomial_time
+Stack correct degree_bound reject unique width
+TapeColumns column_default_of_perform column_eq_default_iff column_io column_ne_default_iff columns_io edit_le embed_injective embed_ne_default getD_columns getElem_columns le_edit length_columns mem_columns_ne_default width_io width_le_iff width_le_perform width_perform
+TapeControl clear_right finish_steps halt_step reaches refl rewind_steps single start_steps sweep_steps trans write_right
+TapeRelabel mapStep mapTape stateCodes symbolCodes transport
+TapeSimulate duration_step eval_eq simulate simulate_executes simulate_tight
+TapeStatement ComputesWithin.mono OneTape.answer alphabet invalid_code negative_code positive_code
+TapeSweep advance_scan begin_scan end_scan scan_steps simulate_step unread_end unread_head unread_tail written_cons written_end
+TapeWindow emitBit_window emit_window view_column window_succ window_zero
+Task Large.size Large.square answer_eq answer_iff answer_of_task card exists_report raw_exists reject run valid width
+TowerBase quadratic_dvd scalarTower tower
+TowerLabels index_symm_coeffs index_val
+Types encode_bool encode_cons encode_fin encode_inl encode_inr encode_nat encode_nil encode_none encode_prod encode_some encode_subtype encode_tree encode_zmod
+Vector pow_eq_binary
+VectorPack encode_vector

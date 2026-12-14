@@ -1,0 +1,392 @@
+\section{Scope of verification}\label{sec:checks}
+
+\subsection{One machine on all binary inputs}
+
+The \href{https://github.com/kzoacn/math/tree/binary-dlog-v1/lean/binary-dlog}{Lean sources},
+\href{https://github.com/kzoacn/math/tree/binary-dlog-v1/experiments/binary-dlog}{experiments}
+and \href{https://github.com/kzoacn/math/releases/tag/binary-dlog-v1}{independent proof exports}
+are available with release \file{binary-dlog-v1}. File paths in this section
+are relative to the root of an extracted \file{binary-logarithms}
+package. The entry point in the Lean development is
+\[
+ \text{\file{theorem BinaryDLP.polynomial_time : BinaryDLP.PolynomialTime}} .
+\]
+The file \file{formal/BinaryPT/PublicStatement.lean} states
+the problem using only Mathlib imports. The proof is in
+\file{formal/BinaryPT/Solve.lean}. Its quantifiers have the form
+\[
+ \exists\,a,s',k',M\quad\forall\,w\in\{0,1\}^*\quad
+      \exists\,j\le (|w|+2)^{k'},\ q',v .
+\]
+Here $M$ is a deterministic Mathlib \file{TM0} machine with
+$a+3$ tape symbols and $s'+1$ states. It starts in state 0
+with the head at the beginning of $w$. Symbol 0 is blank, and
+1 and 2 encode the two bits. Iterating the individual step function
+$j$ times must produce exactly the tape of $v$ in state $q'$,
+with the head at the beginning and the next step undefined.
+All four initial choices are independent of $w$.
+
+A valid input concatenates the $n+1,n,n$ coefficients of
+$f,g,h$ of \cref{thm:main}, in increasing order of degree within
+each block. In particular the degree is determined by the length.
+For a natural number $r$, let $D(r)$ be its binary digits in
+increasing order of significance, each bit $b$ represented by $1b$,
+followed by $00$. Zero has no digits, so $D(0)=00$.
+The output for malformed input is exactly $00$. On valid input
+the result must have one of the following two forms, with spaces
+for readability.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Output & Conditions in $\F_2[T]$\\
+\midrule
+$0101\ D(e)\ 01\ D(x)\ 0000$ &
+$x<e$ is least with $f\mid g^x-h$.\\
+$0101\ D(e)\ 0000$ &
+No such $x$ exists, and $f\nmid h^e-1$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both cases $e$ must be the least positive integer with
+$f\mid g^e-1$. This formulation involves no intermediate
+field, geometric assumption, table or algorithm-specific promise.
+
+\subsection{How the proof is connected to the computation}
+
+The following landmarks in the source describe the dependencies.
+\begin{enumerate}
+\item \file{BinaryCM.point_at_above} supplies the curve by the
+argument in \cref{sec:cm}. The algorithm itself searches for it by
+enumeration. The theorem \file{BinaryCM.discrete_logarithm}
+establishes correctness of \file{BinarySecant.run} on input lists,
+in the quotient field formed using \file{AdjoinRoot}.
+The construction includes the marked fiber and the circle system,
+the true weighted solution, the comparison on one grid, elimination
+over the composite ring and the final order and membership tests.
+\item \file{BinaryTwo.direct_correct} proves recovery with an
+unknown nonzero multiplier by the two interpolations of
+\cref{sec:interpolation}, minimizing the degree of $A$ on the
+second call. The input to this part includes the degree condition
+on $\beta$. The algorithm constructs such an element.
+\item \file{BinaryPT.Algorithm.uniform} gives one finite program
+with polynomial bounds on intermediate sizes and loops. Its
+evaluation order allows reuse of computed data and omission of
+redundant tests proved to succeed. The program computes the same
+report as \file{BinarySecant.run}. The arithmetic, branching and
+loop instructions are compiled to local transitions on a fixed
+finite collection of binary stacks.
+\item \file{BinaryPT.SingleTape.simulate_tight} realizes $t$ stack
+steps on a word of length $l$ in at most $3t(l+t+3)$ single-tape
+steps. The tape encodes stack contents in columns. A simulated
+step takes $6+3w'$ steps where $w'$ is the new maximum stack
+length. Each transition increases this maximum by at most two.
+\item \file{BinaryPT.total} and \file{BinaryPT.one_tape} supply
+the machine for the report on arbitrary words.
+\file{BinaryDLP.transport} relabels the alphabet and control
+by finite sets of integers. \file{BinaryDLP.arithmetic_correct}
+translates the report into the divisibility conditions above.
+\end{enumerate}
+
+The public theorem quantifies existentially over $k'$. A separate
+Lean proof in \file{priced/} gives the conservative explicit value
+\[
+             k'=2^{2^{1139}}.
+\]
+It verifies the step bound $(|w|+2)^{k'}$ for every word, and
+$(3n+3)^{k'}$ on legal degree-$n$ inputs. The generated version
+tracks the depth $H$ of the program and an upper bound $2^r$
+for its trace exponent, separately for each certificate field.
+A product adds the two logarithmic bounds, and a sum takes their
+maximum plus one. The compiler contributes at most $2^{200+4H}$.
+The kernel checks $H\le23911$ and
+$r+200+4\cdot23911+5\le2^{1139}$ by reduction. These suffice,
+including the single-tape simulation. The public specification
+is checked for byte equality with the original. The audited proof uses only the three axioms
+listed below. The proof generator itself is outside the final
+dependency closure. This numerical variant can be rebuilt with
+\file{python3 priced/run.py --jobs 2 --replay --fresh} after the
+formal project has been built. The explicit theorem has a separate
+text export. Its enormous exponent is of little practical use.
+
+The multitape exponents and space bounds have separate mathematical
+arguments. Seven supplementary modules under \file{extra/} check some
+of their ingredients. The diagonal shift, the pairings on a
+singular grid, the test at two precisions, the image after a batch,
+the inverse correction, the change of polynomial basis, the bound
+on total rank loss and the fixed-ratio arithmetic are included.
+For \cref{sec:windows} we check nonvanishing given the normalized
+basis and distinct powers, the window loss bound and the two-sided
+averaging argument. We also check that a field detection criterion
+on the annihilator lifts to prime powers. The two steps of
+\cref{sec:two-extractions} that give a projection and an
+independent generating set are checked for modules over
+commutative rings.
+Run \file{bash extra/deterministic.sh} to check them. These checks
+do not cover the derivation of all operation counts, the complete
+multitape implementation or the running times of compiled programs. The runnable Lean examples evaluate
+the underlying algorithm without expanding the transition table.
+
+\subsection{Rechecking}
+
+The project pins Lean 4.33.1 and its Mathlib dependency.
+In \file{formal/}, after preparing the dependencies, run
+\begin{quote}\small\ttfamily
+lake build\\
+lake env lean ExamplesPT.lean\\
+LEAN\_NUM\_THREADS=1 lake env leanchecker --fresh --verbose BinaryPT.Solve
+\end{quote}
+The last command starts replay in an empty environment, including
+the imported dependencies. The script \file{verify-all.sh}
+additionally audits the nine project libraries. Their 949 modules
+include earlier constructions and variants. Checking only the
+transitive dependencies of the final theorem reaches 78,750 names
+including the standard libraries, 8,766 of them local to the project.
+The only axioms encountered are \file{propext},
+\file{Classical.choice} and \file{Quot.sound}. The replayer skips
+\file{unsafe} and \file{partial} declarations. Neither occurs in
+this dependency closure. In particular none of the 93 automatically
+generated partial entries in the nine libraries is needed here.
+Both checks use the same Lean kernel. The offline script
+\file{verify-logs.py} checks the internal consistency of manifests
+and transcripts without performing proof checking.
+
+The directory \file{checks/} provides a second test of the
+specification. Starting with the statement and Mathlib alone,
+the files \file{Standalone.lean} and \file{Coverage.lean}
+prove uniqueness of the output, the precise halt semantics,
+and the existence of an encoding for every pair of nonzero
+residue classes and every admissible modulus. There are valid
+examples at every positive degree. Run
+\file{lake env bash ../checks/check.sh} from \file{formal/}.
+The further command \file{lake env bash ../checks/abstract.sh}
+checks \file{PublicAudit.abstractPolynomialTime}. This corollary
+quantifies over arbitrary abstract binary fields. One power basis
+per field works for all pairs of nonzero elements, and the same
+transition table works for all fields. The time bound starts with
+the input already in coordinates.
+
+
+\subsection{Checking a text export}
+
+We exported the public proposition alone and the final theorem
+with its dependencies using \file{lean4export} v4.33.0 built
+with Lean 4.33.1. The first export, 26,989,268 bytes, is a
+byte-for-byte prefix of the second, 696,379,908 bytes. The last
+theorem in the latter has as its type the public constant itself.
+The archive in \file{output/proof/} stores both in compressed form.
+The script \file{checks/verify_export.py} compares the prefix,
+theorem name, type reference and axiom inventory.
+
+We checked this same text export with the following programs
+using their standard quotient treatment~\cite{Lean}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Program & Mode and result\\
+\midrule
+Nanoda 0.4.17 & Three-axiom allow list, accepted\\
+\file{con-ron} and \file{con-leche} & \file{--verified}, both accepted\\
+Lean 4.36.0 and its paranoid build & \file{--from-export}, both accepted\\
+\file{lean4lean}, revision \file{f38a4509} & Built under Lean 4.33.1, accepted\\
+\bottomrule
+\end{tabular}
+\end{center}
+These checks share aspects of their implementations. Nanoda reports
+79,692 declarations, including all constructors and recursors
+exported with their inductive blocks. This differs from the count
+of names reached directly by the dependency walk.
+The distribution of Lean 4.36.0 also contains a newer
+\file{lean4lean}. Its attempt stopped at \file{Nat.mod} with
+an unknown \file{Decidable.intro}. We used the version matching
+the original declarations for the last row. See
+\file{checks/README.md} for the commands, exact versions and logs.
+
+In a separate build we used the released Lean toolchain and
+compiled the project and the required Mathlib dependencies
+from source without reusing their compiled files. All 4,163
+build jobs for the public entry point succeeded.
+The standalone export was identical. The full proof exports
+differed in three bytes, all in automatically generated numeric
+suffixes of displayed binder names in a Mathlib calculus module.
+The three indices occur as names at six binders and nowhere as
+constant names. The script \file{checks/compare_builds.py}
+checks this distinction. Both full hashes are recorded. We ran
+all six checker configurations on each export of the main theorem.
+The abstract-field corollary was checked separately in Lean.
+
+\subsection{A specification with just bits and tape cells}
+
+The file \file{bare/BitDLPStatement.lean} gives a second
+formulation in 101 lines. All its dependencies come from Lean's
+\file{Init}. A product coefficient is an XOR of pairwise ANDs.
+Divisibility is a coefficientwise equality with an existential
+finite quotient word. Positive degree and a unit factor in every
+factorization encode irreducibility. The tape is a function on
+the integers with an explicit integer head position. The four
+possible actions are moving left, moving right, writing one
+symbol and halting. The last is the absence of a transition.
+
+The comparison in \file{bare/BitDLPEquivalence.lean} imports
+neither solution theorem. It proves equivalence of the problems,
+including equality of the input and output conditions. The
+machine transformations preserve the number of transitions
+in both directions. Applying the forward implication gives
+\[
+ \text{\file{theorem BitDLP.polynomial_time : BitDLP.PolynomialTime}} .
+\]
+This formulation shares the original algorithm and proof.
+The export of the statement alone is 1,222,419 bytes, a prefix
+of the full 697,241,833-byte proof with 79,816 declarations.
+Both builds passed the six configurations above. Again only
+three bytes differed, in display names of local binders.
+See \file{bare/README.md} for commands and records.
+
+\smallskip\noindent
+\textbf{Export with a fixed exponent.}
+The separate statement \file{SingleDLP.PolynomialTime} in
+\file{priced/SingleStatement.lean} fixes the numerical exponent
+above in the all-input specification. Its 26,989,673-byte export
+is a prefix of the 725,330,835-byte proof from the clean build
+with 82,903 declarations. The two builds differ only in three
+binder name suffixes. The proof from the clean build passed
+all six checker configurations listed above. The files under
+\file{priced/logs/} give the individual results. The three versions can be checked
+separately.
+
+\subsection{Additional Lean results}
+
+The directory \file{oracle/} checks the elementary reduction in
+\cref{thm:opaque}, including the field query count, the standard
+machine invocation and the final interpretation of its answer.
+Its search takes any cap at least the return time. The full
+procedure needs only the three indicated operations on field
+labels. The time to implement a query depends on the external
+representation. The product tree variant has a separate
+mathematical proof. The same directory proves the lower bound of
+\cref{prop:opaque-lower} for finite register decision trees and
+matching depth by both trace tests and successive two-to-one
+maps. Its upper bounds concern tree paths and allow arbitrary
+constants. The polynomial preparation using a triangular array
+has the separate proof in \cref{sec:opaque}. The command
+\file{bash oracle/check.sh} audits 20 modules.
+
+For the signed line estimate of \cref{lem:fold}, run
+\file{bash extra/pauli.sh}. This checks the actual
+sum over a line, the conditional distribution of the direction
+and phase, and the expected rank loss over fields in which
+$2\ne0$. The proof audits 11 modules. It concerns one projection.
+The full complexity analysis of \cref{sec:fold} is a hand proof.
+
+\subsection{Numerical checks}
+
+Three scripts in \file{tests/} check small synthetic systems
+from \cref{sec:fold}. They are \file{check_coded.py},
+\file{check_folding.py} and \file{check_stream.py}. These tests
+cover the lifted indicator, the degree and carry bounds on
+examples, the signed projection identities in three odd
+characteristics, and the integer recovery from two passes.
+They do not time an end-to-end implementation of this variant.
+
+For the deterministic variant, \file{check_dual.py} checks
+1,352,709 entries of the geometric identities on 21 grids.
+At $q=8$, \file{check_mixed.py} checks 819 incidences in the
+lifted ring and 152 outputs of the three-part product and transpose
+with repeated planes.
+\file{check_blocks.py} includes singular block Toeplitz systems.
+\file{check_merges.py} checks 28 mergers at 7,168 field points in
+total, including eight families singular at every point tested.
+The explicit-column procedure in \file{reference/adaptive.py}
+was tested at three batch widths on six small elliptic examples.
+All 33 component tables agreed up to units with full elimination
+and passed independent power checks in the extension fields.
+The panel version of the initial solve in \cref{sec:panels}
+was compared with dense arrays in \file{check_panels.py}.
+For \cref{thm:condensed}, \file{check_condense.py} checks
+3,252 windows on 103 systems, including 24 tests with nilpotents.
+In one example all the measurements initially have rank less
+than twelve. Two extractions, of widths eleven and one,
+recover the complete image.
+For \cref{cor:projector}, \file{check_projector.py} tests the
+two successive selections, with 90 input matrices, 2,908
+windows and 23 branches with both selections nonempty.
+\file{check_budget.py} verifies the rational inequalities and the
+bracket on the limiting exponent. The checks of algebra, arithmetic
+and small instances supplement the proofs of \cref{sec:adaptive,sec:budget,sec:condensed,sec:projector}.
+
+The program \file{notes/verify_two_polynomial.cpp} constructs power tables with
+known exponents and withholds those exponents from the interpolation
+routine. It checks all the input equations and the returned exponent.
+The parameter sizes below satisfy the hypotheses of \cref{thm:two}.
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$d$ & $s$ & $q$ & Table size & Check\\
+\midrule
+2 & 128 & 16,384 & 8,165--8,239 & Five exponents including $0,1,N-1$\\
+4 & 256 & 65,536 & 32,714 & A 64-bit example\\
+8 & 256 & 65,536 & 32,736 & An elliptic presentation, $s=32d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last example the generated table has exponent
+$7(2^{128}-1)/15$. These tests do not compute the logarithm table
+by circle equations.
+
+A separate small example runs both parts of the construction.
+Use $k=\F_{128}$ in a power basis with modulus $T^7+T+1$,
+encoding the constant coefficient in the low bit. Take
+\[
+ E:\ y^2+xy=x^3+13,\qquad \# E(k)=108,\quad
+ H=\langle (58,112)\rangle,\quad |H|=3 .
+\]
+Here the integers in field expressions are bit encodings.
+The quotient has constant coefficient $109$, and the marked point
+is $(1,95)$. Work with $L=16513=7^2\cdot337$ and $u=128^2\bmod L$.
+The program \file{tests/grid_hermite_d3.py} computes the two circle
+systems using only the small-field data. For each representative,
+after the fiber substitutions, it uses 8,360 variables. Invertible
+minors in four symmetry components certify total rank 8,359.
+The proposed generator is checked on all 1,264,716 plane-section
+rows for each representative. These include 30,664 sections with
+repeated points and 8,208 circles supported at one point.
+The $O$ coordinate is $938$, divisible by 7, so normalization at
+that coordinate would have missed a component. The displayed
+calculation uses the point of order two for normalization.
+
+Use the input field $J=k[\alpha]$ with
+$\alpha^3+\alpha^2+96\alpha+90=0$ and generator $g=\alpha$.
+It has $2^{21}$ elements. The test \file{tests/two_example.py}
+uses 74 nonzero horizontal coordinates, computes the projection
+modulo $L$, and adds the component of order 127. For instance
+\[
+             \log_g(g+1)=542354,\qquad
+             \log_g(g^{19}+g^{14}+1)=1270940 .
+\]
+Sixteen field elements used as both bases and targets give 213
+least logarithms and 43 nonmembership witnesses, each checked by
+powering. The test also checks all 16,513 projected classes with
+and without an unknown multiplier. A separate interpolation test
+covers the full exponent range by 699,135 representatives under
+the action $x\mapsto128x\bmod(2^{21}-1)$, with 127 singleton
+orbits and 699,008 orbits of size three.
+
+These are reduced parameters. In particular $q=128$ is not a square,
+the isogeny has degree three, and the example retains small primes
+in $L$. The interpolation uses $128=8\cdot16$ and a low-digit
+shift center of zero chosen for this instance. The tests exercise
+the two parts together and give no estimate for running the full
+sufficient parameters of \eqref{eq:params}.
+
+\subsection*{Provenance and availability}
+Kaiyi Zhang set the research objective. OpenAI Codex contributed
+substantially to the algorithm design, derivations, Lean proofs,
+test programs, verification and drafting. The text is primarily
+AI-generated. At the time of this version, no part of the work has
+been both checked and understood by a human. The machine checks
+establish the statements and finite tests described above, subject
+to the stated trust assumptions. Independent examination of the
+specifications and mathematical arguments is particularly important.
+
+The preprint and its \LaTeX{} sources are distributed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The formalization and accompanying software use the MIT License.

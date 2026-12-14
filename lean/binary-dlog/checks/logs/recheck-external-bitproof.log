@@ -1,0 +1,37 @@
+statement.ndjson.zst: OK
+solve.ndjson.zst: OK
+The pair matches exports.sha256.
+Lean 4.33.1 export 3.1.0
+Standalone SHA256 cda1fd7b9dd0492c7eaa86d99f3442d60d8f39097774a66d457e9f8463498078
+Proof SHA256 24545301b7776740045c127a5fbe7c9a0140d6f2d4735fb0c20dfa844787384a
+The entire standalone export is a byte-identical prefix.
+Standalone and total declarations 715 79816
+Total declaration counts {'axiom': 3, 'ctors': 1483, 'def': 15620, 'opaque': 47, 'quot': 4, 'recs': 1308, 'thm': 60045, 'types': 1306}
+Axioms Classical.choice, Quot.sound, propext
+Final theorem BitDLP.polynomial_time : BitDLP.PolynomialTime
+theorem BitDLP.polynomial_time : BitDLP.PolynomialTime := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 79816 declarations with no errors
+nanoda accepted the export.
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 77021 declarations (--verified)
+con-ron accepted the export.
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 77021 declarations (--verified)
+con-leche accepted the export.
+Lean default kernel accepts the solution
+leanchecker accepted the export.
+Lean default kernel accepts the solution
+leanchecker-paranoid accepted the export.
+checked 77022 declarations
+lean4lean accepted the export.
+elapsed_seconds 1013.99
+peak_resident_kilobytes 2150524
+exit_status 0

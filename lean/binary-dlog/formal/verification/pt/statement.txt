@@ -1,0 +1,41 @@
+def BinaryDLP.poly : List Bool → Polynomial (ZMod 2) :=
+fun x => List.brecOn x BinaryDLP.poly._f
+def BinaryDLP.Valid : ℕ → List Bool → List Bool → List Bool → Prop :=
+fun n cs xs ys =>
+  0 < n ∧
+    cs.length = n + 1 ∧
+      (BinaryDLP.poly cs).Monic ∧
+        (BinaryDLP.poly cs).natDegree = n ∧
+          Irreducible (BinaryDLP.poly cs) ∧ xs.length = n ∧ true ∈ xs ∧ ys.length = n ∧ true ∈ ys
+def BinaryDLP.number : ℕ → List Bool :=
+fun e => List.flatMap (fun b => [true, b]) e.bits ++ [false, false]
+def BinaryDLP.Answer : Polynomial (ZMod 2) → Polynomial (ZMod 2) → Polynomial (ZMod 2) → List Bool → Prop :=
+fun f g h out =>
+  ∃ e,
+    0 < e ∧
+      f ∣ g ^ e - 1 ∧
+        (∀ (a : ℕ), 0 < a → f ∣ g ^ a - 1 → e ≤ a) ∧
+          ((∃ j < e,
+              f ∣ g ^ j - h ∧
+                (∀ (a : ℕ), f ∣ g ^ a - h → j ≤ a) ∧
+                  out =
+                    [false, true, false, true] ++ BinaryDLP.number e ++ [false, true] ++ BinaryDLP.number j ++
+                      [false, false, false, false]) ∨
+            (∀ (j : ℕ), ¬f ∣ g ^ j - h) ∧
+              ¬f ∣ h ^ e - 1 ∧ out = [false, true, false, true] ++ BinaryDLP.number e ++ [false, false, false, false])
+def BinaryDLP.Correct : List Bool → List Bool → Prop :=
+fun w out =>
+  (out = [false, false] ↔ ¬∃ n cs xs ys, BinaryDLP.Valid n cs xs ys ∧ w = cs ++ xs ++ ys) ∧
+    ∀ (n : ℕ) (cs xs ys : List Bool),
+      BinaryDLP.Valid n cs xs ys →
+        w = cs ++ xs ++ ys → BinaryDLP.Answer (BinaryDLP.poly cs) (BinaryDLP.poly xs) (BinaryDLP.poly ys) out
+def BinaryDLP.tape : {a : ℕ} → List Bool → Turing.Tape (Fin (a + 3)) :=
+fun {a} w => Turing.Tape.mk₁ (List.map (fun b => if b = true then 2 else 1) w)
+def BinaryDLP.PolynomialTime : Prop :=
+∃ a s k M,
+  ∀ (w : List Bool),
+    ∃ j ≤ (w.length + 2) ^ k,
+      ∃ q out,
+        (fun z => z.bind (Turing.TM0.step M))^[j] (some { q := 0, Tape := BinaryDLP.tape w }) =
+            some { q := q, Tape := BinaryDLP.tape out } ∧
+          Turing.TM0.step M { q := q, Tape := BinaryDLP.tape out } = none ∧ BinaryDLP.Correct w out

@@ -1,0 +1,415 @@
+\section{A quadratic table for repeated queries}\label{sec:online}
+
+The uniform algorithm so far includes construction of a table.
+We now consider the cost of subsequent queries of the same
+degree, allowing even the input field presentation to vary.
+The main change is to translate the sample points. Their
+Frobenius orbits reduce the number of logarithms to store,
+and the two unknown functions can be computed over a small field.
+
+\begin{theorem}\label{thm:online}
+For each $n$ one can prepare $O(n^2)$ bits depending only on
+$n$ such that each instance of \cref{thm:main} of degree $n$
+then takes deterministic $n^{13/4+o(1)}$ bit time and
+$\widetilde O(n^3)$ working bits. With ordinary matrix
+multiplication the time is $\widetilde O(n^4)$.
+Preparation takes at most $n^{10+o(1)}$ deterministic bit time
+and $\widetilde O(n^9)$ working bits. All bounds use a fixed
+number of tapes.
+\end{theorem}
+
+The table and the online bound can first be understood
+independently of the table construction. This strengthens the advice
+bound of \cref{cor:shortadvice}. Use direct enumeration for $n<4$.
+
+\subsection{Translating the samples}
+
+For this section take $d=n\ge4$, let $s$ be the least power of
+two at least $32(d+2)$, and use
+\[
+      q=s^2,\quad k=\F_q,\quad J=\F_{q^d},\quad
+      F_0=\F_{2^n}\subset J,\quad M=2^n-1,\quad N=q^d-1.
+\]
+Take $m$ as in \eqref{eq:curve-count}, so $q<m\le q+4d$.
+Choose $E,Q,P$ as in \eqref{eq:ordinary} and \eqref{eq:lang}.
+Only $\ord Q=d$ and $\pi P=P+Q$ are required, with either
+parity of $d$. Let $H=\langle Q\rangle$ and choose $Z\in E(k)$
+with $2Z\notin H$, possible since at most $2d$ points are
+excluded. Define
+\[
+  S=\{V:\pi V=V-Q\}=E(k)-P,\qquad
+  f_i(V)=x(V-iQ)+x(Z)\quad(i\bmod d).
+\]
+All $m$ points have distinct horizontal coordinates of degree
+$d$ over $k$. Indeed $S$ and $-S$ are disjoint since $2Q\ne O$,
+and the Frobenius orbits have length $d$. The divisors are
+\[
+     \Div(f_i)=[iQ+Z]+[iQ-Z]-2[iQ].
+\]
+All $2d$ zeros are distinct, and $f_i(V)^q=f_{i+1}(V)$ on $S$.
+
+Use $E'=E^{(s)}$ for the coefficient conjugate curve and
+$u:E\to E'$ for coordinatewise $s$th powering. A prime denotes
+the conjugate data, so $g_i=f_i^{(s)}$ has zeros
+$iQ'\pm Z'$. On $S$ we have $g_i(uV)=f_i(V)^s$ and
+$g_i(uV)^s=f_{i+1}(V)$.
+Use the same letter $H$ for the divisor consisting of its
+points once each. Given $R(V)=f_0(V)^x$ on $S$ for an unknown
+$0\le x<N$, solve over $k$ for any nonzero pair
+\begin{equation}\label{eq:online-system}
+  A\in L(2sH),\quad D\in L(2sH'),\qquad
+                    D(uV)=R(V)A(V)\quad(V\in S).
+\end{equation}
+Here $L(B)$ is the space of functions with poles bounded by
+$B$, together with zero. For
+$x=\sum_{i<d}(sa_i+b_i)q^i$, $0\le a_i,b_i<s$, the pair
+$\prod_i f_i^{s-b_i},\prod_i g_i^{a_i+1}$ works. Each
+component of a nonzero solution is nonzero since $m>2sd$.
+
+\subsection{A local order bound by the trace calculation}
+
+Form the two functions
+\[
+       G=A\prod_i f_i^{b_i+1},\qquad W=D\prod_i g_i^{s-a_i}.
+\]
+As in \eqref{eq:WG}, $G(V)=W(uV)$ on $S$. Their poles are on
+$H,H'$ respectively and have orders at most $4s$.
+We claim that at $C_i=iQ+Z$ and $C_i'=uC_i$ we have
+\begin{equation}\label{eq:online-order}
+    [\ord_{C_i} G]_s,\ [\ord_{C_i'}W]_s\ \le\ e_0=4d+12 .
+\end{equation}
+
+Translate $V$ to $U=V+P$, now in $E(k)$. Choose a nonzero
+function $b$ over $k$ with divisor bounded below by
+$\sum_{i<d}[P+iQ]-(d+1)[O]$. This is possible by Riemann--Roch
+since the opposite divisor is rational of degree one.
+Any further zero is rational. The points $P+C_i$ are nonrational
+and outside $P+H$, so $b$ is a unit there. Put
+\[
+   \widetilde G(U)=b(U)^{4(s+1)}G(U-P),\quad
+   \widetilde W(U')=b^{(s)}(U')^{4(s+1)}W(U'-uP).
+\]
+Each has only a possible pole of order $\le4(d+1)(s+1)$
+at the origin. On every finite rational $U$ one has
+$\widetilde G(U)=\widetilde W(uU)$, since the multipliers
+are either both zero or have ratio $b(U)^{4(q-1)}=1$.
+
+Write the equation of $E$ as $y^2+Xy=X^3+A_E X^2+B_E$ and
+use
+\[
+ z=(y+c)/X,\quad c=\sqrt{B_E},\quad z^2+z=F(X)=X+A_E+c/X,
+ \quad U_s(X)=\sum_{j=1,2,4,\ldots,s/2} F(X)^j .
+\]
+Thus $z^s=z+U_s$. Write $\widetilde G=G_0(X)+zG_1(X)$ and
+likewise $\widetilde W=W_0(X')+z'W_1(X')$. The four polynomial
+degrees are at most $2(d+1)(s+1)$ by using the affine basis
+$1,y$ over the polynomial ring and the pole orders $2,3$ of
+$X,y$ at the origin. On $a\in k^\times$ with $\Tr F(a)=0$
+the two points above $a$ have $z$ coordinates differing by one.
+Adding their equations and substituting back gives
+\[
+      G_1(a)=W_1(a^s),\qquad
+      G_0(a)+U_s(a)G_1(a)=W_0(a^s).
+\]
+This is the trace set in \cref{sec:interpolation} with
+$\eta=1+\Tr A_E$. The polynomials
+$B_1=G_1$, $B_0=X^s(G_0+U_sG_1)$ therefore match
+$W_1,XW_0$ with argument raised to $s$. All four degrees are
+at most $2(d+1)(s+1)+3s/2\le2(d+2)s$.
+
+Apply the decomposition \eqref{eq:short-decomposition} with
+degree parameter $d+2$. Its coefficient and support argument works
+in every field containing $k$, since it is linear and uses only
+the stated degree bound. The short trace differs from $U_s$
+by a constant. Consequently, with
+$\mathcal A=\sum_{j<2d+6}X^j\overline k[X^s,X^{-s}]$,
+we have $XB_i\in\mathcal A+U_s\mathcal A$ for $i=0,1$.
+Substitute $\widetilde G=X^{-s}B_0+z^s B_1$ and $U_s=z+z^s$.
+This expresses $X\widetilde G$ as
+\[
+             \sum_{j<2d+6} X^j(a_j+zb_j)
+             \qquad (a_j,b_j\in\overline k(E)^s).
+\]
+At $P+C_i$ the horizontal coordinate $\alpha$ is nonzero
+and $X-\alpha$ is a local parameter. Remove the minimum order
+of the nonzero coefficients $a_j,b_j$, a multiple of $s$.
+Modulo $(X-\alpha)^s$ the resulting coefficients are constants,
+not all zero. We obtain $A_0(X)+zA_1(X)$ with degrees less than
+$2d+6$. Multiply by the regular $X(A_0+(z+1)A_1)$ to get
+\[
+                  X(A_0^2+A_0 A_1+F A_1^2).
+\]
+As before the simple pole of $F$ makes this a nonzero polynomial.
+Its degree is at most $4d+12<s$. This proves the first bound.
+For the other bound, let $v:E'\to E$ be the relative $s$th
+power on $E'$. On the finite rational points $U'$ we have
+$\widetilde W(U')=\widetilde G(vU')$, since $v$ inverts $u$
+there. Apply the same argument to the translated functions
+at $uP+C_i'$. We do not use $vuP=P$ (in fact $vuP=P+Q$).
+
+\subsection{Recovering the binary digits}
+
+Let $\ell=\log_2 q$, $b_*=\ell d$. For each $0\le j<\ell$
+solve \eqref{eq:online-system} with $R^{2^j}$ and let $\nu_{ij}$
+be the order of $D$ at $C_i'$. The high half $a_{ij}$ of digit
+$i$ of $[2^j x]_N$ satisfies $[\nu_{ij}-a_{ij}]_s\le e_0$ by
+\eqref{eq:online-order}. Put
+\[
+ h=j+\ell(d-1-i),\quad r_h=[2^h x]_N/N,\quad
+ y_h=\big([\nu_{ij}]_s-(e_0-1)/2\big)/s .
+\]
+The index $h$ runs through $0,\ldots,b_*-1$ and is read cyclically.
+Since the binary expansion of $x/(2^{b_*}-1)$ repeats the
+$b_*$ bits of $x$, $a_{ij}=\lfloor s r_h\rfloor$, including
+when $x=0$. Thus $y_h=r_h+k_h+\epsilon_h$ with $k_h$ integral
+and $|\epsilon_h|\le(e_0+1)/(2s)$. Since $3(e_0+1)<s$,
+\[
+   c_h=\operatorname{round}(2y_h-y_{h+1})
+                       =\lfloor 2r_h\rfloor+2k_h-k_{h+1}.
+\]
+Multiplying by $2^{b_*-1-h}$ and summing cancels the integer
+corrections modulo $N$, leaving $x$. In particular the
+$f_0(V)$ generate $J^\times$, by comparing exponent zero to
+the order of a putative smaller subgroup.
+
+\subsection{A polynomial matrix over the small field}
+
+Here are the details giving the online time bound. Define
+\[
+    T(X)=\prod_{V\in S}(X-x(V)),\quad
+    Y(x(V))=y(V),\quad R(x(V))=R(V),\quad \deg Y,\deg R<m .
+\]
+The interpolation polynomials are over $k$ by Frobenius
+equivariance. Let $C(X)=\prod_{i=1}^{d-1}(X-x(iQ))$, with
+repetitions. Its divisor is $2H-2d[O]$. Thus
+\[
+     A=\frac{A_0(X)+yA_1(X)}{C(X)^s},\qquad
+     D=\frac{D_0(X')+y'D_1(X')}{C^{(s)}(X')^s},
+     \qquad \deg A_t,\deg D_t\le ds-2t .
+\]
+Indeed multiplication by the denominator leaves only a possible
+pole of order $2ds$ at the origin. The degrees follow from the
+distinct pole orders of $X^j,yX^j$. Conversely all such
+numerators give allowed functions. Put $I=RC^{q-s}\bmod T$.
+The equations become
+\begin{equation}\label{eq:online-algebra}
+       D_0(X^s)+Y^sD_1(X^s)
+                  = I(A_0(X)+Y A_1(X))\pmod{T}.
+\end{equation}
+For the next round set $R\gets R^2\bmod T$, squaring the
+whole polynomial, and reapply the same factor $C^{q-s}$.
+
+Put $U=X^s$ and write
+\[
+  A_t(X)=\sum_{j<s} X^j a_{tj}(U),\qquad
+  D_t(X')=\sum_{i\le d}(X')^{is}d_{ti}(X').
+\]
+Restrict the first coefficient polynomials to degrees at most
+$\lfloor(ds-2t-j)/s\rfloor$, the second to
+$\min(s-1,ds-2t-is)$. Omit negative bounds. Use the representatives
+of $-IY^t X^j$ and $Y^{st}X^{qi}$ of degree $<m$ modulo $T$
+as their multipliers in \eqref{eq:online-algebra}. The resulting
+sum has degree less than $m+q$ in $X$. Set it equal to
+$T\sum_{j<s} X^j b_j(U)$ with $\deg b_j<s$. Grouping terms
+by degree modulo $s$ gives $\mathcal P(U)v(U)=0$ with $s$ rows and
+$O(s)$ columns. All entries have degree $\le s+3$ since
+$m\le(s+1)^2$. The quotient columns introduce no spurious
+solution with $A=D=0$. If $b_i^*$ are the individual degree
+bounds, set $\sigma_i=s-1-b_i^*$. The problem is exactly
+\[
+         \mathcal P v=0\bmod U^{4s},\qquad
+         \deg_\sigma v:=\max_i(\sigma_i+\deg v_i)<s,
+\]
+because the product degree is strictly less than $4s$.
+Use $\deg 0=-\infty$.
+
+For completeness we describe the required approximant basis
+recursion~\cite[Section 3]{JNV}. At precision $h$ return a
+square basis matrix $B_h$ for the module of columns satisfying
+$\mathcal P v=0\bmod U^h$ and weights $\delta$ with
+$\deg_\sigma(B_h z)=\deg_\delta z$. At precision one, order
+the columns of $\mathcal P(0)$ by $(\sigma_i,i)$ and take the earliest
+independent columns. For a pivot $j$ output $Ue_j$. For each
+other column output $e_j$ minus the combination expressing its
+value in earlier pivots. The weights increase by one just for
+pivots. Eliminate each nonpivot coordinate of any solution
+using the corresponding column. Independence at zero forces
+the remaining entries to be multiples of $U$, proving generation.
+The matrix of leading coefficients after shifting row $i$
+by $U^{\sigma_i}$ is unit upper triangular in this order, so
+highest shifted terms cannot cancel.
+
+At $h=2h'$ retain $\mathcal P$ modulo $U^h$ and pass a
+copy modulo $U^{h'}$ to the first child to compute $B_1,\delta_1$.
+Use weights $\delta_1$ and the residual from the retained input
+$U^{-h'}\mathcal P B_1\bmod U^{h'}$ to compute $B_2,\delta_2$ at
+precision $h'$. Return $B_1 B_2,\delta_2$. Substitution proves
+both the module property and the degree equality. The ordinary
+degrees in $B_h$ are at most $h$ by induction. At the root,
+existence of the particular solution implies that some basis
+column has shifted degree less than $s$. Any such column suffices.
+
+\subsection{Table contents and preprocessing}
+
+Choose $\theta\in J$ of binary degree $n$ and take
+$F_0=\F_2[\theta]$. For every coset of $H$ in $E(k)$ keep
+one representative $U_j$. Put
+\[
+      V_j=U_j-P,\qquad B_j=f_0(V_j)^{N/M}\in F_0^\times .
+\]
+The $V_j$ represent the Frobenius orbits on $S$. Since conjugates
+are powers, the $f_0(V_j)$ already generate $J^\times$, hence
+the $B_j$ generate $F_0^\times$. Fix one group isomorphism
+$\chi:F_0^\times\to\Z/M\Z$ and store $b_j=\chi(B_j)$.
+The table contains the field polynomials of $k,J/k,F_0/\F_2$,
+the image of $\theta$ in $J$, the curve, $P,Q,Z$ and the pairs
+$(U_j,b_j)$. Its total bit length is
+\[
+        O(n\log n)+(m/d)(n+O(\log n))=O(n^2).
+\]
+For $w\in F_0^\times$ we have
+\[
+         w^{b_j}=B_j^{\chi(w)}=f_0(V_j)^{(N/M)\chi(w)}.
+\]
+Complete the table of powers by taking successive $q$th powers.
+The recovery just proved and exact division by $N/M$ give
+$\chi(w)$ in its standard range. Apply to both inputs and solve
+$\chi(g)X=\chi(h)\bmod M$ as in \cref{sec:solution}.
+
+For preparation use the quotient construction of \cref{sec:cost}.
+If $d$ is odd omit the term $C/Z$ in \eqref{eq:horizontal}.
+Choose the sign of $P$ for which $\varphi P=R_*$ and label
+the generator $Q=\pi P-P$ before fixing the samples.
+To obtain $\theta$, for each $p^a\parallel n$ find an element
+of $\F_{2^{p^a}}$ outside $\F_{2^{p^{a-1}}}$ by binary linear
+algebra on powers of Frobenius in $J$. Take their sum. For
+each $p\mid n$, the $2^{n/p}$th power changes precisely one
+summand. The sum therefore lies in no proper subfield of $F_0$.
+Its powers give the binary polynomial and the change of basis.
+These calculations and the $O(n)$ norms are covered by the field
+and group bounds of \cref{sec:cost,sec:records}.
+
+The logarithms $b_j$ can all be prepared with one use of the
+common table stage of \cref{thm:fast} for degree $n$. Express
+all $B_j$ in the same power basis of $\theta$. Use the original
+parameters of \eqref{eq:params}, including extension degree
+$2n$, and a single embedding of $F_0$ into that extension.
+On the large part of $M$ use the same branch tables and the
+same elements $v$ of \cref{sec:digits} for all $B_j$. This
+gives a common isomorphism on that component. There are
+$O(n^2)$ digit recoveries in total. One takes
+$\widetilde O(q^3 n^2+qn^3)=\widetilde O(n^8)$ bit time,
+where $q$ here may also be the size from \eqref{eq:params}.
+Indeed ordinary elimination uses $O(q)$ inversions, normalizing
+once per pivot, and $O(q^3)$ field additions and multiplications.
+The linear factors for polynomial division can be made monic
+once. For each extracted prime power $p^a$ use any projected
+$B_j$ of order $p^a$ as the common base for that component.
+Such a projection exists by generation and is recognized by
+powering. Apply \cref{sec:solution} and combine the coordinates
+by Chinese remaindering. This constructs a common $\chi$ on
+all the required elements and gives the claimed preparation cost.
+
+\subsection{Online bit cost}
+
+A polynomial of length $l$ over $k$ can be multiplied or reduced
+modulo a monic polynomial of comparable degree in
+$\widetilde O(l)$ bit time, and over $F_0$ or $J$ in
+$\widetilde O(ln)$. Here and below all lengths are polynomial
+in $n$. For multiplication, use Kronecker substitution with a
+separate variable for each power basis. Leave slots for the full
+product degrees in each variable, with $O(\log n)$ bits for the
+integer counts in each slot. Apply fast integer multiplication
+\cite{HH}, take parities and reduce in each variable in turn.
+For division reverse the monic divisor and double the precision
+of its power series reciprocal. If $AB=1\bmod U^h$, then
+$A(AB^2)=1\bmod U^{2h}$ in characteristic two. This proves the
+stated bounds beginning with the innermost variable. Inversion
+in a large field takes $\widetilde O(n^2)$ time by powering.
+
+First embed an arbitrary input presentation in $F_0$. Keep a
+monic factor $f_*$ of the input polynomial, starting with the
+whole polynomial. If its degree is at least two, compute
+\[
+     p_j=W^{2^j}\bmod f_*\quad(j<n),\qquad
+     H_c(W)=\sum_{j<n}c^{2^j}p_j(W).
+\]
+The coefficient of $W$ as a polynomial in $c$ is nonzero since
+$p_0=W$. Its degree is less than $2^n$ and it is additive, so
+some binary basis element $c$ gives a nonzero coefficient.
+Find one by scans of just the list of linear coefficients.
+On the roots of $f_*$, $H_c$ takes values in $\F_2$ by the trace
+formula. It is nonconstant and has degree below $\deg f_*$,
+so the values include both bits. Use $\gcd(H_c,f_*)$ and keep
+the smaller of the two factors. After $O(\log n)$ splits a
+linear factor gives the desired root. Evaluate both input
+polynomials at this same root. Per split there are $n$
+modular squarings of cost $\widetilde O(n^2)$ each. The scans,
+construction of $H_c$ and ordinary Euclidean gcd need $O(n^2)$
+field additions and multiplications and $O(n)$ inversions.
+Indeed the sum of the lengths of the quotients is $O(n)$.
+This step costs $\widetilde O(n^3)$ time and bits.
+
+For each orbit use $O(1)$ inversions and $O(n)$ products in
+the large fields to construct $V_j,w^{b_j}$ in $J$.
+Generate the $m$ conjugate records and reconstruct $T,Y,R$
+by product, remainder and interpolation trees on their distinct
+horizontal coordinates. Each level costs $\widetilde O(mn)$
+bit time. For interpolation, weight each value by the reciprocal
+of the derivative of the root polynomial at that point, then
+combine the two numerators at a node after multiplying each by
+the opposite root polynomial. All derivative reciprocals use
+one inversion by forward and backward product scans. Read the
+coefficients, known to lie in $k$, from the constant coordinate
+of the $J/k$ basis. Forming $\mathcal P$ from
+\eqref{eq:online-algebra} takes $O(s)$ further small-field polynomial operations of length
+$O(q)$ by successively multiplying by $X^q\bmod T$ or by $X$.
+
+For the numerical matrix products use \cref{sec:records} over
+$\F_2$. A binary bilinear identity holds over all extensions,
+and the bound in~\cite[Theorem 1.1]{AVZ} applies to $\F_2$.
+Thus we may take exponent $\xi=9/4+o(1)$. Ordered pivoting
+at precision one also costs $\widetilde O(s^\xi)$.
+Split the ordered columns in half. Take independent columns
+and matching rows of the left half, with the inverse of their
+intersection. On the remaining rows of the right half subtract
+the multiples given by this inverse and recurse. This is Schur
+elimination, preserving the earliest independent columns. The
+block inverse formula combines the inverses and the final
+inverse gives the column expressions. For width $r$ the work
+outside the two children costs $\widetilde O(sr^{\xi-1})$
+by blocking the long dimension at $r$. Summing by levels proves
+the bound.
+
+At precision $h$ multiply polynomial matrices by evaluating
+each entry at $2h+1\le q$ distinct elements of $k$, multiplying
+numerical matrices and interpolating by trees as above. The cost
+is $\widetilde O(hs^\xi)$ time and $\widetilde O(s^2 h)$ bits.
+The sum of precisions at each depth is $4s$ and on a single
+path is less than $8s$. Extract $D_0,D_1$ from a single
+admissible column once per round. Rewind only this copy of
+$O(q)$ coefficients for each local expansion.
+For reading orders, $X'-a$ is a local
+parameter at each $C_i'=(a,b)$ since $a\ne0$. The denominator
+is a unit. The numerator has total pole degree at most $2ds$,
+so use $2ds+1$ terms. Taylor shift polynomials by splitting in
+halves of power-of-two length $l$ and using
+$(a+X)^l=a^l+X^l$. If $b_j$ are the coefficients of the
+vertical series with $b_0=b$, and $r_j$ those of the translated
+right side of the curve equation, use
+\[
+     b_j=(r_j+b_{j-1}+[2\mid j]b_{j/2}^2)/a\qquad(j>0),
+\]
+omitting the last term at odd indices. On the interval
+$2^i\le j<2^{i+1}$, the required half-indices can be scanned
+in the preceding interval. This gives $\widetilde O(q)$ time
+per point and $\widetilde O(dq)$ per round.
+
+All rearrangements of indexed records can be made by merge
+sorting on sequential tapes, including the transpositions
+between evaluations and matrix products. Process the recursions
+depth first with saved parent data on a stack tape. A pass or
+rewind over the current block has time linear in its size.
+Thus the $O(\log n)$ rounds together use
+$\widetilde O(s^{1+\xi}+n^3)$ time and $\widetilde O(n^3)$
+working bits. This proves \cref{thm:online}.

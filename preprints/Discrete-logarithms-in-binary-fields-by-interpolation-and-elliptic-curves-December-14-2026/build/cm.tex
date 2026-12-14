@@ -1,0 +1,209 @@
+\section{Cyclic curves in the required interval}\label{sec:cm}
+
+Here we give the curve existence argument used in the Lean proof.
+It provides an alternative to invoking the classification results
+cited in \cref{sec:parameters}. This section is independent of the
+cost estimates. None of its complex or valued field operations
+is performed by the algorithm.
+
+\begin{prop}\label{prop:cm}
+Let $q=2^e$ with $e>0$. Let $m>q$ be an integer such that
+$t=q+1-m$ is odd and $t^2<q$. There is an ordinary elliptic
+curve over $\F_q$ whose group of rational points is cyclic of
+order $m$.
+\end{prop}
+
+\subsection{Two complex multiplications}
+
+Choose a valuation ring $\cO$ of $\mathbb C$ dominating
+$\Z_{(2)}$~\cite{Val}. Use multiplicative valuation notation,
+so membership means $|x|\le1$. The residue field is algebraically
+closed, since a lifted monic polynomial splits and all its roots
+are integral. Denote reduction by a bar. The roots $\mu,\nu$ of
+$X^2-tX+q$ are nonreal and conjugate over $\Q$. They are integral
+and reduce to 0 and 1 respectively after ordering them.
+Use the lattice
+\[
+        \Lambda=\Z+\Z\nu=\Z+\Z\mu .
+\]
+Both multiplications preserve the lattice and have degree $q$
+on the complex torus. The point
+\[
+            z_0=\frac{1}{\mu-1}=\frac{\nu-1}{m}
+\]
+modulo $\Lambda$ has order exactly $m$ by its two basis
+coefficients. Multiplication by $\mu$ fixes this point and all
+its multiples.
+
+We use the Weierstrass parametrization
+$(x,y)=(\wp,\wp'/2)$ of the complex curve of a lattice,
+with $y^2=x^3+A x+B$ and origin represented by the
+lattice~\cite{Uniformization}. In particular it respects addition.
+The argument below also explains why good reduction at 2 can be
+used here without assuming a general theorem on complex multiplication.
+
+\subsection{Integrality of the invariant}
+
+The lattices $\Lambda_i=\Z+\Z(\nu/2^i)$ for $0\le i\le e$
+form a chain of index-two extensions, with
+$\Lambda_e=\mu^{-1}\Lambda$. Thus they give a closed sequence
+of $j$-invariants. At an interior lattice the two degree-two
+arrows to its neighbors correspond to adjoining the half periods
+$1/2$ and $\nu/2^{i+1}$. For the backwards arrow, rescaling the
+enlarged lattice by 2 recovers the preceding lattice. At the
+identified ends the two choices are $\mu/2,\nu/2$ modulo
+$\Lambda$, distinct since $t$ is odd. This also covers $e=1$.
+
+For one arrow let $h$ be the horizontal coordinate of the
+nonzero kernel point. Put $a=3h$ and $c=3h^2+A\ne0$.
+After translating $x$ by $h$, the equation is
+$y^2=X^3+aX^2+cX$. The quotient has coefficients $-2a,a^2-4c$
+in place of $a,c$. Indeed the map is
+\[
+  X\longmapsto X+a+c/X,\qquad
+  y\longmapsto y(1-c/X^2).
+\]
+Substitution checks the equation. To identify the target
+lattice, let $\Lambda'$ be the starting lattice, $w$ the
+half period with $\wp_{\Lambda'}(w)=h$, and
+$\Lambda''=\Lambda'+\Z w$. We have
+\[
+  \wp_{\Lambda''}(z)
+    =\wp_{\Lambda'}(z)+\wp_{\Lambda'}(z+w)-h
+    =x+\frac{c}{x-h}.
+\]
+The difference in the first equality is elliptic without poles
+and has zero constant term at the origin. The second follows by
+adding $(h,0)$ on the starting curve. Thus the displayed quotient
+coordinates are $\wp_{\Lambda''}+2h$ and $\wp'_{\Lambda''}/2$.
+The two invariants therefore satisfy, with
+$u=16(a^2/c-4)\ne0$,
+\[
+                      ju=(u+16)^3,\qquad
+                     j'u^2=(u+256)^3 .
+\]
+For two different kernel points the parameters are distinct
+unless $j=0$ or $1728$. In fact equality of $h^2/(3h^2+A)$
+for two distinct roots implies $A=0$ or the roots are opposite,
+in which case $B=0$.
+
+If the cycle contains a value $|j|>1$, choose the smallest such
+absolute value. A parameter with $|u|>1$ gives
+$|j|=|u|^2$ and $|j'|=|u|$, contradicting minimality.
+Both adjacent parameters $u,v$ are thus integral and distinct.
+Subtracting their equations and dividing by $u-v$ gives
+\[
+        j=(u+16)^2+(u+16)(v+16)+(v+16)^2\in\cO ,
+\]
+another contradiction. In particular the invariant of $\Lambda$
+is integral.
+
+\subsection{An integral pair of maps}
+
+Take a complex model
+\[
+                   Y^2+aXY+Y=X^3 .
+\]
+It has discriminant $a^3-27$ and invariant
+$a^3(a^3-24)^3/(a^3-27)$. Equating this to the invariant just
+found gives a monic equation for $a$ over $\cO$. Any complex
+root is integral. Reduction of the equation excludes $\bar a^3=1$,
+so the discriminant is a unit. The curves with the same invariant
+are isomorphic over $\mathbb C$, and the new horizontal coordinate
+is an affine linear change of the old one.
+
+Composing the $e$ degree-two maps along the lattice chain
+and scaling the last lattice by $\mu$ gives the horizontal map
+of multiplication by $\mu$. Exchanging $\mu,\nu$ gives the
+other map. Both are rational functions of $X$ of degree $q$.
+Write $F=(P,Q)$
+and $G=(P',Q')$ for their coprime polynomial pairs, homogenized
+to degree $q$. Both numerators are monic of degree $q$, and
+both denominators have degree at most $q-1$ since infinity is
+fixed. Their $X^{q-1}$ coefficients are $\mu^2,\nu^2$ respectively,
+by the leading pole $X(z)\sim c z^{-2}$ at zero. Duplication is
+the quartic pair
+\[
+  D(X,Z)=\big(X^4-aX^2Z^2-2XZ^3,\
+        4X^3Z+a^2X^2Z^2+2aXZ^3+Z^4\big).
+\]
+This follows from the tangent formula. The pair has no common
+zero. In the finite chart a common zero would require
+$X\ne0$ and $X^3=aX+2$. Then the denominator becomes
+$(aX+3)^2$, giving $X^3=-1$ and $a^3=27$, impossible.
+The same calculation works on reduction.
+The identities
+\[
+              F\circ D=D\circ F,\quad
+              G\circ D=D\circ G,\quad
+              G\circ F=D^{\circ e}
+\]
+hold as equalities of homogeneous pairs. In fact the projective
+identities come from the torus, the pairs have no common zero
+on the projective line, and every composition takes $(1,0)$ to
+$(1,0)$.
+
+Both $F$ and $G$ are integral. Otherwise divide one of them
+by a coefficient $r$ of largest absolute value greater than one.
+The result $F_0$ has integral coefficients, some a unit, and
+$D\circ F_0=r^{-3}(F_0\circ D)$. Reduction would give
+$\bar D\circ\bar F_0=(0,0)$. But $\bar D$ has no base point,
+as is seen from $\bar a^3\ne1$. Evaluating where $\bar F_0$
+does not vanish gives a contradiction.
+
+\subsection{Frobenius and the cyclic subgroup}
+
+Now work over the residue field, suppressing bars on the reduced
+coefficients. The reduced denominator $Q'$ of $G$ has degree
+$q-1$, since $\bar\nu=1$. The denominator of $D^{\circ e}$ in
+the affine variable has degree at most $q^2-q$ and is nonzero.
+Indeed for the pair $(U,V)$ of the preceding iterate the next
+denominator is $V^2(aU+V)^2$, while the numerator stays monic
+of the full degree. This also shows the denominator is 1 when
+$a=0$. Consequently $Q$ cannot vanish identically. Writing
+$j=\deg Q<q$, the denominator of $G\circ F$ has degree
+$q(q-1)+j$. The leading term comes from $P^{q-1}Q$ because
+the degrees strictly increase with the exponent of $P$. Thus
+$Q$ is a nonzero constant and $a\ne0$.
+
+Make the change
+\[
+     U=(X+1/a)/a^2,\qquad V=(Y+1/a^3)/a^3,\qquad
+     B_0=(a^3+1)/a^{12}.
+\]
+We obtain $V^2+UV=U^3+a^{-3}U^2+B_0$, and duplication on $U$
+is $U^2+B_0/U^2$. The map induced by $F$ is a polynomial
+of degree $q$. Commuting with duplication forces its only root
+to be zero, since any other root would give a finite nonzero
+pole on just one side of the identity. Thus it is $cU^q$,
+and comparison of the two Laurent coefficients gives $c=1$,
+$B_0^q=B_0$.
+
+Before reduction, all nonzero multiples of the point $z_0$ have
+finite coordinates with $P(X)-XQ(X)=0$. The leading coefficient
+$1-\mu^2$ is a unit, so these $X$ are integral and so are the
+corresponding $Y$ by the monic equation. Reduction respects
+addition on this subgroup. To see it directly, when two finite
+points have finite sum, the line through them, with the tangent
+convention, has slope $\lambda$ satisfying
+$\lambda^2+a\lambda=X_1+X_2+X_3$, where $X_3$ is the coordinate
+of the sum. Thus the slope and intercept $\beta$ are integral.
+The identity
+\[
+ X^3-(\lambda X+\beta)^2-(aX+1)(\lambda X+\beta)
+                      =\prod_{i=1}^3(X-X_i)
+\]
+reduces with all multiplicities, even if points coalesce.
+Inverses and the origin reduce directly. No nonzero multiple
+reduces to the origin, so the reduced subgroup still has order $m$.
+
+The generator now has $U=U_0$ satisfying $U_0^q=U_0$ and
+$U_0\ne0$, since a point with $U=0$ is its own inverse and
+$m>2$. If its second coordinate is $V_0$, shear the coordinates
+by adding $(V_0/U_0)U$ to $V$. The generator becomes $(U_0,0)$
+and the quadratic coefficient becomes $U_0+B_0/U_0^2$ by its
+equation. The curve and generator are therefore defined over
+the field of $q$ elements. The rational point count is a multiple
+of $m$, and is at most $2q+1<2m$ by counting over the horizontal
+coordinates. This proves \cref{prop:cm}.
+

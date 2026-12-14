@@ -1,0 +1,10 @@
+Synthetic 96 systems, 168 terminal branches
+{'batches': 812, 'early': 89, 'final_grids': 317, 'group_tests': 1905, 'lost_power': 53, 'pivots': 1702, 'pruned': 434, 'small': 83, 'splits': 110, 'witness_grids': 2754}
+q=16, d=8, modulus=257, samples=8, branches per batch width=[1, 1, 1]
+q=16, d=10, modulus=41, samples=6, branches per batch width=[1, 1, 1]
+q=16, d=12, modulus=241, samples=4, branches per batch width=[1, 1, 1]
+q=16, d=16, modulus=16843009, samples=8, branches per batch width=[2, 2, 2]
+q=16, d=20, modulus=2528921, samples=6, branches per batch width=[2, 2, 2]
+q=16, d=24, modulus=4043309297, samples=4, branches per batch width=[4, 4, 4]
+33 relative tables compared with full elimination and verified in the group
+{'batches': 31, 'early': 15, 'final_grids': 45, 'group_tests': 77, 'initial_branches': 33, 'pivots': 44, 'pruned': 12, 'small': 18, 'witness_grids': 77}

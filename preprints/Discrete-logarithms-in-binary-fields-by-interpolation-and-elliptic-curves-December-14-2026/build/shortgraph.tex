@@ -1,0 +1,380 @@
+\section{A smaller field using two Frobenius graphs}\label{sec:shortgraph}
+
+We give a variant of the two interpolations in
+\cref{sec:interpolation}. The circle equations, their comparison
+and the algorithms for solving them stay the same. The proof uses
+a product of elliptic curves. Recovery uses univariate polynomials
+on the original samples.
+
+\begin{prop}\label{prop:sg}
+Keep $d\ge2$, $s$ a power of two, $q=s^2$, $k=\F_q$,
+$J=\F_{q^d}$, $N=q^d-1$, and the table \eqref{eq:two-data}
+of \cref{thm:two}, including the degree condition on $\beta$.
+For an integer $r\ge2$ suppose
+\begin{equation}\label{eq:sg-size}
+                 g=s-2d>0,\qquad g^2\ge 5rs .
+\end{equation}
+The ratios in \cref{thm:two} generate $J^\times$.
+One can recover $x$ with an unknown common multiplier using
+$O((s/r)^4)$ systems of $O(q)$ rows and columns over $J$,
+in $O((s/r)^4q^3)$ field operations.
+\end{prop}
+
+For $d=2n$ take the least power of two $s$ satisfying
+\begin{equation}\label{eq:sg-search}
+           g=s-4n\ge s/\log_2 s,\qquad g^2\ge10s ,
+           \qquad r=\left\lfloor g^2/(5s)\right\rfloor .
+\end{equation}
+The threshold before rounding is $(4+o(1))n$ and the number
+of systems is polylogarithmic. For a constant number depending
+only on $\epsilon>0$, replace the first test by $s\ge(4+\epsilon)n$.
+In particular the rounded size in \eqref{eq:sg-search} is at
+most $(8+o(1))n$. These choices preserve the bit bounds,
+as detailed below.
+
+\subsection{Extending a matching pair}
+
+Write $b=d+r$. By \eqref{eq:sg-size}, $g\ge5r$ and $2b<s-1$.
+For $c\in k^\times$ and $\eta\in\F_2$ defining $\Omega_c$ take
+the elliptic curve
+\[
+        Y:\quad y^2+zy=z^3+A z^2+c^2,\qquad
+                        \Tr_{k/\F_2}(A)=1+\eta .
+\]
+Its nonzero finite horizontal coordinates over $k$ are
+$\Omega_c$. Write $t=\#Y(k)$. Then
+$|\Omega_c|=(t-2)/2>ds$ by $t\ge(s-1)^2$ and $g\ge10$.
+Let $Y'=Y^{(s)}$, with horizontal coordinate $z'$, and write
+$u:Y\to Y'$ and $v:Y'\to Y$ for the relative $s$-power
+Frobenius maps. We work over an algebraic closure.
+
+\begin{lemma}\label{lem:sg-section}
+Suppose $G(z)=W(z^s)$ on $\Omega_c$, with $G,W$ nonzero
+polynomials of degrees at most $(b-1)(s+1)$.
+On the graphs $(P,uP)$ and $(vP',P')$, respectively,
+\[
+                    zG(z),\qquad (z')^s W(z')
+\]
+are restrictions of a common section of
+$\cL=\cO_Y(2b[O])\boxtimes\cO_{Y'}(2b[O'])$.
+If the matching also holds at zero, one may instead use
+$G,W$ themselves with degrees strictly below $b(s+1)$.
+\end{lemma}
+\begin{proof}
+The graphs $\Gamma_u,\Gamma_v$ intersect transversely in $t$
+points since both differentials vanish and $vu$ is $q$-power
+Frobenius. On each graph $\cL$ allows a pole of order
+$2b(s+1)$ at the origin. In both versions the two polynomials
+have degrees strictly below $b(s+1)$, so both sections vanish
+there. At finite intersections the first version matches
+since $(z^s)^s=z$, including at zero. Because the intersection
+is reduced these pointwise equalities suffice to glue sections on
+the union. Equivalently, the kernel of the difference of the two
+restrictions to the intersection is the sheaf of sections on
+the union.
+
+Put $\cM=\cL(-\Gamma_u-\Gamma_v)$. Each graph has self-intersection
+zero, being a fiber of $P'-uP$ or $P-vP'$. Also
+$\cL\cdot\Gamma_u=\cL\cdot\Gamma_v=2b(s+1)$. Hence
+\[
+ \tfrac12\cM^2=t-4b(s+1)+4b^2
+  \ \ge\ (10r-8)d+(r-2)g+(2r-1)^2>0 .
+\]
+Here we used $t\ge(s-1)^2$ and $g^2\ge5r(2d+g)$.
+We give the vanishing argument explicitly.
+Put $a=s+1-2b$, a positive odd integer, and
+$\theta=\widehat u+v:Y'\to Y$ with $\widehat u$ the dual
+isogeny. The restriction of $\cM$ to $Y\times\{P'\}$ has
+degree $-a$ and point sum $-\theta P'$. Indeed $u^*[P']$
+consists of the one preimage with multiplicity $s$, of sum
+$\widehat uP'$ by $\widehat u u=[s]$
+(\href{https://math.mit.edu/classes/18.783/2025/LectureNotes6.pdf\#page=3}%
+{Sutherland, Theorem 6.7}). The other graph cuts out $[vP']$.
+
+Pull back by $\mu(P,P')=(P+\theta P',[a]P')$.
+This is a shear followed by multiplication on the second
+factor, hence finite locally free of degree $a^2$
+(\href{https://stacks.math.columbia.edu/tag/0BFG}{Stacks, 0BFG}).
+On a fiber of the second projection the point sum becomes
+$-\theta([a]P')+[a]\theta P'=O$. Thus
+\[
+             \mu^*\cM\simeq\cO_Y(-a[O])\boxtimes\mathcal B
+\]
+for a line bundle $\mathcal B$ on $Y'$. Indeed after removing the
+first factor the geometric generic fiber is trivial by the
+degree and point sum. Triviality descends to the generic fiber
+since sections commute with field extension. A trivializing
+section there has divisor supported on whole fibers, giving
+the second factor
+(\href{https://stacks.math.columbia.edu/tag/0BD7}{Stacks, 0BD7}). The
+\href{https://stacks.math.columbia.edu/tag/0BET}{projection formula}
+multiplies intersection numbers by $a^2$ on pullback. Thus
+$-a\deg\mathcal B=a^2\cM^2/2>0$.
+
+Both factors have negative degree, so the
+\href{https://stacks.math.columbia.edu/tag/0BEC}{K\"unneth formula}
+gives $H^1(\mu^*\cM)=0$.
+The \href{https://stacks.math.columbia.edu/tag/0BVH}{trace}
+splits the inclusion $\cO\to\mu_*\cO$ since $a^2$ is odd.
+Tensoring by $\cM$ and using finiteness shows $H^1(\cM)=0$.
+The restriction sequence for the union of the two graphs
+now gives the extension.
+\end{proof}
+
+\subsection{Orders and removal of fibers}
+
+Use the $f_i,g_i$ and the digit notation of
+\cref{sec:interpolation}, with indices modulo $d$.
+For $W,G$ as in \cref{lem:sg-section}, set
+\[
+   w_i=\ord_{\beta_i^{-s}} W,\quad
+   l_i=\ord_{\beta_i^{-1}}G,\qquad
+   I=\{i:w_i<s\},\quad K=\{i:l_i<s\}.
+\]
+Both horizontal coordinates are unramified at all points over
+these roots since the roots are finite and nonzero.
+The extra factors in the first version of the lemma are units there.
+We claim
+\begin{equation}\label{eq:sg-ord}
+ \begin{aligned}
+ [w_i]_s&\le 2b,& [l_i]_s&\le 2b,\\
+ [w_i]_s&\le 2(r+|K|)+1,& [l_i]_s&\le 2(r+|I|)+1 .
+ \end{aligned}
+\end{equation}
+For the first graph, take a basis of the first factor's
+sections adapted to vanishing order at a given point. Its
+orders are distinct in $[0,2b]$ since the successive quotients
+have dimension at most one. Expand the common section in this
+basis. Each term has order equal to the basis order plus $s$
+times the order of its coefficient section on $Y'$. These are
+distinct modulo $s$, so the lowest order survives. The second
+graph gives the other bound in the first line.
+
+If $l_i\ge s$, all coefficient sections vanish at the image
+under $u$ of each point above the root of $f_i$. Thus the
+section vanishes on both fibers over the two points of $Y'$
+above the root of $g_i$. This removes a factor $g_i(z')$
+and lowers the second degree by two. Similarly $w_i\ge s$
+removes $f_{i+1}(z)$, lowering the first degree by two.
+All these fibers are distinct prime divisors, so the factors
+can be removed simultaneously. The new degrees are
+$2(r+|I|)$ and $2(r+|K|)$. On each graph the removed factors
+from the other coordinate contribute multiples of $s$ to
+the order, and those in its own coordinate contribute at most
+one. Applying the same basis argument proves the second line.
+
+\smallskip\noindent
+\textbf{Degree bounds.}
+Use homogeneous systems
+\[
+        D(z^s)=R(z)A(z)\quad(z\in\Omega_c),\qquad
+                  \deg D\le U,\quad\deg A\le V .
+\]
+Let $u_*,v_*$ be the degrees of the particular pair
+\eqref{eq:canonical}. They lie in $[d,ds]$. Take
+$B=(r-1)(s+1)$. Try
+\begin{equation}\label{eq:sg-grid}
+       U=ds,\qquad V=\min(ds,d+jB),\qquad
+                     1\le j\le\lceil d/(r-1)\rceil .
+\end{equation}
+For some trial $0\le V-v_*\le B$. The particular pair is
+then feasible and every nonzero solution minimizing $\deg D$
+has $\deg D\le u_*$. Both components are nonzero because
+$|\Omega_c|>ds$. More generally, any nonzero solution with
+$\deg D\le u_*+B$ and $\deg A\le v_*+B$ has auxiliary
+polynomials \eqref{eq:WG} meeting \cref{lem:sg-section}, since
+\[
+ \deg W=d(s+1)+\deg D-u_*,\qquad
+ \deg G=d(s+1)+\deg A-v_* .
+\]
+In particular with $\nu_i,\mu_i$ as in \cref{sec:interpolation},
+\begin{equation}\label{eq:sg-digits}
+               w_i=s-a_i+\nu_i,\qquad l_i=b_i+1+\mu_i .
+\end{equation}
+
+\smallskip\noindent
+\textbf{Generation by ratios.}
+Suppose the ratios generate a proper subgroup. A nonzero
+$x<N$ then gives a constant table of powers. Cyclically
+rotate the binary word of $x$ so its two leading bits are
+$01$, possible since both bits occur. This amounts to raising
+the powers to a power of two. At $i=d-1$ now
+$1\le a_i\le s-2$. For each of $x$ and $N-x$ choose the
+multiplier making the table identically one.
+
+For $x$ take $k_1=\min(d-1,\lfloor v_*/s\rfloor)$.
+Choose any $k_1$ indices $j\ne i$ and use
+$D=\prod_j g_j$, $A=\prod_j f_j^s$. This is a solution
+within the particular degrees, and $l_j\ge s$ at the
+chosen indices. Removing just those $k_1$ pairs of fibers
+does not affect $w_i=s-a_i$. The basis argument on the
+second graph gives $s-a_i\le2(b-k_1)$.
+For the complementary word the same argument gives
+$1+a_i\le2(b-k_2)$ with the corresponding $k_2$.
+The two values of $v_*$ sum to $d(s+1)$, so
+$k_1+k_2\ge d-1$ even with truncation at $d-1$.
+Adding gives $s+1\le2d+4r+2$, contradicting $g\ge5r$
+and $r\ge2$. This proves generation.
+
+\subsection{A preliminary translation and two interpolations}
+
+Try the translations
+\[
+  C_0=\sum_{i<d}(s h_1+h_0)q^i,\qquad
+  h_0,h_1\in\{0,r,2r,\ldots,\lfloor(s-1)/r\rfloor r\},
+\]
+each time multiplying the table by $(1+\beta z)^{C_0}$.
+All additions use canonical residues modulo $N$. At each
+base-$s$ digit the extra incoming carry is zero or one,
+including from the last digit to the first, as in
+\cref{sec:interpolation}. We show that for some translation,
+for any trial of \eqref{eq:sg-grid} with $0\le V-v_*\le B$
+after translation, every nonzero solution minimizing $\deg D$
+satisfies
+\begin{equation}\label{eq:sg-small}
+        \max(|I|,|K|)<T,\qquad T=g/2-2r-1 .
+\end{equation}
+Here $T>0$ since $g^2\ge5r(2d+g)$ implies
+\begin{equation}\label{eq:sg-gap}
+               gT\ge(r/2-1)g+5rd>(3r+1)d .
+\end{equation}
+
+Suppose $j=\max(|I|,|K|)\ge T$. If $|K|=j$ then
+\eqref{eq:sg-ord} and \eqref{eq:sg-digits} imply that at
+least $j$ low digits after translation are at most $2(r+j)$.
+Before the incoming carries the corresponding residues must
+be in $[-1,2(r+j)]$ modulo $s$. If $|I|=j$, at least $j$
+high digits before the carries lie in $[s-2-2(r+j),s-1]$.
+Thus in one of the lists of $d$ original digits, counted with
+repetitions, the chosen offset places at least $j$ marks in
+an interval of $2j+2r+2$ consecutive residues. For each list
+one endpoint is fixed as $j$ varies.
+
+In each list an offset avoiding all these events exists.
+Indeed view the offsets as possible starting positions of
+intervals on the circle, oriented from the fixed endpoint.
+The available starts have successive gaps at most $r$.
+If every available start failed, every start would witness
+some $j\ge T$ marks in length $2j+3r+1$, by extending the
+next failing interval backwards. This length is at most
+$K_0j$, where $K_0=2+(3r+1)/T$ satisfies $K_0d<s$ by
+\eqref{eq:sg-gap}. Repeat the circle periodically, starting
+at any position and taking consecutive witnessing intervals
+until covering $p$ periods. The disjoint intervals cover
+at most $p+1$ periods since each has length below $s$.
+Hence $ps\le K_0(p+1)d$ for every $p$, a contradiction.
+Choose the two offsets independently. The intervals already
+account for either carry, proving \eqref{eq:sg-small}.
+
+For this translation take such a trial of
+\eqref{eq:sg-grid} and a minimizing solution. By
+\eqref{eq:sg-ord} and \eqref{eq:sg-small} the two estimates
+in \eqref{eq:short-estimates} hold with
+$e_0=e=2(r+T-1)+1=s-2b-3$.
+Make one more shift by
+\[
+  H=\sum_{i<d}(su_i+v_i)q^i,\qquad
+  u_i=[e-\nu_i]_s,\quad v_i=[s-e-2+\mu_i+1]_s .
+\]
+Before the carries, the new high and low residues are
+$e-[\nu_i-a_i]_s$ and $s-e-2+[\mu_i+b_i+1]_s$,
+where $a_i,b_i$ here belong to the translated exponent.
+Allowing the carries, no wrap occurs and the final digits satisfy
+\[
+            0\le a'_i\le e+1,\qquad s-e-2\le b'_i\le s-1 .
+\]
+The new particular degrees are at most $d(e+2)$. In
+\eqref{eq:sg-grid} replace $ds$ by $d(e+2)$ and stop at
+$j=J_2=\lceil d(e+1)/B\rceil$.
+Again there is a trial with $0\le V-v_*\le B$ for the
+new degrees. At that trial every nonzero solution minimizing
+$\deg D$ has $w_i,l_i\ge s-e-1>2b$. The first line of
+\eqref{eq:sg-ord} forces $w_i,l_i\ge s$. As in the two
+divisions after \eqref{eq:centered}, equality would yield
+a smaller matching pair with some order $s-1>2b$, impossible.
+Thus both particular polynomials divide the corresponding
+components. A solution minimizing $\deg D$ is the particular
+pair up to a common scalar, since more than $ds$ evaluations
+then determine $A$.
+
+Perform these two rounds at all indicated offsets and degree
+bounds, skipping empty kernels and minimizing $\deg D$ in both
+rounds. For each final pair read the
+digits by multiplicity, discard invalid digits and the
+all-ones word, subtract $H+C_0$ modulo $N$, and check the
+original ratios. Some trial succeeds and generation proves
+uniqueness. In each system one elimination suffices by taking
+the first column dependence with $A$ first and $D$ in order
+of increasing degree. There are at most
+$\lceil s/r\rceil^2\lceil d/(r-1)\rceil(1+J_2)$
+systems. Forming powers, reading
+orders and checking fit within $O(q^3)$ operations per trial
+as in \cref{sec:interpolation}. This proves \cref{prop:sg}.
+
+\subsection{Application to the circle construction}
+
+For $n\ge4$ first take $d=2n$. In this variant replace
+\eqref{eq:curve-count} by
+\[
+               m=2d\left(\left\lfloor q/(2d)\right\rfloor+1\right).
+\]
+For even $d$ this gives $4\mid m$, $d\mid m$ and
+$q<m\le q+2d$. Since $s>2d$ we have $|q+1-m|<s$,
+so \cref{prop:cm} applies. There are more than $6d$ rational
+points off the kernel since $m-d>q-d>6d$. The twist order
+is $2\bmod4$. The circle construction and comparison are
+unchanged. Use \cref{prop:sg} for generation and recovery
+in \cref{sec:projection,sec:solution,sec:cost,sec:digits}.
+
+One can also scan $s=2^j$ upwards using the least even
+$d\ge6$ with $n\mid jd$. This $d$ is at most $2n$. Apply
+the tests in \eqref{eq:sg-search} with $g=s-2d$.
+Now $s^d=(2^n)^{jd/n}$ and $1\le jd/n\le2j<2q$, so
+$(s^d-1)/L\equiv S_0(jd/n)\pmod L$ is a unit.
+Also $F\subseteq J$ and $q^{d/2}\equiv1\pmod L$.
+This search terminates no later than that for $d=2n$.
+Since $n\le jd$ it still gives $q=n^{2+o(1)}$. As in
+\cref{sec:shortparams}, both searches give $q\ge256$ and
+$q>8n$ for the bucket probability bound.
+
+\smallskip\noindent
+\textbf{Absolute tables.}
+If the multiplier is known, include $R(0)=\lambda$ and
+impose the additional homogeneous row $D(0)=\lambda A(0)$.
+All shift factors equal one at zero. Now $G(0)=W(0)$,
+so the second version of \cref{lem:sg-section} allows
+$B=r(s+1)-1$ in both rounds. In the first round
+$\lceil d/r\rceil$ bounds on $\deg A$ suffice, while the
+second uses $J_2$ with the larger $B$. Both divisions in
+the second round preserve matching at zero.
+
+For $L>1$ obtain this absolute table by the additional
+recovery at $w_0$ in \cref{sec:shortparams}. This uses only
+the ratio version just proved and $q^{d/2}\equiv1\bmod L$.
+
+\smallskip\noindent
+\textbf{Costs.}
+Under \eqref{eq:sg-search}, $s/r\le10(\log_2 s)^2$.
+With the fixed $\epsilon$ test it is at most
+$10(1+4/\epsilon)^2$. In both cases $J_2=O(g/r)=O(s/g)$
+so even the first search uses only $O((\log s)^7)$
+systems. All trials can reuse storage and the
+ordered column method of \cref{sec:space} works unchanged.
+For \cref{sec:fold} retain $d=2n$ and start its binary degree rounding at
+$l_0=2\log_2 s$ with the $s$ of \eqref{eq:sg-search}.
+Recompute $r$ after rounding. Both size tests persist since
+$(s-4n)/s$ increases. Retain its small-prime threshold.
+Use the two rounds here in place of the final cyclic
+rounding. In the polynomial matrix impose each trial's
+degree bounds by replacing $ds$ by $V$ for $A$ and $U$
+for $D$, dropping negative coefficient bounds. If using
+the absolute table, include zero in the sample set defining
+the root polynomial and the interpolant. The precision
+$4s$ still suffices, and a nonzero solution exists exactly
+when a basis column has shifted degree below $s$. A solution
+with only quotient entries is impossible. In each round
+find the smallest feasible $U$ at fixed $V$ by binary
+search, at logarithmic extra cost. Thus the bit bounds of
+the main algorithms and \cref{cor:fold-advice} persist.
+The separate translated samples in \cref{sec:online} keep
+their original parameters.

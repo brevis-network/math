@@ -1,0 +1,9 @@
+q=64  R=(48, 31)  r=(38, 2450)  modulus=331  kernel=1  augmented nullity=2
+gradient slope=279  three uncorrected readings=[112, 67, 263]
+all 331 preimages give 112 after enforcing one linear equation
+dual rank=1, all 17 ratios independent of preimage, dual nonzeros=2
+independent reverse ratio=133
+q=64  R=(57, 17)  r=(47, 3012)  modulus=151  kernel=1  augmented nullity=1
+no normalized preimage, switching the anchor
+dual rank=1, Psi belongs to the image span of 17 grids
+independent reverse ratio=0

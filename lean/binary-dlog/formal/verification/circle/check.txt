@@ -1,0 +1,542 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (3308 jobs).
+BinaryCircle.Basic   71 declarations   21 theorems
+BinaryCircle.NuBasic   84 declarations   73 theorems
+BinaryCircle.Nu   48 declarations   42 theorems
+BinaryCircle.NuCharacter   16 declarations   14 theorems
+BinaryCircle.WeightBasic   25 declarations   11 theorems
+BinaryCircle.True   105 declarations   57 theorems
+BinaryCircle.NuDescent   5 declarations   3 theorems
+BinaryCircle.NuCount   11 declarations   9 theorems
+BinaryCircle.NuFinite   10 declarations   9 theorems
+BinaryCircle.Representatives   27 declarations   21 theorems
+BinaryCircle.NuCompute   26 declarations   21 theorems
+BinaryCircle.NuExtended   41 declarations   25 theorems
+BinaryCircle.NuLifts   14 declarations   11 theorems
+BinaryCircle.NuConcrete   22 declarations   21 theorems
+BinaryCircle.Matrix   41 declarations   28 theorems
+BinaryCircle.Pivot   46 declarations   18 theorems
+BinaryCircle.Kernel   49 declarations   35 theorems
+BinaryCircle.Select   36 declarations   21 theorems
+BinaryCircle.Stream   20 declarations   13 theorems
+BinaryCircle.Cached   39 declarations   25 theorems
+BinaryCircle.Projected   11 declarations   9 theorems
+BinaryCircle.Table   48 declarations   16 theorems
+BinaryCircle.Report   16 declarations   14 theorems
+BinaryCircle.Weight   80 declarations   48 theorems
+BinaryCircle.WeightNorm   49 declarations   25 theorems
+BinaryCircle.TrueCover   26 declarations   9 theorems
+BinaryCircle.Boundary   88 declarations   55 theorems
+BinaryCircle.Other   124 declarations   52 theorems
+BinaryCircle.Evidence   35 declarations   12 theorems
+BinaryCircle.PlaneBasic   49 declarations   26 theorems
+BinaryCircle.PlaneRoots   22 declarations   21 theorems
+BinaryCircle.PlaneNormalize   80 declarations   47 theorems
+BinaryCircle.SectionData   46 declarations   24 theorems
+BinaryCircle.NuSections   8 declarations   4 theorems
+BinaryCircle.Reindex   32 declarations   16 theorems
+BinaryCircle.Projective   49 declarations   27 theorems
+BinaryCircle.PlaneDet   34 declarations   27 theorems
+BinaryCircle.Double   33 declarations   27 theorems
+BinaryCircle.ChoicePlan   112 declarations   41 theorems
+BinaryCircle.ChoiceLabels   4 declarations   3 theorems
+BinaryCircle.NuLabels   43 declarations   34 theorems
+BinaryCircle.NuEquiv   32 declarations   24 theorems
+BinaryCircle.NuTrace   8 declarations   8 theorems
+BinaryCircle.FiniteQuotient   9 declarations   7 theorems
+BinaryCircle.NuRead   17 declarations   11 theorems
+BinaryCircle.NuImages   8 declarations   6 theorems
+BinaryCircle.NuChoices   7 declarations   3 theorems
+BinaryCircle.Pairs   45 declarations   37 theorems
+BinaryCircle.Jet   87 declarations   37 theorems
+BinaryCircle.PlaneRows   4 declarations   1 theorems
+BinaryCircle.JetRows   37 declarations   30 theorems
+BinaryCircle.JetRank   16 declarations   15 theorems
+BinaryCircle.JetOps   3 declarations   0 theorems
+BinaryCircle.PlaneSearch   27 declarations   23 theorems
+BinaryCircle.JetStar   31 declarations   28 theorems
+BinaryCircle.PlaneExtract   23 declarations   19 theorems
+BinaryCircle.Prepared   29 declarations   5 theorems
+BinaryCircle.JetTranslate   19 declarations   19 theorems
+BinaryCircle.Translated   35 declarations   29 theorems
+BinaryCircle.FinitePlan   6 declarations   3 theorems
+BinaryCircle.FiniteRows   18 declarations   11 theorems
+BinaryCircle.PlanePairs   15 declarations   15 theorems
+BinaryCircle.ChoicePairs   14 declarations   13 theorems
+BinaryCircle.CoverGeometry   15 declarations   14 theorems
+BinaryCircle.CoverOnto   12 declarations   9 theorems
+BinaryCircle.ChoiceCover   17 declarations   13 theorems
+BinaryCircle.ChoiceExtension   14 declarations   13 theorems
+BinaryCircle.Plane   13 declarations   12 theorems
+BinaryCircle.BoundaryRank   10 declarations   9 theorems
+BinaryCircle.Rigid   52 declarations   39 theorems
+BinaryCircle.BoundaryProjective   10 declarations   6 theorems
+BinaryCircle.PlaneMap   10 declarations   9 theorems
+BinaryCircle.SphericalBasic   17 declarations   10 theorems
+BinaryCircle.Spherical   32 declarations   32 theorems
+BinaryCircle.BoundaryProfile   15 declarations   12 theorems
+BinaryCircle.BoundaryTypes   28 declarations   10 theorems
+BinaryCircle.BoundaryTargets   7 declarations   7 theorems
+BinaryCircle.BoundaryData   59 declarations   31 theorems
+BinaryCircle.ChainAtlas   51 declarations   13 theorems
+BinaryCircle.RankMaps   44 declarations   39 theorems
+BinaryCircle.DoubleEvaluation   31 declarations   11 theorems
+BinaryCircle.Rational   28 declarations   11 theorems
+BinaryCircle.Rank   10 declarations   10 theorems
+BinaryCircle.Operators   26 declarations   14 theorems
+BinaryCircle.RankFields   22 declarations   21 theorems
+BinaryCircle.FlagAtlas   82 declarations   44 theorems
+BinaryCircle.LiftCharacter   4 declarations   4 theorems
+BinaryCircle.Incidence   47 declarations   21 theorems
+BinaryCircle.Engine   56 declarations   16 theorems
+BinaryCircle.GeometricPlan   10 declarations   7 theorems
+BinaryCircle.SpecialDirections   44 declarations   17 theorems
+BinaryCircle.PlaneSection   31 declarations   22 theorems
+BinaryCircle.PlaneAdjugate   24 declarations   16 theorems
+BinaryCircle.BoundaryArrows   55 declarations   24 theorems
+BinaryCircle.BoundaryIndex   35 declarations   18 theorems
+BinaryCircle.BoundaryDet   16 declarations   15 theorems
+BinaryCircle.JetSeries   23 declarations   14 theorems
+BinaryCircle.PlaneJets   71 declarations   32 theorems
+BinaryCircle.PairLabels   6 declarations   5 theorems
+BinaryCircle.BoundaryPresentation   64 declarations   40 theorems
+BinaryCircle.PlaneEvaluation   41 declarations   24 theorems
+BinaryCircle.PlaneContact   19 declarations   11 theorems
+BinaryCircle.PlaneDual   14 declarations   12 theorems
+BinaryCircle.BoundaryWitness   2 declarations   1 theorems
+BinaryCircle.PlaneRelabel   14 declarations   12 theorems
+BinaryCircle.IncidencePlan   16 declarations   12 theorems
+BinaryCircle.ChainFrames   59 declarations   36 theorems
+BinaryCircle.RationalFrames   61 declarations   32 theorems
+BinaryCircle.RationalPaths   14 declarations   9 theorems
+BinaryCircle.RationalPatches   35 declarations   13 theorems
+BinaryCircle.FlagFrames   58 declarations   33 theorems
+BinaryCircle.FlagLattices   48 declarations   27 theorems
+BinaryCircle.LatticeDirections   22 declarations   15 theorems
+BinaryCircle.LatticePatch   26 declarations   21 theorems
+BinaryCircle.RationalLattices   19 declarations   14 theorems
+BinaryCircle.Endomorphisms   17 declarations   15 theorems
+BinaryCircle.LatticeIncidence   4 declarations   3 theorems
+BinaryCircle.FlagTruncate   44 declarations   35 theorems
+BinaryCircle.MapTruncate   11 declarations   8 theorems
+BinaryCircle.OddSupport   25 declarations   14 theorems
+BinaryCircle.BundleAtlas   35 declarations   17 theorems
+BinaryCircle.PlaneBaseChange   45 declarations   35 theorems
+BinaryCircle.ChoiceCharts   11 declarations   10 theorems
+BinaryCircle.ChoicePlane   11 declarations   11 theorems
+BinaryCircle.FourRows   3 declarations   0 theorems
+BinaryCircle.QuarticMap   45 declarations   37 theorems
+BinaryCircle.QuarticShift   19 declarations   18 theorems
+BinaryCircle.QuarticJets   53 declarations   49 theorems
+BinaryCircle.FourChord   12 declarations   12 theorems
+BinaryCircle.FourSymmetric   21 declarations   18 theorems
+BinaryCircle.FourFinite   43 declarations   41 theorems
+BinaryCircle.FourVertical   33 declarations   32 theorems
+BinaryCircle.Four   6 declarations   6 theorems
+BinaryCircle.PlaneExists   13 declarations   13 theorems
+BinaryCircle.ChoiceTotal   8 declarations   8 theorems
+BinaryCircle.ChoiceSection   12 declarations   11 theorems
+BinaryCircle.GeometricSection   24 declarations   21 theorems
+BinaryCircle.ChartLabels   11 declarations   5 theorems
+BinaryCircle.Fields   38 declarations   8 theorems
+BinaryCircle.FieldsExist   7 declarations   7 theorems
+BinaryCircle.FastDispatch   15 declarations   11 theorems
+BinaryCircle.FastEngine   11 declarations   9 theorems
+BinaryCircle.ReportCheck   18 declarations   14 theorems
+BinaryCircle.Concrete   26 declarations   20 theorems
+BinaryCircle.Comparison   32 declarations   23 theorems
+BinaryCircle.Gram   19 declarations   10 theorems
+BinaryCircle.Updates   27 declarations   20 theorems
+BinaryCircle.Sparsity   30 declarations   28 theorems
+BinaryCircle.Work   84 declarations   45 theorems
+BinaryCircle.CachedWork   51 declarations   29 theorems
+BinaryCircle.IntegerWidth   22 declarations   16 theorems
+BinaryCircle.BitBudget   18 declarations   15 theorems
+BinaryCircle.PlaneSparsity   26 declarations   25 theorems
+BinaryCircle.LayoutBudget   25 declarations   17 theorems
+BinaryCircle.LocalStabilizer   10 declarations   9 theorems
+BinaryCircle.LocalReduction   19 declarations   15 theorems
+BinaryCircle.PlaneCech   50 declarations   26 theorems
+BinaryCircle.PlaneCechContact   73 declarations   32 theorems
+BinaryCircle.PlaneGeometric   38 declarations   20 theorems
+BinaryCircle.PlaneUnits   46 declarations   23 theorems
+BinaryCircle.WeightDivisor   95 declarations   56 theorems
+BinaryCircle.WeightLines   33 declarations   18 theorems
+BinaryCircle.WeightIdeals   32 declarations   26 theorems
+BinaryCircle.WeightOrders   14 declarations   12 theorems
+BinaryCircle.WeightValue   12 declarations   11 theorems
+BinaryCircle.WeightFrob   27 declarations   23 theorems
+BinaryCircle.WeightEvaluate   29 declarations   24 theorems
+BinaryCircle.Parameter   24 declarations   8 theorems
+BinaryCircle.ParameterOrder   13 declarations   12 theorems
+BinaryCircle.WeightMaximal   7 declarations   7 theorems
+BinaryCircle.CoverSupport   13 declarations   12 theorems
+BinaryCircle.Quadratic   53 declarations   22 theorems
+BinaryCircle.WeightGeometric   23 declarations   17 theorems
+BinaryCircle.WeightPrincipal   20 declarations   17 theorems
+BinaryCircle.ParameterRep   8 declarations   8 theorems
+BinaryCircle.ChartOrder   23 declarations   18 theorems
+BinaryCircle.Ruling   60 declarations   52 theorems
+BinaryCircle.InputEmbedding   60 declarations   36 theorems
+BinaryCircle.PolynomialFields   28 declarations   19 theorems
+BinaryCircle.PolynomialModels   8 declarations   7 theorems
+BinaryCircle.RabinBasic   11 declarations   0 theorems
+BinaryCircle.Rabin   27 declarations   25 theorems
+BinaryCircle.SmallField   60 declarations   45 theorems
+BinaryCircle.VectorReduction   18 declarations   10 theorems
+BinaryCircle.VectorField   103 declarations   64 theorems
+BinaryCircle.RabinModulus   29 declarations   14 theorems
+BinaryCircle.MarkedIrreducible   7 declarations   7 theorems
+BinaryCircle.MarkedPolynomial   30 declarations   23 theorems
+BinaryCircle.MarkedConstruction   12 declarations   9 theorems
+BinaryCircle.VectorCost   43 declarations   30 theorems
+BinaryCircle.DenseCost   37 declarations   25 theorems
+BinaryCircle.RabinCost   52 declarations   33 theorems
+BinaryCircle.MarkedCost   23 declarations   15 theorems
+BinaryCircle.SmallFieldCost   36 declarations   28 theorems
+BinaryCircle.SplitOrbits   12 declarations   9 theorems
+BinaryCircle.TowerBasis   29 declarations   24 theorems
+BinaryCircle.SmallModels   52 declarations   40 theorems
+BinaryCircle.Initialize   15 declarations   13 theorems
+BinaryCircle.BinaryInput   62 declarations   47 theorems
+BinaryCircle.Universal   30 declarations   17 theorems
+BinaryCircle.VectorPower   12 declarations   10 theorems
+BinaryCircle.CoverNonzero   9 declarations   9 theorems
+BinaryCircle.Restrictions   59 declarations   28 theorems
+BinaryCircle.EvaluateAt   26 declarations   22 theorems
+BinaryCircle.JetFunctions   5 declarations   2 theorems
+BinaryCircle.WeightGeneric   23 declarations   21 theorems
+BinaryCircle.WeightRegular   16 declarations   14 theorems
+BinaryCircle.WeightShift   16 declarations   15 theorems
+BinaryCircle.JetLocal   36 declarations   27 theorems
+BinaryCircle.JetOrigin   17 declarations   17 theorems
+BinaryCircle.JetOrdinate   28 declarations   20 theorems
+BinaryCircle.WeightTranslation   49 declarations   38 theorems
+BinaryCircle.RegularFinite   4 declarations   4 theorems
+BinaryCircle.ShiftRegular   14 declarations   13 theorems
+BinaryCircle.TranslationRegular   12 declarations   10 theorems
+BinaryCircle.WeightSource   27 declarations   21 theorems
+BinaryCircle.WeightVertical   17 declarations   15 theorems
+BinaryCircle.WeightAlong   33 declarations   24 theorems
+BinaryCircle.WeightTranslate   19 declarations   14 theorems
+BinaryCircle.WeightFiber   10 declarations   9 theorems
+BinaryCircle.WeightFiberRep   6 declarations   6 theorems
+BinaryCircle.WeightMoves   10 declarations   5 theorems
+BinaryCircle.JetLift   17 declarations   15 theorems
+BinaryCircle.JetRing   32 declarations   26 theorems
+BinaryCircle.WeightPoles   36 declarations   31 theorems
+BinaryCircle.WeightPull   23 declarations   12 theorems
+BinaryCircle.WeightPullOrders   18 declarations   8 theorems
+BinaryCircle.WeightNuPull   15 declarations   5 theorems
+BinaryCircle.ShiftDescent   8 declarations   8 theorems
+BinaryCircle.WeightModelMap   9 declarations   2 theorems
+BinaryCircle.WeightLang   3 declarations   1 theorems
+BinaryCircle.WeightQuotient   10 declarations   5 theorems
+BinaryCircle.WeightExtension   15 declarations   14 theorems
+BinaryCircle.GraphDivisor   13 declarations   12 theorems
+BinaryCircle.ChartRep   45 declarations   31 theorems
+BinaryCircle.FourNorm   38 declarations   32 theorems
+BinaryCircle.FourNormJets   13 declarations   13 theorems
+BinaryCircle.FourFiber   11 declarations   11 theorems
+BinaryCircle.FourBound   6 declarations   6 theorems
+BinaryCircle.JetBounds   15 declarations   14 theorems
+BinaryCircle.FourExpansion   11 declarations   11 theorems
+BinaryCircle.FourFifthAlgebra   15 declarations   15 theorems
+BinaryCircle.FourFifth   13 declarations   13 theorems
+BinaryCircle.JetOrder   3 declarations   3 theorems
+BinaryCircle.MobiusDivisor   15 declarations   14 theorems
+BinaryCircle.ShiftCoordinates   10 declarations   9 theorems
+BinaryCircle.RowDivisor   6 declarations   6 theorems
+BinaryCircle.PlanSections   5 declarations   5 theorems
+BinaryCircle.WeightConcrete   4 declarations   4 theorems
+BinaryCircle   0 declarations   0 theorems
+Checked 250 modules, 7072 declarations and 4665 theorems
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinaryCircle.Universal.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Universal.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Universal.run_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Universal.run_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Universal.run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Universal.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Fields.of_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Rabin.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.MarkedConstruction.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.SmallField.Cost.three_searches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Nu.Extension.weighted_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Nu.Extension.geometric_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.FinitePlan.standard_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Gram.controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.ReportCheck.check_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified BinaryCircle.Universal.run, required dependencies [BinaryCircle.BinaryInput.parse,
+ BinaryCircle.BinaryInput.read,
+ BinaryCircle.fastDispatch,
+ BinaryCircle.SmallField.first,
+ BinaryCircle.MarkedConstruction.modulus,
+ BinaryCircle.Fields.of_modulus,
+ BinaryCircle.FinitePlan.layout,
+ BinaryCircle.FiniteQuotient.target,
+ BinaryCircle.Plane.Covers.through,
+ BinaryCircle.Data.cachedSolve,
+ BinaryCircle.Stream.Cached.solve,
+ BinaryCircle.Stream.pick,
+ BinaryCircle.Data.matrix,
+ BinaryTwo.Fast.direct,
+ BinaryTwo.ReportCost.ph,
+ BinaryTwo.VerifyCost.verify,
+ BinaryTwo.LangLists.solve,
+ BinaryTwo.RootLists.roots], no excluded operations
+([0, 4, 3], [1, 5], true, 1, 2, 3)
+([0, 9, 4], [1, 10], true, 1, 2, 3)
+([0, 30, 7], [32, 13], true, 1, 2, 3)
+(1, 2, 2, true, 2, 53, 35)
+replaying BinaryCircle.BitBudget
+replaying BinaryCircle.GeometricPlan
+replaying BinaryCircle.LiftCharacter
+replaying BinaryCircle.Translated
+replaying BinaryCircle.Concrete
+replaying BinaryCircle.Kernel
+replaying BinaryCircle.WeightFiber
+replaying BinaryCircle.FinitePlan
+replaying BinaryCircle.Incidence
+replaying BinaryCircle.BoundaryIndex
+replaying BinaryCircle.JetOrder
+replaying BinaryCircle.Table
+replaying BinaryCircle.NuBasic
+replaying BinaryCircle.SectionData
+replaying BinaryCircle.RowDivisor
+replaying BinaryCircle.LatticePatch
+replaying BinaryCircle.NuImages
+replaying BinaryCircle.SpecialDirections
+replaying BinaryCircle.Gram
+replaying BinaryCircle.Representatives
+replaying BinaryCircle.PlaneContact
+replaying BinaryCircle.MarkedConstruction
+replaying BinaryCircle.RabinModulus
+replaying BinaryCircle.MarkedIrreducible
+replaying BinaryCircle.FourNorm
+replaying BinaryCircle.ChartRep
+replaying BinaryCircle.VectorPower
+replaying BinaryCircle.ChartLabels
+replaying BinaryCircle.NuCount
+replaying BinaryCircle.GraphDivisor
+replaying BinaryCircle.ParameterRep
+replaying BinaryCircle.PlaneSearch
+replaying BinaryCircle.JetOrigin
+replaying BinaryCircle.True
+replaying BinaryCircle.Evidence
+replaying BinaryCircle.RationalPatches
+replaying BinaryCircle.ShiftCoordinates
+replaying BinaryCircle.Engine
+replaying BinaryCircle.CoverSupport
+replaying BinaryCircle.SmallModels
+replaying BinaryCircle.BoundaryPresentation
+replaying BinaryCircle.PlanSections
+replaying BinaryCircle.NuFinite
+replaying BinaryCircle.FourFinite
+replaying BinaryCircle.BoundaryDet
+replaying BinaryCircle.SplitOrbits
+replaying BinaryCircle.DenseCost
+replaying BinaryCircle.NuCompute
+replaying BinaryCircle.BoundaryTargets
+replaying BinaryCircle.LatticeIncidence
+replaying BinaryCircle.WeightShift
+replaying BinaryCircle.WeightPrincipal
+replaying BinaryCircle.ChoiceExtension
+replaying BinaryCircle.RegularFinite
+replaying BinaryCircle.SmallField
+replaying BinaryCircle.JetSeries
+replaying BinaryCircle.WeightBasic
+replaying BinaryCircle.WeightNuPull
+replaying BinaryCircle.Rigid
+replaying BinaryCircle.FlagTruncate
+replaying BinaryCircle.WeightIdeals
+replaying BinaryCircle.NuTrace
+replaying BinaryCircle.Matrix
+replaying BinaryCircle.Projective
+replaying BinaryCircle.JetTranslate
+replaying BinaryCircle.FastEngine
+replaying BinaryCircle.JetRank
+replaying BinaryCircle.Rabin
+replaying BinaryCircle.Boundary
+replaying BinaryCircle.FourFifth
+replaying BinaryCircle.FourChord
+replaying BinaryCircle.WeightAlong
+replaying BinaryCircle.Fields
+replaying BinaryCircle.ParameterOrder
+replaying BinaryCircle.WeightConcrete
+replaying BinaryCircle.ReportCheck
+replaying BinaryCircle.JetOrdinate
+replaying BinaryCircle.FourBound
+replaying BinaryCircle.Double
+replaying BinaryCircle.WeightLines
+replaying BinaryCircle.InputEmbedding
+replaying BinaryCircle.SmallFieldCost
+replaying BinaryCircle.JetOps
+replaying BinaryCircle.BoundaryProjective
+replaying BinaryCircle.Other
+replaying BinaryCircle.JetLift
+replaying BinaryCircle.RabinCost
+replaying BinaryCircle.Ruling
+replaying BinaryCircle.NuLabels
+replaying BinaryCircle.TrueCover
+replaying BinaryCircle.BoundaryRank
+replaying BinaryCircle.NuEquiv
+replaying BinaryCircle.ChoicePlane
+replaying BinaryCircle.WeightValue
+replaying BinaryCircle.IncidencePlan
+replaying BinaryCircle.PlaneEvaluation
+replaying BinaryCircle.FourSymmetric
+replaying BinaryCircle.DoubleEvaluation
+replaying BinaryCircle.FlagFrames
+replaying BinaryCircle.BoundaryProfile
+replaying BinaryCircle.PlaneBasic
+replaying BinaryCircle.WeightMoves
+replaying BinaryCircle.Updates
+replaying BinaryCircle.ChainAtlas
+replaying BinaryCircle.PlaneSparsity
+replaying BinaryCircle.WeightQuotient
+replaying BinaryCircle.IntegerWidth
+replaying BinaryCircle.QuarticJets
+replaying BinaryCircle.CachedWork
+replaying BinaryCircle.Endomorphisms
+replaying BinaryCircle.WeightModelMap
+replaying BinaryCircle.ChartOrder
+replaying BinaryCircle.ShiftDescent
+replaying BinaryCircle.WeightMaximal
+replaying BinaryCircle.PolynomialFields
+replaying BinaryCircle.Cached
+replaying BinaryCircle.Spherical
+replaying BinaryCircle.PlaneCechContact
+replaying BinaryCircle.JetLocal
+replaying BinaryCircle.PlaneUnits
+replaying BinaryCircle.FourExpansion
+replaying BinaryCircle.ChoicePlan
+replaying BinaryCircle.WeightPoles
+replaying BinaryCircle.PlaneSection
+replaying BinaryCircle.WeightEvaluate
+replaying BinaryCircle.MapTruncate
+replaying BinaryCircle.WeightExtension
+replaying BinaryCircle.NuRead
+replaying BinaryCircle.WeightPull
+replaying BinaryCircle.PlaneRoots
+replaying BinaryCircle.WeightTranslate
+replaying BinaryCircle.Reindex
+replaying BinaryCircle.NuLifts
+replaying BinaryCircle.Universal
+replaying BinaryCircle.BoundaryArrows
+replaying BinaryCircle.ChoicePairs
+replaying BinaryCircle.WeightNorm
+replaying BinaryCircle.RankFields
+replaying BinaryCircle.Pairs
+replaying BinaryCircle.LayoutBudget
+replaying BinaryCircle.Basic
+replaying BinaryCircle.PlaneDet
+replaying BinaryCircle.EvaluateAt
+replaying BinaryCircle.NuSections
+replaying BinaryCircle.Four
+replaying BinaryCircle.PlaneAdjugate
+replaying BinaryCircle.PlaneJets
+replaying BinaryCircle.Select
+replaying BinaryCircle.ChoiceSection
+replaying BinaryCircle.Weight
+replaying BinaryCircle.FieldsExist
+replaying BinaryCircle.PlaneGeometric
+replaying BinaryCircle.CoverOnto
+replaying BinaryCircle.WeightPullOrders
+replaying BinaryCircle.Sparsity
+replaying BinaryCircle.RationalFrames
+replaying BinaryCircle.Initialize
+replaying BinaryCircle.JetRows
+replaying BinaryCircle.NuChoices
+replaying BinaryCircle.PairLabels
+replaying BinaryCircle.ChoiceCharts
+replaying BinaryCircle.Work
+replaying BinaryCircle.PolynomialModels
+replaying BinaryCircle.BoundaryData
+replaying BinaryCircle.Rank
+replaying BinaryCircle.Projected
+replaying BinaryCircle.Stream
+replaying BinaryCircle.ChainFrames
+replaying BinaryCircle.VectorField
+replaying BinaryCircle.Plane
+replaying BinaryCircle.WeightSource
+replaying BinaryCircle.PlaneRelabel
+replaying BinaryCircle.QuarticMap
+replaying BinaryCircle.NuCharacter
+replaying BinaryCircle.FourNormJets
+replaying BinaryCircle.LocalStabilizer
+replaying BinaryCircle.CoverGeometry
+replaying BinaryCircle.PlaneNormalize
+replaying BinaryCircle.Rational
+replaying BinaryCircle.RationalPaths
+replaying BinaryCircle.Comparison
+replaying BinaryCircle.QuarticShift
+replaying BinaryCircle.LocalReduction
+replaying BinaryCircle.FastDispatch
+replaying BinaryCircle.FourFiber
+replaying BinaryCircle.WeightFrob
+replaying BinaryCircle.FlagAtlas
+replaying BinaryCircle.JetBounds
+replaying BinaryCircle.NuConcrete
+replaying BinaryCircle.WeightGeometric
+replaying BinaryCircle.ChoiceCover
+replaying BinaryCircle.Pivot
+replaying BinaryCircle.PlaneMap
+replaying BinaryCircle.PlaneBaseChange
+replaying BinaryCircle.ChoiceTotal
+replaying BinaryCircle.Report
+replaying BinaryCircle.RationalLattices
+replaying BinaryCircle.MarkedPolynomial
+replaying BinaryCircle.TranslationRegular
+replaying BinaryCircle.WeightVertical
+replaying BinaryCircle.BinaryInput
+replaying BinaryCircle.PlaneExtract
+replaying BinaryCircle.WeightFiberRep
+replaying BinaryCircle.Restrictions
+replaying BinaryCircle.SphericalBasic
+replaying BinaryCircle.PlaneRows
+replaying BinaryCircle.PlaneCech
+replaying BinaryCircle.CoverNonzero
+replaying BinaryCircle.FourRows
+replaying BinaryCircle.BundleAtlas
+replaying BinaryCircle.LatticeDirections
+replaying BinaryCircle.FiniteRows
+replaying BinaryCircle.MarkedCost
+replaying BinaryCircle.FlagLattices
+replaying BinaryCircle.ShiftRegular
+replaying BinaryCircle.TowerBasis
+replaying BinaryCircle.WeightDivisor
+replaying BinaryCircle.NuDescent
+replaying BinaryCircle.Nu
+replaying BinaryCircle.Prepared
+replaying BinaryCircle.JetRing
+replaying BinaryCircle.FiniteQuotient
+replaying BinaryCircle.WeightOrders
+replaying BinaryCircle.Jet
+replaying BinaryCircle.GeometricSection
+replaying BinaryCircle.RankMaps
+replaying BinaryCircle.NuExtended
+replaying BinaryCircle.Quadratic
+replaying BinaryCircle.FourVertical
+replaying BinaryCircle.VectorCost
+replaying BinaryCircle.WeightLang
+replaying BinaryCircle.PlaneDual
+replaying BinaryCircle.BoundaryWitness
+replaying BinaryCircle.ChoiceLabels
+replaying BinaryCircle.JetFunctions
+replaying BinaryCircle.PlanePairs
+replaying BinaryCircle.RabinBasic
+replaying BinaryCircle.VectorReduction
+replaying BinaryCircle.WeightRegular
+replaying BinaryCircle.JetStar
+replaying BinaryCircle.WeightGeneric
+replaying BinaryCircle.OddSupport
+replaying BinaryCircle.FourFifthAlgebra
+replaying BinaryCircle.Parameter
+replaying BinaryCircle.WeightTranslation
+replaying BinaryCircle.Operators
+replaying BinaryCircle.PlaneExists
+replaying BinaryCircle.MobiusDivisor
+replaying BinaryCircle.BoundaryTypes
+replaying BinaryCircle
+The axiom audit and kernel replay cover all BinaryCircle modules.

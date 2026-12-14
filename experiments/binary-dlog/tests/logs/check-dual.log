@@ -1,0 +1,9 @@
+q=8  d=8  grids=2  integer entries=10530  character test skipped (nonsquare q)
+q=8  d=12  grids=1  integer entries=5265  character test skipped (nonsquare q)
+q=16  d=8  grids=4  integer entries=297092  character test modulus 257
+q=16  d=10  grids=3  integer entries=222819  character test modulus 41
+q=16  d=12  grids=2  integer entries=148546  character test modulus 241
+q=16  d=16  grids=4  integer entries=297092  character test modulus 16843009
+q=16  d=20  grids=3  integer entries=222819  character test modulus 2528921
+q=16  d=24  grids=2  integer entries=148546  character test modulus 4043309297
+1352709 entries checked

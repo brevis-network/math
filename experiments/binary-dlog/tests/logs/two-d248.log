@@ -1,0 +1,26 @@
+====== degree 2
+s=128 q=16384 d=2 unknowns=513
+two systems, ranks=510,512 shift=14419205 x=120871612 recovered=120871612
+eta=1 rows=8165 ranks=510..513 max_error=1 x=120871612 recovered=120871612
+two systems, ranks=508,512 shift=135290946 x=268435454 recovered=268435454
+eta=0 rows=8176 ranks=507..510 max_error=3 x=268435454 recovered=268435454
+two systems, ranks=507,512 shift=135290945 x=0 recovered=0
+eta=0 rows=8176 ranks=507..507 max_error=0 x=0 recovered=0
+two systems, ranks=507,512 shift=135290945 x=1 recovered=1
+eta=1 rows=8235 ranks=507..510 max_error=1 x=1 recovered=1
+two systems, ranks=510,512 shift=1073218 x=134217727 recovered=134217727
+eta=1 rows=8239 ranks=507..510 max_error=3 x=134217727 recovered=134217727
+====== degree 4
+s=256 q=65536 d=4 unknowns=2049
+two systems, ranks=2039,2043 shift=11801513749444390221 x=15905052827299090996 recovered=15905052827299090996
+eta=0 rows=32714
+====== degree 8
+s=256 q=65536 d=8 unknowns=4097
+two systems, ranks=4069,4068 shift=10685909988911136916268023836035385354 x=158798437896437949616241483468158498679 recovered=158798437896437949616241483468158498679
+eta=0 rows=32736
+d=8 s=256 q=65536 #E(K)=65600 ratios checked for 9 primes
+observations=32736 test exponent=158798437896437949616241483468158498679
+
+real	4m49.644s
+user	4m44.984s
+sys	0m1.744s

@@ -1,0 +1,55 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+44589990f87e49e3bbaa1e631f6d83de61f6a630dc062ec94f7bbba4fc3c1f71  DiagonalShift.lean
+'BinaryShift.odd_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+eac8bf057c2a1ca14d92260166816a443664f60050d570b6e9f7ddd348c08f07  Stationary.lean
+'Stationary.cancel_to_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stationary.dual_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stationary.star_minors' does not depend on any axioms
+'Stationary.star_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stationary.star_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stationary.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stationary.true_passes' depends on axioms: [propext, Quot.sound]
+'Stationary.divisible' depends on axioms: [propext, Quot.sound]
+'Stationary.lift_invariant' depends on axioms: [propext, Quot.sound]
+'Stationary.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stationary.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stationary.cancel_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stationary.readout_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ded72d9855ab69c07e14bb8da3047986d6001851da6b6d81d6ce7373f6dcaf91  Adaptive.lean
+'Adaptive.two_grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.three_grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.batch_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.restricted_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.kernel_correction' depends on axioms: [propext]
+'Adaptive.correction' depends on axioms: [propext]
+17accbebcdc5b718e1ed95c6e388cfe9139d0ea4df8f66046a224891d801bec9  Resolvent.lean
+'Adaptive.Resolvent.deg_deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Resolvent.span_deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Resolvent.shifted_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+de75b940dfce90e5cf65812e0b240c405be8aa6c0d79847fe52e5dd350e13683  RankLoss.lean
+'Adaptive.RankLoss.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.RankLoss.loss_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.RankLoss.best_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+a6629f80ea95373ec9914dc70dd7db0b095a3c771f747063b8e7a69764a67c33  Condenser.lean
+'Adaptive.Condenser.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Condenser.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Condenser.folded_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Condenser.window_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Condenser.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Condenser.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Condenser.primary_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+461f9d48c26b878b2709ab10d9fc267704b40b1a856f12743772f81eeee58e3a  Budget.lean
+'Adaptive.Budget.projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Budget.condensed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Budget.panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Budget.initial_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Budget.fixed_96618' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.Budget.fixed_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Budget
+replaying Condenser
+replaying RankLoss
+replaying Resolvent
+replaying Adaptive
+replaying Stationary
+replaying DiagonalShift
+All seven modules replayed successfully.

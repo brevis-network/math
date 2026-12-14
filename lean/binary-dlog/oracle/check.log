@@ -1,0 +1,108 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+106e5cbe3c874d6da756d1a36047f1f0123cb2a553d3bb48ecc40b21f2e7861f  BlackAnswer.lean
+bd45a6cf289c65057770c39cc1c5222934f9383e2a8485e7940a754a4273515b  BlackAudit.lean
+4cfee161db5b5f64fcaea7159c99de7e8921d2b28080172d3c7fc26489d17020  BlackBits.lean
+7fe40a1fdee43e8afe67e01a0c3972502eb088c073102fe02c4427b23b94547b  BlackCalls.lean
+a79c6e78e4671cff6e3a17aa40d98e5ddd294077a2f82d079debd6a5f856e62f  BlackComputeRows.lean
+ab8c6f009390383125ab9b42ff7e423eec807d712742ff80c7974707be8eb5a0  BlackDecision.lean
+df5c79d3c039fd1fea3737a14c3f506d9fa435aac4be3bba4c6933878c8d4ac3  BlackDefs.lean
+06c9bb9b8b5b718a8ca42ed5e87e09d00beb81e01f3db4dfadff2cc69b25f84d  BlackFind.lean
+f7ad9019dd8d9779872864c869832f99e8dea08a7d73596ae79ee1fad6c4b58e  BlackFlags.lean
+685e39a9be2833af2188c8d3218d29b1cd63db7f5e812d99338eb332e08bfa75  BlackInterpolation.lean
+51aa4a5eb76660efbe5f50dd9ae0f331a4ecacdd91fef79befab92102af68bd1  BlackLower.lean
+16ace6bba52893f0370604b4824c824ff5afcbaa49ec9b68994af55098640d1f  BlackModulus.lean
+230700d2b22d87add14918d40307a97d3a145e762eef48a5fff35e558acf02c0  BlackPrepare.lean
+a5a5decdc6a29fc96d2cb728e20ec5ac2098f4e4a385b402acc2afb14676f0cb  BlackReduction.lean
+016bea980faad6dd29d71c0b9c2e228b6f5f36c5e71ed39dbdb1780757b8d974  BlackRegUpper.lean
+8a173bffaab984a576a9eae78d0cf2f24da1b180bfd61e36de867ca976557f52  BlackRegisters.lean
+8985ffe53f924804c3414e40fa5ec1bc4a64fc72374f8194cb78dd242a7d21cf  BlackRows.lean
+9e31ae1a4eb40bc3bee589a6dd5e8d63fd2e7def59f99dcd18241350206bf7b4  BlackScale.lean
+c4b44ee61670edc797aeed8cbcd7defb6cf392abad6509afae26f99a4db8edf2  BlackSharp.lean
+2fe5688a340f3a9e8ea5825d44a18583013426ed6e23e18f6d16b8cfa9088d80  BlackSolve.lean
+7b30388b49b4a8c96a438e3de548d80e1de14c9681b34069d3814cadbf66935e  BlackTrace.lean
+f8bc109368a5b097a51053fe30f5f72533493cf2e0c81f7fdbc9bb4efbe430e7  ../checks/Standalone.lean
+668903877c17f1d100906a55e8a1642108dd862a9e61e1c1a8b0f15aaa3cbbbf  ../checks/Coverage.lean
+582fd1ded37977633777272dc7174e7500c957895be332be258fe0bbd626933f  ../checks/AbstractField.lean
+Checking Standalone.lean
+'PublicAudit.uniqueParsing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.numberPrefix' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportInjective' depends on axioms: [propext, Quot.sound]
+'PublicAudit.reportExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.uniqueCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.tapeInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.evaluator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coverage.lean
+'PublicAudit.residueNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.answerMeaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.allResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AbstractField.lean
+'PublicAudit.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.fieldAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicAudit.abstractField' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlackDefs.lean
+Checking BlackCalls.lean
+Checking BlackModulus.lean
+Checking BlackInterpolation.lean
+Checking BlackRows.lean
+Checking BlackComputeRows.lean
+Checking BlackScale.lean
+Checking BlackBits.lean
+Checking BlackFind.lean
+Checking BlackPrepare.lean
+Checking BlackAnswer.lean
+Checking BlackReduction.lean
+'BlackDLP.prepareInput' does not depend on any axioms
+'BlackDLP.finish' depends on axioms: [propext]
+'BlackDLP.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackDLP.from_public' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlackLower.lean
+Checking BlackDecision.lean
+'BlackDLP.Strategy.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlackRegisters.lean
+Checking BlackSharp.lean
+Checking BlackTrace.lean
+Checking BlackRegUpper.lean
+Checking BlackFlags.lean
+Checking BlackSolve.lean
+'BlackDLP.oracle_discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlackAudit.lean
+Checked 20 modules, 773 declarations, 460 theorems
+'BlackDLP.prepareInput' does not depend on any axioms
+'BlackDLP.finish' depends on axioms: [propext]
+'BlackDLP.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackDLP.from_public' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackDLP.oracle_discrete_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackDLP.Strategy.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackDLP.RegisterTree.hard_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackDLP.RegisterTree.upper_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackDLP.RegisterTree.flags_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackDLP.RegisterTree.Flags.charged' depends on axioms: [propext, Quot.sound]
+'BlackDLP.Strategy.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackDLP.Strategy.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BlackAudit with --fresh
+Field reduction and query bounds checked.
+	Command being timed: "bash oracle/check.sh"
+	User time (seconds): 480.80
+	System time (seconds): 28.04
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:23.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4184784
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 61
+	Minor (reclaiming a frame) page faults: 1799167
+	Voluntary context switches: 55845
+	Involuntary context switches: 8079
+	Swaps: 0
+	File system inputs: 408
+	File system outputs: 19104
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

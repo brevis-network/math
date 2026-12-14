@@ -1,0 +1,23 @@
+$ lake env lean --run Run.lean 4 11001 0100 1101
+period = 15
+answer = 7
+$ lake env lean --run Run.lean 4 11001 0001 0100
+period = 5
+answer = none
+$ lake env lean --run Run.lean 4 11001 0100 1101 15 7
+幂和范围检查通过。单独验算不证明周期或指数最小。
+$ lake env lean --run Run.lean 4 11001 0001 0100 5 none
+无解证书通过。
+$ lake env lean --run Run.lean 4 11001 0100 1101 15 none
+检查未通过。
+$ lake env lean --run Run.lean 4 10001 0100 1101
+没有返回报告。请核对次数、不可约多项式和两个非零输入的长度与取值。
+$ lake env lean --run Run.lean 4 11001 010 1101
+定义多项式应有 n+1 位，两个域元素各 n 位。
+$ lake env lean --run Run.lean 4 11001 0z00 1101
+求解用 lake env lean --run Run.lean n f g h
+验算用 lake env lean --run Run.lean n f g h period j
+各位串从常数项起写。验证无解证书时将 j 写为 none。
+$ lake env lean --run Run.lean 8 101110001 01000000 10000010
+period = 255
+answer = 191

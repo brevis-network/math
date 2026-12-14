@@ -1,0 +1,180 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (3054 jobs).
+BinaryHermite.Basic   44 declarations   14 theorems
+BinaryHermite.Lucas   17 declarations   17 theorems
+BinaryHermite.Bit   59 declarations   58 theorems
+BinaryHermite.Blocks   13 declarations   12 theorems
+BinaryHermite.BitCriterion   13 declarations   12 theorems
+BinaryHermite.Change   15 declarations   12 theorems
+BinaryHermite.Parameters   44 declarations   37 theorems
+BinaryHermite.Curve   3 declarations   3 theorems
+BinaryHermite.Scalars   83 declarations   74 theorems
+BinaryHermite.ScalarPadic   17 declarations   17 theorems
+BinaryHermite.ExplicitBridge   14 declarations   13 theorems
+BinaryHermite.OddFlags   76 declarations   36 theorems
+BinaryHermite.OddRectangle   26 declarations   12 theorems
+BinaryHermite.OddSquare   29 declarations   21 theorems
+BinaryHermite.OddUpper   24 declarations   9 theorems
+BinaryHermite.OddSums   11 declarations   7 theorems
+BinaryHermite.OddStep   11 declarations   8 theorems
+BinaryHermite.OddChains   50 declarations   15 theorems
+BinaryHermite.OddCatalog   28 declarations   18 theorems
+BinaryHermite.Square   78 declarations   68 theorems
+BinaryHermite.SquareBasic   47 declarations   29 theorems
+BinaryHermite.SquareLift   15 declarations   14 theorems
+BinaryHermite.OddSquareBridge   3 declarations   2 theorems
+BinaryHermite.SquarePoints   43 declarations   29 theorems
+BinaryHermite.OddModifications   1 declarations   1 theorems
+BinaryHermite.OddHecke   11 declarations   11 theorems
+BinaryHermite.OddCRT   40 declarations   14 theorems
+BinaryHermite.NormalizeBasic   3 declarations   1 theorems
+BinaryHermite.Primitive   11 declarations   10 theorems
+BinaryHermite.Normalize   25 declarations   19 theorems
+BinaryHermite.ScalarSolve   17 declarations   13 theorems
+BinaryHermite.OddRun   12 declarations   9 theorems
+BinaryHermite.OddSphere   57 declarations   36 theorems
+BinaryHermite.TraceCard   20 declarations   18 theorems
+BinaryHermite.Mask   28 declarations   27 theorems
+BinaryHermite.Anti   14 declarations   13 theorems
+BinaryHermite.Family   19 declarations   14 theorems
+BinaryHermite.SquareSolve   14 declarations   11 theorems
+BinaryHermite.SquareFamily   9 declarations   7 theorems
+BinaryHermite.OddSquareRun   9 declarations   8 theorems
+BinaryHermite.OddMaps   6 declarations   3 theorems
+BinaryHermite.OddSwitch   4 declarations   3 theorems
+BinaryHermite.OddTransport   28 declarations   9 theorems
+BinaryHermite.Smooth   35 declarations   23 theorems
+BinaryHermite.Period   71 declarations   34 theorems
+BinaryHermite.Bisection   45 declarations   35 theorems
+BinaryHermite.MinimumBasic   20 declarations   14 theorems
+BinaryHermite.Equations   45 declarations   41 theorems
+BinaryHermite.Minimum   14 declarations   14 theorems
+BinaryHermite.MinimumSystem   47 declarations   29 theorems
+BinaryHermite.Solve   21 declarations   16 theorems
+BinaryHermite.Isolation   56 declarations   55 theorems
+BinaryHermite.Multiply   8 declarations   8 theorems
+BinaryHermite.Fold   41 declarations   37 theorems
+BinaryHermite.Product   20 declarations   20 theorems
+BinaryHermite.Projection   27 declarations   27 theorems
+BinaryHermite.Sparse   48 declarations   45 theorems
+BinaryHermite.Local   35 declarations   35 theorems
+BinaryHermite.Transfer   33 declarations   32 theorems
+BinaryHermite.Divisibility   4 declarations   4 theorems
+BinaryHermite.Power   47 declarations   43 theorems
+BinaryHermite.Read   12 declarations   10 theorems
+BinaryHermite.Carry   53 declarations   51 theorems
+BinaryHermite.Recovery   33 declarations   19 theorems
+BinaryHermite.Execute   2 declarations   1 theorems
+BinaryHermite.Ordered   32 declarations   21 theorems
+BinaryHermite.PointDecoder   25 declarations   9 theorems
+BinaryHermite.PointReport   17 declarations   14 theorems
+BinaryHermite.Ratios   8 declarations   7 theorems
+BinaryHermite.SquareStabilizer   4 declarations   4 theorems
+BinaryHermite   0 declarations   0 theorems
+Checked 71 modules, 1894 declarations and 1412 theorems
+Transitive axiom dependencies [Quot.sound, Classical.choice, propext]
+'BinaryHermite.Isolation.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Mask.omega_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Transfer.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Equations.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Multiply.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Local.local_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Projection.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Divisibility.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Divisibility.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.pick_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Carry.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.recover_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Ordered.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Ordered.solveCount_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.PointDecoder.report_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.PointDecoder.report_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Report.certificate' depends on axioms: [propext, Quot.sound]
+'BinaryHermite.Square.lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.Square.root_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.OddHecke.square_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHermite.OddHecke.Flags.square_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryCircle.Data.logs_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified BinaryHermite.Ordered.run, required dependencies [BinaryHermite.Ordered.select,
+ BinaryHermite.Ordered.lowest,
+ BinaryHermite.System.matrix,
+ BinaryLog.Eliminate.solve,
+ BinaryHermite.readCoeffs,
+ BinaryHermite.bisect], no excluded operations
+Verified BinaryHermite.PointDecoder.report, required dependencies [BinaryHermite.Square.pairReport,
+ BinaryHermite.Report.ph,
+ BinaryHermite.Normalize.verify,
+ BinaryHermite.Normalize.relativeLog,
+ BinaryHermite.Samples.sample], no excluded operations
+replaying BinaryHermite.SquareBasic
+replaying BinaryHermite.Fold
+replaying BinaryHermite.OddSquareBridge
+replaying BinaryHermite.Minimum
+replaying BinaryHermite.Carry
+replaying BinaryHermite.Power
+replaying BinaryHermite.OddUpper
+replaying BinaryHermite.MinimumSystem
+replaying BinaryHermite.Primitive
+replaying BinaryHermite.OddSums
+replaying BinaryHermite.SquareStabilizer
+replaying BinaryHermite.Curve
+replaying BinaryHermite.OddSquareRun
+replaying BinaryHermite.Projection
+replaying BinaryHermite.SquarePoints
+replaying BinaryHermite.Transfer
+replaying BinaryHermite.OddMaps
+replaying BinaryHermite.SquareSolve
+replaying BinaryHermite.Local
+replaying BinaryHermite.OddModifications
+replaying BinaryHermite.OddChains
+replaying BinaryHermite.Change
+replaying BinaryHermite.Family
+replaying BinaryHermite.PointReport
+replaying BinaryHermite.Mask
+replaying BinaryHermite.Parameters
+replaying BinaryHermite.MinimumBasic
+replaying BinaryHermite.TraceCard
+replaying BinaryHermite.NormalizeBasic
+replaying BinaryHermite.Anti
+replaying BinaryHermite.SquareFamily
+replaying BinaryHermite.Period
+replaying BinaryHermite.Solve
+replaying BinaryHermite.Execute
+replaying BinaryHermite.Square
+replaying BinaryHermite.BitCriterion
+replaying BinaryHermite.OddStep
+replaying BinaryHermite.Lucas
+replaying BinaryHermite.OddCRT
+replaying BinaryHermite.Bit
+replaying BinaryHermite.OddHecke
+replaying BinaryHermite.Normalize
+replaying BinaryHermite.Product
+replaying BinaryHermite.Basic
+replaying BinaryHermite.Scalars
+replaying BinaryHermite.PointDecoder
+replaying BinaryHermite.Divisibility
+replaying BinaryHermite.OddCatalog
+replaying BinaryHermite.OddSwitch
+replaying BinaryHermite.ScalarSolve
+replaying BinaryHermite.Bisection
+replaying BinaryHermite.OddSquare
+replaying BinaryHermite.OddRun
+replaying BinaryHermite.Smooth
+replaying BinaryHermite.Equations
+replaying BinaryHermite.SquareLift
+replaying BinaryHermite.Isolation
+replaying BinaryHermite.Sparse
+replaying BinaryHermite.Multiply
+replaying BinaryHermite.ExplicitBridge
+replaying BinaryHermite.OddTransport
+replaying BinaryHermite.ScalarPadic
+replaying BinaryHermite.Read
+replaying BinaryHermite.Blocks
+replaying BinaryHermite.OddFlags
+replaying BinaryHermite.OddRectangle
+replaying BinaryHermite.OddSphere
+replaying BinaryHermite.Recovery
+replaying BinaryHermite.Ordered
+replaying BinaryHermite.Ratios
+replaying BinaryHermite
+The axiom audit and kernel replay cover all BinaryHermite modules.

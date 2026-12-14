@@ -1,0 +1,164 @@
+\section{The auxiliary elliptic curve}\label{sec:parameters}
+
+We use the multiplicative group of $F=\F_{2^n}$ and an elliptic
+curve over a different field of polynomial cardinality. The group
+law on an elliptic curve is additive, with origin $O$. All maps
+between elliptic curves that we call isogenies preserve the origins.
+Only the elementary theory of curves over finite fields is used.
+
+\subsection{Parameters and the coefficient ring}
+
+Handle $n<4$ by listing the powers of $g$ up to its order.
+For $n\ge4$ set
+\begin{equation}\label{eq:params}
+ \begin{split}
+  d&=2n,\qquad s=2^{\lceil\log_2(32d)\rceil},\qquad q=s^2,\\
+  k&=\F_q,\quad k_i=\F_{q^i},\quad J=\F_{q^d},\quad
+  M=2^n-1,\quad N=q^d-1 .
+ \end{split}
+\end{equation}
+Thus $q=O(n^2)$, $F$ embeds in $J$ and $M\mid N$.
+Write $M=S_0 L$, where $S_0$ is the product of the full prime
+powers of $M$ at primes at most $2q$. Find them by trial division.
+Then $\gcd(S_0,L)=1$. The factor $L$ will not be factored. When
+$L=1$ skip directly to the small-prime calculation in
+\cref{sec:solution}.
+
+For $L>1$ use
+\[
+        R=\Z/L\Z,\qquad \widehat R=\Z/L^2\Z,\qquad u=s\bmod L .
+\]
+We have $u^2=q$ and $u^d=1$ in $R$. The numbers $q$, $q-1$,
+$q+1$, $2d$ and all elliptic curve point counts over $k$ are
+units in both rings. Indeed each count lies in the Hasse interval
+$[q+1-2\sqrt q,q+1+2\sqrt q]$ contained in $(0,2q)$.
+The following extra precision will be used to compare solutions.
+
+\begin{lemma}\label{lem:extra}
+There is a lift $\widehat u\in\widehat R^\times$ of $u$ with
+$\widehat u^d=1$. In $\widehat R$, $q-\widehat u^2$ is $L$ times a
+unit, and $q-\widehat u^{-2}$ is a unit.
+\end{lemma}
+\begin{proof}
+Since $s^d=(2^n)^{\log_2 q}$,
+\[
+       (s^d-1)/L\equiv S_0\log_2 q \pmod L
+\]
+is a unit modulo $L$. The integer quotient here is taken before
+reduction. Set $\widehat u=s-(s^d-1)/(ds^{d-1})$ in $\widehat R$,
+where the denominator is invertible. The binomial expansion proves
+$\widehat u^d=1$. The difference $s-\widehat u$ is $L$ times a unit
+and $s+\widehat u$ is a unit. For the last assertion reduce modulo
+$L$ and use $q-q^{-1}=(q^2-1)/q$.
+\end{proof}
+
+\subsection{A point with a prescribed Frobenius shift}
+
+Choose an integer $m$ divisible by $d$ in the Hasse interval.
+This is possible since $4\sqrt q>d$. It has odd trace $q+1-m$,
+so an ordinary elliptic curve of cardinality $m$ exists by
+Waterhouse~\cite[Theorem 4.1]{Waterhouse}. Its isogeny class
+contains a curve with cyclic rational point group by
+Voloch~\cite[Lemma 1]{Voloch}. Thus we can find
+\begin{equation}\label{eq:ordinary}
+ E:\quad y^2+xy=x^3+A x^2+B,\qquad B\ne0,\qquad
+       \#E(k)=m,\quad Q\in E(k),\quad \ord Q=d.
+\end{equation}
+Use the ordinary Weierstrass form in characteristic two.
+Enumeration of the two coefficients and the rational points
+with tests by repeated addition suffices. Once the point exists,
+no cyclicity of the whole group is needed. Alternatively, if one
+takes $s$ large enough that $4s\ge d^2$, one may choose $d^2\mid m$
+and use only the fact that there are at most two invariant factors.
+This alternative can increase $q$ to order $n^4$. The stated
+bit bounds use the original choice \eqref{eq:params} and Voloch's lemma.
+
+Let $\pi$ be $q$-power Frobenius on $E$. The separable isogeny
+$\pi-1$ is surjective on geometric points. Choose $P$ satisfying
+\begin{equation}\label{eq:lang}
+                   \pi P=P+Q,\qquad \alpha=x(P).
+\end{equation}
+Its orbit has length $d$, so $P\in E(J)$. The element $\alpha$
+has degree $d$ over $k$. In fact $\pi^iP=-P$ would imply
+$2P=-iQ\in E(k)$ and thus $2Q=O$, impossible. Therefore
+$x(\pi^iP)=x(P)$ forces $\pi^iP=P$. This is the elliptic
+presentation also used in~\cite{KW,Lido}. Effective constructions
+of $J$ and $P$ are given in \cref{sec:cost}.
+
+Let $E^{\rm tw}$ be the quadratic twist by negation over $k$,
+identified with $E$ over $k_2$. In these coordinates its Frobenius
+is $-\pi$. The change of model replaces $A$ by $A+a$ for an element
+$a$ of absolute trace one. Use $y\mapsto y+w x$, $w^2+w=a$, to
+identify the models. In particular $x$ is unchanged. Set
+\[
+      T=E^{\rm tw}(k)=\ker(1+\pi),\qquad C=\sqrt B,\qquad
+      \eta=\Tr_{k/\F_2}A .
+\]
+By the Artin--Schreier calculation in \cref{sec:interpolation},
+the nonzero finite horizontal coordinates of $T$ are exactly
+$\Omega_C$ for this $\eta$. The coordinate zero belongs to the
+unique nonidentity point of order two.
+
+\begin{theorem}[Table construction]\label{thm:table}
+For \eqref{eq:params}--\eqref{eq:lang} with $L>1$ one can compute
+$b(U)\in R$ for $U\in T\setminus\{O\}$ in deterministic polynomial
+time. For every surjective logarithm $\Lambda:J^\times\to R$ there
+is a common $\kappa\in R^\times$ with
+\begin{equation}\label{eq:targettable}
+          b(U)=\kappa\,\Lambda(\alpha+x(U))\qquad(U\ne O).
+\end{equation}
+Neither $\Lambda$ nor $\kappa$ is needed as input.
+\end{theorem}
+
+\subsection{The quotient and the twist}
+
+Write $H=\langle Q\rangle$ and take the quotient isogeny
+$\varphi:E\to E_1=E/H$. The group of translations acts freely, so
+this is a separable unramified cover of degree $d$, even though $d$
+is even. The quotient and the isogeny are defined over $k$ since
+$H$ is rational~\cite[Theorem 5.11]{Quotient}.
+Let $\pi_1$ denote Frobenius on $E_1$. Define
+\[
+      R_*=\varphi P,\qquad G=E_1(k),\qquad K=\varphi E(k).
+\]
+Then $R_*\in G$, and $G/K$ has order $d$ since isogenous curves
+have equal numbers of rational points. The image of $R_*$ generates
+this quotient. Indeed $jR_*=\varphi V$ with $V\in E(k)$ would give
+$jP-V\in H$, hence $jQ=O$ after applying $\pi-1$.
+In particular $d\mid\ord R_*$. Let
+\begin{equation}\label{eq:iota}
+               \iota:G\longrightarrow\Z/d\Z,\qquad
+                 \iota(jR_*+V)=j\bmod d\quad(V\in K) .
+\end{equation}
+It is tabulated simply by listing the cosets.
+
+One may choose the marked point in the opposite order computationally.
+Start with $E,H,\varphi$, choose any $R_*$ generating $G/K$, then
+choose $P$ over it. Indeed $V\mapsto (\pi-1)\widetilde V$ for
+$\varphi\widetilde V=V\in G$ is well defined since $H$ is rational,
+and has kernel $K$ and image $H$. Thus $Q=\pi P-P$ is a generator
+of the chosen $H$. Relabeling that generator has no effect on the
+point group or the quotient map. This gives the particularly simple
+field construction in \cref{sec:cost}.
+
+Let $X=E_1^{\rm tw}$, using the same convention for its twist.
+Write
+\[
+ \sigma=-\pi_1,\qquad T_1=X(k),\qquad
+ \Gamma=X(k_2)=E_1(k_2),\qquad
+ j(U)=\iota(U-\sigma U)\quad(U\in\Gamma).
+\]
+The symbols $T,T_1,G,\Gamma$ refer to groups of points, with
+$\varphi(T)\subseteq T_1$. On $\Gamma$ the endomorphism $\sigma$
+has square 1, with kernels $\ker(1-\sigma)=T_1$ and
+$\ker(1+\sigma)=G$. We have
+\begin{equation}\label{eq:gammasize}
+       |\Gamma|=|G|\,|T_1|,\qquad
+         (1+\sigma)\Gamma=T_1,\qquad(1-\sigma)\Gamma=G .
+\end{equation}
+For the cardinality use the factorization
+$\pi_1^2-1=(\pi_1-1)(\pi_1+1)$ into separable isogenies and
+multiply their degrees. Both image assertions follow by counting.
+Finally $A_*=-R_*$ and $\overline A_*=R_*$ give a single closed point
+$D$ of degree two on $X$, since $\sigma$ interchanges them. Its
+divisor class is $2[O]$.

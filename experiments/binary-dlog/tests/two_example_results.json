@@ -1,0 +1,625 @@
+{
+  "input_sha256": "7c10e8f107c57c97630dc662a997c5ebb451ca85093f75cf6c72b9be157e94bb",
+  "generation_witness_z": {
+    "7": 6,
+    "127": 6,
+    "337": 6
+  },
+  "grid": {
+    "targets": [
+      128,
+      247076,
+      397332,
+      2024228,
+      789851,
+      299828,
+      176501,
+      1991699,
+      16384,
+      28762,
+      574264,
+      1871432,
+      129,
+      16513,
+      1189511,
+      2044565
+    ],
+    "raw": [
+      993521,
+      58039,
+      495808,
+      1882013,
+      1705737,
+      1238250,
+      311023,
+      1852295,
+      1987042,
+      883412,
+      663194,
+      1369568,
+      207645,
+      1624330,
+      476885,
+      269240
+    ],
+    "reduced": [
+      7823,
+      457,
+      3904,
+      14819,
+      13431,
+      9750,
+      2449,
+      14585,
+      15646,
+      6956,
+      5222,
+      10784,
+      1635,
+      12790,
+      3755,
+      2120
+    ],
+    "logs": [
+      1,
+      123456,
+      654321,
+      42,
+      2026,
+      1900001,
+      62599,
+      1471,
+      2,
+      3,
+      7,
+      337,
+      542354,
+      268102,
+      1270940,
+      827664
+    ],
+    "solvable": 213,
+    "impossible": 43,
+    "trials": {
+      "arbitrary_4": {
+        "verified": 16,
+        "canonical": 11,
+        "rank1": [
+          14,
+          23
+        ],
+        "degree1": [
+          42,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          19,
+          27
+        ],
+        "gcd_verified": 7
+      },
+      "arbitrary_0": {
+        "verified": 16,
+        "canonical": 16,
+        "rank1": [
+          14,
+          23
+        ],
+        "degree1": [
+          42,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          17,
+          27
+        ],
+        "gcd_verified": 2
+      },
+      "arbitrary_3": {
+        "verified": 16,
+        "canonical": 12,
+        "rank1": [
+          14,
+          23
+        ],
+        "degree1": [
+          42,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          17,
+          27
+        ],
+        "gcd_verified": 10
+      },
+      "minimum_4": {
+        "verified": 16,
+        "canonical": 16,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          2,
+          34
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          22,
+          27
+        ],
+        "gcd_verified": 16
+      },
+      "minimum_0": {
+        "verified": 16,
+        "canonical": 16,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          2,
+          34
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          23,
+          27
+        ],
+        "gcd_verified": 1
+      },
+      "minimum_3": {
+        "verified": 16,
+        "canonical": 16,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          2,
+          34
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          22,
+          27
+        ],
+        "gcd_verified": 16
+      }
+    },
+    "dense": {
+      "rank": 69,
+      "degree": 34,
+      "shifted": [
+        {
+          "h": 155841,
+          "rank": 69,
+          "degree": 19
+        },
+        {
+          "h": 95304,
+          "rank": 69,
+          "degree": 25
+        }
+      ],
+      "corrupt_rejected": true
+    }
+  },
+  "synthetic": {
+    "queries": 512,
+    "distinct_scalars": 512,
+    "trials": {
+      "arbitrary_4": {
+        "verified": 512,
+        "canonical": 371,
+        "rank1": [
+          11,
+          24
+        ],
+        "degree1": [
+          35,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          14,
+          28
+        ],
+        "gcd_verified": 309
+      },
+      "arbitrary_0": {
+        "verified": 512,
+        "canonical": 512,
+        "rank1": [
+          11,
+          24
+        ],
+        "degree1": [
+          35,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          12,
+          27
+        ],
+        "gcd_verified": 40
+      },
+      "arbitrary_3": {
+        "verified": 512,
+        "canonical": 441,
+        "rank1": [
+          11,
+          24
+        ],
+        "degree1": [
+          35,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          12,
+          27
+        ],
+        "gcd_verified": 424
+      },
+      "minimum_4": {
+        "verified": 512,
+        "canonical": 509,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          0,
+          37
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          15,
+          27
+        ],
+        "gcd_verified": 509
+      },
+      "minimum_0": {
+        "verified": 512,
+        "canonical": 512,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          0,
+          37
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          15,
+          27
+        ],
+        "gcd_verified": 16
+      },
+      "minimum_3": {
+        "verified": 512,
+        "canonical": 512,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          0,
+          37
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          15,
+          27
+        ],
+        "gcd_verified": 512
+      }
+    }
+  },
+  "projected": {
+    "classes": 16513,
+    "raw_sha256": "7c88c8c76128d3a156ed661a9a4f162d7f863e2dfd45e5ad11e7c7efc9fdb6ab",
+    "plain": {
+      "arbitrary_4": {
+        "verified": 16513,
+        "canonical": 11128,
+        "rank1": [
+          11,
+          24
+        ],
+        "degree1": [
+          34,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          10,
+          28
+        ],
+        "gcd_verified": 8080
+      },
+      "arbitrary_0": {
+        "verified": 16513,
+        "canonical": 16513,
+        "rank1": [
+          11,
+          24
+        ],
+        "degree1": [
+          34,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          10,
+          27
+        ],
+        "gcd_verified": 1914
+      },
+      "arbitrary_3": {
+        "verified": 16513,
+        "canonical": 12925,
+        "rank1": [
+          11,
+          24
+        ],
+        "degree1": [
+          34,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          10,
+          28
+        ],
+        "gcd_verified": 11812
+      },
+      "minimum_4": {
+        "verified": 16513,
+        "canonical": 16420,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          0,
+          34
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          19,
+          27
+        ],
+        "gcd_verified": 16420
+      },
+      "minimum_0": {
+        "verified": 16513,
+        "canonical": 16513,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          0,
+          34
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          19,
+          27
+        ],
+        "gcd_verified": 1059
+      },
+      "minimum_3": {
+        "verified": 16513,
+        "canonical": 16513,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          0,
+          34
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          19,
+          27
+        ],
+        "gcd_verified": 16513
+      }
+    },
+    "distinct_hidden_scalars": 16513,
+    "scaled": {
+      "arbitrary_4": {
+        "verified": 16513,
+        "canonical": 11128,
+        "rank1": [
+          11,
+          24
+        ],
+        "degree1": [
+          34,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          10,
+          28
+        ]
+      },
+      "arbitrary_0": {
+        "verified": 16513,
+        "canonical": 16513,
+        "rank1": [
+          11,
+          24
+        ],
+        "degree1": [
+          34,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          10,
+          27
+        ]
+      },
+      "arbitrary_3": {
+        "verified": 16513,
+        "canonical": 12925,
+        "rank1": [
+          11,
+          24
+        ],
+        "degree1": [
+          34,
+          48
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          10,
+          28
+        ]
+      },
+      "minimum_4": {
+        "verified": 16513,
+        "canonical": 16420,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          0,
+          34
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          19,
+          27
+        ]
+      },
+      "minimum_0": {
+        "verified": 16513,
+        "canonical": 16513,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          0,
+          34
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          19,
+          27
+        ]
+      },
+      "minimum_3": {
+        "verified": 16513,
+        "canonical": 16513,
+        "rank1": [
+          25,
+          25
+        ],
+        "degree1": [
+          0,
+          34
+        ],
+        "rank2": [
+          25,
+          25
+        ],
+        "degree2": [
+          19,
+          27
+        ]
+      }
+    },
+    "crt_lifts": 2097151
+  },
+  "orbits": {
+    "singletons": 127,
+    "triples": 699008,
+    "representatives": 699135,
+    "covered": 2097151,
+    "arbitrary_canonical": 699135,
+    "minimum_canonical": 699135
+  }
+}

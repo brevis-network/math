@@ -1,0 +1,6 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ LEAN_NUM_THREADS=1 lake env leanchecker --fresh --verbose BinaryPT.Solve
+replaying BinaryPT.Solve with --fresh
+elapsed_seconds 516.17
+peak_resident_kilobytes 4169984
+exit_status 0

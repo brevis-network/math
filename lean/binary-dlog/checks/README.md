@@ -1,6 +1,6 @@
 # 单带定理的独立核验
 
-下文的项目根目录为独立压缩包内的 `binary-logarithms/`。若使用 `kzoacn/math` 的完整检出，可从仓库根目录执行 `make RESULT=binary-dlog check-lean`。同一项目的 [GitHub 发布页](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.1) 提供源文件和三种导出的选择。
+下文的项目根目录为独立压缩包内的 `binary-logarithms/`。若使用 `kzoacn/math` 的完整检出，可从仓库根目录执行 `make RESULT=binary-dlog check-lean`。同一项目的 [GitHub 发布页](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2) 提供源文件和三种导出的选择。
 
 建议先读 [PublicStatement.lean](../formal/BinaryPT/PublicStatement.lean)，再决定是否接受它表达的数学命题。该文件只导入 Mathlib，依次给出多项式编码、有效输入、答案、整带结果与确定性单带步数界。[Solve.lean](../formal/BinaryPT/Solve.lean) 最后证明的就是这个命题。下面所有内核都检查这个入口。更快算法的具体时间指数以及实验程序另行分析。
 

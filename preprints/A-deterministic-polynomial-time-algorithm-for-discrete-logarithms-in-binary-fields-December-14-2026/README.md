@@ -1,10 +1,10 @@
 # A deterministic polynomial-time algorithm for discrete logarithms in binary fields
 
-**Kaiyi Zhang** · Preprint v1.1 · 14 December 2026 · 117 pages
+**Kaiyi Zhang** · Preprint v1.2 · 14 December 2026 · 117 pages
 
 [Paper](paper.pdf) · [Proof guide](short-proof.md) · [TeX](build/main.tex) · [Statement](../../lean/binary-dlog/formal/BinaryPT/PublicStatement.lean) · [Lean proof](../../lean/binary-dlog/formal/BinaryPT/Solve.lean) · [Experiments](../../experiments/binary-dlog/tests/README.md) · [Citation](CITATION.cff) · [中文](README.zh.md)
 
-We present a deterministic polynomial-time algorithm for computing discrete logarithms in $\mathbb{F}_{2^n}^{\times}$ on a classical computer. Given the field in a power basis and nonzero elements $g$ and $h$, the algorithm computes the exact order $e$ of $g$ and either returns the least nonnegative integer $x$ such that $g^x=h$ or certifies nonmembership by $g^e=1\ne h^e$. Including all preprocessing, it uses $\widetilde{O}(n^{14})$ bit operations and $\widetilde{O}(n^9)$ working bits. It needs no supplied generator, order, advice, or factorization.
+We present a deterministic polynomial-time algorithm for solving the discrete logarithm problem $g^x=h$ in $\mathbb{F}_{2^n}^{\times}$ on a classical computer. Including all preprocessing, the algorithm runs in $\widetilde{O}(n^{14})$ time and uses $\widetilde{O}(n^9)$ space. It needs no supplied generator, order, advice, or factorization.
 
 We prove correctness and polynomial running time in Lean 4 and derive the stated bit bounds separately. After removing the small prime powers from $2^n-1$, we work modulo the remaining cofactor. We use a cyclic isogeny of elliptic curves and plane sections of an elliptic quartic to construct a linear system. A weighted incidence argument shows that this system determines the logarithms of selected ratios of linear factors up to a common unit. Two rounds of polynomial interpolation recover the logarithms of $g$ and $h$ up to the same unit, which cancels in a linear congruence for $x$.
 
@@ -21,7 +21,7 @@ We prove correctness and polynomial running time in Lean 4 and derive the stated
 
 ## Reproduce the checks
 
-From a checkout of [this tag](https://github.com/kzoacn/math/tree/binary-dlog-v1.1), run the following from the repository root. The selector keeps this project separate from the general finite-field project `dlog`.
+From a checkout of [this tag](https://github.com/kzoacn/math/tree/binary-dlog-v1.2), run the following from the repository root. The selector keeps this project separate from the general finite-field project `dlog`.
 
 | Command | What it does |
 |---|---|
@@ -36,7 +36,7 @@ The tests require Python 3.10 or later with assertions enabled. The paper uses p
 
 ## Standalone downloads
 
-Choose one [release archive](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.1). Each includes the paper, source files, recorded tests and verification scripts.
+Choose one [release archive](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2). Each includes the paper, source files, recorded tests and verification scripts.
 
 | File | Additional content |
 |---|---|

@@ -1,6 +1,6 @@
 # Binary discrete logarithms in Lean 4
 
-[Preprint](../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) · [Proof guide](../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/short-proof.md) · [Verification scope](../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/checks.tex) · [Proof downloads](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.1) · [中文说明](formal/README.md)
+[Preprint](../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) · [Proof guide](../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/short-proof.md) · [Verification scope](../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/checks.tex) · [Proof downloads](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2) · [中文说明](formal/README.md)
 
 The public specification fixes one deterministic single-tape machine before quantifying over the input. An input concatenates the coefficients of the modulus and two elements, low bits first. The machine must halt on every word. It rejects invalid encodings. A valid answer gives the exact order of the base together with the least logarithm, or a witness of nonmembership.
 
@@ -31,7 +31,7 @@ Run the numerical construction separately from this directory with `python3 -BS 
 
 ## From a proof download
 
-Choose one archive with a proof on the [release page](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.1). The files inside each `output/` subdirectory of this checkout are digests. Compressed exports are attached to the tagged release. For example, after extracting `binary-logarithms-complete.zip` enter `binary-logarithms/` and run
+Choose one archive with a proof on the [release page](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2). The files inside each `output/` subdirectory of this checkout are digests. Compressed exports are attached to the tagged release. For example, after extracting `binary-logarithms-complete.zip` enter `binary-logarithms/` and run
 
 ```bash
 sha256sum --check --quiet SHA256SUMS

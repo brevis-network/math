@@ -2,13 +2,13 @@ cff-version: 1.2.0
 message: "For the mathematical claims, cite the preprint. For the Lean proofs and experiments, cite this software release."
 title: "Binary discrete logarithms in Lean and Python"
 type: software
-version: "binary-dlog-v1.1"
+version: "binary-dlog-v1.2"
 date-released: 2026-12-14
 authors:
   - given-names: Kaiyi
     family-names: Zhang
 repository-code: "https://github.com/kzoacn/math"
-url: "https://github.com/kzoacn/math/tree/binary-dlog-v1.1/lean/binary-dlog"
+url: "https://github.com/kzoacn/math/tree/binary-dlog-v1.2/lean/binary-dlog"
 license: MIT
 preferred-citation:
   type: unpublished
@@ -17,7 +17,7 @@ preferred-citation:
     - given-names: Kaiyi
       family-names: Zhang
   year: 2026
-  version: "1.1"
+  version: "1.2"
   notes: "Preprint, 14 December 2026"
-  url: "https://github.com/kzoacn/math/tree/binary-dlog-v1.1/preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026"
+  url: "https://github.com/kzoacn/math/tree/binary-dlog-v1.2/preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026"
   license: CC-BY-4.0

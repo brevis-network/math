@@ -101,7 +101,7 @@ def restore(dest, proof_dir=None):
             raise ValueError(f"Unexpected source path {path}")
         data = translate(path.read_bytes(), mapping[name], name, inverse)
         if hashlib.sha256(data).hexdigest() != digest:
-            raise ValueError(f"Does not match the v1.1 source digest: {mapping[name]}")
+            raise ValueError(f"Does not match the v1.2 source digest: {mapping[name]}")
         out = dest / name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)

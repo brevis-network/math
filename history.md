@@ -2,11 +2,17 @@
 
 ## 14 December 2026
 
+### Discrete logarithms in binary fields, version 1.2
+
+[Family 002](CONTENTS.md#family-002) · [Release](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2) · [Tagged source](https://github.com/kzoacn/math/tree/binary-dlog-v1.2)
+
+The [abstract](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) now opens with the equation to be solved and the time and space bounds. The full input and output specification remains in Theorem 1.1. The rest of the abstract and all mathematical results are unchanged.
+
 ### Discrete logarithms in binary fields, version 1.1
 
 [Family 002](CONTENTS.md#family-002) · [Release](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.1) · [Tagged source](https://github.com/kzoacn/math/tree/binary-dlog-v1.1)
 
-The revised [title and abstract](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) highlight the deterministic polynomial-time algorithm. The abstract gives the elementary time and space bounds, describes the Lean 4 verification and outlines the method. The mathematical results, Lean proof sources and experimental data are unchanged.
+The revised [title and abstract](https://github.com/kzoacn/math/blob/binary-dlog-v1.1/preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) highlight the deterministic polynomial-time algorithm. The abstract gives the elementary time and space bounds, describes the Lean 4 verification and outlines the method. The mathematical results, Lean proof sources and experimental data are unchanged.
 
 ### Discrete logarithms in binary fields, version 1
 

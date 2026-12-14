@@ -101,7 +101,7 @@ pdfkeywords={finite fields, discrete logarithms, elliptic curves, polynomial tim
 \renewcommand{\maketitle}{%
   \thispagestyle{opening}
   \begin{center}
-  {\footnotesize\sffamily\bfseries\color{teal} PREPRINT V1.1\qquad 14 DECEMBER 2026}\\[12pt]
+  {\footnotesize\sffamily\bfseries\color{teal} PREPRINT V1.2\qquad 14 DECEMBER 2026}\\[12pt]
   \begin{minipage}{.81\linewidth}\centering
   {\LARGE\bfseries \@title\par}
   \end{minipage}\\[9pt]
@@ -112,15 +112,12 @@ pdfkeywords={finite fields, discrete logarithms, elliptic curves, polynomial tim
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a deterministic polynomial-time algorithm for computing
-discrete logarithms in $\mathbb{F}_{2^n}^{\times}$ on a classical computer.
-Given the field in a power basis and nonzero elements $g$ and $h$,
-the algorithm computes the exact order $e$ of $g$ and either returns
-the least nonnegative integer $x$ such that $g^x=h$ or certifies
-nonmembership by $g^e=1\ne h^e$. Including all preprocessing, it
-uses $\widetilde{O}(n^{14})$ bit operations and
-$\widetilde{O}(n^9)$ working bits. It needs no supplied generator,
-order, advice, or factorization.
+We present a deterministic polynomial-time algorithm for solving
+the discrete logarithm problem $g^x=h$ in $\mathbb{F}_{2^n}^{\times}$
+on a classical computer. Including all preprocessing, the algorithm
+runs in $\widetilde{O}(n^{14})$ time and uses
+$\widetilde{O}(n^9)$ space. It needs no supplied generator, order,
+advice, or factorization.
 
 We prove correctness and polynomial running time in Lean 4 and
 derive the stated bit bounds separately. After removing the small
@@ -160,7 +157,7 @@ degree of the base over $\F_2$.
 \textbf{Verification and provenance.}
 This preprint was produced with substantial assistance from OpenAI
 Codex and awaits peer review. See \cref{sec:checks} for the
-\href{https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.1}{proof files},
+\href{https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2}{proof files},
 tests and scope of human and machine verification.
 
 \input{overview}

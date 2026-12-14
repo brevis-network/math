@@ -2,11 +2,17 @@
 
 ## 14 December 2026
 
+### Discrete logarithms in binary fields, version 1.1
+
+[Family 002](CONTENTS.md#family-002) · [Release](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.1) · [Tagged source](https://github.com/kzoacn/math/tree/binary-dlog-v1.1)
+
+The revised [title and abstract](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) highlight the deterministic polynomial-time algorithm. The abstract gives the elementary time and space bounds, describes the Lean 4 verification and outlines the method. The mathematical results, Lean proof sources and experimental data are unchanged.
+
 ### Discrete logarithms in binary fields, version 1
 
 [Family 002](CONTENTS.md#family-002) · [Release](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1) · [Tagged source](https://github.com/kzoacn/math/tree/binary-dlog-v1)
 
-This separate project uses interpolation and elliptic curves in characteristic two. The [paper](preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/paper.pdf) distinguishes the all-input single-tape result proved in Lean from the multitape complexity estimates. Independent statement and proof exports are available for the Mathlib, bit-level and numerical single-tape formulations. The [release checksums](preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/SHA256SUMS.txt) include the 32-file pdfLaTeX submission archive.
+This separate project uses interpolation and elliptic curves in characteristic two. The [paper](https://github.com/kzoacn/math/blob/binary-dlog-v1/preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/paper.pdf) distinguishes the all-input single-tape result proved in Lean from the multitape complexity estimates. Independent statement and proof exports are available for the Mathlib, bit-level and numerical single-tape formulations. The [release checksums](https://github.com/kzoacn/math/blob/binary-dlog-v1/preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/SHA256SUMS.txt) include the 32-file pdfLaTeX submission archive.
 
 ## 13 December 2026
 

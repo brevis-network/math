@@ -17,7 +17,7 @@ $$
  U(T)=\sum_{0\le i<d}c^{2^i}\prod_{0\le j<d,\ j\ne i}(T+a_j).
 $$
 
-$P$ 是 $g$ 的最小多项式。$U(g)=cw=u$，且 $\deg U<d$。用相等测试读出各系数为零或一。底数在此幂基中是 $T$，若 $d=1$ 则为 $1$。[数学证明](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/build/opaque.tex)还给出平衡乘积树变体，查询数为 $\widetilde O(d)$。该变体的复杂度是手工分析。
+$P$ 是 $g$ 的最小多项式。$U(g)=cw=u$，且 $\deg U<d$。用相等测试读出各系数为零或一。底数在此幂基中是 $T$，若 $d=1$ 则为 $1$。[数学证明](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/opaque.tex)还给出平衡乘积树变体，查询数为 $\widetilde O(d)$。该变体的复杂度是手工分析。
 
 | 证明环节 | 对应文件 |
 |---|---|

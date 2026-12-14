@@ -1,6 +1,6 @@
 # 共享方向的带符号直线压缩
 
-[Pauli.lean](Pauli.lean) 证明 [folding.tex](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/build/folding.tex) 中引理 `lem:fold` 使用的直线求和估计，覆盖归一化投影和直接求和。该证明针对一次投影，完整 Las Vegas 算法的时间和空间另在论文中分析。
+[Pauli.lean](Pauli.lean) 证明 [folding.tex](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/folding.tex) 中引理 `lem:fold` 使用的直线求和估计，覆盖归一化投影和直接求和。该证明针对一次投影，完整 Las Vegas 算法的时间和空间另在论文中分析。
 
 ## 主定理
 

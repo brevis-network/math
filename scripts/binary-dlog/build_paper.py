@@ -19,7 +19,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 HERE = Path(__file__).resolve().parent
 STANDALONE = (HERE / "binary-logarithms.tex").is_file()
 ROOT = HERE.parent if STANDALONE else HERE.parents[1]
-SLUG = "Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026"
+SLUG = "A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026"
 PAPER = HERE if STANDALONE else ROOT / "preprints" / SLUG
 SRC = PAPER if STANDALONE else PAPER / "build"
 MAIN = SRC / ("binary-logarithms.tex" if STANDALONE else "main.tex")

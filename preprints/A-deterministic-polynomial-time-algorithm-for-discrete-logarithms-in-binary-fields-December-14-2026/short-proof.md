@@ -1,6 +1,6 @@
 # Why a scaled table suffices
 
-[Preprint v1](paper.pdf) · [Algorithm and dependencies](build/overview.tex) · [Lean statement](../../lean/binary-dlog/formal/BinaryPT/PublicStatement.lean) · [中文导读](GUIDE.zh.md)
+[Preprint v1.1](paper.pdf) · [Algorithm and dependencies](build/overview.tex) · [Lean statement](../../lean/binary-dlog/formal/BinaryPT/PublicStatement.lean) · [中文导读](GUIDE.zh.md)
 
 Fix the field $F=\mathbb F_{2^n}$ in a supplied power basis. Given nonzero $g,h$, the problem is to compute $\operatorname{ord}(g)$ and the least nonnegative exponent taking $g$ to $h$, or a certificate that no exponent works. The base can generate a proper subgroup.
 

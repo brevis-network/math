@@ -12,7 +12,7 @@
 \usepackage{microtype,booktabs,array,enumitem,xcolor,fancyhdr}
 \usepackage[explicit]{titlesec}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
-pdftitle={Discrete logarithms in binary fields by interpolation and elliptic curves},
+pdftitle={A deterministic polynomial-time algorithm for discrete logarithms in binary fields},
 pdfauthor={Kaiyi Zhang},pdfdisplaydoctitle=true,bookmarksnumbered=true,
 pdfsubject={Discrete logarithms in finite fields of characteristic two},
 pdfkeywords={finite fields, discrete logarithms, elliptic curves, polynomial time, Lean 4}]{hyperref}
@@ -94,15 +94,15 @@ pdfkeywords={finite fields, discrete logarithms, elliptic curves, polynomial tim
 \newcommand{\poly}{\operatorname{poly}}
 \newcommand{\file}[1]{{\small\ttfamily\detokenize{#1}}}
 \numberwithin{equation}{section}
-\title{Discrete logarithms in binary fields by~interpolation and elliptic curves}
+\title{A deterministic polynomial-time algorithm for discrete logarithms in binary fields}
 \author{Kaiyi Zhang}
 \date{14 December 2026}
 \makeatletter
 \renewcommand{\maketitle}{%
   \thispagestyle{opening}
   \begin{center}
-  {\footnotesize\sffamily\bfseries\color{teal} PREPRINT V1\qquad 14 DECEMBER 2026}\\[12pt]
-  \begin{minipage}{.84\linewidth}\centering
+  {\footnotesize\sffamily\bfseries\color{teal} PREPRINT V1.1\qquad 14 DECEMBER 2026}\\[12pt]
+  \begin{minipage}{.81\linewidth}\centering
   {\LARGE\bfseries \@title\par}
   \end{minipage}\\[9pt]
   {\large \@author}
@@ -112,34 +112,25 @@ pdfkeywords={finite fields, discrete logarithms, elliptic curves, polynomial tim
 \begin{document}
 \maketitle
 \begin{abstract}
-We propose a uniform deterministic classical algorithm for discrete
-logarithms in $\F_{2^n}^{\times}$. For any nonzero base it finds its exact
-order and either the least nonnegative logarithm of the target or
-a witness of nonmembership. A Lean proof gives a fixed deterministic
-one-tape Turing machine with polynomial running time, unconditionally.
-We also give separate bit bounds on a multitape model. Including
-all preparation, the elementary algorithm takes
-$\widetilde O(n^{14})$ time. A variant uses
-$\widetilde O(n^4)$ working bits and $n^{66/5+o(1)}$ time.
-With fast matrix multiplication and adaptive selection of
-equations we obtain deterministic $n^{9.6618+o(1)}$ time
-and $\widetilde O(n^{8.486})$ working bits.
-A Las Vegas algorithm uses
-$n^{8+o(1)}$ expected time and $n^{4+o(1)}$ working bits.
-A table of $O(n^2)$ bits
-depending only on $n$ suffices for subsequent deterministic
-queries in $n^{13/4+o(1)}$ time.
+We present a deterministic polynomial-time algorithm for computing
+discrete logarithms in $\mathbb{F}_{2^n}^{\times}$ on a classical computer.
+Given the field in a power basis and nonzero elements $g$ and $h$,
+the algorithm computes the exact order $e$ of $g$ and either returns
+the least nonnegative integer $x$ such that $g^x=h$ or certifies
+nonmembership by $g^e=1\ne h^e$. Including all preprocessing, it
+uses $\widetilde{O}(n^{14})$ bit operations and
+$\widetilde{O}(n^9)$ working bits. It needs no supplied generator,
+order, advice, or factorization.
 
-Two polynomial interpolations recover a common exponent from powers of
-selected linear factors, even in the presence of an unknown common
-multiplier. For the required table of logarithms we use a cyclic
-isogeny of elliptic curves. Plane sections of an elliptic quartic
-give linear equations over a composite residue ring. A weighted
-incidence calculation on a quadric shows that the relevant
-coordinates of all solutions are proportional. The extra
-contribution when two projectivities coincide is matched by
-tangent planes. This argument uses neither GRH nor a conjecture
-on ranks of relation matrices.
+We prove correctness and polynomial running time in Lean 4 and
+derive the stated bit bounds separately. After removing the small
+prime powers from $2^n-1$, we work modulo the remaining cofactor.
+We use a cyclic isogeny of elliptic curves and plane sections of an
+elliptic quartic to construct a linear system. A weighted incidence
+argument shows that this system determines the logarithms of selected
+ratios of linear factors up to a common unit. Two rounds of polynomial
+interpolation recover the logarithms of $g$ and $h$ up to the same
+unit, which cancels in a linear congruence for $x$.
 \end{abstract}
 
 \section{Statement and outline}\label{sec:introduction}
@@ -167,12 +158,9 @@ degree of the base over $\F_2$.
 
 \smallskip\noindent
 \textbf{Verification and provenance.}
-The Lean theorem \file{BinaryDLP.polynomial_time} establishes
-correctness and a polynomial step bound on a single tape.
-The multitape bounds have separate mathematical arguments.
 This preprint was produced with substantial assistance from OpenAI
 Codex and awaits peer review. See \cref{sec:checks} for the
-\href{https://github.com/kzoacn/math/releases/tag/binary-dlog-v1}{proof files},
+\href{https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.1}{proof files},
 tests and scope of human and machine verification.
 
 \input{overview}

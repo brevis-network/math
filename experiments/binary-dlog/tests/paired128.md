@@ -101,7 +101,7 @@ $$
 $$
 这里 $1-q+q(q+1)=q^2+1$，而 $f(z)\in K^\times$。两侧若少乘一个 $f$，这一步一般不成立。
 
-$\Omega$ 在 $q$ 次幂下不变，所以也有 $W(z)=G(z^q)$。对这两个方向应用[论文中配对样本的重数界](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/build/paired.tex)，其参数取 $s_{\rm lemma}=256$，$m=16$，$c=a$，$\eta=0$。次数界为 $16(256+1)$，$256\ge4\cdot16+4$，各 $\alpha_i$ 均不在 $K$ 中。故 $W,G$ 在每个 $\alpha_i$ 的重数模 $256$ 的最小非负余数均至多 $34$。特别地
+$\Omega$ 在 $q$ 次幂下不变，所以也有 $W(z)=G(z^q)$。对这两个方向应用[论文中配对样本的重数界](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/paired.tex)，其参数取 $s_{\rm lemma}=256$，$m=16$，$c=a$，$\eta=0$。次数界为 $16(256+1)$，$256\ge4\cdot16+4$，各 $\alpha_i$ 均不在 $K$ 中。故 $W,G$ 在每个 $\alpha_i$ 的重数模 $256$ 的最小非负余数均至多 $34$。特别地
 $$
  0\le [d_i+1-e_i]_{256}\le34. \tag{3}
 $$

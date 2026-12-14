@@ -37,7 +37,7 @@ python3 -BS -m reference solve 0x10000000039 2 3
 | [transfer.py](transfer.py) · [action.py](action.py) | 平移矩阵和利用加法群变换的圆作用 |
 | [columns.py](columns.py) · [compressed.py](compressed.py) | 两阶段消元、分支处理和丢失幂次的逐位恢复 |
 | [adaptive.py](adaptive.py) | 以实际扩域幂检验候选表，用至多三张网格找证据，演示选列、成批消元和低秩收尾 |
-| [stationary.py](stationary.py) | [奇异网格](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/build/stationary.tex)上的核方向校正、单行对偶求解及全配对方程 |
+| [stationary.py](stationary.py) | [奇异网格](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/stationary.tex)上的核方向校正、单行对偶求解及全配对方程 |
 | [packed.py](packed.py) · [filtered.py](filtered.py) | 部分缩参实验使用的并排域运算和次数筛选 |
 
 ```python

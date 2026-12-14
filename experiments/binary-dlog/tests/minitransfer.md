@@ -47,7 +47,7 @@ $$
        H(\alpha^{s^{2d-1}}+y)(\alpha^{s^2}+\bar y).
        \tag{1}
 $$
-For $y=\infty$ the value is $H$. One derivation is the explicit horizontal addition formula in [the transfer formula](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/build/fast.tex), applied to $P$, where $x(P-R)=\alpha^{s^{2d-1}}$ and $x(P+2R)=\alpha^{s^2}$. Independently, the program checks $H\ne0$ and checks for **every** row that the product of its finite linear factors at $\alpha$, divided by the right side, belongs to $K^\times$. This is sufficient even without a prescribed leading coefficient.
+For $y=\infty$ the value is $H$. One derivation is the explicit horizontal addition formula in [the transfer formula](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/fast.tex), applied to $P$, where $x(P-R)=\alpha^{s^{2d-1}}$ and $x(P+2R)=\alpha^{s^2}$. Independently, the program checks $H\ne0$ and checks for **every** row that the product of its finite linear factors at $\alpha$, divided by the right side, belongs to $K^\times$. This is sufficient even without a prescribed leading coefficient.
 
 Taking logarithms of (1) gives
 $$
@@ -148,4 +148,4 @@ Each test set includes a verified primitive generator, the identity, powers lyin
 
 The base and targets in this table are polynomial-basis encodings of field elements.
 
-The [independence proof](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/research/faster_spectrum_lift.md) shows that two solutions necessarily survive even if every shift by a multiple of $R$ is used. The extra polynomial equations distinguish these two orientations of the marked orbit.
+The [independence proof](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/research/faster_spectrum_lift.md) shows that two solutions necessarily survive even if every shift by a multiple of $R$ is used. The extra polynomial equations distinguish these two orientations of the marked orbit.

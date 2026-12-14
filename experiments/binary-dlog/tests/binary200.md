@@ -110,4 +110,4 @@ $$
 $$
 The reverse problem has no solution. The order of 3 is $48695092250272432592180669464883715227945545266145237433375$. The default target set is $2,3,2^L,2^{3L},2^{M/25},2^{M/5},1$. All 49 ordered pairs were checked, with 26 successes and 23 nonmembers.
 
-The [independence proof](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/research/faster_spectrum_lift.md) also gives the exact initial nullity two at every retained prime, with independent solutions coming from $\alpha$ and $\alpha^s$. A single additional constraint then suffices in each sign calculation.
+The [independence proof](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/research/faster_spectrum_lift.md) also gives the exact initial nullity two at every retained prime, with independent solutions coming from $\alpha$ and $\alpha^s$. A single additional constraint then suffices in each sign calculation.

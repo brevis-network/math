@@ -119,7 +119,7 @@ $$
 $$
  W=D f^{q+1}/H,\qquad G=\lambda A H f^2.
 $$
-二者是次数至多 $32(q+1)=8224$ 的多项式。因 $1-q+q(q+1)=q^2+1$ 且 $f(z)\in K^\times$，有 $W(z^q)=G(z)$。$\Omega$ 在 $q$ 次幂下不变，故也有 $W(z)=G(z^q)$。对两个方向分别应用[论文中配对样本的重数界](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/build/paired.tex)，取其中 $s_{\rm lemma}=256,m=32,c=a,\eta_{\rm lemma}=0$。这里 $256\ge4m+4$，各 $\alpha_i$ 均在 $K$ 外。故 $W,G$ 在各 $\alpha_i$ 处的重数模 $256$ 的最小非负余数都至多 $2m+2=66$。尤其
+二者是次数至多 $32(q+1)=8224$ 的多项式。因 $1-q+q(q+1)=q^2+1$ 且 $f(z)\in K^\times$，有 $W(z^q)=G(z)$。$\Omega$ 在 $q$ 次幂下不变，故也有 $W(z)=G(z^q)$。对两个方向分别应用[论文中配对样本的重数界](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/paired.tex)，取其中 $s_{\rm lemma}=256,m=32,c=a,\eta_{\rm lemma}=0$。这里 $256\ge4m+4$，各 $\alpha_i$ 均在 $K$ 外。故 $W,G$ 在各 $\alpha_i$ 处的重数模 $256$ 的最小非负余数都至多 $2m+2=66$。尤其
 $$
  d_i=\operatorname{ord}_{u+b_i}U=\operatorname{ord}_{\alpha_i}D,\qquad
  0\le [d_i+1-e_i]_{256}\le66 . \tag{3}

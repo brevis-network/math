@@ -1,6 +1,6 @@
 # 从 74 个网格标签到 21 位有限域的对数
 
-在这个固定的缩小算例中，[两多项式法](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/build/interpolation.tex)用两次线性插值，恢复了全部 16,513 个投影类。对每一类再乘一个各不相同的未知非零常数，仍全部通过。另在整个指数空间的 699,135 个 Frobenius 轨道代表上检验了两种首轮选解规则。
+在这个固定的缩小算例中，[两多项式法](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/interpolation.tex)用两次线性插值，恢复了全部 16,513 个投影类。对每一类再乘一个各不相同的未知非零常数，仍全部通过。另在整个指数空间的 699,135 个 Frobenius 轨道代表上检验了两种首轮选解规则。
 
 **适用范围。** 这里用 $128=8\times16$ 分拆数位，且根据本例的试验调整了低位平移。论文的充分条件要求 $q=s^2$ 且 $s\ge32d$，本例不满足。下述计数只说明这张固定表和指定选解规则的表现。
 

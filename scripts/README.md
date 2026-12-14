@@ -4,7 +4,7 @@ Run `make list` at the repository root to discover projects. The root [Makefile]
 
 | Project | Rules | Documentation |
 | --- | --- | --- |
-| [`binary-dlog`](binary-dlog/) | [Build and verification targets](binary-dlog/targets.mk) | [Reproduction guide](../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/README.md#reproduce-the-checks) |
+| [`binary-dlog`](binary-dlog/) | [Build and verification targets](binary-dlog/targets.mk) | [Reproduction guide](../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/README.md#reproduce-the-checks) |
 | [`dlog`](dlog/) | [Build and verification targets](dlog/targets.mk) | [Reproduction guide](../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/README.md#reproduction) |
 
 For a new result, choose a short project name. Use it in the corresponding subdirectories of `scripts/`, `lean/`, and `experiments/` as applicable. Keep the preprint and its citation metadata together in `preprints/`. Add links to the [results table](../README.md#results) and [contents](../CONTENTS.md).

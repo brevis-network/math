@@ -13,7 +13,7 @@ sage -python -B tests/check_examples_sage.py
 
 给定阶 $e$，验证 $g^e=1$ 以及对每个素因子 $p\mid e$ 都有 $g^{e/p}\ne1$，即可证明阶的最小性。有解时另验 $0\le j<e,\ g^j=h$。无解时另验 $h^e\ne1$。这些小型证书使用已知分解来缩短核查，统一算法无需输入大素数分解。
 
-[标签转换测试](check_opaque.py)对 $1\le n\le6$ 的全部 5,214 个非零输入对，另行核对从纯域运算到幂基求解的转换，见[记录](logs/check-opaque.log)。[分块矩阵测试](check_detshort.py)使用合成整数及有理多项式矩阵检查[确定性时间补充](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/research/detshort.md)的关键等式，见[记录](logs/check-detshort.log)。两项测试均可用 `python3 -BS` 从根目录运行。
+[标签转换测试](check_opaque.py)对 $1\le n\le6$ 的全部 5,214 个非零输入对，另行核对从纯域运算到幂基求解的转换，见[记录](logs/check-opaque.log)。[分块矩阵测试](check_detshort.py)使用合成整数及有理多项式矩阵检查[确定性时间补充](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/research/detshort.md)的关键等式，见[记录](logs/check-detshort.log)。两项测试均可用 `python3 -BS` 从根目录运行。
 
 ## 2　从小网格到完整有限实验
 
@@ -33,7 +33,7 @@ sage -python -B tests/check_examples_sage.py
 几个需要区分的结果如下。
 
 * [21 次实验](two_example.md)取 $q=128,d=3,L=7^2\cdot337$，每个网格核验 1,264,716 条平面方程。16 个元素组成 256 对输入，213 对有解、43 对无解。`python3 -BS tests/two_example.py --all-orbits --jobs 5` 另按 Frobenius 轨道检查整个指数范围，包含全部 699,135 个轨道代表。详见[结果](two_example_results.json)。
-* [40 次实验](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/build/finite40.tex)取 $q=256,d=5,L=61681$。`--both-grids` 可与两套网格的结果比较。给 `--reuse-grid` 另加 `--all-large --jobs 5` 会检查全部 61,681 个投影指数类和隐藏乘子，运行可能需要数小时。[完整记录](binary40_all.json)可供比对。相同定义多项式在统一算法的保守参数下走 $L=1$ 的分支。
+* [40 次实验](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/finite40.tex)取 $q=256,d=5,L=61681$。`--both-grids` 可与两套网格的结果比较。给 `--reuse-grid` 另加 `--all-large --jobs 5` 会检查全部 61,681 个投影指数类和隐藏乘子，运行可能需要数小时。[完整记录](binary40_all.json)可供比对。相同定义多项式在统一算法的保守参数下走 $L=1$ 的分支。
 * [小型传输矩阵](minitransfer.md)、[56 次译码](decoder56.md)、[64 次译码](decoder64.md)、[160 次构造](binary160.md)和[200 次构造](binary200.md)各有单独说明。`transfer256.py` 文件名中的 256 是辅助域大小。它与 `binary256.py` 对应的输入次数不同。前者带 `--reuse` 时不重算传输矩阵。
 
 ## 3　128 次和 256 次的配对计算
@@ -57,7 +57,7 @@ OPENBLAS_NUM_THREADS=5 OMP_NUM_THREADS=5 python3 -B tests/binary256.py --jobs 5
 | 逐项复验的配对标签 | 34,848 | 36,608 |
 | 十个元素的全部有序对 | 59 有解，41 无解 | 49 有解，51 无解 |
 
-[128 次记录](binary128.json)和[256 次记录](binary256.json)保存曲线、嵌入、列向量、校验摘要及输出。标签表由程序重新生成。[论文的配对章节](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/build/paired.tex)证明给定这些表后，插值能覆盖两个固定域中的全部指数。选择的十个元素只用于回归测试。进一步细节见[128 次插值](paired128.md)、[256 次插值](paired256.md)和[合数模消元](panel256.md)。
+[128 次记录](binary128.json)和[256 次记录](binary256.json)保存曲线、嵌入、列向量、校验摘要及输出。标签表由程序重新生成。[论文的配对章节](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/paired.tex)证明给定这些表后，插值能覆盖两个固定域中的全部指数。选择的十个元素只用于回归测试。进一步细节见[128 次插值](paired128.md)、[256 次插值](paired256.md)和[合数模消元](panel256.md)。
 
 在本次 Linux x86-64 环境中，重算最后一条命令耗时约 160 秒，单个进程的最大常驻内存约 1.77 GiB。临时文件也需数 GiB 空闲空间。机器指令集、BLAS、线程数和并发负载均影响耗时。
 
@@ -82,7 +82,7 @@ python3 -BS tests/check_folding.py
 python3 -BS tests/check_stream.py
 ```
 
-三条命令只需要 Python 3.10 以上版本的标准库。它们测试[快速随机算法](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/build/folding.tex)中的数学步骤。
+三条命令只需要 Python 3.10 以上版本的标准库。它们测试[快速随机算法](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/folding.tex)中的数学步骤。
 
 * [编码与求和](logs/coded.log)检查小域方程的全部 64 个赋值、八种零坐标情形、频率收缩、转置和形式逆截断。截断少一次的反例会把应为 1 的结果变成模 64 的 49。
 * [随机投影](logs/folding.log)在特征 3、5、101 上核对 1,620 组联合像维数分解，以及 8,192 项合成符号和及其转置。另有编码、进位和带边界的范数方程测试。
@@ -93,7 +93,7 @@ python3 -BS tests/check_stream.py
 
 ## 6　自适应制表与奇异网格
 
-一般参数的证明和目前的边界见[中文复核](../../../preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026/research/adaptive.md)。在工程根目录运行 `python3 -BS checks/replay_adaptive.py`，可逐项重新计算标准库支持的 11 个测试，对照保存的输出，并核对七个补充 Lean 文件与重放记录中的摘要。加上 `--singular` 再运行第 12 项，需安装 NumPy 和 python-flint。重新编译 Lean 引理并做内核检查请另运行 `bash extra/deterministic.sh`。
+一般参数的证明和目前的边界见[中文复核](../../../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/research/adaptive.md)。在工程根目录运行 `python3 -BS checks/replay_adaptive.py`，可逐项重新计算标准库支持的 11 个测试，对照保存的输出，并核对七个补充 Lean 文件与重放记录中的摘要。加上 `--singular` 再运行第 12 项，需安装 NumPy 和 python-flint。重新编译 Lean 引理并做内核检查请另运行 `bash extra/deterministic.sh`。
 
 也可按下列命令分别运行。除最后一条外只需 Python 3.10 以上的标准库。
 

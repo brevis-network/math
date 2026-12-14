@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PAPER = "preprints/Discrete-logarithms-in-binary-fields-by-interpolation-and-elliptic-curves-December-14-2026"
+PAPER = "preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026"
 LEAN = "lean/binary-dlog"
 EXPERIMENTS = "experiments/binary-dlog"
 SCRIPTS = "scripts/binary-dlog"
@@ -101,7 +101,7 @@ def restore(dest, proof_dir=None):
             raise ValueError(f"Unexpected source path {path}")
         data = translate(path.read_bytes(), mapping[name], name, inverse)
         if hashlib.sha256(data).hexdigest() != digest:
-            raise ValueError(f"Does not match the v1 source digest: {mapping[name]}")
+            raise ValueError(f"Does not match the v1.1 source digest: {mapping[name]}")
         out = dest / name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)

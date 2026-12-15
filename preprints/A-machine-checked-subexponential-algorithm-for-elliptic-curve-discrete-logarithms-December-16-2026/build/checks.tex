@@ -1,0 +1,63 @@
+\section{Verification and reproducibility}\label{sec:checks}
+
+\subsection{Reading the formal claim}
+
+The most useful place to start is \spec{Specification}{Specification.lean}. It defines the bit strings, output predicate, the transition count and the normalized logarithmic limit. The file has no dependency on the solving algorithm. In Lean notation the first conclusion is
+\[
+ \exists\,c:\R,\quad 0<c\ \land\ \code{ECSolve.Specification.SearchAt}\ c .
+\]
+Expanding \code{SearchAt} places the machine and the common clock outside the quantifier over curve inputs. The main mathematical audit for a reader is to check these definitions against the intended problem, including the explicit field presentation. The conclusion concerns only valid inputs. Checking a proof term cannot decide whether its specification expresses a reader's intended computational model.
+
+The following files separate the layers of the proof. All paths in the table are relative to the directory \code{certified/ECSolve} of the \href{https://github.com/kzoacn/math/tree/main/lean/ec-dlog-lean}{formal project}.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.29\linewidth}p{.66\linewidth}@{}}
+\toprule
+Question & Entry points\\
+\midrule
+Field and point representation &
+\spec{PrimaryInput}{PrimaryInput}, \spec{Present}{Present}, \spec{Wire}{Wire}, \spec{Coverage}{Coverage}. The representation is faithful and preserves multiples.\\
+Annihilation and CRT &
+\spec{CountAnnihilatorPT}{CountAnnihilatorPT}, \spec{PrimaryFull}{PrimaryFull}. The reference answer has the true period.\\
+Exact prefixes &
+\spec{Gate}{Gate}, \spec{RankTwo}{RankTwo}, \spec{DegreeValue}{DegreeValue}. Exact support and recovery hold through vanishing factors.\\
+Phase calls and cost &
+\spec{Gauss}{Gauss}, \spec{DegreeValueBits}{DegreeValueBits}, \spec{NormalizeDegree}{NormalizeDegree}. Precision and bit cost refer to the same phase program.\\
+End-to-end claim &
+\spec{Algorithm}{Algorithm}, \spec{Integration}{Integration}, \spec{Verification}{Verification}. The last file supplies the algorithms required by the earlier reductions.\\
+Optional refinements &
+\spec{TightDegreeEngine}{TightDegreeEngine}, \spec{TunedResult}{TunedResult}. The quartic cutoff and the common-exponent comparison are proved separately.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Kernel checks}
+
+The proof uses Lean 4.30.0-rc2 and Mathlib at \href{https://github.com/leanprover-community/mathlib4/commit/5450b53e5ddc75d46418fabb605edbf36bd0beb6}{revision \code{5450b53e5ddc}}. The main audit loads $508$ local modules, including the umbrella module and the example layer. It examines all $22\,000$ declarations, including private and generated declarations, with $15\,442$ theorem entries. Including the $14$ optional modules gives $522$ modules, $22\,294$ declarations and $15\,653$ theorem entries. Project axioms are rejected. The only permitted axiom dependencies are propositional extensionality, classical choice and quotient soundness. The checker's counts do not measure the number of distinct mathematical arguments.
+
+We used \code{lean4export} to export \code{elliptic\_discrete\_logarithm} and \code{single\_tape} together with their proof dependencies, including the required library declarations. We first exported the standalone definition of \code{SearchAt}. Its $167\,460\,447$ bytes agree exactly with the beginning of the $678\,737\,902$-byte combined export. Nanoda and \code{con-leche} accepted the combined proof terms. They report $81\,087$ and $78\,373$ declarations respectively, with different conventions for inductive blocks. A second export starts from separate declarations of the expected propositions. The two proofs in the linking file are the original theorem constants themselves. Nanoda accepted this linked export as well.
+
+The external checks cover the two specified theorems and their dependencies. They do not cover every optional refinement. The \href{https://github.com/kzoacn/math/tree/main/lean/ec-dlog-lean/checks}{check records} include the exact statements, export instructions, checksums, program versions and the individual reports. Readers can separately rebuild the Lean project from source. The \href{https://github.com/kzoacn/math/releases/tag/ec-dlog-lean-v1}{versioned distribution} includes the proof export in compressed form.
+
+\subsection{Finite tests and limits}
+
+The tests use the original input format. A short initial scan returns a result if it reaches the order of the base. The theorem \code{Shortcut.run\_eq} proves agreement with the full program on every valid input. The variants in the following table are specified in \spec{PrimaryExamples}{PrimaryExamples.lean}.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Input & $q$ & Input bits & $\ord(P)$ & Output logarithm\\
+\midrule
+Both points at infinity & 2 & 70 & 1 & $0$\\
+Only the base at infinity & 2 & 82 & 1 & absent\\
+Nonzero point of order two & 2 & 102 & 2 & $1$\\
+Characteristic component & 5 & 116 & 5 & $3$\\
+Two characteristic digits & 25 & 172 & 25 & $18$\\
+Three coprime components & 27 & 212 & 30 & $23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We also ran the first three inputs through \code{Algorithm.run} without the preliminary short-order scan. They produced the same pairs of outputs. These small fields use the finite-scan branch inside the general algorithm. A separate \href{https://github.com/kzoacn/math/tree/main/experiments/ec-dlog-lean}{finite check} enumerates all seven examples, including the $53$ weights for the target over $\F_{47}$ in Section~\ref{sec:introduction}. No performance estimate for the large-field method follows from them.
+
+\head{Provenance}
+Kaiyi Zhang set the research objective. OpenAI Codex contributed substantially to the algorithm design, derivations, Lean formalization, finite tests, proof checks and writing. This text is primarily AI-generated. As of this version, no part of the work has been both checked and understood by a human. Machine verification and independent human mathematical review are separate forms of evidence.

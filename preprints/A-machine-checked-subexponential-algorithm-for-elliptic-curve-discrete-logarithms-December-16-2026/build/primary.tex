@@ -1,0 +1,278 @@
+\section{A common annihilator and the exceptional primary parts}\label{sec:primary}
+
+\begin{proposition}\label{primary:reduction}
+In deterministic time polynomial in the bit length of $q$, one can compute
+an integer $N$ with
+\[
+  0<N\le 2(q+1),\qquad [N]R=O\quad(R\in E(K)).
+\]
+With the same polynomial overhead, recovering the order of $P$ and the
+least logarithm of $Q$ to base $P$, including failure, reduces to one instance on
+the same curve with an odd simultaneous annihilator $m\le 2(q+1)$
+coprime to $p$.
+\end{proposition}
+
+We give the argument for the integer actually computed by the program.
+It uses Frobenius residues as in Schoof's method~\cite{schoof}. The
+specification requires only annihilation and a size bound. In particular
+the proof need not identify $N$ with the cardinality of the group.
+
+\subsection{Degree on the Kummer line}
+
+Work over $\overline K$ for the proof. Write the equation as
+$y^2+L(x)y=G(x)$ with $L(x)=a_1x+a_3$ and
+$G(x)=x^3+a_2x^2+a_4x+a_6$. Put $\kappa(O)=(1:0)$ and
+$\kappa(x,y)=(x:1)$. A model for a group endomorphism $A$ of the
+geometric points is a coprime polynomial pair $(U,V)$ with
+$\deg V<\deg U$ such that
+\[
+  \kappa(A R)=(U(x):V(x))\qquad (R=(x,y))
+\]
+off a finite set. Write $\delta(A)=\deg U$ when we have such a model.
+This is well defined by cross multiplication, since every geometric
+abscissa occurs. Degree zero forces $V=0$, so $A$ vanishes on a cofinite
+set and hence everywhere by taking differences of points in that set. Negating $A$ preserves
+the model. Composition multiplies degrees when the inner degree is
+positive. Indeed, homogenize the outer pair to its numerator degree
+and substitute the inner pair. There is no common zero, including at
+infinity, and the inner map has finite fibres.
+
+\head{Differential addition}
+For two abscissas $(x:z),(u:w)$ put
+$\xi=xu$, $\eta=xw+zu$, $\zeta=zw$. Using the usual integral Weierstrass
+invariants $b_i$~\cite[Chapter~III]{silverman}, form
+\[
+\begin{aligned}
+  C_2 &= \xi^2-b_4\xi\zeta-b_6\eta\zeta-b_8\zeta^2,\\
+  C_1 &= 2\xi\eta+b_2\xi\zeta+b_4\eta\zeta+b_6\zeta^2,\\
+  C_0 &= (xw-zu)^2.
+\end{aligned}
+\]
+For points $R,S$ with these abscissas the coefficients of
+$C_2 Z^2+C_1 Z+C_0$ represent the product of the two linear forms
+$X_\pm Z+Y_\pm$ for $(X_\pm:Y_\pm)=\kappa(R\pm S)$, up to a
+\emph{nonzero} scalar. For distinct affine abscissas this follows by
+expanding both secants. On the diagonal, with affine coordinates $(x,y)$,
+put $v=2y+L(x)$ and $u_0=G'(x)-a_1y$. Then $C_1=v^2$ and
+$C_2=u_0^2+a_1u_0v-(a_2+2x)v^2$. If $v=0$, smoothness gives
+$u_0\ne0$. This handles doubling, and negating one input exchanges the
+two factors. The cases containing $O$ follow by substitution.
+
+Evaluate the $C_i$ on models for $A,B$. Suppose $(R_0,S_0)$ models
+$A-B$. The root identity
+$C_2S_0^2-C_1R_0S_0+C_0R_0^2=0$ holds as a polynomial since it
+holds cofinitely. Coprimality gives two exact divisions in order,
+\[
+  U_+=C_2/R_0,\qquad V_+=(C_1-S_0U_+)/R_0,\qquad C_0=S_0V_+ .
+\]
+The new pair models $A+B$ by cancellation of the known linear form.
+A common root would annul all three $C_i$, which is impossible.
+Only $\xi^2$ contributes to the top degree $2(\delta(A)+\delta(B))$
+of $C_2$, and $C_1,C_0$ have smaller degree. Thus $\deg V_+<\deg U_+$
+and
+\begin{equation}\label{primary:parallelogram}
+ \delta(A+B)+\delta(A-B)=2\delta(A)+2\delta(B).
+\end{equation}
+Starting with $(1,0),(x,1)$ and adding the identity map $I$ repeatedly
+gives pairs for $[j]$ with numerator degree $j^2$. Here the induction
+also proves representation at \emph{every} affine point by the same
+linear-form cancellation. Consequently $[j]$ is surjective for $j>0$.
+For a desired affine abscissa $a$, solve $U-aV=0$ for the corresponding
+pair, lift a root to the curve and choose the sign. Coprimality excludes
+a zero denominator.
+
+\head{Frobenius}
+Let $F$ raise both coordinates to the $q$th power. Its degree is $q$.
+To start the recurrence, reduce $y^q=a(x)+b(x)y$ using the equation.
+Put $u=x^q$ and
+$J=xu(x+u)+2a_2xu+a_4(x+u)+2a_6$.
+Away from $x=u$ the secant for $I+F$ gives the abscissa
+\[
+ \frac{J-L(x)a(x)-2b(x)G(x)}{(x-u)^2}.
+\]
+Indeed the numerator before reduction is
+$J-L(u)y-(2y+L(x))y^q$. Substitution at both $y$ and $-y-L(x)$
+gives $2a(x)-b(x)L(x)=-L(u)$, eliminating $y$ without dividing by two.
+The raw pair satisfies the root identity above for $F,-I$.
+If the numerator degree were at most the denominator degree, the
+$C_2$ term alone would have highest degree, a contradiction. Cancel the gcd.
+Equation~\eqref{primary:parallelogram} now gives a model for $F-I$.
+Set
+\[
+ N=\delta(F-I),\qquad t=q+1-N,\qquad H=F^2.
+\]
+Since $x^q\ne x$ as polynomials, $F\ne I$. Thus $N>0$, and
+$\delta(F+I)=2(q+1)-N\ge0$.
+
+Using $H-I=(F+I)\circ(F-I)$ and $H+F=(F+I)\circ F$ gives
+$\delta(H-I)=(q+1+t)(q+1-t)$ and $\delta(H+F)=q(q+1+t)$.
+Along a line $A+jB$ the recurrence has constant second difference
+$2\delta(B)$, so the models at $j=0,1$ and the model of $B$ suffice. For $2H+uI+vF$ its
+four starting values at $u,v\in\{0,1\}$ come from doubling $H$,
+adding $H$ to $H+I$ and $H+F$, and adding $H+I$ to $H+F$.
+The last difference is $I-F$. Applying the recurrence first in $u$, then in $v$,
+gives, for all integers $u,v$,
+\[
+ \delta(2H+uI+vF)
+ =4q^2+u^2+qv^2+2u(t^2-2q)+2vqt+uvt .
+\]
+At $(2q,-2t)$ this is zero. Surjectivity of doubling cancels the
+factor two by precomposition, even in characteristic two. We obtain
+\begin{equation}\label{primary:frob}
+ F^2+[q]I=[t]F .
+\end{equation}
+On fixed points this reads $[q+1-t]R=O$, as desired.
+The large-degree models in this argument are used only in the proof.
+
+\subsection{Reading residues without factoring a polynomial}
+
+For an odd prime $\ell\nmid q$, construct the denominator $g$ for
+$[\ell]$ by differential addition over $K$. The recurrence commutes with
+field extension. Its roots are exactly the abscissas of nonzero geometric
+$\ell$-torsion points. There is at least one such root. Otherwise $g$
+would be a nonzero constant and $[\ell]$ would have trivial kernel.
+Its numerator would then be an injective polynomial on $\overline K$,
+since equal abscissas imply equality up to sign. For such a polynomial
+$U$ of degree $\ell^2>1$, every root of
+$(U(x)-U(a))/(x-a)$ would equal $a$, forcing $U'(a)=0$ for every $a$.
+This contradicts the leading term since $p\nmid\ell$. Thus
+$1\le\deg g<\ell^2$.
+
+For each $0\le j<\ell$ put $s=(q+1-j)\bmod\ell$ and test
+\[
+  F^2R+[q\bmod\ell]R=[s]FR .
+\]
+By~\eqref{primary:frob}, for \emph{each} nonzero $\ell$-torsion $R$
+this holds precisely when $j\equiv N\bmod\ell$, since $FR$ has order
+$\ell$. The program tests all such points symbolically. Reduce
+expressions to $a(x)+b(x)y$ modulo the curve and $g$. The two ordinates
+over each root are distinct by odd order. Vanishing everywhere is
+equivalent to $g\mid a^e$ and $g\mid b^e$, where $e$ is the coefficient
+list length of $g$. This exponent covers every root multiplicity.
+
+Store each coordinate as a fraction of such expressions and compare
+by cross multiplication. The calculation requires no division in the
+quotient algebra. To form
+positive multiples below $\ell$, use a tangent for the first doubling,
+then secants with distinct abscissas. For $s=0$ test that the two
+summands are negatives. Otherwise, if their abscissas agree everywhere,
+require equality of the points and compare the double with the target.
+If some abscissas differ, test the cleared secant equations everywhere.
+One genuine secant suffices for soundness by independence of $R$.
+Conversely, a true sum with nonzero target cannot involve opposite
+points. At equal points the secant slope pair $(0,0)$ satisfies the weak
+relation $\sigma=\lambda\tau$ for the tangent slope $\lambda$, where
+$(\sigma,\tau)$ denotes a numerator and denominator. The cleared
+addition formulas preserve this relation. This is the exceptional case
+of \code{checksSum\_iff}.
+
+Let $\operatorname{size}$ denote binary length, $w=\operatorname{size}(q)$
+and $L_0=w+6$. Test integers by trial division up to
+$16L_0(1+\operatorname{size}(L_0))$. This supplies
+at least $w+2$ usable primes. Indeed put
+$v=1+\lceil\log_2 L_0\rceil$, $a=8vL_0$.
+The inequalities
+$2^a\le\binom{2a}{a}\le(2a)^{\pi(2a)}$ and $2a\le2^{8v}$ give
+$\pi(2a)\ge L_0$. In the factorial valuation formula each power
+$\ell^j\le2a$ contributes at most one to the binomial valuation,
+giving the upper bound. Excluding $2,p$ leaves enough primes since
+$2^{w+2}>2(q+1)$. Accumulate the residues by CRT until the product
+exceeds $2(q+1)$. Each merge tries at most $\ell$ lifts.
+Each CRT update keeps the representative in the range from zero to
+one less than the new modulus. It therefore recovers $N$ exactly at
+termination. Polynomial degrees during construction are $O(\ell^2)$.
+Binary powering handles Frobenius, and the symbolic tests reduce
+after multiplication.
+\code{Count.annihilator\_steps} verifies the polynomial bit bound.
+
+\subsection{The two primary computations}
+
+Remove powers of $2$ and then of $p$ by repeated division, writing
+$N=2^\alpha p^\beta m$. If $p=2$ the second pass gives $\beta=0$.
+For each of the three factors $M$ project both points by $[N/M]$.
+Write $R,S$ for the projections in either primary block $M=\ell^a$.
+They are killed by $M$. Repeated multiplication by $\ell$ finds the first $b$ with $[\ell^b]R=O$, hence
+$\ord(R)=\ell^b$. Reject the logarithm if $[\ell^b]S\ne O$.
+For $b=0$ a surviving target has answer zero. Otherwise start at
+$u_0=0$. At step $0\le j<b$ find the digit $0\le c_j<\ell$ and update
+$u_j$ by the rule
+\[
+ A=[\ell^{b-1}]R,\quad T_j=[\ell^{b-1-j}](S-[u_j]R),\quad
+ T_j=[c_j]A,\qquad u_{j+1}=u_j+\ell^jc_j .
+\]
+The invariant $[\ell^{b-j}](S-[u_j]R)=O$ puts $T_j$ in the
+$\ell$-torsion, and the digit equation is exactly the next invariant.
+Since $[\ell^{b-j}]R$ has order $\ell^j$ and $u_j<\ell^j$, every witness
+$i$ has $u_j=i\bmod\ell^j$. Its next digit must therefore work.
+A missing digit rules out all witnesses. A completed lift gives
+$u_b<\ell^b$ and $[u_b]R=S$.
+For $\ell=2$ test the two possibilities directly.
+
+\head{A digit in odd characteristic}
+For $\ell=p$ odd we implement the logarithmic coordinate of
+Semaev~\cite{semaev} using two polynomial coefficients.
+Write $V=y+L(x)/2$, $V^2=H_0(x)=G(x)+L(x)^2/4$.
+For a nonzero element $f_0=A_0(x)+B_0(x)V$ of the affine coordinate ring, take the ratio
+$\rho(f_0)$ of the next coefficient to the leading coefficient of
+$A_0(Z^2)+Z^3B_0(Z^2)$, taking zero for constants.
+When both summands are present their degrees have opposite parity.
+In a product the substitution error is $H_0(Z^2)-Z^6$, of degree at most four, times the two
+substituted $V$-coefficients. Thus it misses the top two degrees.
+Degrees add, units have degree zero, and $\rho$ turns products into sums.
+
+Let $I_U=(x-x(U),y-y(U))$ in the affine coordinate ring, with $I_O=(1)$.
+The point-to-ideal-class homomorphism gives $I_U^p=(f_U)$ for
+$[p]U=O$. Set $c(U)=\rho(f_U)$, independent of the generator, so
+$c(O)=0$. For a nonvertical chord or tangent $\lambda=y-sx-b$
+through $U,U'$ the ideal identity is
+\[
+ (x-x(U+U')) I_U I_{U'}=(\lambda) I_{U+U'} .
+\]
+For opposite affine points $I_U I_{-U}=(x-x(U))$.
+Taking $p$th powers shows $c$ is additive since $\rho(f^p)=0$.
+The same identities evaluate $c(U)$ by binary doubling and addition
+up to $[p]U$. A register at $j$ stores $[j]U$ and $\rho(f)-\rho(g)$,
+where $(g)I_U^j=(f)I_{[j]U}$. Only the proof uses $f,g$.
+Start at $(O,0)$, using $(U,0)$ for the unit step.
+At a merge add both accumulators and the contribution
+$\rho(\lambda)=-(s+a_1/2)$, or zero for vertical lines and identity
+inputs. At $j=p$ the ideal identity gives the required value.
+
+For $U=(x_0,y_0)\ne O$ multiply $I_U^p$ by its conjugate
+$I_{-U}^p$. Since units are constants,
+\[
+ f_U=A_0+B_0V,\qquad A_0^2-H_0B_0^2=\gamma(x-x_0)^p,\quad \gamma\in K^\times.
+\]
+The polynomials $A_0,B_0$ are coprime. A common root must be $x_0$
+and would force $f_U$ to vanish at $-U\ne U$, impossible since
+$(y-y_0)^p\in(f_U)$. Differentiation gives
+$2A_0 A_0'=H_0'B_0^2+2H_0B_0B_0'$, whence $B_0\mid A_0'$.
+A constant $A_0$ is impossible by evaluating at
+two distinct roots of $H_0$ in a splitting field and using injectivity of Frobenius.
+Such roots exist since the discriminant of $4H_0$ is $16\Delta$.
+Parity gives $\deg B_0=(p-3)/2$ and $\deg A_0\le(p-1)/2<p$.
+Thus $A_0'\ne0$ and divisibility forces equality in the latter degree
+bound. Hence $c(U)$ is the ratio of the leading coefficients of
+$A_0,B_0$ and is nonzero, including for $p=3$.
+Since $A$ has order $p$, a genuine digit satisfies
+$c(T_j)/c(A)=c_j$ in the prime field. Read the constant coefficient
+of the ratio in the given power basis and verify the candidate by point
+multiplication. Given $A,T_j$, this takes $O(\log p)$ field operations.
+All other scalar multipliers have $O(\log q)$ bits and there are
+$O(\log q)$ digit steps. The uniform bit programs are given in
+\code{PrimaryProgram}.
+
+\head{True periods}
+The three projected periods divide their respective factors and are
+pairwise coprime. Their product divides $r=\ord(P)$ and kills every
+projection of $P$. The projection multipliers have gcd one, so this
+product kills $P$ itself and equals $r$. Applying the same argument
+to $[i]P-Q$ gives equivalence of the projected and global equations.
+Keep all periods even if a block has no solution. Otherwise, to merge
+answers $i_1,i_2$ of periods $r_1,r_2$, compute $a r_1+b r_2=1$
+by extended Euclid and reduce $b r_2i_1+a r_1i_2$ modulo $r_1r_2$.
+Two merges give the unique answer in $[0,r)$ even when some periods
+are one.
+\code{Primary.decode\_correct} formalizes this composition.
+Section~\ref{sec:net} handles the remaining pair $[2^\alpha p^\beta]P$,
+$[2^\alpha p^\beta]Q$, both killed by $m$.

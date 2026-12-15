@@ -1,0 +1,9 @@
+exporter.tar.gz: OK
+Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)
+✔ [2/6] Built Export (5.1s)
+✔ [3/6] Built Export:c.o (3.9s)
+✔ [4/6] Built Main (1.7s)
+✔ [5/6] Built Main:c.o (249ms)
+✔ [6/6] Built lean4export:exe (3.6s)
+Build completed successfully (6 jobs).
+042ca3f9267eb6e04fdc384253a40aa6e088bbf642ecdfb32003de858c6add6a  lean4export

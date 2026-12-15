@@ -1,0 +1,48 @@
+\section{What the machine receives and returns}\label{sec:specification}
+
+\subsection{The binary word}
+
+The model is Mathlib's \code{Turing.TM0}. We spell out the word format because the field size is the asymptotic parameter and some intermediate tables are far longer than the original input. Let $N(v)$ denote a natural number and $B_2(u,v)$ a binary pair. The subscript distinguishes pairing from the radix $B$ used later. The word of $N(v)$ contains the ordinary binary digits, least significant first, with digit $\beta$ written as $1\beta$. Append $00$. In particular $N(0)$ has word $00$. A pair has word $01$ followed by the two words in order. A list is a chain of pairs ending with $N(0)$. Tuples associate to the right.
+
+Encode a residue by its representative in $[0,p)$ and a polynomial by its coefficients in ascending order. The list for $f$ has length $h+1$ and ends in $1$. Each element of $K$ has exactly $h$ coefficients, including zeros. Encode $O$ by $N(0)$ and a finite point by the pair of its coordinates. With these conventions the input has the form
+\[
+        \big((p,f),\ (a_1,a_2,a_3,a_4,a_6),\ P,\ Q\big).
+\]
+The output is $N(0)$ for absence and $B_2(N(i),N(0))$ for success. Thus $00$ signals failure and $010000$ gives logarithm zero. To retain the period, prepend a pair tag and $N(r)$ to the output, with $r=\ord(P)$.
+
+\begin{lemma}\label{spec:length}
+Let $w$ be the input word and $\ell(v)$ the binary digit length of $v$, with $\ell(0)=0$. Then
+\[
+   70\le |w|\le84\,\ell(q)+46,\qquad
+   \ell(q)\le (|w|/2)^2+1 .
+\]
+The input word and the output word each determine their value and the boundary before any further bits.
+\end{lemma}
+\begin{proof}
+Count a pair tag as one unit and a numeric leaf as $\ell(v)+1$ units. Each unit costs two bits. A residue needs at most $\ell(p)+1$ units, and $h(\ell(p)+2)\le4\ell(q)$ follows from $2^{h(\ell(p)-1)}\le q$. A field element uses at most $4\ell(q)+1$ units. The field description uses at most $6\ell(q)+5$, the curve $20\ell(q)+9$, and each point $8\ell(q)+3$. Including the three outer pairs gives the upper bound. The word bounds both $h$ and $\ell(p)$ in units, giving the reverse estimate.
+
+For the minimum, the field description uses at least ten units, including a nonzero leading coefficient. A field element uses at least three. Smoothness forces a nonzero curve coefficient, so the curve uses at least twenty units. The two points and three outer pairs cost at least five more. The curve $y^2+y=x^3$ over $\F_2$ with modulus $Z$ and $P=Q=O$ attains the bound. Finally a recursive read of the two-bit tokens has a unique end by induction on the tree. The coordinate codes are injective and the length of $f$ determines $h$. See \spec{Wire}{Wire.lean} and \spec{PrimaryMinimum}{PrimaryMinimum.lean}.
+\end{proof}
+
+\subsection{Quantifiers and interpretation}
+
+In \spec{Specification}{Specification.lean}, validity means that $p$ is prime, $f$ is monic irreducible, the discriminant is nonzero and the points lie on the curve. These conditions describe the domain of the theorem. There are no proof tokens on the tape, and the theorem leaves malformed inputs unspecified. The field operations on fixed-length vectors agree with those of the polynomial quotient. For every abstract finite field there is such a presentation. A field identification transports the coefficients and the coordinates, and induces a group isomorphism taking $[i]P$ to the corresponding multiple. Thus the answer is independent of the chosen coordinates. The proof uses a power basis for this existence statement. The algorithm begins with coordinates already supplied in that basis.
+
+The tape alphabet is $\{0,\ldots,A+2\}$ for a fixed natural number $A$. Symbol $0$ is blank and symbols $1,2$ encode the bits $0,1$. The machine starts in state $0$ at the first symbol. Its transition table is fixed before the field, curve and points are chosen. The predicate \code{halts} iterates the option-valued step function $j\le T(q)$ times, reaches a configuration with precisely the output tape and its head at the first output symbol, and checks that the next transition is undefined. For a proposed output $z$ the mathematical condition is
+\begin{align*}
+ z=\mathrm{none}&\ \Longleftrightarrow\ \nexists i\in\N,\ [i]P=Q,\\
+ z=\mathrm{some}(i)&\ \Longleftrightarrow\
+ [i]P=Q\ \text{ and }\ (\forall j\in\N,\ [j]P=Q\ \Rightarrow\ i\le j).
+\end{align*}
+For the second output format the period must additionally be the least positive $r$ with $[r]P=O$. These conditions refer to the group law on Mathlib's Weierstrass points. In particular they make no reference to the program used to solve the problem.
+
+\head{Parameters for the construction}
+All unqualified logarithms in asymptotic statements are natural. For the digit construction put
+\begin{equation}\label{spec:parameters}
+ \begin{gathered}
+ n=3+\lceil\log_2 q\rceil,\qquad X=\sqrt{n\log_2 n},\\
+ d=\left\lceil\sqrt{n/\lceil\log_2 n\rceil}\right\rceil,\qquad
+ B=2^{\lceil n/d\rceil}+1 .
+ \end{gathered}
+\end{equation}
+Here $d$ counts digits and $h$ denotes the field extension degree. We have $B^d>2^n>2(q+1)+1$. Section~\ref{sec:time} also considers other choices of $d$.

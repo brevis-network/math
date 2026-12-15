@@ -1,0 +1,271 @@
+\section{From branch sums to quadratic phases}\label{sec:expansion}
+
+Fix a branch $\epsilon$ from Section~\ref{sec:reconstruction}. We need
+the prefix $F_\epsilon(T)$ of~\eqref{reconstruction:task} through
+degree $K_0=2k$. First we construct an ordinary polynomial over $K$
+whose truncation gives this jet. We compute it by interpolation, with
+a scalar summation at each node. To evaluate these sums we use a second
+polynomial, now over $\Z$, whose coefficients we recover at small
+primes. Only the scalar evaluations of the two polynomials have to
+be computed from the underlying boxes.
+
+\subsection{A finite formula for the regular quotient}
+
+Work in $K[T]/(T^{K_0+1})$, where $t=t(T)$ satisfies $t^{K_0+1}=0$.
+Put $I=[-K_0,K_0+1]\cap\Z$.
+Then~\eqref{reconstruction:theta} gives
+\[
+ \omega_l=(-1)^l t^{l(l-1)/2},\qquad d_j=\omega_{-j},\qquad
+ \Theta_t(Z)=\sum_{l\in I}\omega_l Z^l,\qquad
+ \lambda_t=\sum_{j=0}^{K_0}(2j+1)d_j.
+\]
+For an arbitrary unit $Z$ and $1\le b\le B$ define
+\begin{align*}
+ G_b(Z)&=\sum_{j=0}^{K_0} d_j
+       \sum_{v=-j}^j\sum_{r'=0}^{b-1} Z^{bv+r'},\\
+ L_t(Z)&=\sum_{\nu=1}^{K_0}\sum_{w=0}^{K_0}
+          d_\nu t^{\nu w}(Z^w-Z^{-w-1}).
+\end{align*}
+Pairing indices $-j,j+1$ gives $(1-Z)G_b(Z)=\Theta_t(Z^b)$.
+Both $G_1$ and $\lambda_t$ are $1$ modulo $(t)$. The finite Jacobi
+product identity in \code{Boxes.jacobi\_regular} gives
+\[
+ G_1(Z)=\prod_{j=1}^{K_0}(1-t^j)(1-t^j Z)(1-t^j Z^{-1}).
+\]
+Thus $G_b/G_1$ is the regular quotient, since
+$G_b(Z)=(\sum_{j=0}^{b-1}Z^j)G_1(Z^b)$. This form of the triple
+product~\cite{jacobi} holds also at $Z=1$.
+
+The key to a rectangular summation is the identity
+\begin{equation}\label{expansion:lambert}
+ G_1(Z)+\Theta_t(Z)L_t(Z)=\lambda_t .
+\end{equation}
+The proof in \code{Boxes.lambert} compares Laurent coefficients
+before substituting the unit $Z$. For $w\ge0$ put
+$D_w=\sum_{\nu=0}^{K_0} d_\nu t^{\nu w}$
+and $D_{-w-1}=1-D_w$. The coefficient at $Z^r$ on the left is
+$C_r=\sum_{l\in I}\omega_l D_{r-l}$. Indeed the contribution of $G_1$
+is the partial sum $\sum_{l\le r}\omega_l$, with $\omega_l=0$ outside $I$.
+The recurrence $D_w=1-t^{w+1}D_{w+1}$ and reflection give, for $r\ge0$,
+\[
+ t^r \omega_l D_{r-l}=\omega_{l+1}(D_{r-l-1}-1).
+\]
+Summing gives $t^r C_r=C_r$ because $\sum_l \omega_l=0$. Reflection
+$l\mapsto1-l$ gives $C_{-r}=C_r$, so nilpotence kills every
+nonconstant coefficient. At zero the paired contributions are
+$d_j+2\sum_{\nu=1}^{K_0}d_{j+\nu}$, giving exactly $\lambda_t$.
+
+For the odd multipliers in~\eqref{reconstruction:edge}, the regular
+quotient at $Z=U(v)$ therefore takes the form
+\begin{equation}\label{expansion:regular}
+ C_{\epsilon,b}(v)=
+ \frac{S_\epsilon(bv)}{S_\epsilon(v)}\,
+ \lambda_t^{-1}\bigl(G_b(Z)+\Theta_t(Z^b)L_t(Z)\bigr).
+\end{equation}
+Indeed the parenthesis times $G_1$ equals $\lambda_t G_b$.
+This proves the formula without cancelling $1-Z$. At $Z=1$ the
+normalized parenthesis is $b$, even if $p\mid b$.
+
+There are four rectangular sums in the parenthesis. Two come from
+$G_b$ by writing $j=x+y+\eta$, $v=x-y$, with
+$\eta\in\{0,1\}$ fixed and $0\le x,y\le K_0$. The parity of $j+v$
+determines $\eta$ uniquely and $d_j=0$ for $j>K_0$. The remaining
+two use $(l,\nu,w)\in I\times[1,K_0]\times[0,K_0]$ and terms
+\[
+ \omega_l d_\nu t^{\nu w} Z^{bl+w},
+ \qquad -\omega_l d_\nu t^{\nu w} Z^{bl-w-1}.
+\]
+All intervals here are integral. An ordinary factor
+$W_\epsilon(v)=S_\epsilon(v)\Theta_t(U(v))$ needs just one index $l$.
+
+\subsection{One interpolation per branch}
+
+Fix one of the $d$ digit boxes and one edge
+in~\eqref{reconstruction:task}. Write $r_o\le4d-1$ and $r_c\le d$
+for the counts of ordinary and quotient factors, retaining multiplicity.
+Choosing one of the four sums at each quotient gives at most $4^d$
+choices. For each choice the distributive law gives a single box of
+dimension $a=d+r_o+3r_c\le8d-1$ with each length at most $L=2K_0+B+2$.
+Its summand has the form $t^{e_0}\prod_{\rho=1}^{\tau_0}u_\rho^{e_\rho}$.
+The units are $-1,g,\lambda_t$, the $U_i$, the single and pair theta
+normalizers, and the single and pair external units. With full square
+arrays for pairs and unused positions padded, $\tau_0=3+3s_0+2s_0^2$.
+All exponents are integer-valued quadratics on the box. For instance
+$Z^{bl+w}$ contributes $(bl+w)v_i$ to the exponent of $U_i$,
+where $v_i$ is affine in the digits. In~\eqref{expansion:regular}
+the ratio of scales is
+\[
+ g^{(b^2-1)\Delta_v} J(v;\theta)^{1-b^2}
+ \prod_i U_i^{\binom{bv_i}{2}-\binom{v_i}{2}} .
+\]
+It contributes quadratics in the digits alone. The nonnegative
+exponent $e_0$ adds the triangular powers of $t$ and the products
+$\nu w$ from the two tails.
+
+The bounds used by \code{Expand.edge\_fits} are
+\begin{align*}
+ H_0&=100(d+1)^3B^2, & H_1&=20dB^2H_0^2,\\
+ R&=5d(1+BH_0+K_0)^2+H_1, & \delta&=(2+3\tau_0)R .
+\end{align*}
+The $\ell^1$ bound $H_0$ on the affine indices gives
+$|A_i(v)|,|\Delta_v|,|v_iv_j|\le H_0^2$ by grouping terms by row.
+This bounds each external exponent by $H_1$. Each exponent $w'$
+of $Z$ in a quotient has $|w'|\le2B(K_0+1)$, so the absolute
+contribution at $U_i$ is at most
+$B^2 H_0^2+2BH_0(K_0+1)$. Thus each factor contributes at most
+$(1+BH_0+K_0)^2$ in absolute value at each internal unit and at
+most twice this to $e_0$. We get $e_0\le2R$ and $|e_\rho|\le R$.
+Replace each unit power by $u_\rho^{e_\rho+R}(u_\rho^{-1})^R$. This yields
+$s_1=1+2\tau_0$ slots with nonnegative exponents of total at most $\delta$.
+
+The jet program uses dense coefficient lists. To invert a unit
+$V$ with $V(0)=v_0$ it evaluates
+$v_0^{-1}\sum_{j=0}^{K_0}(1-V/v_0)^j$ with all products truncated.
+The theta and Jacobi rows use the finite sums above. For every slot
+$V$, including $t$ and these reciprocals, the program supplies the
+ordinary polynomial
+\[
+ V^\sharp(T)=\sum_{i=0}^{K_0}[T^i]V\,T^i+T^{K_0+1}.
+\]
+Each row is nonzero even when its entire jet vanishes. The resulting
+prefix polynomial has degree at most $(K_0+1)\delta$ and agrees with $F_\epsilon$ modulo
+$T^{K_0+1}$. The polynomials for a unit and its inverse need not be
+reciprocal at scalar nodes. They enter as separate bases with
+nonnegative exponents. Likewise terms with $j>K_0$ vanish in the
+truncated ring but may contribute at a scalar node. The program
+therefore evaluates all four full rectangles.
+
+Set $N_0=(K_0+1)\delta+1$. The program scans a list of distinct
+field elements, evaluates the rows by Horner's rule and keeps the first
+$N_0$ nodes at which their product is nonzero. The product has at most
+$(K_0+1)s_1$ roots. Hence $N_0+(K_0+1)s_1$ candidates suffice.
+The common pool has size the maximum of this number and $2s_0+4$,
+as required for the marks. The large-field branch checks that the
+pool fits in $K$. At each retained node the program sums over all
+edges, prefix positions and mode choices, at most $2d^2 4^d$ requests.
+Only after adding these replies does it interpolate. It forms each
+Lagrange basis row at $x$ by successive multiplication by
+$(T-y)/(x-y)$ for the other nodes $y$ and retains the first $K_0+1$
+coefficients of the answer. This proves \code{Expand.prefixProgram\_eq}.
+Over all $2^{s_0}$ branches the number of scalar boxes per prefix is
+at most $2d^2\,2^{5d}N_0$.
+
+\subsection{Scalar sums and auxiliary primes}
+
+At a retained node the task for a box $\cB$ is
+\begin{equation}\label{expansion:scalar}
+ S=\sum_{z\in\cB}\prod_{\rho=1}^{s_1} a_\rho^{Q_\rho(z)},
+ \qquad a_\rho\in K^\times,\quad Q_\rho(z)\ge0,\quad
+ \sum_\rho Q_\rho(z)\le\delta .
+\end{equation}
+Write $\xi$ for the residue class of the indeterminate in the field
+presentation, replacing it by $1$ if it is zero, which can happen
+only in degree one. Read the $h$ coordinate digits of $a_\rho$ as
+coefficients in $[0,p-1]$ of $A_\rho(Y)\in\Z[Y]$. Introduce
+\[
+ Z(Y)=\sum_{z\in\cB}\prod_\rho A_\rho(Y)^{Q_\rho(z)+1},
+ \qquad S=Z(\xi)\Big/\prod_\rho a_\rho.
+\]
+The extra one makes each summand vanish at any auxiliary node
+where a lifted base vanishes. Put $H=\delta+s_1$ and
+$\ell_2(x)=\lceil\log_2 x\rceil$ for $x\ge1$. Submultiplicativity
+of the sum of absolute coefficients gives
+\[
+ \deg Z\le D_Y=hH,\qquad
+ \|Z\|_1\le L^a(1+hp)^H\le 2^A,\qquad
+ A=a\ell_2(L)+H\ell_2(1+hp).
+\]
+Trial division collects every prime $\ell$ with
+$D_Y+1<\ell\le N_1=16V(1+\ell_2(V))$, where $V=D_Y+A+6$.
+There are at least $A+4$ such primes. Indeed
+$2^u\le\binom{2u}{u}\le(2u)^{\pi(2u)}$ for $u\ge1$, since
+each prime power dividing this binomial coefficient is at most $2u$.
+Take $2u=N_1$ and use $\log_2 N_1\le8(1+\ell_2(V))$ to get
+$\pi(N_1)\ge V$ as in \code{PrimeSupply.enough}.
+For $0\le i\le D_Y$, multiplicative orthogonality in $\F_\ell$
+gives
+\[
+ [Y^i]Z\bmod\ell=-\sum_{x\in\F_\ell^\times}x^{\ell-1-i}Z(x).
+\]
+This uses $\deg Z<\ell-1$ and $(\ell-1)^{-1}=-1$ in $\F_\ell$.
+
+\subsection{Integer recovery from absolute errors}
+
+Fix $\ell,x$ and return zero for $Z(x)$ if any $A_\rho(x)=0$.
+Otherwise find a generator $\gamma$ of $\F_\ell^\times$ by exhaustive
+order tests and find $0\le v_\rho<\ell-1$ with
+$\gamma^{v_\rho}=A_\rho(x)$ by bounded scans. Let $m'=\ell-1$,
+$\zeta=\exp(2\pi\ii/m')$, and let $w_j$ be the least nonnegative
+representative of $\gamma^j$. For $\Phi(z)=\sum_\rho v_\rho(Q_\rho(z)+1)$,
+Fourier inversion gives an \emph{integer}
+\[
+ \frac1{m'}\sum_{u=0}^{m'-1}
+ \left(\sum_{j=0}^{m'-1}w_j\zeta^{-uj}\right)
+ \left(\sum_{z\in\cB}\zeta^{u\Phi(z)}\right)
+ =\sum_{z\in\cB}w_{\Phi(z)\bmod m'}.
+\]
+Its reduction is $Z(x)$. This use of a small multiplicative group
+is related to the finite-field method in~\cite{zhang}.
+
+Translate the box to zero and write $V(y)$ for the translated $\Phi$,
+setting unavailable samples to zero. For coordinate vectors $e_i$ put
+$D_{ij}=V(e_i+e_j)+V(0)-V(e_i)-V(e_j)$. On the box,
+\[
+ 2V(y)=2V(0)+\sum_i \bigl(2(V(e_i)-V(0))-D_{ii}\bigr)y_i
+             +\sum_{i,j}D_{ij}y_i y_j .
+\]
+For full samples one checks the identity on monomials of degree at
+most two. On a side of length one the corresponding variable
+vanishes, and on a side of
+length two the unavailable diagonal sample has weight $y_i(y_i-1)=0$.
+Empty boxes contribute zero. Multiplying the displayed coefficients
+by $u$ and reducing modulo $2m'$ gives the positive phase. Each
+negative character uses a dimension-zero box and modulus $m'$.
+
+The requested precisions for the positive sum and each negative
+character are respectively
+\[
+ b_+=10+2\ell_2(\ell)+a\ell_2(2L),\qquad
+ b_-=b_++2\ell_2(\ell)+4 .
+\]
+Put $\eta=2^{-b_+}$. The negative bracket has error at most
+$\ell^2 2^{-b_-}\le\eta/16$ since $\sum_j w_j\le\ell^2$.
+The positive bracket has error at most $\eta$. Thus the error of
+the average is bounded by
+$\eta(\ell^2+(2L)^a)+\eta^2<1/2$.
+The program of Theorem~\ref{phase:theorem} returns integer pairs
+scaled by $2^{-b_\pm-2}$. Denote the unscaled negative pair by
+$(r_{uj},s_{uj})$ and the positive pair by $(R_u,S_u)$. The real
+part of the approximate average is exactly $U/V_0$, where
+\[
+ U=\sum_{u,j=0}^{m'-1}w_j(r_{uj}R_u-s_{uj}S_u),\qquad
+ V_0=m'2^{b_++b_-+4}.
+\]
+Signed Euclidean division gives the unique nearest integer
+$\lfloor(2U+V_0)/(2V_0)\rfloor$, which is then reduced modulo $\ell$.
+
+Finally put $\Pi=\prod_\ell\ell$, $\Pi_\ell=\Pi/\ell$.
+For each coefficient $c$, take $u_\ell\in[0,\ell)$ representing
+$c\Pi_\ell^{-1}\bmod\ell$ from its computed residue. Then
+$\sum_\ell u_\ell\Pi_\ell=c+w\Pi$ with $w\in\Z$ and $|c|\le\Pi/8$.
+For $r'$ primes, set $s'=2^{\ell_2(8r')}$.
+Rounding $\sum_\ell\lfloor s'u_\ell/\ell\rfloor/s'$ gives $w$,
+since the total rounding error before this last step is at most
+$|c|/\Pi+r'/s'\le1/4$. Subtraction recovers $c$ exactly. Evaluating at $\xi$ and undoing the shift completes
+\eqref{expansion:scalar}.
+
+\head{Program bound}
+The uniform binary program in \code{Scalar.node\_program} uses
+Section~\ref{sec:phase} with $D=a$, $M=2N_1$ and precision bound
+$T_*=b_-(N_1)$, substituting $N_1$ for $\ell$ in the precision formulas.
+For $x,e\ge1$ one has $\ell_2(x)^e\le e^e(2x+1)$ by applying
+$j\le e\,2^{\lfloor j/e\rfloor}$ at $j=\ell_2(x)$. Thus the
+\code{Scalar.phaseCost} expression~\eqref{phase:cost} is polynomially
+bounded whenever $L,N_1,(a+1)^{a+1}$ are, relative to the same
+padded input. The scan endpoint is polynomial in
+$H,a,h,\ell_2(p),\ell_2(2L)$. Even the full CRT modulus has at most
+$1+(N_1+1)\ell_2(N_1)$ bits. The \code{BinaryPT.P} proof implements
+iteration over coefficients, primes, nonzero residues and frequencies.
+For each phase the exponent program uses the affine forms, edge
+labels and four explicit mode formulas at no more than $1+a+a^2$
+different offsets. The volume of the box never serves as a loop bound.

@@ -1,0 +1,107 @@
+\section{Uniform programs and bit time}\label{sec:time}
+
+We now pass from the finite sums to a uniform time bound. There are two distinct issues. A bound on field operations alone would leave open the cost of long integers and coefficient lists. A polynomial bound in the length of a padded word would leave open how the padding is obtained. The proof accounts for both.
+
+\subsection{Programming with a common bound}
+
+An internal word is a tree as in Section~\ref{sec:specification}. Write $w(x)$ for its width in two-bit units. For a family of inputs $x_i$ the predicate \code{Small} on a family of natural numbers $b_i$ means
+\[
+                   \exists k\in\N\ \forall i,\quad b_i\le(w(x_i)+2)^k .
+\]
+This bounds the \emph{value} of a loop count. The predicate \code{BinaryPT.P} for a family of outputs $y_i$ requires a single program and a single $k$ admitting an execution from $x_i$ to the code of $y_i$ with all widths and all loop counts within that bound. Both quantifiers precede the choice of $i$. The index can contain arbitrary mathematical data, including proofs. The execution sees only $x_i$. In particular, equal observable inputs give equal output words by determinism.
+
+The primitive instructions read and combine tree fields, compare data, and perform a fixed list of integer operations. The list includes powers, division and the two extended Euclidean coefficients. For example a program using a power must bound the output width as well as the widths of its operands. General instructions form pairs, compose programs, branch and iterate. An iteration provides the body with the starting input, a counter and the current state. Its closure proof needs a polynomial bound on the states along the actual trajectory. It suffices to verify the step program on those states. The proof of a conditional runs each subprogram on the appropriate restricted family. This is important when a denominator can vanish.
+
+\begin{lemma}\label{time:compile}
+For a family satisfying \code{BinaryPT.P} a fixed deterministic finite controller computes the requested words on binary stacks within $(w(x_i)+2)^b$ transitions for some $b\in\N$. The same computation takes at most six times that bound on a fixed collection of $68$ two-sided tapes. A single-tape simulation of $t$ stack transitions on an input of $\lambda$ bits takes at most
+\[
+                       3t(\lambda+t+3)
+\]
+transitions.
+\end{lemma}
+\begin{proof}
+The arithmetic compiler in \spec{TraceCRTBit}{TraceCRTBit.lean} implements the primitive arithmetic by bit operations with bounded intermediate words. In particular multiplication uses shifts and addition, division descends through binary positions, and the extended Euclidean computation keeps signed coefficient pairs. For a power with base at least two the exponent itself is bounded by the output width. The cases with smaller bases are separate.
+
+A fixed program has finite nesting depth. Induction on its syntax compiles the trace to binary stack runs, preserving arbitrary stack suffixes between calls. The iteration rule compiles the body once. Multiplying its polynomial time by the loop bound still gives a fixed polynomial. This yields \code{P.bitMachine}.
+
+The stack store comprises the main stack, auxiliary stack, buffer, marks and $64$ work stacks. The multitape simulation reads the first two positions and restores the heads in two moves, then implements the simultaneous edits in four more instructions. The single-tape simulation records a column of symbols per position and sweeps the occupied region. The bound in \code{single\_tape} includes conversion to the input and output conventions. Relabelling the finite alphabet and states gives the numbered tables of Section~\ref{sec:specification}. All transitions, including those needed to leave the output alone on the tape, are charged.
+\end{proof}
+
+\subsection{Bounding what the program constructs}
+
+For $n,d,B,X$ from~\eqref{spec:parameters}, put
+\[
+ H_n=\left\lceil\sqrt{n\lceil\log_2 n\rceil}\right\rceil,
+ \qquad S=2^{H_n}.
+\]
+The width of the original word is $O(n)$. Moreover
+\begin{equation}\label{time:rates}
+ \frac{H_n}{X}\to1,\qquad
+ \frac{\log_2 B}{X}\to1,\qquad
+ \frac{(d+1)\log_2(d+1)}{X}\to\tfrac12,\qquad
+ \frac{(\ln 2)X}{\scl(q)}\to1 .
+\end{equation}
+Indeed $d\sim\sqrt{n/\log_2 n}$, the logarithm of the added unit in the odd-base construction changes the leading term by $o(X)$, and $n=\log_2 q+O(1)$. In particular $B$, $2^{O(d)}$ and $(d+1)^{d+1}$ are bounded by fixed powers of $S$. The proof handles the finitely many small $q$ as well.
+
+\begin{proposition}\label{time:program}
+On a tree formed by pairing $N(2^S)$ with the original input, both the full answer and the logarithm alone satisfy \code{BinaryPT.P}.
+\end{proposition}
+\begin{proof}
+The padded tree has width $w+S+3$ if $w$ is the original width. The integers $q,n,d,B$ are computable from the original field description by the integer routines of Lemma~\ref{time:compile}. The computation of Section~\ref{sec:primary} has polynomial cost in the original word. Each projected field has the original size. The number of prefix calls and their endpoint lengths in bits are polynomial in $n$.
+
+For the prefix routine, the number of marks is $s_0=3d-1$. The factors exponential in $s_0$ in the common degree bound, the $2^{s_0}$ branches, the truncation order and both dimensions of the reconstruction system are polynomial in $w+S+3$. The shift, degree and scan bounds of Section~\ref{sec:expansion} involve only fixed powers and products of these quantities. Each required pool is generated by listing the indicated number of successive polynomial-basis vectors. In the branch where the pool is too large, $q$ itself is bounded by the pool size. There $m\le2(q+1)$ permits a direct scan within the same polynomial budget. This decision precedes the construction of the pool.
+
+In the other branch the program chooses the marks, computes each list of truncated coefficients, scans the interpolation nodes and solves the simultaneous linear system. Each box has $O(d)$ axes. If $a\le C_0d$ then $(a+1)^{a+1}$ is bounded by a fixed power of $(d+1)^{d+1}$. The bounds at the end of Section~\ref{sec:expansion} therefore apply to \eqref{phase:cost}. Theorem~\ref{phase:theorem} supplies all phase calls. This argument bounds the number of machine operations needed for a box without counting all the integer vectors in it.
+
+In the formal proof \spec{Gauss}{Gauss.polynomial} supplies the premise of \code{Normalize.Bits.degree\_cost}. The resulting program for every requested prefix is the premise of \code{Algorithm.run\_program}. The composed declaration \spec{Verification}{ECSolve.algorithm\_program} has no such premises. Correctness of the computed function is \spec{Algorithm}{Algorithm.correct} and the first coordinate is determined by \code{Algorithm.period}.
+\end{proof}
+
+\subsection{Starting with the unpadded word}
+
+\begin{proof}[Proof of Theorem~\ref{thm:search}]
+A polynomial-time preprocessor writes $N(2^{H_n})$ next to the input. The construction in \spec{TraceCRTExpand}{TraceCRTExpand.lean} starts a unary stack at one and doubles it once for each of the $H_n$ low zero bits. The sum of the lengths copied is a geometric series. It writes the $S$ low zeros of $2^S$ and completes the padded tree in at most $12S$ additional stack steps. Consequently the computation of Proposition~\ref{time:program} costs at most
+\[
+     (w+2)^a + 12S + (w+S+5)^b
+\]
+stack steps for fixed natural numbers $a,b$. All three terms are paid by the machine starting on the original input.
+
+Choose $w\le n^u$ uniformly using Lemma~\ref{spec:length}. Let $T_0(q)$ be the last display with $w$ replaced by $n^u$. By~\eqref{time:rates} the normalized logarithm of $T_0$ tends to $\max(1,b)$. The corresponding multitape and single-tape bounds are
+\[
+       6T_0(q),\qquad 3T_0(q)\big(2n^u+T_0(q)+3\big).
+\]
+Their normalized logarithms tend to $\max(1,b)$ and $2\max(1,b)$ respectively. In particular for any fixed $\epsilon>0$ either clock, with its own constant $c$, is eventually at most $\exp((c+\epsilon)\scl(q))$. This is $o(q^\delta)$ for every $\delta>0$.
+
+The output proof follows from the annihilator and primary reduction, the exact support and prefix search, the reconstruction identities and the error bounds that justify each rounding. Lemma~\ref{time:compile} preserves the encoded output. It applies to either projection requested in the theorem, with a possibly different exponent for each.
+\end{proof}
+
+\subsection{What can be optimized without knowing the polynomial exponent}
+
+For positive $\tau$ consider a computable digit count $d\sim\tau\sqrt{n/\log_2 n}$, with the rounding bounds in \code{Rate.Tuning}. The choices below use
+\[
+ d=\left\lceil\sqrt{\frac{u n}{v\lceil\log_2 n\rceil}}\right\rceil,\qquad
+ \tau=\sqrt{u/v},\qquad u,v\in\N_{>0}.
+\]
+Keep $B=2^{\lceil n/d\rceil}+1$. For a positive quantity $U$ define its rate as the limit of $\log_2 U/X$ when it exists. Products add rates and positive sums take the maximum. The reconstruction expressions of Sections~\ref{sec:reconstruction} and~\ref{sec:expansion} give
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Original degree bound & Quartic degree bound\\
+\midrule
+Truncation order $K_0$ & $6/\tau$ & $4/\tau$\\
+Upper bound $\delta$ on the sum of exponents & $12/\tau$ & $8/\tau$\\
+Number of candidate nodes & $18/\tau$ & $12/\tau$\\
+Dimension power $(d+1)^{d+1}$ & $\tau/2$ & $\tau/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example the term $K_0^2$ has the largest rate in the shift bound and $(K_0+1)\delta$ controls the candidate count. These are rates of sizes. The sum of the last two sizes has minimum rate $3$ at $\tau=6$ in the first column and $\sqrt6$ at $\tau=\sqrt{24}$ in the second. Neither calculation prices a single scalar query.
+
+For a comparison that includes all bit operations, compile one main program for the quartic construction on internal words containing the problem, $B$, $d$ and an expansion of length
+\[
+         2^{\ell(U)},\qquad U=B+(d+1)^{d+1}.
+\]
+This length is between $U$ and $2U$. The argument for Proposition~\ref{time:program} now works uniformly in both parameters with a single exponent $k\ge1$ independent of the choice of $\tau$. The preprocessor depends on the policy and remains polynomial in $n$ before the linear expansion. The proof in \spec{TunedBudget}{TunedBudget.lean} bounds the stack time by
+\[
+              (42n+25)^a+24U+(42n+3U+32)^k .
+\]
+Its rate is $k\max(1/\tau,\tau/2)$. Balancing the two arguments gives $\tau=\sqrt2$. Within this common analysis the multitape rate decreases from $k$ to $k/\sqrt2$ and the single-tape rate from $2k$ to $k\sqrt2$. The result \spec{TunedResult}{Tuned.rate\_improvement} keeps the same $k$ throughout the comparison. This $k$ need not equal the $b$ in the proof of Theorem~\ref{thm:search}. We have no numerical value for either exponent in this version.

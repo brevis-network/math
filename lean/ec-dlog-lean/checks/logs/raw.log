@@ -1,0 +1,141 @@
+NDJSON SHA-256
+61d84311cb1d40ec3ec5c96c6f508650ce641fa440395afc69a7371e38b11a1a  artifacts/statement.ndjson
+c8bbb1c9a826a77ba03bfbebdbf81ab654b5b75420e3be235f5c02dba555b79a  artifacts/solve.ndjson
+
+[statement]
+elapsed_seconds 17.05
+peak_resident_kilobytes 2791496
+user_seconds 11.09
+system_seconds 4.58
+exit_status 0
+
+[solve]
+elapsed_seconds 57.13
+peak_resident_kilobytes 3977628
+user_seconds 46.26
+system_seconds 7.50
+exit_status 0
+
+[compare]
+Exact prefix 167460447 bytes 61d84311cb1d40ec3ec5c96c6f508650ce641fa440395afc69a7371e38b11a1a
+Metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc', 'version': '4.30.0-rc2'}}
+Declaration ECSolve.Specification.SearchAt type 239419 value 2919058
+Prefix declarations 30419
+Declaration ECSolve.elliptic_discrete_logarithm type 12061283 value 12061321
+Declaration ECSolve.single_tape type 12063049 value 12063794
+Declarations 81087 {'types': 1242, 'ctors': 1466, 'recs': 1244, 'def': 15687, 'thm': 61384, 'axiom': 3, 'quot': 4, 'opaque': 57}
+Axioms Classical.choice, Quot.sound, propext
+Expressions 12063795 levels 2938 names 491993
+Proof 678737902 bytes c8bbb1c9a826a77ba03bfbebdbf81ab654b5b75420e3be235f5c02dba555b79a
+elapsed_seconds 91.41
+peak_resident_kilobytes 160184
+user_seconds 76.07
+system_seconds 2.33
+exit_status 0
+
+[nanoda]
+def ECSolve.Specification.SearchAt (x._@.Mathlib.Data.Real.Basic.2209939569._hygCtx.23.Mathlib.Data.Real.Basic.2209939569._hygCtx._hyg.45 :
+    Real) :
+  Sort 0 :=
+  Exists
+    (fun (a : Nat) =>
+    Exists
+      (fun (s : Nat) =>
+      Exists
+        (fun (M : Turing.TM0.Machine (Fin (HAdd.hAdd a (OfNat.ofNat 3))) (Fin (HAdd.hAdd s (OfNat.ofNat 1)))) =>
+        Exists
+          (fun (t : Nat → Nat) =>
+          And
+            (ECSolve.Specification.rate t
+              x._@.Mathlib.Data.Real.Basic.2209939569._hygCtx.23.Mathlib.Data.Real.Basic.2209939569._hygCtx._hyg.45)
+            (forall (D : ECSolve.Primary.CurveInput),
+            Exists
+              (fun (z : Option Nat) =>
+              And (ECSolve.Specification.correct D z)
+                (ECSolve.Specification.halts M (ECSolve.Specification.input D) (ECSolve.Specification.output z)
+                  (t (ECSolve.Primary.CurveInput.q D)))))))))
+
+theorem ECSolve.elliptic_discrete_logarithm :
+  Exists (fun (c : Real) => And (LT.lt (OfNat.ofNat 0) c) (ECSolve.Specification.SearchAt c)) :=
+  _
+
+theorem ECSolve.single_tape :
+  Exists
+    (fun (c : Real) =>
+    Exists
+      (fun (x._@.ECSolve.Verification.1326702652._hygCtx._hyg.17 : LT.lt (OfNat.ofNat 0) c) =>
+      Exists
+        (fun (a : Nat) =>
+        Exists
+          (fun (s : Nat) =>
+          Exists
+            (fun (M :
+                Turing.TM0.Machine (Fin (HAdd.hAdd a (OfNat.ofNat 3))) (Fin (HAdd.hAdd s (OfNat.ofNat 1)))) =>
+            Exists
+              (fun (t : Nat → Nat) =>
+              And
+                (Filter.Tendsto
+                  (fun (q : Nat) =>
+                  HDiv.hDiv (Real.log (Nat.cast (t q)))
+                    (Real.sqrt (HMul.hMul (Real.log (Nat.cast q)) (Real.log (Real.log (Nat.cast q))))))
+                  Filter.atTop (nhds c))
+                (And
+                  (forall (ε : Real),
+                  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+                    (fun (q : Nat) =>
+                    LE.le (Nat.cast (t q))
+                      (Real.exp
+                        (HMul.hMul (HAdd.hAdd c ε)
+                          (Real.sqrt (HMul.hMul (Real.log (Nat.cast q)) (Real.log (Real.log (Nat.cast q))))))))
+                    Filter.atTop)
+                  (And
+                    (forall (ε : Real),
+                    LT.lt (OfNat.ofNat 0) ε → Filter.Tendsto
+                      (fun (q : Nat) => HDiv.hDiv (Nat.cast (t q)) (HPow.hPow (Nat.cast q) ε)) Filter.atTop
+                      (nhds (OfNat.ofNat 0)))
+                    (forall (D : ECSolve.Primary.CurveInput),
+                    Exists
+                      (fun (z : Option Nat) =>
+                      And
+                        (Iff (Eq z Option.none)
+                          (Not
+                            (Exists
+                              (fun (n : Nat) =>
+                              Eq (HSMul.hSMul n (ECSolve.Primary.CurveInput.P D))
+                                (ECSolve.Primary.CurveInput.Q D)))))
+                        (And
+                          (forall (n : Nat),
+                          Iff (Eq z (Option.some n))
+                            (And
+                              (Eq (HSMul.hSMul n (ECSolve.Primary.CurveInput.P D))
+                                (ECSolve.Primary.CurveInput.Q D))
+                              (forall (k : Nat),
+                              Eq (HSMul.hSMul k (ECSolve.Primary.CurveInput.P D))
+                                  (ECSolve.Primary.CurveInput.Q D) →
+                              LE.le n k)))
+                          (ECSolve.Specification.halts M (ECSolve.Specification.input D)
+                            (ECSolve.Specification.output z) (t (ECSolve.Primary.CurveInput.q D)))))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 81087 declarations with no errors
+elapsed_seconds 116.94
+peak_resident_kilobytes 682504
+user_seconds 114.25
+system_seconds 1.21
+exit_status 0
+
+[con-leche]
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 78373 declarations (--verified)
+elapsed_seconds 288.08
+peak_resident_kilobytes 977764
+user_seconds 278.42
+system_seconds 8.95
+exit_status 0

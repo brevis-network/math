@@ -1,0 +1,13 @@
+example      q  #E  ordP  log bits  output
+shortest     2   3     1    0   70  010000
+noSolution   2   3     1 none   82  00
+binary       2   2     2    1  102  01110000
+anomalous    5   5     5    3  116  0111110000
+power25     25  25    25   18  172  0110111010110000
+mixed30     27  30    30   23  212  0111111110110000
+F47         47  53    53   17  156  0111101010110000
+
+F47, m=53, B=5, d=3
+i or N    0   1  16  17  18  52
+weight    0   0   0   9   0   0
+prefix    0   0   0   0   9   9

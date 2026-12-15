@@ -1,0 +1,48 @@
+The release source check compiled 522 local modules.
+The import closure of ECSolve.Verification contained 506 local modules.
+The import closure of ECSolve.Specification contained 50 local modules.
+Comparing the two builds found 9 differing local object files.
+statement.ndjson  169758701 bytes  identical across initial export, clean rebuild and decompression
+solve.ndjson  678749903 bytes  identical across initial export, clean rebuild and decompression
+
+NDJSON SHA-256
+a0a9ca9b79c7cf7ebbc5c5102301bbd0358e1afe3882faf00ca9544620f8ef79  artifacts/statement.ndjson
+9ec8e4e727cb78c4f54355247d0fa53e0b2e96f1da54b1da8c4c60fe865ebdf9  artifacts/solve.ndjson
+
+[statement]
+elapsed_seconds 28.23
+peak_resident_kilobytes 2809700
+user_seconds 12.42
+system_seconds 4.72
+exit_status 0
+
+[solve]
+elapsed_seconds 73.41
+peak_resident_kilobytes 3961900
+user_seconds 50.81
+system_seconds 6.33
+exit_status 0
+
+[compare]
+Exact prefix 169758701 bytes a0a9ca9b79c7cf7ebbc5c5102301bbd0358e1afe3882faf00ca9544620f8ef79
+Metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc', 'version': '4.30.0-rc2'}}
+Declaration ECSolve.Specification.SearchAt type 239419 value 2919058
+Declaration ECSolve.Expected.search type 36 value 2919063
+Declaration ECSolve.Expected.single type 36 value 2959810
+Prefix declarations 30768
+Declaration ECSolve.elliptic_discrete_logarithm type 2919063 value 12061528
+Declaration ECSolve.single_tape type 12063232 value 12063977
+Declaration ECSolve.Links.search type 12063978 value 12063236
+Declaration ECSolve.Links.single type 12063979 value 12063980
+Direct binding ECSolve.Links.search ECSolve.Expected.search ECSolve.elliptic_discrete_logarithm
+Identical expression index 2919063 ECSolve.Expected.search ECSolve.elliptic_discrete_logarithm
+Direct binding ECSolve.Links.single ECSolve.Expected.single ECSolve.single_tape
+Declarations 81097 {'types': 1242, 'ctors': 1466, 'recs': 1244, 'def': 15689, 'thm': 61392, 'axiom': 3, 'quot': 4, 'opaque': 57}
+Axioms Classical.choice, Quot.sound, propext
+Expressions 12063981 levels 2938 names 492010
+Proof 678749903 bytes 9ec8e4e727cb78c4f54355247d0fa53e0b2e96f1da54b1da8c4c60fe865ebdf9
+elapsed_seconds 86.33
+peak_resident_kilobytes 159864
+user_seconds 76.90
+system_seconds 1.27
+exit_status 0

@@ -1,0 +1,315 @@
+\section{Weighted prefix queries for the odd component}\label{sec:net}
+
+Write $P,Q$ for the projected points of Section~\ref{sec:primary}
+and suppress brackets on scalar multiples.
+We have $mP=mQ=O$, with $m$ odd and $p\nmid m$.
+Let $r=\ord(P)$, still unknown. Fix an odd radix $B$ and a length $d$
+with $m<B^d$. For the remaining inputs, with the auxiliary target chosen as described below, we construct a function
+$A$ on $\Z^2$ such that, for the standard basis vectors $e=e_1$ and $e_2$,
+\begin{equation}\label{net:goal}
+ A(ie)\ne0\ \Longleftrightarrow\ iP=O,\qquad
+ A(ie-e_2)\ne0\ \Longleftrightarrow\ iP=Q.
+\end{equation}
+The useful feature is the form of $A$ as a sum of at most $2d$ products.
+The proof must show that the products combine to a nonzero value
+\emph{at} a relation, where division by the net entry would fail.
+
+\subsection{Preparing the two points}
+
+Test $P,2P,\ldots,LP$ for zero, where $L=\max(17,12d+6)$.
+If the first zero is $rP$, scan $O,P,\ldots,(r-1)P$ in order.
+Return the first index attaining $Q$, or report absence if there is
+none. This includes $P=O$. Otherwise $r>L$, the bound needed for the
+columns in Section~\ref{sec:reconstruction}. Also $q\ge9$.
+Indeed the first nine positive multiples are finite and have distinct
+abscissae, since equality for two different indices would give a
+relation at their difference or their sum, at most $17$.
+
+When $Q$ equals $O,P$ or $-P$, use $2P$ as the auxiliary target and
+retain the computed order. The original answers are respectively
+$0,1,r-1$. The driver also handles the weaker assumption $mP=O$ alone.
+If $mQ\ne O$, it uses $2P$ to recover the order and returns absence.
+In what follows $Q$ denotes the target after these tests, so
+$Q\notin\{O,P,-P\}$ and $mQ=O$.
+
+On the original long equation with coefficients $a_i$, write $P=(u_0,v_0)$.
+Set
+\[
+ a=2v_0+a_1u_0+a_3,\qquad
+ \ell=(3u_0^2+2a_2u_0+a_4-a_1v_0)/a .
+\]
+Here $a\ne0$ since $2P\ne O$. Sending $(x,y)$ to
+$(x-u_0,y-v_0-\ell(x-u_0))$ fixes infinity and gives
+\begin{equation}\label{net:curve}
+ y^2+(r_0 x+a)y=x^3+s x^2,\qquad
+ r_0=a_1+2\ell,\quad s=a_2+3u_0-\ell(a_1+\ell).
+\end{equation}
+The discriminant is unchanged. Nonvertical slopes decrease by $\ell$,
+and the vertical pairs are preserved, giving the point group isomorphism
+\code{Shift.equiv}. Now $P=(0,0)$ and $Q=(\xi,\eta)$ with $\xi\ne0$.
+If $s=0$ the horizontal tangent has triple contact, contradicting
+$3P\ne O$. The straight-line program for $(a,r_0,s,\xi,\eta)$ uses
+eleven additions, five subtractions, six multiplications and one inversion.
+
+\subsection{The net and the identities at the anchor}
+
+Write $W_v=W(v)$ for a net with values in $K$.
+The elliptic net identity~\cite{stange} used here is
+\begin{equation}\label{net:ward}
+ \sum_{\mathrm{cyc}(b,c,h)} W_{b+c+z}W_{b-c}W_{h+z}W_h=0
+ \qquad (b,c,h,z\in\Z^2).
+\end{equation}
+We require $W_0=0$, $W_{-v}=-W_v$ and the following two rows.
+\begin{equation}\label{net:rows}
+\begin{aligned}
+ (W_{je})_{j=1}^4&=(1,a,sa^2,a^4(r_0s-a)),\\
+ (W_{e_2+je})_{j=-2}^2
+   &=\bigl(a(-\eta-r_0\xi-a),-\xi,1,1,a\eta/\xi^2\bigr).
+\end{aligned}
+\end{equation}
+To see how the first row determines the geometry, put $w_j=W_{v+je}$
+locally and set
+\[
+ \mathsf X_v=X(v)=-w_1w_{-1},\qquad
+ Y_v=w_2w_{-1}^2,\qquad \bar Y_v=w_{-2}w_1^2 .
+\]
+The specialization $(h,z)=(e,0)$ gives
+\begin{equation}\label{net:polar}
+ W_{b+c}W_{b-c}=\mathsf X_c W_b^2-\mathsf X_b W_c^2 .
+\end{equation}
+The three identities in \code{Frame} needed below are
+\begin{equation}\label{net:trace}
+\begin{aligned}
+ Y_v+\bar Y_v&=-ar_0\mathsf X_v w_0-a^2w_0^3,\\
+ Y_v\bar Y_v&=-a^2(\mathsf X_v^3+s\mathsf X_v^2w_0^2),\\
+ (Y_v-\bar Y_v)w_0&=aW_{2v}.
+\end{aligned}
+\end{equation}
+For example, \eqref{net:polar} at $(v,2e)$ and \eqref{net:ward} at
+$(v,2e,e,e)$ give the vanishing of
+\[
+ S_v=w_2w_{-2}-a^2w_1w_{-1}+sa^2w_0^2,\qquad
+ J_v=aw_3w_{-2}+a^4(r_0s-a)w_1w_0-sa^3w_2w_{-1}.
+\]
+Expand $-w_{-1}J_v+aw_{-2}S_{v+e}+a^3w_0S_v$ and cancel $a^3s$
+to obtain the first identity. The second follows from $S_v=0$ and
+the third from \eqref{net:ward} at $(v+e,v-e,e,0)$.
+Thus for $W_v\ne0$ the coordinates
+\begin{equation}\label{net:point}
+ x_v=\mathsf X_v/W_v^2,\qquad y_v=Y_v/(aW_v^3)
+\end{equation}
+satisfy \eqref{net:curve}, with $\bar Y_v/(aW_v^3)$ the opposite
+ordinate. This works in characteristic two.
+
+\subsection{Existence and evaluation over the input field}
+
+We explain why the prescribed rows extend to a net even when $P,Q$
+satisfy further relations. Work first over $K[[T]]$. Use the series
+$\Theta_t,\chi_t,\lambda_t$ of \eqref{reconstruction:theta}, with
+$t(0)=0$. Equivalently $\Theta_t(Z)=\sum_{j\in\Z}(-1)^j t^{\tau(j)}Z^j$
+where $\tau(j)=j(j-1)/2$. For units $U,V,g$ and $D=i^2+j^2-ij$ put
+\begin{equation}\label{net:theta}
+ W_{ie+je_2}=
+ \frac{g^{D-1}U^{\tau(i)}V^{\tau(j)}\Theta_t(U^iV^j)}
+ {\Theta_t(U)^{i^2-ij}\Theta_t(V)^{j^2-ij}\Theta_t(UV)^{ij}} .
+\end{equation}
+Require $1-U,1-V,1-UV$ to be units.
+Pairing indices gives $\Theta_t(1)=0$ and
+$\Theta_t(Z^{-1})=-Z^{-1}\Theta_t(Z)$.
+Thus $W_0=0$, $W_{-v}=-W_v$ and $W_e=W_{e_2}=W_{e+e_2}=1$.
+For a fixed unit $z$
+the kernel $y\Theta_t(xyz)\Theta_t(x/y)$ on units $x,y$ is a two-by-two
+determinant. In the double sum the indices of
+equal parity are $(b+c,b-c)$, giving separate powers
+$t^{b(b-1)}x^{2b}z^b$ and $t^{c^2}y^{2c+1}z^c$.
+Reflecting the second index $j\mapsto1-j$ gives the negative
+interchanged product for the other parity. The relation among the
+minors, with the fourth argument $1$, gives \eqref{net:ward}.
+Indeed, put $Z_{ie+je_2}=U^iV^j$. In the first Ward product the
+four prefactors of $\Theta_t$ multiply to a cyclically invariant
+factor times $Z_c$, exactly the multiplier $y$ in the kernel.
+This follows by expanding the quadratic exponents and
+$2\tau(j)=j^2-j$ over the integers.
+The proof of \code{series\_full} makes these rearrangements at each
+finite precision.
+
+Choose $z\in K$ with $z(z^3-1)(z^4-1)\ne0$, possible by the degree
+bound and $q\ge9$. Take $(U,V,g)(0)=(z,z^2,1)$, so all three
+denominator bases are units. Prescribe the first row by series
+$b_2,b_3,b_4$ with $b_j(0)=z^{\tau(j)}(1-z^j)/(1-z)^{j^2}$.
+The three equations
+\[
+ g^{j^2-1}U^{\tau(j)}\Theta_t(U^j)-b_j\Theta_t(U)^{j^2}=0
+ \qquad (j=2,3,4)
+\]
+determine $(U,g,t)$ coefficientwise by the invertible Jacobian
+computed in Section~\ref{sec:reconstruction}.
+The formal addition identity \code{series\_polar} gives
+$\mathsf X_{e_2}=(g/\lambda_t)^2(\chi_t(V)-\chi_t(U))$.
+Its constant is $\xi_*=\chi_0(z^2)-\chi_0(z)\ne0$.
+For any prescribed $\xi(T)$ starting there, solve
+$\mathsf X_{e_2}=\xi(T)$ for $V$ coefficientwise, since
+$\chi_0'(z^2)=(1+z^2)/(1-z^2)^3\ne0$.
+
+Read the initial $a,r_0,s$ from $b_2,b_3,b_4$ by
+$a=b_2$, $s=b_3/a^2$, $r_0=(b_4+a^5)/(a^2 b_3)$ at $T=0$.
+Both $b_2(0)$ and $b_3(0)$ are nonzero.
+Read the initial $\eta$ from \eqref{net:point} at $e_2$.
+These constants depend only on the seeds.
+Interpolate $a,r_0,\xi,\eta$ linearly from them to the desired values at
+$T=1$, and put $s=(\eta^2+(r_0\xi+a)\eta-\xi^3)/\xi^2$.
+Use the resulting first row in the lift just described.
+The recovered ordinate equals the prescribed $\eta$ because both
+solve the same quadratic with the same simple initial root.
+Indeed the initial vertical derivative is $W_{2e_2}(0)=
+z^2(1-z^4)/(1-z^2)^4\ne0$ by \eqref{net:trace} and \eqref{net:theta}.
+Now $W_{e_2-e}=-\xi$ by the definition of $\mathsf X_{e_2}$.
+The numerator $Y_{e_2}=a\eta$ and the trace in \eqref{net:trace}
+give the remaining two entries of the second row.
+
+The specialization at $1$ requires a polynomial witness
+$F(T)D(T)=N(T)$ with $D(1)\ne0$ for the series $F$ being evaluated.
+Cross multiplication shows that $N(1)/D(1)$ is independent of
+the witness, even when $D(0)=0$.
+Both rows have such witnesses. To compute $W_{b+c}$, use
+\eqref{net:polar} with
+$b-c\in\{e,2e,e_2,e_2+e,e_2-e\}$, whose values at $1$ are
+$1,a,1,1,-\xi$. Split the second coordinate into ceiling and floor
+halves. For an odd second coordinate split the first into nearest
+halves. For an even second coordinate take first parts
+$\lfloor i/2\rfloor+1$ and $i-\lfloor i/2\rfloor-1$.
+Induct first on the absolute second coordinate, handling rows $0,1$
+by induction on $|i|$ and the negative rows by oddness.
+On row $1$ round its own first part toward zero to keep the two
+neighbors smaller. Thus every entry specializes and preserves
+\eqref{net:ward}. The executable version uses just the two rows of
+\eqref{net:rows} and the recurrence. For a requested index $(i,j)$
+each required child $(i',j')$ satisfies
+$|2i'-i|\le4$ and $|2j'-j|\le1$, including the $e$-neighbors.
+Hence the rectangle of radii $5,2$ around a center needs only
+the same rectangle around the componentwise floor of half that center.
+After $\lceil\log_2\max(1,|i|,|j|)\rceil$ halvings the required
+indices satisfy $|i'|\le5$ and $|j'|\le1$. Two further recurrence
+steps suffice to reach the seed rows.
+
+\subsection{Identifying the point group}
+
+Set $\pi(v)=(x_v,y_v)$ where defined and $\pi(v)=O$ at a zero.
+Call an index active if $W_v,W_{v+e}$ are not both zero.
+The trace identity propagates adjacent zeros in both directions.
+On an active row one has $\pi(v+e)=\pi(v)+P$.
+At a zero the next point is $P$, and immediately before a zero the
+point is $-P$. Otherwise put $\mu=-w_2w_{-1}/(aw_0w_1)$.
+One checks $y_v=\mu x_v$ and $x_v x_{v+e}=-a\mu$.
+For $x_v\ne0$, substitution in \eqref{net:curve} gives
+$x_{v+e}=\mu^2+r_0\mu-s-x_v$.
+If $x_v=0$ then $w_{-1}=0$, $\mu=0$, and $S_{v+e}=0$
+gives $x_{v+e}=-s$ as required by the tangent law.
+In both cases the opposite ordinate at $v+e$ equals $\mu x_{v+e}$.
+
+If $W_b\ne0$ and $c$ is active, inactivity of $b+c$ would give
+$W_{b+c+je}=0$ for $j=0,1,2$. By \eqref{net:polar} the three points
+$\pi(c)+jP$ would all belong to $\{\pi(b),-\pi(b)\}$.
+Indeed an active zero has $\mathsf X\ne0$, so each of the three
+indices $c+je$ has nonzero entry and the same abscissa as $b$.
+This contradicts $P,2P\ne O$. Starting at the active index $0$,
+we can therefore add either generator or its negative and stay active.
+
+For distinct nonzero affine abscissae put $D(b,c)=y_bx_c-x_by_c$.
+Equation~\eqref{net:ward} at $(b,c,e,e)$ gives
+\[
+ D(b,c)W_b^3W_c^3=-W_{b+c+e}W_{b-c}W_{b-e}W_{c-e}.
+\]
+Applying the same identity to $-b,-c$ and using \eqref{net:polar} gives
+\[
+ D(b,c)D(-b,-c)=-x_{b+c}x_bx_c(x_c-x_b)^2 .
+\]
+The chord equation gives the same product with the abscissa of
+$\pi(b)+\pi(c)$. This determines the sum up to sign.
+Translate $b$ by $je$ so both $\pi(b)+jP$ and $\pi(b)+(j+1)P$
+avoid $O,\pm P,\pm\pi(c)$. At most ten choices fail among
+$j=0,\ldots,10$. The two comparisons give $A'=\pm B'$ and
+$A'+P=\pm(B'+P)$ for the recovered point and the group sum.
+Two negative signs would force $P=-P$, so $A'=B'$.
+Translating $c$ first if necessary removes its
+exceptions too. The rows give $\pi(e)=P$ and $\pi(e_2)=Q$.
+Thus \code{Frame.hom} gives
+\[
+ W_{ie+je_2}=0\quad\Longleftrightarrow\quad
+ \pi(ie+je_2)=iP+jQ=O .
+\]
+
+\subsection{Regular quotients and the weight at a relation}
+
+For positive odd $b$ homogenize $\psi_b(x)=\sum_j c_j x^j$ to
+formal degree $D_b=(b^2-1)/2$. With $\psi_2=2y+r_0x+a$ this gives
+\begin{equation}\label{net:quotient}
+ C_b(v)=\sum_{j=0}^{D_b} c_j\mathsf X_v^j(W_v^2)^{D_b-j},
+ \qquad W_{bv}=W_v C_b(v),\qquad c_{D_b}=b .
+\end{equation}
+If $W_v\ne0$ then $W_{2v}\ne0$ since $m\pi(v)=O$ with $m$ odd.
+Doubling in \eqref{net:trace}, polarization and the tangent formulas
+give $W_{jv}=\psi_j(\pi(v))W_v^{j^2}$ for $j=2,3,4$.
+The even and odd division-polynomial recurrences agree with Ward
+after cancelling $W_{2v}W_v^2$ and $W_v^3$ respectively.
+At $W_v=0$ we have $W_{bv}=0$ and $C_b(v)=b\mathsf X_v^{D_b}$
+even if $p\mid b$.
+
+Read the digits of $m$ from low to high. Skip zeros and split an
+even positive digit $c$ into $c-1,1$ at the same place.
+The partial sums $0=a_0<\cdots<a_l=m$ have $l\le2d$ and odd
+increments $bB^h$ with $0<b<B$. Put $p_i=W_{a_iv+e}^2$ and define
+\begin{equation}\label{net:weight}
+ A(v)=\sum_{i=0}^{l-1} C_{a_{i+1}-a_i}(v)\,
+ W_{(a_{i+1}+a_i)v+2e}
+ \prod_{\substack{0\le h\le l\\ h\ne i,i+1}}p_h .
+\end{equation}
+Put $q_i=W_{a_iv+2e}W_{a_iv}$. By \eqref{net:polar}, multiplying
+the first two factors by $W_v$ gives $q_{i+1}p_i-q_i p_{i+1}$.
+Thus $W_v A(v)$ sums consecutive differences of
+$q_i\prod_{h\ne i}p_h$ and vanishes since $q_0=q_l=0$.
+No $p_i$ has been cancelled.
+
+At $W_v=0$ write $R=\mathsf X_v\ne0$, $J=W_{v+e}$ and $H=W_{v+2e}$.
+For $u=e,2e$ all $f_n=W_{nv+u}$ are nonzero since $\pi(u)\ne O$.
+Now $f_{n+1}f_{n-1}=R f_n^2$ by \eqref{net:polar},
+so $f_{n+1}/f_n=R^n f_1/f_0$.
+Using $RH^2=a^2J^4$ from \eqref{net:trace} gives
+\[
+ W_{nv+e}=J^nR^{\tau(n)},\qquad
+ W_{(2k+1)v+2e}=H J^{4k}R^{2k^2}.
+\]
+For $b'=a_{i+1}-a_i$ and $2k+1=a_{i+1}+a_i$, one has
+$D_{b'}+2k^2=2\tau(a_i)+2\tau(a_{i+1})$.
+Consequently summand $i$ times $J^2$ is $b'H\prod_{h=0}^l p_h$.
+Adding gives $J^2A(v)=mH\prod_{h=0}^l p_h\ne0$.
+This proves \eqref{net:goal} by \code{Frame.support}.
+
+The same translate formula at $v,-v$ gives $\mathsf X_{nv}=R^{n^2}$
+at a relation. Thus for positive odd $b,c$ we get
+$C_{bc}(v)=C_b(cv)C_c(v)$ there from $D_{bc}=c^2D_b+D_c$,
+and elsewhere by cancelling only $W_v$.
+Thus \eqref{net:weight} uses the short factors
+\begin{equation}\label{net:split}
+ C_{bB^h}(v)=C_b(B^hv)\prod_{j=0}^{h-1}C_B(B^jv)
+\end{equation}
+even when an intermediate entry vanishes.
+
+\subsection{Recovering the order and the least index}
+
+Let $S_u(N)=\sum_{0\le i<N}A(ie+u)$ for $u=0,-e_2$.
+The formal scan takes $-u$ as its argument.
+Test $S_0(U+1)-S_0(1)$ at $U=\min(2^j,m)$ for $j=0,1,\ldots$.
+The first $U\ge r$ is below $2r$, so exactly one term survives.
+Earlier tests were zero. Bisect on $[0,U]$ at floor midpoints to
+find the first nonzero answer $r$. Later cancellations are irrelevant.
+
+Now $S_{-e_2}(r)$ has at most one surviving term. Zero certifies
+absence. Otherwise bisection on $[0,r]$ returns the last zero prefix
+length, exactly the least solution. For $j_*=\lceil\log_2 r\rceil$,
+doubling takes $j_*+1$ tests and each bisection at most $j_*$.
+Including $S_0(1)$ and $S_{-e_2}(r)$ gives at most $3j_*+3$ requests,
+all of length at most $m+1<B^d$ by parity.
+\spec{RankTwo}{Chart.Input.odd\_search} certifies this transcript.
+\spec{NormalizeAll}{Normalize.search\_correct} permits any evaluator
+giving these exact prefixes.

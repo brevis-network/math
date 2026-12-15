@@ -1,0 +1,304 @@
+\section{Recovering a prefix from simultaneous series}\label{sec:reconstruction}
+
+We reduce $S_u(N)$ of Section~\ref{sec:net} to a table of truncated sums
+over $K$. The target curve and the series curves need only share certain
+polynomial identities. In particular, the construction never substitutes
+$T=1$ in an arbitrary formal series.
+
+Assume the smooth normalized input of that section, $u=0$ or $-e_2$,
+$m$ odd killing $P,Q$, $p\nmid m$, $d\ge1$, $B$ odd, $m<B^d$ and
+$r>12d+6$. We use $q\ge9$ and enough distinct field elements for the
+scans below and in Section~\ref{sec:expansion}. Smaller orders and
+insufficient field sizes are handled outside this reduction.
+Both $m$ and $B^d$ are odd, so $0\le N\le m+1$ implies $N<B^d$.
+
+\subsection{From an edge to affine indices}
+
+Take the cumulative endpoints $0=a_0<\cdots<a_l=m$ obtained by
+splitting the positive even digits of $m$. For $v=ie+u$ and
+$a_{\nu+1}-a_\nu=bB^h$, equations~\eqref{net:weight} and~\eqref{net:split}
+give the edge contribution
+\begin{equation}\label{reconstruction:edge}
+ C_b(B^h v)\prod_{j<h} C_B(B^j v)\,
+ W((a_{\nu+1}+a_\nu)v+2e)
+ \prod_{\substack{0\le j\le l\\j\ne\nu,\nu+1}} W(a_jv+e)^2 .
+\end{equation}
+Here $l\le2d$, $b$ is odd, $1\le b<B$ and $0\le h<d$. Counting
+squares twice gives at most $4d-1$ ordinary and $d$ quotient factors
+per edge. We will replace all the large lattice arguments at once.
+
+Write $i=\sum_{j<d}z_j B^j$. Partition $i<N$ by the highest differing
+digit from $N$. In box $\mathcal B_\ell$ the higher digits agree, digit
+$\ell$ is strictly smaller, and lower digits are free. Empty boxes
+contribute zero. To encode $\mu v+\delta e$ in~\eqref{reconstruction:edge},
+where $\delta=0,1,2$, expand $\mu=\sum_{j<d}\mu_j B^j$ using its low $d$
+digits and adding $B\lfloor\mu/B^d\rfloor$ to the last one. Since
+$\mu<2B^d$, $\mu_j\le2B$. On the
+$s_0=3d-1$ columns
+\[
+ (B^j e)_{0\le j<2d-1},\qquad (-B^j u)_{0\le j<d}
+\]
+use the convolution $(\sum_{j+k=h}\mu_jz_k)_h$ and the vector $(-\mu_j)_j$,
+adding $\delta$ at the first column $o$. This accounts for the sign of the
+offset, including when the second block is initially zero.
+
+Set $h_o=0$. Shift each other column by $h_j e$, trying
+$0\le h_j\le6d+2$ in order until its image is affine and its abscissa
+is new. For $j\le s_0-1$ previous columns, the identity and both signs
+of their images exclude at most $1+2j<6d+3$ points. All trials are
+distinct by the order bound. The test uses~\eqref{net:point} and the
+four net entries at shifts $0,1,-1,2$. For the shifted columns $t_j$
+compensate by subtracting $\sum_j h_j w_j$ from coordinate $o$ of the
+raw vector $w$. The resulting integral affine vector $\alpha(z)$
+satisfies $M\alpha(z)=\mu v+\delta e$ for $Mw=\sum_jw_jt_j$ and
+$\|\alpha(z)\|_1\le H=100(d+1)^3B^2$. Indeed, each convolution entry
+is at most $2dB^2$ and the compensation increases the norm by a factor
+at most $6d+3$.
+
+Put $c_j=W(t_j)$, $c_{ij}=W(t_i+t_j)$ for $i<j$. All are units.
+For any such collection $c$ write
+\[
+ A_j(w)=2w_j^2-w_j\sum_iw_i,\qquad
+ J(w;c)=\prod_j c_j^{A_j(w)}\prod_{i<j}c_{ij}^{w_iw_j}.
+\]
+Write $J(w)=J(w;c)$ for these fixed units. The net
+$W_*(w)=W(Mw)/J(w)$ takes value one on the coordinate
+vectors and their distinct pair sums. Quadraticity gives the same
+total exponents in all three Ward terms. The anchor axis retains its
+old values, and $J(w+e_o)J(w-e_o)=J(w)^2$. For the regular quotient $C_{*,b}$ associated with $W_*$,
+homogeneity therefore gives $C_b(Mw)=J(w)^{b^2-1}C_{*,b}(w)$. The marked
+coordinates $(x_j,y_j)$ are those of $t_j$ by~\eqref{net:point}, since the abscissa and ordinate
+numerators scale by $J^2$ and $J^3$. Call the ordinary affine
+vectors $\alpha_i$, the quotient vectors $\beta_i$ and their multipliers
+$b_i$, suppressing dependence on the edge. Collecting the $J$ factors
+gives $c^{Q_\nu(z)}$ with integral quadratic exponents, as in \code{Columns.edge\_eq}. These same scalar
+units will be used on every branch.
+
+\subsection{Choosing the formal curves}
+
+Let $\chi(z)=z/(1-z)^2$. Scan $2s_0+4$ distinct elements for parameters
+$\zeta_j$ with distinct $\chi(\zeta_j)$, excluding $0,-1$ and the cube
+roots of unity. Each retained value excludes itself and its reciprocal
+since the numerator of $\chi(x)-\chi(y)$ is $(x-y)(1-xy)$. Fewer than
+$s_0$ retained values could cover at most $5+2(s_0-1)$ trials.
+Fix $\zeta=\zeta_o$. For each $\epsilon\in\{0,1\}^{s_0}$ use
+$w_o=\zeta$ and $w_j=\zeta_j^{2\epsilon_j-1}$ elsewhere.
+This leaves every abscissa unchanged.
+
+Use the following series with $t\in TK[[T]]$ and $U$ a unit. The last
+formula also requires $1-U$ a unit.
+\begin{equation}\label{reconstruction:theta}
+\begin{aligned}
+ d_j&=(-1)^jt^{j(j+1)/2},&
+ \Theta_t(U)&=\sum_{j\ge0}d_j(U^{-j}-U^{j+1}),\\
+ \lambda_t&=\sum_{j\ge0}(2j+1)d_j,&
+ \chi_t(U)&=\chi(U)+\sum_{a,b\ge1}b\,t^{ab}(U^b+U^{-b}-2).
+\end{aligned}
+\end{equation}
+As in the rank-two construction, set
+\[
+ (E_2,E_3,E_4)=(a,sa^2,a^4(r_0s-a)),\qquad
+ E_j(0)=\zeta^{\binom j2}\frac{1-\zeta^j}{(1-\zeta)^{j^2}}.
+\]
+The first two initial entries are nonzero, so these equations determine
+$a(0),r_0(0),s(0)$. Interpolate $a,r_0,s$ linearly to their target
+values and form $E_j(T)$ from those lines. Solve for $(U_o,g,t)$ from
+initial values $(\zeta,1,0)$ by imposing
+\[
+ g^{j^2-1} U_o^{\binom j2}\Theta_t(U_o^j)
+       = E_j(T)\Theta_t(U_o)^{j^2},\qquad j=2,3,4 .
+\]
+The Jacobian determinant at $(\zeta,1,0)$ is $\zeta^5(\zeta+1)^3(\zeta^2+\zeta+1)(1-\zeta)^{12}$.
+It is invertible in every characteristic under the scan conditions.
+At each order solve the same linear system against the current error.
+
+Let $\xi_j(T)$ be the line from $\chi(\zeta_j)-\chi(\zeta)$ to $x_j$.
+With $\gamma=g/\lambda_t$, solve
+$\chi_t(U_j)=\chi_t(U_o)+\gamma^{-2}\xi_j$ from $U_j(0)=w_j$.
+The derivative at order zero is $(1+w_j)/(1-w_j)^3\ne0$.
+Put $U(v)=\prod_j U_j^{v_j}$, let $\Delta_v$ be the sum of the exponents in
+$J(v;c)$, and take $\theta_j=\Theta_t(U_j)$,
+$\theta_{ij}=\Theta_t(U_iU_j)$ for $i<j$. These normalizers are units.
+The branch net is
+\[
+ W_\epsilon(v)=S_\epsilon(v)\Theta_t(U(v)),\qquad
+ S_\epsilon(v)=g^{\Delta_v-1}\prod_j U_j^{\binom{v_j}2}/J(v;\theta).
+\]
+The determinant argument for~\eqref{net:theta} applies in this rank
+as well. The assigned axis and pair values are one. The polar
+identity of \code{TateAddition} gives
+$W_\epsilon(e_i+e_j)W_\epsilon(e_i-e_j)=
+\gamma^2(\chi_t(U_j)-\chi_t(U_i))=\xi_j-\xi_i$ for $i\ne j$.
+Taking $j=o$ recovers the prescribed abscissas.
+
+For $j\ne o$ the ordinate is a root of
+\[
+ Y_j^2+L_jY_j=R_j,\qquad
+ L_j=r_0(T)\xi_j+a(T),\qquad R_j=\xi_j^3+s(T)\xi_j^2 .
+\]
+The net entry at $e_j+2e_o$ gives its initial value
+\[
+ \frac{\zeta(1-w_j)(1-w_j\zeta^2)\xi_j(0)^2}
+      {a(0)(1-\zeta)^2(1-w_j\zeta)^2}.
+\]
+After clearing the two squared factors $1-w_j\zeta$ and $w_j-\zeta$,
+the difference for $w_j$ and $w_j^{-1}$, apart from the common
+nonzero prefactor $\zeta\xi_j(0)^2/(a(0)(1-\zeta)^2)$, is
+$w_j(1-w_j^2)(1-\zeta)^3(1+\zeta)\ne0$. Thus the two series roots
+$Y_j^+,Y_j^-$ differ by a unit. Uniqueness of the lift shows that
+$Y_j$ depends only on $\epsilon_j$.
+At $o$ use the auxiliary equation $Y_o^2=Y_o$ with destination $0$
+and roots $0,1$. This duplicates the anchor branch harmlessly.
+
+\subsection{A common degree bound across all summands}
+
+Form the product ring $K\times\prod_\epsilon K[[T]]$, placing the
+destination first. Use the net $\mathcal W=(W_*,(W_\epsilon)_\epsilon)$
+and the regular odd quotients of its curve. Write $F$ for the prefix
+in this ring, so $F_*=S_u(N)$. For each sign vector the required row is
+\begin{equation}\label{reconstruction:task}
+ F_\epsilon(T)=
+ \sum_{\ell<d}\sum_{\nu<l}\sum_{z\in\mathcal B_\ell}
+ c^{Q_\nu(z)}
+ \prod_i W_\epsilon(\alpha_i(z))
+ \prod_j C_{\epsilon,b_j}(\beta_j(z))
+ \pmod{T^{K_0+1}} .
+\end{equation}
+Here $C_{\epsilon,b}$ is the homogeneous division form
+of~\eqref{net:quotient}. Its equality with the regular theta expression in Section~\ref{sec:expansion}
+also holds at zeros. In \code{Quotient.path\_regular} one replaces
+$U_j$ by $U_j+Z$ over $K[[Z]][[T]]$ and recomputes the single-point
+normalizers. The distinct linear factors $w_j+Z$ are multiplicatively
+independent, as one sees by testing the cleared polynomial identity
+at $-w_j$. For $v\ne0$ the constant term in $T$ of the deformed net
+entry is a unit times $1-\prod_j(w_j+Z)^{v_j}$, hence is nonzero.
+The anchor values at $2,3$ remain units, so its first four entries
+determine a lifted equation. Over the fraction field, both $W_v$
+and $W_{2v}$ are nonzero for every nonzero index. The vertical
+derivative $W_{2v}/W_v^4$ ensures that the associated affine points
+are nonsingular. The first ten positive multiples of the anchor
+have nonzero entries. Thus the multiplication argument applies
+without an annihilator (\code{Quotient.mul\_odd\_field}). Cancelling
+$W_v$ identifies the two quotients for $v\ne0$. Both equal $b$ at zero.
+The regular formulas descend to the series ring and specialize at $Z=0$.
+
+Give $(1,(T)_\epsilon)$ weight one, the tuples of corresponding
+ordinates weight two, and diagonal scalars weight zero. Let $\mathcal P_j$
+consist of polynomial expressions in these generators of weight at most $j$. Say $f$ has
+height $j$ if $D,Df\in\mathcal P_j$ for some $D$ with $D_*\ne0$.
+Addition and multiplication add height bounds. Given bounds for $fg$
+and $g$ with $g_*\ne0$, their sum bounds $f$ by multiplying the first
+denominator by the cleared numerator of $g$. This rule never cancels
+on a series branch.
+
+\head{Short indices}
+For a sum of $j$ signed axes with distinct indices other than $o$, plus $h e_o$,
+\code{Height.block} gives height at most $16^{4j+|h|+1}$.
+A polar or Ward step uses at most eleven previously bounded factors,
+including its pivots, so one extra power of $16$ suffices.
+The anchor starts with its first four values. For higher multiples
+split into two near halves differing by one or two and apply the polar
+identity. A single positive axis starts at shifts $-2,-1,0,1,2$ with
+\[
+ a(-Y_j-r_0\xi_j-a),\quad -\xi_j,\quad 1,\quad 1,\quad aY_j/\xi_j^2,
+\]
+where the final expression denotes the cleared equality.
+The shifts $0,\pm1$ are nonzero at the destination by separation.
+Oddness handles negative axes. For $|h|>2$ apply~\eqref{net:polar}
+with the signed axis on the half of $h$ rounded toward zero,
+leaving a pivot at shift $0,\pm1$.
+
+For two signed axes $p,q$, write $h=2a'+b'$ with $b'\in\{0,1\}$
+and apply~\eqref{net:ward} to $(p+a'e_o,q+a'e_o,e_o,b'e_o)$.
+The difference pivot is, up to sign, $1$ or a difference of abscissas.
+For more axes write the desired index as $p+q+w$ and apply Ward to
+$(p,q,te_o-w,w)$ with $t=1$ or $2$. The pivots are the entries at
+$p-q,te_o,te_o-w$. Choose $t$ so the last is nonzero at the destination,
+possible because the two images differ by $P$. The remaining entries
+use fewer axes with at most two extra anchor steps. This proves the
+stated induction bound.
+
+\head{Simultaneous halving}
+Take the $J_0=13\cdot3^{s_0-1}$ indices with anchor bounded by six
+and all other coordinates bounded by one in absolute value.
+Their common height bound is $M_0=16^{4s_0+7}$. For each entry $f$
+choose a clearing pair $d_f,d_f f$. Use $d_f(d_f f)$ as its factor
+when $f_*\ne0$ and $d_f$ otherwise. Their product $D$ and all $Df$ have
+weight at most $L_0=2M_0J_0$. At each usable pivot there is also a
+complement $m_f$ of that weight satisfying $fm_f=D$, obtained by
+replacing its factor by $d_f^2$.
+
+At level $n$ allow coordinate bounds $2^n$, with five extra units
+at the anchor. For $n>0$ split $v=p+q$ with $p-q$ its parity vector
+or that vector plus $2e_o$. At least one gives a usable pivot since $2P\ne O$.
+Both halves and their anchor neighbors fit the previous level.
+Multiply the polar identity by the complement and clear its four
+factors. The exponent follows $e_0'=1$, $e_{n+1}'=4e_n'+1$, so
+$3e_n'+1=4^{n+1}$. At $n=\lceil\log_2 H'\rceil$ it is at most
+$8(H')^2$ for $H'\ge1$.
+Padding yields
+\[
+ D^{8(H')^2}\mathcal W(v)\in\mathcal P_{8L_0(H')^2}
+ \quad\text{for all }\|v\|_\infty\le H'.
+\]
+
+Allowing both neighbors of every quotient argument, use $H'=H+1$, $D_1=D^{8(H+1)^2}$ and $L=8L_0(H+1)^2$.
+The coefficient of $x^j$ in the odd division polynomial has
+weight at most $b^2-1-2j$ in its formal range by the division
+recurrence in \code{DivisionHeight}. Each of the two homogeneous
+arguments in~\eqref{net:quotient} has weight at most $2L$ after
+multiplication by $D_1^2$. Consequently
+$D_1^{b^2-1}C_b(v)\in\mathcal P_{(L+1)(b^2-1)}$. With
+\[
+ E_0=4d+dB^2,\qquad k=(L+1)E_0,\qquad K_0=2k,
+\]
+the same $D_1^{E_0}$ clears every summand. Indeed, each ordinary
+factor costs one copy, each quotient at most $B^2$, and the scalar
+units cost none. Hence $D_1^{E_0},D_1^{E_0}F\in\mathcal P_k$.
+
+\subsection{Recovery without knowing the denominator}
+
+Reduce powers by the ordinate equations. Since $\deg L_j\le2$ and
+$\deg R_j\le4$, reduction preserves the bound. Each expression of
+weight $k$ or less is spanned by $T^i\prod_{j\in S}Y_j$ with
+$i+2|S|\le k$. For two such unknown expressions $\mathcal N,D'$ solve
+\[
+ D'_* = 1,\qquad D'_\epsilon F_\epsilon-\mathcal N_\epsilon
+       \equiv0\pmod{T^{2k+1}}\quad\text{for every }\epsilon .
+\]
+There are $1+2^{s_0}(2k+1)$ scalar equations and $2(k+1)2^{s_0}$
+columns, with columns exceeding the weight bound set to zero.
+Every matrix entry uses only the destination ordinates or a coefficient
+of a product of truncated rows. The true cleared pair
+normalized by $(D_1^{E_0})_*$ proves consistency.
+
+To prove uniqueness of the answer, interpolate the two roots in each
+coordinate at the target ordinate $y_j$, using weights
+$(y_j-Y_j^-)/(Y_j^+-Y_j^-)$ and its complement. Multiply weights
+across coordinates. The weighted sum of any expression of weight $h$
+is a polynomial of degree at most $h$ giving the destination at one,
+since each reduced monomial projects to $T^i\prod_{j\in S}y_j$.
+Apply this to
+$\mathcal N D_1^{E_0}-D'(D_1^{E_0}F)$ of weight at most $2k$. Every branch vanishes modulo $T^{2k+1}$,
+hence the interpolated polynomial vanishes. At the destination we
+can cancel $(D_1^{E_0})_*$, giving $\mathcal N_*=S_u(N)$. The program stores the rows once and uses deterministic elimination over $K$.
+Only the proof uses the weights and the true denominator. This is the
+recovery step of \code{Degree.System.correct}. With the sums
+of~\eqref{reconstruction:task} supplied as in Section~\ref{sec:expansion},
+\code{Degree.prefixValue\_correct} gives the required prefix identity.
+To compute $S_u(N)$ we pass $-u$ to \code{Degree.prefixValue}, in keeping
+with the scan convention in Section~\ref{sec:net}.
+
+\head{Quartic variant}
+For the actual forms, a quotient argument uses the multiplier $B^j$,
+whose digit vector is a single one. Its norm bound improves to
+$100(d+1)^3 B$. Set $c=100(d+1)^3+1$. Apply simultaneous halving at
+$cB$ for its three adjacent entries and at $cB^2$ for ordinary
+entries. Since $8(cB)^2(b^2-1)\le8c^2B^4$, each slot can use the
+same power $D^{8c^2B^4}$ with weight at most $(L_0+1)8c^2B^4$.
+Thus \code{TightDegree.tightPrefixValue} uses $k=5d(L_0+1)8c^2B^4$.
+If $d\sim\tau\sqrt{n/\log_2 n}$ for fixed $\tau>0$ and
+$B=2^{\lceil n/d\rceil}+1$, then $\log_2 L_0=O(d)=o(X)$ and
+$\log_2 B/X\to1/\tau$. The standard and quartic values of
+$\log_2 K_0/X$ thus tend to $6/\tau$ and $4/\tau$, respectively.
+These rates describe the truncation length alone.

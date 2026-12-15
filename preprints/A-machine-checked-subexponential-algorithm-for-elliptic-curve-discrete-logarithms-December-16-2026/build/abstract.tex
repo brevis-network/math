@@ -1,0 +1,5 @@
+\begin{abstract}
+We prove in Lean 4 that a fixed deterministic Turing machine solves the elliptic curve discrete logarithm problem over explicit finite fields in worst-case bit time $L_q[1/2,c]$ for some absolute constant $c>0$. The input consists of a prime, a monic irreducible polynomial, a smooth long Weierstrass equation and two rational points $P,Q$. The output is the least nonnegative integer $i$ with $[i]P=Q$, or a distinct failure word if there is no such integer. The machine can also return the exact order of $P$.
+
+The proof computes an annihilator, reduces the search to weighted prefix sums of elliptic nets and recovers these sums from simultaneous series expansions. A rational approximation algorithm for quadratic exponential sums supplies the numerical step. The analysis includes bit arithmetic, preprocessing and the simulation on a single tape. The constant is existential. A sharper numerical bound proposed in earlier work remains open in this formalization.
+\end{abstract}

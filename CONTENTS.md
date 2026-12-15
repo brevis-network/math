@@ -49,6 +49,18 @@ The manuscript gives a deterministic polynomial-time algorithm for the order and
 
 ## Family 003
 
+### [A machine-checked subexponential algorithm for elliptic curve discrete logarithms](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/)
+
+`ec-dlog-lean` · 16 December 2026 · [Version 1](https://github.com/kzoacn/math/releases/tag/ec-dlog-lean-v1) · [PDF](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/paper.pdf) · [TeX](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/build/) · [中文导读](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/GUIDE.zh.md) · [Citation](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/CITATION.cff)
+
+The formal companion proves the existence of a single-tape machine with worst-case bit time $L_q[1/2,c]$ for a fixed positive $c$. The [proof guide](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/proof-guide.md) links each section to the corresponding Lean modules.
+
+| Paper | What to inspect | Sources |
+| --- | --- | --- |
+| [§§1–2](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/build/specification.tex) | Raw input, output and bit-clock predicates | [Specification](lean/ec-dlog-lean/certified/ECSolve/Specification.lean) · [Seven examples](experiments/ec-dlog-lean/) |
+| [§§3–7](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/build/primary.tex) | Annihilator, exact search, reconstruction and phase sums | [Algorithm](lean/ec-dlog-lean/certified/ECSolve/Algorithm.lean) · [Phase solver](lean/ec-dlog-lean/certified/ECSolve/Gauss.lean) |
+| [§§8–9](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/build/time.tex) | Actual machine time and kernel verification | [Theorems](lean/ec-dlog-lean/certified/ECSolve/Verification.lean) · [Records](lean/ec-dlog-lean/checks/) · [Reproduction](scripts/ec-dlog-lean/) |
+
 ### [A deterministic subexponential algorithm for elliptic curve discrete logarithms](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/)
 
 `ec-dlog` · 15 December 2026 · Version 1 · [Claims and limitations](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/results.md)

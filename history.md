@@ -1,5 +1,13 @@
 # Version history
 
+## 16 December 2026
+
+### Verified elliptic curve discrete logarithms, version 1
+
+[Family 003](CONTENTS.md#family-003) · [Release](https://github.com/kzoacn/math/releases/tag/ec-dlog-lean-v1) · [Paper](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/paper.pdf) · [Lean proof](lean/ec-dlog-lean/) · [Input specification](lean/ec-dlog-lean/certified/ECSolve/Specification.lean)
+
+This companion gives an unconditional Lean proof of deterministic worst-case bit time $L_q[1/2,c]$ for some fixed $c>0$ on explicit finite-field inputs. It includes least-solution recovery, failure and an alternative output with the base order. The release provides a 508-module core, 14 additional refinement modules, exported proof terms and seven finite checks. The sharper numerical and storage estimates in the preceding paper remain separate research claims.
+
 ## 15 December 2026
 
 ### Elliptic curve discrete logarithms, version 1

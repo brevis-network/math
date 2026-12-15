@@ -1,0 +1,330 @@
+\section{Quadratic phases on integer boxes}\label{sec:phase}
+
+Write $\chi(t)=\exp(2\pi\ii t)$, also for complex $t$. The numerical
+problem left by Section~\ref{sec:expansion} is to approximate
+\begin{equation}\label{phase:sum}
+ S=\sum_{\substack{z\in\Z^a\\ l_j\le z_j<l_j+L_j}}
+ \chi\bigl((z^t Fz+v^tz+c_0)/\mu\bigr).
+\end{equation}
+Here $F,v,c_0$ have integer entries, $\mu\in\Z_{>0}$, $l_j\in\Z$ and
+$L_j\in\N$. Neither symmetry of $F$ nor oddness of $\mu$ is required.
+All precision bounds below are absolute, including when $S=0$.
+
+\begin{theorem}\label{phase:theorem}
+For $b\in\N$, a deterministic program returns $(u_1,u_2)\in\Z^2$ with
+\[
+ \left|2^{-b-2}(u_1+\ii u_2)-S\right|\le 2^{-b}.
+\]
+For the calls with $l=0$, coefficients in $[0,\mu)$, $a\le D$,
+$L_j\le L$, $\mu\le M$ and $b\le T_*$, the resource parameter is
+\begin{equation}\label{phase:cost}
+ \text{\code{Scalar.phaseCost}}(D,L,M,T_*)=
+ \bigl(D+\lceil\log_2(L+2)\rceil+\lceil\log_2(M+2)\rceil+T_*+2\bigr)^{D+1}.
+\end{equation}
+If this parameter is polynomially bounded in the input tree width,
+the output satisfies \code{BinaryPT.P} for every family whose requested
+precision $b$ is computable in the sense of \code{BinaryPT.P}
+and whose phase data satisfy \code{Scalar.PPhase}. Thus
+a program can read the dimension, modulus, constant and precision,
+and request side data and coefficients by index, all in polynomial
+time. The dimension itself is polynomially bounded.
+For explicit rational coefficients in~\eqref{phase:sum}, a fixed
+single-tape machine takes at most $(N+b+2)^{C(a+1)}$ steps for a
+constant $C$, where $N$ is the encoded input length in bits.
+\end{theorem}
+
+We give the proof, using the Gaussian transform of~\cite{zhang} with
+a tensor integration rule. For rational input, multiply the numerator
+and modulus by the product of all coefficient denominators. This adds
+at most their combined bit length to each coefficient length. Return
+zero for any zero side. Put $s=a+1$ and $B_*=2+\sum_{j=1}^a L_j$.
+Prepend a coordinate restricted to $[0,1)$ with zero phase coefficients.
+This gives a pivot even when $a=0$. Reindex all arrays, now with
+$L_1=1$, and write the phase as
+$\tfrac12 z^t V_0z+w_*^tz+\gamma$, with
+$V_0=(F+F^t)/\mu$, $w_*=v/\mu$, $\gamma=c_0/\mu$.
+The working precision is
+\begin{equation}\label{phase:precision}
+ H=100\bigl(b+3+s\lceil\log_2(3(B_*+2)(\mu+2)(s+2))\rceil\bigr).
+\end{equation}
+Useful consequences are $600s\le H$,
+$s\log_2(H+1)\le3H/100$ and $s\log_2(B_*+2)\le H/100$.
+
+\subsection{Replacing the sharp box by Gaussian integrals}
+
+For one side of length $h$, take endpoints $A=l-\frac12$,
+$B=A+h$. Put $g(t)=\exp(-\pi t^2)$,
+$\Phi(x)=\int_{-\infty}^x g(t)\,dt$ and
+$G_\sigma(x;y)=g((x-y)/\sigma)$. Replace the indicator at integer
+arguments by
+\[
+ E_\sigma(x)=\Phi((x-A)/\sigma)-\Phi((x-B)/\sigma),\qquad
+ \sigma=h/2^J,\quad J=\lceil\log_2(4\lceil\sqrt H\rceil h)\rceil.
+\]
+Since $16H\sigma^2\le1$, the half-integer gap and
+$\Phi(-t)\le g(t)/2$ for $t\ge0$ give a geometric majorant of sum
+$2\exp(-4\pi H)$ per endpoint. Telescoping the product of the $s$
+indicators costs at most $4s(B_*+1)^{s-1}\exp(-4\pi H)$ in $\ell^1$.
+
+The coarse term $E_h(x)$ is $\int_0^1 G_h(x;A+ht)\,dt$. For each
+successive halving, with new width $\sigma$, use
+\begin{align}
+ E_\sigma(x)-E_{2\sigma}(x)
+ &=\sum_{\xi\in\{A,B\}}\ \sum_{\epsilon=\pm1}
+ \frac{\eta_\xi\epsilon}{\sqrt3}
+ \int_0^\infty\!\!\int_0^\infty
+ e^{-\pi(t+u)^2/3}G_\sigma(x;\xi+\epsilon\sigma t)\,du\,dt,
+ \label{phase:halve}
+\end{align}
+where $\eta_A=1$, $\eta_B=-1$. Indeed, convolution of $g$ with
+$g(t/\sqrt3)/\sqrt3$ gives $g(t/2)/2$. For a single step
+$\Phi(y)-\Phi(y/2)$, condition on the first summand of this convolution.
+The two regions crossing the threshold in opposite directions have
+distances $t$ and $u$ from the threshold before and after the addition.
+Their difference gives~\eqref{phase:halve} at $y=(x-\xi)/\sigma$.
+All interchanges with lattice sums are justified by
+$\sum_{x\in\Z}G_\sigma(x;y)\le1+\sigma$, obtained by comparison with
+the integral on the two monotone parts.
+
+A plan chooses the coarse term or a level and two signs on each axis.
+There are at most $(1+4H)^s$ plans since $J\le H$. Split each fine
+half-line into intervals $[(j-1)\Delta,j\Delta)$, where
+$\Delta=\lfloor\sqrt{H/s}\rfloor$. Use label zero for inactive
+coordinates. Keep rectangles for which $\sum_j(\Delta m_j)^2\le1024H$,
+where $m$ lists the $2s$ labels. The sum of squares of the labels is
+at most $4096s$, hence $\sum m_j\le91s$. Weighting each assignment
+by $2^{-\sum m_j}$ gives total weight at most one for a fixed plan,
+so at most $2^{91s}$ rectangles survive. Their total over all plans
+is less than $2^{H/5}$.
+
+For fine variables put $R^2=\sum(t^2+u^2)$. The squared norm of the
+upper endpoints, multiplied by $15$, is at most
+$16R^2+480s\Delta^2$. Thus discarded points have $R^2>906H$.
+Multiplication of each fine density by $e^{\pi(t^2+u^2)/6}$ leaves
+mass at most $\sqrt3/2$, by comparison with the product Gaussian
+on the quadrant. The discarded integral per plan is bounded by
+$(B_*+1)^s e^{-151\pi H}$. Together with smoothing this costs
+less than $2^{-b-6}$ by~\eqref{phase:precision}.
+Normalize each retained rectangle to $[0,1]^{2s}$, giving the unused
+second variable on each coarse axis integral one.
+
+\subsection{The common period and its reduction}
+
+Use $\tau=V+\ii G$, with $G$ positive definite, and the series
+\[
+ C_0\sum_{y\in\Z^s}
+ \chi\bigl(\phi+w^t(y-c)+\tfrac12(y-c)^t\tau(y-c)\bigr).
+\]
+Initially $C_0=1$, $G_0=\operatorname{diag}(\sigma_j^{-2})$,
+$\tau_0=V_0+\ii G_0$ and $c$ is the vector of Gaussian centers.
+Set $w=w_*+V_0c$ and $\phi=w_*^tc+c^tV_0c/2$. Keep
+$\chi(\gamma)$ outside. One period serves all rectangles of the plan.
+
+Compute a size-reduced Hermite--Korkine--Zolotarev (HKZ) basis $U$
+for $G$. Replace $(\tau,c,w)$ by $(U^t\tau U,U^{-1}c,U^tw)$.
+Stop if $G_{11}\ge1/2$ in this basis. Otherwise round $V$ entrywise
+to an integer symmetric matrix $J_0$ and put $j_0=\operatorname{diag}J_0$.
+Subtract $J_0$ from $\tau$ and add
+$j_0/2-J_0c$ to $w$ and $(j_0^tc-c^tJ_0c)/2$ to $\phi$.
+This preserves the series since $y^tJ_0y-j_0^ty$ is even.
+For the centered period apply
+\begin{equation}\label{phase:pivot}
+ \begin{pmatrix}\zeta&t^t\\t&W\end{pmatrix}
+ \longmapsto
+ \begin{pmatrix}-1/\zeta&t^t/\zeta\\t/\zeta&W-tt^t/\zeta\end{pmatrix}.
+\end{equation}
+Simultaneously replace $(c_1,w_1,\phi)$ by
+$(w_1,-c_1,\phi-c_1w_1)$ and divide $C_0$ by the square root of
+$-\ii\zeta$ with positive real part. This is one-dimensional Poisson
+summation on the first coordinate, with the remaining coordinates
+fixed. Completing the square gives the displayed Schur complement.
+The imaginary part stays positive definite. Repeat from HKZ reduction.
+
+\head{Termination and heights}
+Track $\tau N_0=M_0$ starting with $(M_0,N_0)=(\tau_0,I)$.
+The three moves act by $(U^tM_0,U^{-1}N_0)$, by subtracting $J_0N_0$
+from $M_0$, and by exchanging the first rows with a minus sign on
+the new numerator. They preserve $N_0^*G N_0=G_0$, and
+$|C_0|=|\det N_0|^{-1/2}$. Column $j$ has fixed clearing denominator
+$\mu L_j^2$ in both matrices. Writing $D_0=\prod_j\mu L_j^2$ gives
+$|\det N_0|\ge D_0^{-1}$. Each Poisson step multiplies $\det G$ by
+$|\zeta|^{-2}>2$. Thus $2^k\le D_0^2$ after $k$ steps, so $k\le4H$.
+
+For $R_0=D_0\prod_j(L_j/\sigma_j)^2$ the determinant stays between
+$R_0^{-1}$ and $R_0^3$. The squared minimum stays above or equal to
+$R_0^{-3}$. Indeed, projecting off a shortest vector leaves squared
+minimum at least three quarters of the old one, by rounding a lift
+along that vector. The projected Gram matrix is unchanged by
+\eqref{phase:pivot}, and the new first vector is longer. Thus even a
+factor $1/2$ per step suffices. In each HKZ basis the successive
+orthogonal lengths $g_i$ satisfy $g_{i+1}^2\ge3g_i^2/4$. The determinant
+and first minimum therefore give polynomial bounds on $|\log_2 g_i|$. Size reduction bounds the Gram
+entries. Centering and~\eqref{phase:pivot} then bound the next period,
+using $|\zeta|^{-1}\le R_0^3$. Cofactors bound the inverse Gram matrix
+and hence the integer coordinates of $U$ and $U^{-1}$. Accumulating
+$O(H)$ such moves gives polynomial bit lengths in the cleared pair
+$(M_0,N_0)$, and the adjugate identity bounds the reduced fractions
+of the period. This argument avoids iterating a denominator bound
+for general rational matrix division.
+
+\head{Exact HKZ}
+For background on shortest-vector enumeration see Hanrot and Stehl\'e~\cite{hanrot}. The rational Gram program uses LLL with parameter $3/4$~\cite{lll},
+recursively reduces the projected suffix and size-reduces the lift.
+While $3G_{11}>4G_{22}$ it Gauss-reduces the first pair and repeats
+the suffix calculation. For the ratio $\rho$ of first length to lattice
+minimum, LLL gives $\log_2\rho\le s/2$. A failed test gives
+$\rho'\le\min(\sqrt{2\rho},\sqrt3\,\rho/2)$. The second bound uses
+the second column. For the first, the projected minimum is at most
+the full minimum since a shortest vector projects nontrivially.
+Apply the planar lattice bound to the first pair. Thus only
+$O(\log(s+1))$ suffix calls precede success. Enumerate through the
+first length to find a shortest vector, extend its primitive coordinates
+by B\'ezout operations, and, if the first column changed, use LLL
+and a final suffix reduction. LLL preserves a shortest first column.
+The base cases use the identity in ranks zero and one and Gauss
+reduction in rank two. After clearing denominators the product of
+leading Gram determinants is a positive integer. Size reduction
+preserves it and each LLL swap multiplies it by less than $3/4$.
+In the plane one swaps whenever the reduced second vector is shorter.
+If its squared length exceeds $3/4$ of the first, the next pass
+terminates, by the half-length bound on the projection coefficient.
+
+The successful pair test and size reduction give $g_2^2\ge g_1^2/2$.
+In the shortest-vector search each level has at most
+$1+2g_1/g_i$ choices per parent. Applying the segment estimate below
+to the reduced suffix at threshold $g_1/\sqrt2$ bounds the product
+of these factors by $3\cdot4^{s-1}s^{(s-1)/2}$. Counting all levels
+gives at most $6^s s^{s/2}$ nodes. The resulting recurrence, with coefficient
+$\lceil\log_2(s+1)\rceil+24$ on the preceding rank, bounds calls and
+search nodes together by $32^s s^{s/2}$. To control bit growth, the
+program tracks positive integers $D_1,P_1$ such that
+$P_1D_1^j\det(X^tGY)$ is integral for all integer blocks $X,Y$ with
+$j$ columns. Initially $D_1$ clears the entries and $P_1=1$.
+Basis changes preserve this property. A Schur projection replaces
+$P_1$ by $P_1D_1G_{11}$ by the bordered determinant formula.
+The original short generators, expressed in the current basis, bound
+projected shortest lengths on every suffix. Together with size
+reduction this adds only polynomially many bits per descent to the
+diagonal bounds. The multiplier thus gains polynomially many bits
+along a path. The binary program maintains an explicit recursion stack.
+
+\subsection{One integer search per rectangle}
+
+Write $\|x\|_G^2=x^tGx$. For the state at the origin of the normalized
+cube write $(c,w,\phi)$ and at another point write
+$(c+h,w+k,\phi+\delta)$. The updates preserve
+\[
+ \delta=(w+k/2)^th,\qquad
+ \|h\|_G^2+\|k-Vh\|_{G^{-1}}^2
+ =\|h_{\rm initial}\|_{G_0}^2\le33^2H .
+\]
+These identities follow by substitution, with the last bound from
+the affine widths and $s\Delta^2\le H$. For a site $y$ put $x=y-c$.
+The change in its real phase is exactly
+$(k-Vh)^t(x-h/2)$. Search the closed ellipsoid
+$\|x\|_G^2\le70^2H$. At retained sites the new distance is at most
+$103\sqrt H$ and the phase change has magnitude at most $103\cdot33H$.
+Omitted sites have new distance greater than $37\sqrt H$.
+
+Enumerate suffixes in reverse order. Orthogonalization expresses each
+new constraint as $g_i^2(z-\beta)^2\le R$ for the remaining squared
+radius $R$. All squared lengths and shift coefficients are ratios of
+Gram minors. For $\beta=t/D_2$ and $R/g_i^2=N_2/Q_2$ with positive
+denominators, set $w_0=\lfloor\sqrt{\lfloor D_2^2N_2/Q_2\rfloor}\rfloor$.
+Enumerate the integers from $\lceil(t-w_0)/D_2\rceil$ through
+$\lfloor(t+w_0)/D_2\rfloor$. This includes equality.
+
+For any consecutive block of $j$ orthogonal lengths, Minkowski's
+cube bound gives $g_i^j\le j^{j/2}\prod_{k=i}^{i+j-1}g_k$.
+Grouping lengths below one with their preceding length, using
+$g_1\ge1/\sqrt2$, gives $\prod_i\max(1,1/g_i)\le(2s)^{s/2}$.
+Successive one-dimensional Gaussian sums on any suffix at width $u$
+are therefore bounded by $(1+u)^s(2s)^{s/2}$, uniformly in the shifts.
+At $u=70\sqrt{H/s}$ each visited suffix contributes at least
+$e^{-\pi s}$. The total node count is at most
+$2^{15s}H^{s/2}<2^{H/20}$. At $u=\sqrt2$, splitting the Gaussian
+exponent in half bounds the omitted mass by
+$e^{-37^2\pi H/2}(1+\sqrt2)^s(2s)^{s/2}\le2^{-H}$.
+The common integer denominator from leading minors also bounds the
+stored suffix coordinates by back substitution.
+
+\subsection{Rational integration and final error}
+
+Remove the reference character of each retained site. With $t_j,u_j$
+the fine variables, the remaining integrand is $\exp(\pi f)$, where
+\[
+ f=-\|x-h\|_G^2-\tfrac13\sum_j(t_j+u_j)^2
+    +2\ii(k-Vh)^t(x-h/2).
+\]
+This rational complex quadratic satisfies $\Re f\le0$ and
+$|f|\le20000H$. Approximate $\pi$ by four times the sum of the
+first $25H+3$ arctangent terms at each of $1/2$ and $1/3$.
+The resulting $\pi_H$ has error below $2^{-50H}$. Use the exponential
+polynomial through degree $n_0=2^{22}H$ at $z_*=\pi_H f$.
+The half-plane Lipschitz bound and the Taylor tail estimate
+$2^{-n_0}e^{2|z_*|}$ at $|z_*|\le80000H$ give total error
+at most $2^{-19H}$ per integral.
+
+Put $m_0=2n_0$. Integrate this polynomial exactly by the tensor
+Lagrange rule at $j/(m_0+1)$ for $0\le j\le m_0$, exact by the
+degree bound in each variable. For node $i$ start a row with
+$A_k=(m_0+1)!/(k+1)$ and, for each $j\ne i$, replace all entries simultaneously by
+$(m_0+1)A_{k+1}-jA_k$, reading zero past $m_0$. The resulting $A_0$ divided by
+$(m_0+1)!\prod_{j\ne i}(i-j)$ is the weight, by integrating the
+successive linear factors. Only entries through $m_0$ are needed.
+This uses $(2^{23}H+1)^{2s}$ samples. The calculation is rational
+throughout, so large interpolation weights introduce no rounding error.
+
+For $j$ fine axes the exterior factor is a sign times
+$\Delta^{2j}3^{-j/2}C_0$ times the reference character including
+$\gamma$. Its magnitude is at most $2^{H/20}$. For the individual
+factors use a common bound $2^h$ from the period heights and integer
+amplitude. With at most $m_1=2+s+4H$ factors use
+$q_1=H+2+(h+2)m_1$ bits of absolute precision per factor. Reduce the
+character argument modulo one and take $q_1+33$ exponential terms
+using $\pi_{q_1+1}$. The Taylor argument then has modulus below eight.
+For inverse roots put $w=1/(-\ii\zeta)$, and take $\sigma=-1$
+if $\Im w<0$ and $\sigma=1$ otherwise. The required root is
+\[
+  \sqrt{(|w|+\Re w)/2}+\ii\sigma\sqrt{(|w|-\Re w)/2}.
+\]
+Round the modulus upward by a dyadic square root at $2(q_1+2)$
+fractional bits. Rounding the two coordinate magnitudes upward at
+$q_1+2$ bits suffices since $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$
+for nonnegative $x,y$. All such roots use integer square roots. A telescoping product bound gives error
+at most $2^{-H-2}$ before nearest rounding at $H+2$ fractional bits.
+
+Each rectangle incurs at most $2^{H/20}\cdot2^{1-H}$ from the
+lattice tail and integral errors together. It incurs the same bound
+from exterior rounding and downward rounding of each product at
+$H+1$ fractional bits, since the computed integrals have magnitude at
+most two. Each total over rectangles is below $2^{-b-6}$.
+Including smoothing gives error below $2^{-b-4}$. The last downward
+rounding at $b+2$ fractional bits proves the stated accuracy.
+
+\head{Binary programs}
+The proof of \code{Gauss.solver} bounds loops on their reachable
+states. The plan and rectangle scans, including rejected labels, have
+sizes at most $(4H+1)^s$ and $(91s+1)^{2s}$. The state passed to the next search iteration contains
+a suffix layer and a counter. The total length of the temporary
+lists of children is bounded by the visit count as well.
+The branch height estimates bound their integer entries. For the tensor integral the affine centers have a common
+denominator on the grid. Every move updates the center and frequency
+linearly up to a half-integral shift, and the phase quadratically.
+Hence a single integer $d_0$ of polynomial bit length clears all
+$\pi_H f$ samples. For instance, one can clear the coefficients of
+this quadratic and multiply by $(m_0+1)^2$. Every partial sum of
+weighted samples then has denominator dividing
+\[
+ d_0^{n_0}n_0!\bigl((m_0+1)!\,m_0!\bigr)^{2s},
+\]
+since each gap product has magnitude $i!(m_0-i)!$, a divisor of $m_0!$. The moment update
+multiplies row magnitudes by at most $2m_0+1$ per step, so numerator
+widths are also polynomial. Thus every loop and
+stored width is polynomial in the input width and~\eqref{phase:cost},
+since $H$ is polynomial in the base of that power. For unrestricted
+rational input, the machine internally constructs padding of length
+$(\text{input tree width}+b+2)^{a+1}$. The binary program and
+single-tape simulation take a fixed polynomial in this enlarged
+length, giving \code{Gauss.one\_tape} and the last assertion.
+\hfill$\square$

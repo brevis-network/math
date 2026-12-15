@@ -1,0 +1,60 @@
+\section{The result}\label{sec:introduction}
+
+Let $K=\F_p[Z]/(f)$, where $p$ is prime and $f$ is monic irreducible of degree $h\ge1$. Put $q=p^h$. We allow any equation
+\begin{equation}\label{eq:curve}
+ E\colon\quad y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6
+\end{equation}
+with nonzero discriminant over $K$. Either point of $E(K)$ may be the identity $O$. Write
+\[
+ \scl(q)=\sqrt{\ln q\,\ln\ln q},\qquad
+ L_q[1/2,c]=\exp\big((c+o(1))\scl(q)\big)
+ \quad(q\longrightarrow\infty).
+\]
+
+\begin{theorem}[Uniform bit complexity]\label{thm:search}
+There exist a real $c>0$, a deterministic single-tape Turing machine $M$ with a finite alphabet and finite control, and a function $T\colon\N\to\N$ such that
+\[
+             \lim_{q\to\infty}\frac{\ln T(q)}{\scl(q)}=c .
+\]
+On every valid binary encoding of $(p,f,E,P,Q)$, the machine halts within $T(q)$ transitions. It returns the least $i\in\N$ satisfying $[i]P=Q$ if one exists, and reports failure otherwise. A machine with the same form of bound can also return $\ord(P)$, including when the logarithm does not exist.
+\end{theorem}
+
+\noindent
+The machine receives no subgroup promise, group order, factorization, auxiliary points or advice. The statement includes characteristics two and three. It concerns the upper bound $T$, so it permits much shorter runs on particular inputs. The choice of machine and constant may depend on the output format.
+
+\head{Formal statement}
+The Lean file \spec{Verification}{Verification.lean} proves both assertions. Its theorem \code{ECSolve.single\_tape} expands the machine quantifiers and also gives $T(q)/q^\epsilon\to0$ for every $\epsilon>0$. The specification can be read independently of the algorithm. The formal sources are available at \paperrepo.
+
+\head{Status}
+This paper is primarily AI-generated. The Lean proof and the checks on exported proof terms support the formal statements. Human review of the statements, the mathematics and the relation between them remains necessary.
+
+\clearpage
+\subsection{How a logarithm can be recovered from a sum}
+
+A sum of point tests can vanish in a field of small characteristic even when several tests succeed. Our construction uses two facts. First, one can compute a weight supported exactly on the indices that solve a point equation. Only nonvanishing matters at a solution. Second, by computing the period before recovering the logarithm one can arrange that every interval used for recovery contains at most one solution.
+
+For example, consider the curve
+\[
+  y^2+(44x+28)y=x^3+33x^2\qquad\text{over }\F_{47},
+   \qquad P=(0,0),\quad Q=(26,43).
+\]
+The point $P$ has order $53$ and $Q=[17]P$. Take $m=53$, $B=5$, $d=3$ in the weight construction of Section~\ref{sec:net}. The two rows below distinguish a single weight $w_i$ from its prefix $S(N)=\sum_{i<N}w_i$.
+\[
+\begin{array}{c|rrrrrr}
+ i\text{ or }N &0&1&16&17&18&52\\ \hline
+ w_i&0&0&0&9&0&0\\
+ S(N)&0&0&0&0&9&9
+\end{array}
+\]
+The direct calculation in \code{Examples.lean} gives the first row. The support property gives the second. The jump occurs between lengths $17$ and $18$, so the logarithm is $17$. The main challenge is to compute a prefix without summing its terms one at a time.
+
+\subsection{Relation to earlier work}
+
+Schoof's calculation with torsion points~\cite{schoof} and Semaev's treatment of the characteristic component~\cite{semaev} motivate the preliminary reductions. We use a bounded integer annihilating all rational points and need no identification of this integer with the group cardinality. Our treatment of the odd component uses the elliptic-net recurrence studied by Stange~\cite{stange}. The passage through quadratic phases draws on the finite-field multiplicative algorithm of~\cite{zhang}. The present proof includes the construction and the bit cost of the required numerical routines.
+
+Other approaches to subexponential algorithms over prime fields include the expected-time result of Akshima et al.~\cite{akshima} and the tensor contraction approach of Liu, Zhang and Ren~\cite{lzr}, discussed by Saroha~\cite{saroha}. The proof of Theorem~\ref{thm:search} invokes no conjectural tensor contraction bound.
+
+The companion preprint~\cite{earlier} proposes the numerical search constant $\sqrt{12}$ with a separate storage estimate. Its argument uses balanced digits, spheres and a joint treatment of interval restrictions. Here we give a different implementation with rectangular digit ranges and a common linear system for reconstruction. We prove the existence of a fixed positive time constant. The sharper constant, the storage estimate and the separate decision and quotient-map bounds of~\cite{earlier} remain outside Theorem~\ref{thm:search}.
+
+\head{Proof guide}
+Section~\ref{sec:specification} fixes the literal computation problem. Sections~\ref{sec:primary} and~\ref{sec:net} reduce it to prefix sums. Sections~\ref{sec:reconstruction}--\ref{sec:phase} construct the fast evaluator. Section~\ref{sec:time} assembles the time proof and Section~\ref{sec:checks} describes the independent checks. The mathematical exposition gives the structure of the proof. The accompanying Lean files supply the full derivations, including the finite identities and the machine simulations.

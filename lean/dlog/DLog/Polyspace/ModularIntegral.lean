@@ -1317,27 +1317,24 @@ theorem inputDen_le {A : Matrix σ σ Exact} {b : σ → Exact} {c : Exact} {L :
       rw [prod_const, ← pow_add, ← pow_mul, two_mul, card_univ,
         Fintype.card_option, Fintype.card_sum, Fintype.card_prod]
 
-theorem inputDen_clears (A : Matrix σ σ Exact) (b : σ → Exact) (c : Exact) :
+theorem input_clears_of_dvd (A : Matrix σ σ Exact) (b : σ → Exact) (c : Exact)
+    (Q : ℕ) (h : ∀ i, (input A b c i).re.den ∣ Q ∧ (input A b c i).im.den ∣ Q) :
     ∃ g : MvPolynomial σ Whole,
-      MvPolynomial.map whole g = C (inputDen A b c : Exact) * polynomial A b c := by
-  let Q := inputDen A b c
+      MvPolynomial.map whole g = C (Q : Exact) * polynomial A b c := by
   let z (x : ℚ) : ℤ := x.num * (↑(Q / x.den) : ℤ)
   let a (x : Exact) : Whole := ⟨z x.re, z x.im⟩
   have he (i) : whole (a (input A b c i)) = (Q:Exact) * input A b c i := by
-    have hd : (input A b c i).re.den * (input A b c i).im.den ∣ Q :=
-      dvd_prod_of_mem (fun d => (input A b c d).re.den * (input A b c d).im.den) (mem_univ i)
     ext <;> simp only [whole, onPair, a, z, RingHom.coe_mk, MonoidHom.coe_mk,
       OneHom.coe_mk, Int.coe_castRingHom, QuadraticAlgebra.re_mul,
       QuadraticAlgebra.im_mul, QuadraticAlgebra.re_natCast, QuadraticAlgebra.im_natCast,
       mul_zero, zero_mul, add_zero]
-    · exact clear_rat ((dvd_mul_right _ _).trans hd)
-    · exact clear_rat ((dvd_mul_left _ _).trans hd)
+    · exact clear_rat (h i).1
+    · exact clear_rat (h i).2
   have h₁ : whole (a c) = (Q:Exact) * c := he none
   have h₂ (i : σ) : whole (a (b i)) = (Q:Exact) * b i := he (.some (.inl i))
   have h₃ (i j : σ) : whole (a (A i j)) = (Q:Exact) * A i j := he (.some (.inr (i,j)))
   refine ⟨(∑ i, X i * ∑ j, C (a (A i j)) * X j) + (∑ i, C (a (b i)) * X i) +
     C (a c), ?_⟩
-  change _ = C (Q:Exact) * polynomial A b c
   simp only [map_add, map_sum, map_mul, map_X, map_C, h₁, h₂, h₃, polynomial,
     quad, lin, mul_add, mul_sum]
   refine congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) rfl
@@ -1346,6 +1343,15 @@ theorem inputDen_clears (A : Matrix σ σ Exact) (b : σ → Exact) (c : Exact) 
     rw [mul_assoc, mul_left_comm]
   · refine sum_congr rfl fun i _ => ?_
     rw [mul_assoc]
+
+theorem inputDen_clears (A : Matrix σ σ Exact) (b : σ → Exact) (c : Exact) :
+    ∃ g : MvPolynomial σ Whole,
+      MvPolynomial.map whole g = C (inputDen A b c : Exact) * polynomial A b c := by
+  apply input_clears_of_dvd
+  intro i
+  have hd : (input A b c i).re.den * (input A b c i).im.den ∣ inputDen A b c :=
+    dvd_prod_of_mem (fun d => (input A b c d).re.den * (input A b c d).im.den) (mem_univ i)
+  exact ⟨(dvd_mul_right _ _).trans hd, (dvd_mul_left _ _).trans hd⟩
 
 variable [LinearOrder σ]
 

@@ -1,5 +1,7 @@
+DLog.MomentTransform.solve: 4185 names, required 7, excluded 7. No minFac outside the auxiliary prime tests.
+DLog.MomentTransform.prime: 3351 names, required 7, excluded 7. No minFac outside the auxiliary prime tests.
 DLog.DiscreteLog.solve: 4106 names, required 7, excluded 7. No minFac outside the auxiliary prime tests.
-DLog.StreamTransform.solve: 3274 names, required 7, excluded 7. No minFac outside the auxiliary prime tests.
+DLog.StreamTransform.solve: 3275 names, required 7, excluded 7. No minFac outside the auxiliary prime tests.
 DLog.Stream.solve: 2060 names, required 6, excluded 7. No minFac outside the auxiliary prime tests.
 DLog.FastBall.solve: 2366 names, required 9, excluded 7. No minFac outside the auxiliary prime tests.
 DLog.FastLinear.solve: 2418 names, required 9, excluded 7. No minFac outside the auxiliary prime tests.

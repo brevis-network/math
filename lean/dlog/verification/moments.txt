@@ -1,0 +1,35 @@
+$ lake env python3 -B verification/check_moments.py
+Matched 10 cells and 53 complex moments exactly.
+All minimizers, energy endpoints, centers and squared radii agree.
+The exact binary splits at -5/24 also agree.
+
+$ lake env python3 -B verification/check_lifted.py
+Excerpt for the moment and coupled-cell checks
+Compiling MomentRows.lean
+'MomentRows.centered_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentRows.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentRows.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentRows.vector_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentRows.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MomentRows
+Compiling MomentWorkspace.lean
+'MomentWorkspace.encode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentWorkspace.code_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentWorkspace.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentWorkspace.payload_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentWorkspace.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentWorkspace.adapted_payload' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MomentWorkspace
+Compiling MomentLayers.lean
+'MomentLayers.sweep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentLayers.state_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentLayers.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentLayers.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MomentLayers
+Compiling Coupled.lean
+'Coupled.argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Coupled
+Compiling Moments.lean
+replaying Moments

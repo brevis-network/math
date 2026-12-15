@@ -45,6 +45,12 @@ deterministic subexponential bound for prime fields via Boolean
 tensor contraction. Our estimate uses neither of these works'
 bounds on the cost of counting.
 
+Adleman and DeMarrais~\cite{ad} already treated arbitrary finite
+fields. Their heuristic analysis gives an expected running time of
+$L_q[1/2,O(1)]$. The distinction here concerns the guarantee as well
+as the range of fields. We bound the time and workspace on every
+promised input, with no estimate for the density of smooth elements.
+
 For a prescribed primitive base in a prime field, the randomized
 algorithm of Pomerance~\cite[Theorem~4.2]{pom} gives an expected
 $L_p[1/2,\sqrt2]$ preprocessing bound and a smaller subsequent cost
@@ -56,6 +62,19 @@ bound of Cogentic~\cite{cogentic}. Our interest is in a uniform
 deterministic worst-case guarantee for arbitrary nonzero bases.
 Explicit polynomial expressions for logarithms go back at least to
 Wells~\cite{wells} and Meletiou~\cite{meletiou}.
+
+Our analytic subproblem is related to the computation of Riemann
+theta functions. For a fixed period matrix, Deconinck et
+al.~\cite[Theorem~3]{theta} use one set of summation indices for
+an entire family of arguments after extracting the exponential
+growth. Elkies and Kieffer~\cite[Theorem~1.4]{ek} give a dimension-dependent
+bound that is quasi-linear in precision for reduced input at fixed
+dimension. In our application
+the dimension grows with the field size. We need a bound on the
+entire enumeration tree, uniform over a region of centers, and
+must also integrate the contribution of every retained point.
+Sections~\ref{sec:lattice} and~\ref{sec:integration} track the
+dimension and workspace costs of these two steps.
 
 An earlier version of this work~\cite{previous} obtains
 $L_q[1/2,\sqrt6]$ time with $2^{O(\sqrt n)}$ working bits.

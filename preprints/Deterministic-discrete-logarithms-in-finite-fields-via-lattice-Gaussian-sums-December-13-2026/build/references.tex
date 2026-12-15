@@ -1,9 +1,15 @@
 \begingroup
-\small
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
-\setlength{\itemsep}{.4em}
+\setlength{\itemsep}{.6em}
+\interlinepenalty=10000
+\bibitem{ad}
+L.~M. Adleman and J. DeMarrais.
+\href{https://doi.org/10.1090/S0025-5718-1993-1225541-3}{A subexponential
+algorithm for discrete logarithms over all finite fields}.
+\emph{Mathematics of Computation} \textbf{61} (1993), 1--15.
+
 \bibitem{bs}
 D.~J. Bernstein and J.~P. Sorenson.
 \href{https://doi.org/10.1090/S0025-5718-06-01849-7}{Modular
@@ -15,6 +21,23 @@ Cogentic (Google Research and Google DeepMind).
 \href{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/discrete_logarithm/paper.pdf}{Discrete
 logarithms in finite fields of fixed characteristic in sub-quasi-polynomial
 time}. Preprint, November 2026.
+
+\bibitem{theta}
+B. Deconinck, M. Heil, A. Bobenko, M. van Hoeij and M. Schmies.
+\href{https://doi.org/10.1090/S0025-5718-03-01609-0}{Computing Riemann
+theta functions}. \emph{Mathematics of Computation} \textbf{73}
+(2004), 1417--1442.
+
+\bibitem{lean}
+L. de Moura and S. Ullrich.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem
+prover and programming language}. In \emph{Automated Deduction --
+CADE 28}, LNCS 12699, Springer, 2021, 625--635.
+
+\bibitem{ek}
+N.~D. Elkies and J. Kieffer.
+\href{https://arxiv.org/abs/2505.22382}{Fast evaluation of Riemann
+theta functions in any dimension}. arXiv:2505.22382, 2025.
 
 \bibitem{gordon}
 D.~M. Gordon.
@@ -29,6 +52,18 @@ complete worst-case analysis of Kannan's shortest lattice vector
 algorithm}. Full manuscript, Theorem~2.5. An earlier version appeared in
 \emph{Advances in Cryptology -- CRYPTO 2007}, LNCS 4622, 170--186.
 
+\bibitem{arb}
+F. Johansson.
+\href{https://doi.org/10.1109/TC.2017.2690633}{Arb: Efficient
+arbitrary-precision midpoint-radius interval arithmetic}.
+\emph{IEEE Transactions on Computers} \textbf{66} (2017), 1281--1292.
+
+\bibitem{quad}
+F. Johansson.
+\href{https://doi.org/10.1007/978-3-319-96418-8_30}{Numerical integration
+in arbitrary-precision ball arithmetic}. In \emph{Mathematical
+Software -- ICMS 2018}, LNCS 10931, Springer, 2018, 255--263.
+
 \bibitem{kannan}
 R. Kannan.
 \href{https://doi.org/10.1287/moor.12.3.415}{Minkowski's convex body
@@ -42,6 +77,12 @@ quasi-polynomial time in finite fields of fixed characteristic}.
 \emph{Journal of the American Mathematical Society} \textbf{35} (2022),
 581--624.
 
+\bibitem{las}
+J.~B. Lasserre.
+\href{https://doi.org/10.1090/S0002-9939-98-04454-2}{Integration on a
+convex polytope}. \emph{Proceedings of the American Mathematical
+Society} \textbf{126} (1998), 2433--2441.
+
 \bibitem{lll}
 A.~K. Lenstra, H.~W. Lenstra, Jr., and L. Lov\'asz.
 \href{https://doi.org/10.1007/BF01457454}{Factoring polynomials with
@@ -54,6 +95,12 @@ S. Liu, B. Zhang and K. Ren.
 subexponential-time algorithm for the discrete logarithm problem}.
 Cryptology ePrint Archive, Paper 2026/3020, version of 23 November
 2026.
+
+\bibitem{mathlib}
+The mathlib Community.
+\href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical
+library}. In \emph{Proceedings of the 9th ACM SIGPLAN International
+Conference on Certified Programs and Proofs}, ACM, 2020, 367--381.
 
 \bibitem{meletiou}
 G.~C. Meletiou.
@@ -90,6 +137,11 @@ of spaces of Arakelov divisors of number fields}.
 \emph{International Journal of Number Theory} \textbf{13} (2017),
 487--512.
 
+\bibitem{wan}
+Z.-X. Wan.
+\href{https://doi.org/10.1142/5350}{\emph{Lectures on Finite Fields
+and Galois Rings}}. World Scientific, 2003, Chapter~14.
+
 \bibitem{wells}
 A.~L. Wells.
 \href{https://doi.org/10.1109/TIT.1984.1056986}{A polynomial form
@@ -105,7 +157,7 @@ Version 1.1, 2026. Signed-digit variant and accompanying materials.
 
 \bibitem{code}
 K. Zhang. Lean formalization, software and experimental records
-for the polynomial-space algorithm. Version 2.2, 2026.
-\url{https://github.com/kzoacn/math/tree/dlog-v2.2}.
+for the polynomial-space algorithm. Version 2.3, 2026.
+\url{https://github.com/kzoacn/math/tree/dlog-v2.3}.
 \end{thebibliography}
 \endgroup

@@ -60,8 +60,10 @@ replaying DLog.ShellMoment
 replaying DLog.RationalCoordinates
 replaying DLog.Polyspace.PrefixBlocks
 replaying DLog.Polyspace.BlockSupply
+replaying DLog.Polyspace.MomentDenominator
 replaying DLog.Polyspace.DiscreteLog
 replaying DLog.Polyspace.Extension
+replaying DLog.Polyspace.MomentSplit
 replaying DLog.Polyspace.PrimeSupply
 replaying DLog.Polyspace.ContinuousWindow
 replaying DLog.Polyspace.BlockReduction
@@ -74,6 +76,8 @@ replaying DLog.Polyspace.PhaseIncrement
 replaying DLog.Polyspace.CellIntegral
 replaying DLog.Polyspace.ContinuousCost
 replaying DLog.Polyspace.RationalQuadratic
+replaying DLog.Polyspace.MomentTable
+replaying DLog.Polyspace.MomentStorage
 replaying DLog.Polyspace.PolynomialSpace
 replaying DLog.Polyspace.AllFields
 replaying DLog.Polyspace.BlockStream
@@ -86,7 +90,9 @@ replaying DLog.Polyspace.FieldInput
 replaying DLog.Polyspace.IntegralError
 replaying DLog.Polyspace.StreamTransform
 replaying DLog.Polyspace.LeafProgram
+replaying DLog.Polyspace.MomentError
 replaying DLog.Polyspace.Blocks
+replaying DLog.Polyspace.MomentTransform
 replaying DLog.Polyspace.Resources
 replaying DLog.Polyspace.ContinuousSolver
 replaying DLog.Polyspace.Subdivision

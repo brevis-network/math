@@ -1,0 +1,13 @@
+Linux peak process RSS for the shifted cell, 16 December 2026
+CPython 3.12.12, python-flint 0.9.0, one fresh process per method.
+Both runs used the unscaled modular recurrence and deferred dyadic pi.
+
+$ /usr/bin/time -v python3 -B audit_full_cell.py --vectors
+Maximum resident set size (kbytes): 4125932
+Exit status: 0
+de611ea49e8b88cea0b327f5e928377b0a6199aaca21cb09ad73f5ceca4859eb  moment-cell.txt
+
+$ /usr/bin/time -v python3 -B audit_full_cell.py
+Maximum resident set size (kbytes): 363924
+Exit status: 0
+de611ea49e8b88cea0b327f5e928377b0a6199aaca21cb09ad73f5ceca4859eb  moment-cell.txt

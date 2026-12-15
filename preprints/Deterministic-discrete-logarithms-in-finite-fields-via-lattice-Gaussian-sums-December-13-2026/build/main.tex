@@ -71,7 +71,7 @@
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-{\small\scshape\color{ink}Preprint v2.2\quad{\upshape\textperiodcentered}\quad 13 December 2026}\par
+{\small\scshape\color{ink}Preprint v2.3\quad{\upshape\textperiodcentered}\quad 16 December 2026}\par
 \vspace{1.15em}
 {\LARGE\bfseries\color{ink}Deterministic discrete logarithms in finite fields\\[.22em]
 via lattice Gaussian sums\par}
@@ -97,10 +97,11 @@ recovery to one scalar evaluation per auxiliary prime. A continuous
 decomposition of the digit intervals lets a family of Gaussian centers
 share one lattice enumeration. We apply Poisson summation on a selected
 sublattice and integrate a quadratic exponential at each enumerated
-point. A recursion over faces of a cube evaluates the required moments
-in polynomial space. A companion Lean development proves correctness
-and a weighted operation bound for the finite-field algorithm.
-The bit-time and peak-space bounds are proved by hand.
+point. A recursion over faces of a cube recovers all required moments
+before a final scalar evaluation. A companion Lean development proves
+correctness and a weighted operation bound for both the uniform and
+adaptive degree rules. The bit-time and peak-space bounds are proved
+by hand.
 \end{abstract}
 \input{introduction}
 \input{search}

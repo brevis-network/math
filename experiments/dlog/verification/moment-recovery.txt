@@ -1,0 +1,4 @@
+length 257 auxiliary prime 7 direct weight sum 900 recovered residue 4
+weighted checks {'auxiliary_primes': 1, 'frequencies': 3, 'kernels': 1313, 'moments': 272067, 'subboxes': 604611, 'weighted': 1}
+forced two-point axis 3 {'cases': 4, 'checked_residues': 66, 'distinct_sums': 20, 'fixed_boxes': 112, 'integrated': 47873, 'kernels': 3710, 'moments': 342237, 'moving_boxes': 176, 'moving_slices': 352, 'nonempty_prefixes': 8, 'positive_multiple_of_p': 0, 'root_evaluations': 66, 'soluble': 3, 'subboxes': 2887072, 'weighted': 66}
+forced two-point axis 4 {'cases': 9, 'checked_residues': 510, 'distinct_sums': 395, 'fixed_boxes': 15276, 'integrated': 1206255, 'kernels': 87902, 'moments': 10282385, 'moving_boxes': 19636, 'moving_slices': 29454, 'nonempty_prefixes': 27, 'positive_multiple_of_p': 1, 'root_evaluations': 510, 'soluble': 7, 'subboxes': 76098959, 'weighted': 1444}

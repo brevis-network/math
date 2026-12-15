@@ -52,9 +52,18 @@ theorem of calculus and the integral Taylor remainder give
  |e^{p_0}-E_N(p_0)|
  \le\frac{(65536\lambda)^{N+1}}{(N+1)!}<2^{-2N}.
 \end{equation}
-For a smaller degree one can use $N+1\ge\max(24H,256\lambda)$ for
-any certified bound $H\ge\sup|q_0|$, since $(4eH/(N+1))^{N+1}
-\le2^{-N-1}$. This gives more than enough accuracy below.
+For the adaptive rule let $H_*$ sum the absolute real and imaginary
+parts of the coefficients of $q_0$, counting both entries of each
+off-diagonal pair. Set $H=\min(H_*,16384\lambda)$ and
+$N+1=\max(\ceil{24H},256\lambda)$. Since $H\ge\sup|q_0|$, the
+Taylor error is at most $(4eH/(N+1))^{N+1}\le2^{-N-1}$.
+
+For a homogeneous integrand, Lasserre~\cite[Theorem~2.4]{las}
+reduces integration over a polytope to integration over its facets.
+Here restriction to a face introduces linear and constant terms
+even when the initial quadratic is homogeneous. We keep a sequence
+of moments on each face and treat a singular quadratic without
+perturbing its coefficients.
 
 \begin{lemma}\label{lem:moments}
 For a quadratic $p_0$ over $\Q(\ii)$ of polynomial bit length, with
@@ -158,6 +167,58 @@ representatives and dividing by $D_0\,2^{h(s'+1)}$ recovers the
 exact integral. All bit lengths are polynomial. The recursion keeps
 only polynomially many matrices live at any time.
 \end{proof}
+
+\subsection{Applying the scalar after integration}\label{sec:defer}
+
+The dyadic approximation $\pi'$ may have a much larger denominator
+than any coefficient of $q_0$. Putting it into $p_0$ at the outset
+raises that denominator to the power $N$ in the modulus bound.
+We describe an alternative that keeps it out of the face calculation.
+The result at a given degree and scalar is exactly the same.
+
+Write $s=s'$ and apply the face recurrences to $q_0$ alone. Let
+$I_j$ denote the resulting root moments. Choose a positive common
+denominator $S$ for the real and imaginary components of the
+coefficients of $q_0$. Write $\eta$ for the total binary shift along
+a path, equal to $h(s+1)$ under the common scaling above. Put
+\[
+ U=\operatorname{lcm}(1,\ldots,2N+1),\qquad
+ Q_j=2^\eta U^s S^j j!,\qquad z_j=Q_j I_j .
+\]
+Each variable has degree at most $2j$ in $(S q_0)^j$. Integrating
+each monomial therefore shows that $z_j\in\Z[\ii]$ and $Q_j\mid Q_N$.
+The same traversal gives the residues of $2^\eta I_j$ for all $j$.
+Multiplying row $j$ by $U^s S^j j!$ gives $z_j$ modulo the chosen
+power of two.
+
+Cancellation makes a bound for the final Taylor sum insufficient
+for decoding its individual terms. Put $H_0=\ceil{H_*}$. For
+$0\le j\le N$,
+\[
+ |I_j|\le H_0^j/j!\le\min\{(1+H_0)^N,e^{H_0}\}\le2^G,
+ \qquad G=\min\{N\ceil{\log_2(1+H_0)},2H_0\}.
+\]
+Thus $K=\floor{\log_2 Q_N}+G+3$ bits suffice to recover every
+$z_j$ by centering. Both $G$ and $\log_2 Q_N$ are polynomially
+bounded in the input length, even if $H_0$ is large.
+
+For $\pi'=a/v$ with $v>0$, use binary splitting on $[0,N+1)$.
+For $l<r$ store the numerator $P_{l,r}$ of
+$\sum_{j=l}^{r-1}(a/v)^{j-l}I_j$ on denominator
+$Q_{r-1}v^{r-1-l}$. A singleton stores $z_l$. At $l<t<r$,
+aligning denominators gives
+\begin{equation}\label{eq:splitmoment}
+ P_{l,r}=P_{l,t}\prod_{j=t}^{r-1}(j S v)+a^{t-l}P_{t,r}.
+\end{equation}
+In particular,
+\[
+ \frac{P_{0,N+1}}{Q_N v^N}=\int_{[0,1]^s}E_N(\pi' q_0(x))\,dx,
+ \qquad |P_{l,r}|\le (N+1)Q_N 2^G\max(1,|a|,v)^N .
+\]
+The inequality follows by bounding each scaled summand. All products
+fit in polynomially many bits. This evaluation uses polynomial
+time after the face traversal and preserves the bounds of
+\lref{lem:moments}.
 
 \subsection{Error and bit cost of one bilinear sum}
 

@@ -2,6 +2,16 @@
 
 ## 16 December 2026
 
+### Discrete logarithms, version 2.3
+
+[Family 001](CONTENTS.md#family-001) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v2.3) · [Tagged source](https://github.com/kzoacn/math/tree/dlog-v2.3) · [Previous Hexagon version](https://hexagonmath.org/2612.01628v1)
+
+The main theorem, its time and space bounds and the archived short-axis timings are unchanged. The revised paper compares earlier algorithms for general finite fields, uniform theta truncation and integration over faces.
+
+- [Section 7.2](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/build/integration.tex) recovers the moments of an unscaled quadratic and applies the dyadic scalar by binary splitting.
+- [Lean](lean/dlog/README.md#deferred-scalar-evaluation) proves equality of the adaptive and original answers and bounds the encoding size of the pending modular matrices.
+- [Section 9](experiments/dlog/MOMENTS.md) compares two complete moving-axis sums with independent references. It also records weighted inversion, small-field search with a forced continuous branch, 32 coupled cells and peak memory on one cell. A full solve with naturally long axes remains unmeasured.
+
 ### Verified elliptic curve discrete logarithms, version 1
 
 [Family 003](CONTENTS.md#family-003) · [Release](https://github.com/kzoacn/math/releases/tag/ec-dlog-lean-v1) · [Paper](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/paper.pdf) · [Lean proof](lean/ec-dlog-lean/) · [Input specification](lean/ec-dlog-lean/certified/ECSolve/Specification.lean)

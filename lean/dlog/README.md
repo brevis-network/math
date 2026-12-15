@@ -1,6 +1,6 @@
 # Finite-field discrete logarithms in Lean 4
 
-[Preprint v2.2](../../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Main theorem](DLog/Polyspace/DiscreteLog.lean#L91) · [Natural-number inputs](verification/PrimeField.lean) · [Proof index](formalization.yaml) · [Checks](verification/) · [Python](../../experiments/dlog/CONTINUOUS_PREFIX.md)
+[Preprint v2.3](../../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Main theorem](DLog/Polyspace/DiscreteLog.lean#L91) · [Natural-number inputs](verification/PrimeField.lean) · [Proof index](formalization.yaml) · [Checks](verification/) · [Python](../../experiments/dlog/CONTINUOUS_PREFIX.md)
 
 The input is a prime $p$, a monic irreducible polynomial $f$ of degree $m$, and nonzero elements $g,h$ of the resulting field of order $q=p^m$. The solver returns the **least nonnegative exponent** satisfying $g^x=h$, or `none` when no exponent exists. There is no generator, order, factorization, auxiliary prime list, lattice basis or approximation certificate in the input.
 
@@ -22,6 +22,34 @@ $$
 $$
 
 The threshold for this estimate can depend on $A,a,\varepsilon$. Correctness has no size threshold. [FieldInput](DLog/Polyspace/FieldInput.lean) builds the lifted data from the given polynomial and elements. The extension-field wrapper uses noncomputable Mathlib operations for the quotient and polynomial algebra. The [positive transform](DLog/Polyspace/StreamTransform.lean) uses finite rational arithmetic. Its correctness proof compares it with an exact integral over the retained cells.
+
+## Deferred scalar evaluation
+
+Sections 7.2 and 9 of version 2.3 describe the new transform and its checks. The uniform solver remains available. [MomentTransform](DLog/Polyspace/MomentTransform.lean) supplies an alternative executable transform and prime-field solver. Its general-field wrapper uses the same quotient operations as the original.
+
+| Result | Scope |
+| --- | --- |
+| [MomentDenominator.row_clears](DLog/Polyspace/MomentDenominator.lean) | A least common multiple of the input denominators and of the integers up to twice the degree plus one suffice to clear each divided moment. |
+| [MomentTable.compute_eq](DLog/Polyspace/MomentTable.lean) | Read every order from one finite-ring traversal. A magnitude bound on individual terms accounts for cancellation. |
+| [MomentSplit.evaluate_eq](DLog/Polyspace/MomentSplit.lean) | Evaluate at any rational scalar by binary splitting. The result agrees exactly with applying Horner's rule to the recovered moments. |
+| [MomentStorage.main](DLog/Polyspace/MomentStorage.lean) | Bound intermediate integer sizes on every subinterval of the binary split. |
+| [MomentError.Mixed.error](DLog/Polyspace/MomentError.lean) | Bound the centered Taylor remainder using energy extrema and an affine phase for a mixed cell. This estimate supports the separate [ball-arithmetic checks](../../experiments/dlog/MOMENTS.md). |
+| [MomentTransform.refines](DLog/Polyspace/MomentTransform.lean) | With adaptive degrees the streamed rule still attains the required positive-frequency tolerance. |
+| [MomentTransform.solve_eq and main](DLog/Polyspace/MomentTransform.lean) | The least exponent or nonmembership answer agrees with the original solver. The existing weighted estimate and block-size bound hold for the new schedule. |
+
+At a fixed degree and dyadic approximation to $\pi$, the two exact Taylor integrals agree by `MomentSplit.moments_eq`. Adaptive selection can change the degree and the intermediate approximation. Equality of the final search answers follows from correctness and uniqueness of the least exponent.
+
+For dimension $s$, degree $N$ and unscaled coefficient size $L$, [MomentTable.precision](DLog/Polyspace/MomentTable.lean) bounds the exponent of the table modulus by
+
+$$
+4096(s+N+L+1)^9 + (s^2+s+1+2(L+1)+2)N.
+$$
+
+The denominator of the later scalar affects the integer evaluation stage. The supplementary [row decoder](verification/MomentRows.lean) proves that centering each order separately also gives the correct rational value. The [workspace estimate](verification/MomentWorkspace.lean) counts bits for the stored modular matrices. These local bounds leave the complete sequential-tape analysis to the paper.
+
+In detail, the face traversal has height at most $5s+2$ and each table has $(N+s+1)^2$ Gaussian residues. Allowing two pending matrices per level and a result, `MomentWorkspace.pack` gives an injective encoding. The table payload is bounded by $82080(s+N+L+1)^{12}$ bits. This estimate excludes the allocator, index bookkeeping, temporary arithmetic and the other stages of the solver.
+
+The Python scalar evaluator uses a different order for cubes of dimension at most four. [MomentLayers.root](verification/MomentLayers.lean) proves that the current and preceding layers suffice to recover every output of a local recurrence with regular and singular edges. The proof assumes the local recurrence and does not certify Python execution. See the [measured example](../../experiments/dlog/verification/moment-memory.txt).
 
 ## Build and check
 

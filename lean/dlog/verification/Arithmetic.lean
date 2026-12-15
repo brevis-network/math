@@ -38,6 +38,9 @@ run_cmd do
     unless todo.isEmpty do throwError "unfinished dependency scan"
     return seen
   for (name, expected) in [
+      (``DLog.MomentTransform.solve, base ++ [``PrefixBlocks.BlockStream.test,
+        ``PrefixBlocks.BlockStream.rootIndex, ``DLog.MomentTransform.transform]),
+      (``DLog.MomentTransform.prime, base ++ trial ++ [``DLog.MomentTransform.transform]),
       (``DLog.DiscreteLog.solve, base ++ [``PrefixBlocks.BlockStream.test,
         ``PrefixBlocks.BlockStream.rootIndex, ``DLog.StreamTransform.transform]),
       (``DLog.StreamTransform.solve, base ++ trial ++ [``DLog.StreamTransform.transform]),

@@ -1,9 +1,13 @@
-"""Reconstruct the timing tables and iteration counts without running benchmarks."""
+"""Check the paper's numerical tables against the recorded experiments."""
 
 from ast import literal_eval
 import csv
+from fractions import Fraction
+from hashlib import sha256
+from itertools import product
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -64,6 +68,90 @@ def check_storage_table():
     print("The paper's five rows of operation counts and peak RSS match the records.")
 
 
+def check_discrepancy(record, bits):
+    """Read the printed ball exactly, including exponents below binary64 range."""
+    bounds = re.findall(r"absolute discrepancy bound \[([0-9.eE+-]+) \+/- ([0-9.eE+-]+)\]",
+                        record)
+    if len(bounds) != 1:
+        raise SystemExit("Expected one absolute discrepancy enclosure.")
+    center, radius = map(Fraction, bounds[0])
+    if radius < 0 or abs(center) + radius >= Fraction(1, 2**bits):
+        raise SystemExit(f"The printed enclosure does not certify a discrepancy below 2^(-{bits}).")
+
+
+def check_moving_records():
+    """Verify the moving-axis table, full-degree output and audit coverage."""
+    text = (PAPER / "build" / "evidence.tex").read_text()
+    boxes = (RECORDS / "moment-boxes.txt").read_text().split("length ")[1:]
+    rows, total = [], 0
+    for box, length in zip(boxes, (257, 2**31 - 1), strict=True):
+        if not box.startswith(f"{length} b "):
+            raise SystemExit("Wrong length in the complete mixed-sum record.")
+        counts_line = re.search(r"^counts (.+)$", box, re.MULTILINE)
+        if not counts_line:
+            raise SystemExit(f"No moment counts for length {length}.")
+        counts = literal_eval(counts_line[1])
+        verified = re.search(r"verified absolute discrepancy < 2\^\(-(\d+)\)", box)
+        terms = counts["integrated"]
+        if not verified or f"checked unweighted cells {terms} " not in box:
+            raise SystemExit(f"Incomplete quadrature cross-check for length {length}.")
+        check_discrepancy(box, int(verified[1]))
+        total += terms
+        columns = (length, counts["subboxes"], terms, counts["moments"])
+        rows.append(" & ".join(f"{v:,}" for v in columns)
+                    + " & $<2^{-" + verified[1] + r"}$ \\")
+    if "\n".join(rows) not in text or f"{total:,} integrated terms" not in text:
+        raise SystemExit("The moving-axis table or coverage differs from moment-boxes.txt.")
+
+    cell = (RECORDS / "moment-cell.txt").read_bytes()
+    memory = (RECORDS / "moment-memory.txt").read_text()
+    peaks = re.findall(r"Maximum resident set size \(kbytes\): (\d+)", memory)
+    if (len(peaks) != 2 or memory.count("Exit status: 0") != 2
+            or memory.count(sha256(cell).hexdigest() + "  moment-cell.txt") != 2):
+        raise SystemExit("Both memory runs must match the same full-degree output.")
+    header = re.fullmatch(
+        r"length 257 b 14 lambda 36 degree (\d+) working bits (\d+) output bits (\d+)\n"
+        r"modulus bits with pi inside (\d+) with pi deferred (\d+)",
+        "\n".join(cell.decode().splitlines()[:2]))
+    if not header:
+        raise SystemExit("Malformed full-degree cell record.")
+    numbers = [f"{int(v):,}" for v in (*header.groups(), *peaks)]
+    sample = text.split(r"\paragraph{One cell", 1)[1].split(r"\paragraph", 1)[0]
+    if re.findall(r"\b\d{1,3}(?:,\d{3})+\b", sample) != numbers:
+        raise SystemExit("Full-degree parameters or memory measurements differ from the paper.")
+
+    coupled = (RECORDS / "moment-coupled.txt").read_text().splitlines()
+    grid = []
+    for line in coupled:
+        axes = re.match(r"axes (\d+) (\d+) offset (\d+) ", line)
+        if not axes:
+            raise SystemExit("Unrecognized coupled-cell record.")
+        grid.append(tuple(map(int, axes.groups())))
+        check_discrepancy(line, 280)
+    if (sorted(grid) != list(product(range(4), range(4), (0, 3)))
+            or f"{len(grid)} four-dimensional cells" not in text):
+        raise SystemExit("The coupled-cell record does not cover all 32 choices.")
+    recovery = (RECORDS / "moment-recovery.txt").read_text().splitlines()
+    direct = sum(2 * pow(3, x, 7) % 7 for x in range(257))
+    if recovery[0] != (f"length 257 auxiliary prime 7 direct weight sum {direct} "
+                       f"recovered residue {direct % 7}"):
+        raise SystemExit("Unexpected result of weighted inversion.")
+    forced = []
+    for q, line in zip((3, 4), recovery[2:], strict=True):
+        prefix = f"forced two-point axis {q} "
+        if not line.startswith(prefix):
+            raise SystemExit(f"Missing two-point audit for F_{q}.")
+        forced.append(literal_eval(line.removeprefix(prefix)))
+    keys = ("cases", "checked_residues", "nonempty_prefixes")
+    totals = [sum(d[k] for d in forced) for k in keys]
+    labels = ("nonzero ordered pairs", "auxiliary residues", "nonempty prefixes")
+    prose = " ".join(text.split())
+    if totals != [13, 576, 35] or any(f"{n} {label}" not in prose
+                                     for n, label in zip(totals, labels, strict=True)):
+        raise SystemExit("The forced moving-axis counts differ from the reported totals.")
+    print(f"Moving-axis table, {total:,} terms, memory records and audit coverage agree.")
+
+
 def check_prefix_records():
     summary = subprocess.check_output(
         [sys.executable, "-B", "measure_prefix.py", "--summarize", str(RECORDS)],
@@ -109,6 +197,7 @@ def main():
             print(f"{name} matches the archive")
     check_comparison_table()
     check_storage_table()
+    check_moving_records()
     iterations = subprocess.check_output([sys.executable, "-B", "long_plan.py"], cwd=BENCH)
     if json.loads(iterations) != json.loads((DATA / "long-plan.json").read_bytes()):
         raise SystemExit("The quadrature call count differs from the archive.")

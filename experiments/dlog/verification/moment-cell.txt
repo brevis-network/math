@@ -1,0 +1,5 @@
+length 257 b 14 lambda 36 degree 9215 working bits 9216 output bits 4608
+modulus bits with pi inside 85212246 with pi deferred 301253
+reference [4.3618303486247365989507273792522e-9 +/- 2.77e-41] + [8.5347555798398914218953630391348e-9 +/- 1.91e-41]j
+errors in last-place units [0.4294266828 +/- 2.07e-11] [0.3856155537 +/- 6.67e-12]
+SHA-256 of the two signed decimal numerators, one per line f4f4e8c464a2ae7a233eb784dce6bb5b4a13b1024d479772d223bf1bd4fe2143

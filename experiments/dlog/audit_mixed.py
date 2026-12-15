@@ -25,6 +25,14 @@ RADIUS = 24
 SMALL = 50
 
 
+class _SingletonOnly(Precision):
+    """Exercise continuous cells on every nonsingleton side in a small-field audit."""
+
+    @property
+    def first(self):
+        return 1
+
+
 def one_integral(term, x):
     """Integrate a unit cell of the homogeneous quadratic produced by leaves."""
     real, imag = term.real, term.imag
@@ -74,7 +82,7 @@ def minimum_energy(term):
     return result
 
 
-def omitted_mass(length, params):
+def omitted_mass(length, params, cut=CUT):
     """Bound the indicator error and the integral tail in the original sum."""
     pi = arb.pi()
     cutoff = 1 << ((params.width_bits+1)//2)
@@ -85,57 +93,65 @@ def omitted_mass(length, params):
     dx = 2*(-fine).exp()/(1-(-8*fine).exp())
     dy = 2*(-short).exp()/(1-(-3*short).exp())
     masks = dx*(1+dy)+length*dy
-    # The first quadrant mass with t+v >= CUT equals the factor below.
-    tail = arb(3).sqrt()/(2*pi)*(-pi*Q(CUT**2, 3)).exp()
+    # The first quadrant mass with t+v >= cut equals the factor below.
+    tail = arb(3).sqrt()/(2*pi)*(-pi*Q(cut**2, 3)).exp()
     eta = Q(1, 1 << params.width_bits)
     cells = (1+eta)*4*sum(1+s for s in widths)*tail
     return masks, cells
 
 
-def evaluate(length, alpha, beta, b):
-    params = Precision(b, 2)
+def retained_terms(length, alpha, beta, b, stats, bounds, *,
+                   cut=CUT, radius=RADIUS, small=SMALL, force=False):
+    """Stream the mixed terms and record all four omitted masses on exhaustion."""
+    params = (_SingletonOnly if force else Precision)(b, 2)
     box = ((0, length), (1, 2))
     delta = slab_width(params)
-    # If t+v<CUT, both upper endpoints are at most CUT+delta.
+    # If t+v<cut, both upper endpoints are at most cut+delta.
     # Hence every such point is covered by the joint index iterator.
-    if length <= params.first or 2*(CUT+delta)**2 > 1024*params.lam:
+    if (cut <= 0 or small < 0 or length <= params.first or
+            2*(cut+delta)**2 > 1024*params.lam):
         raise ValueError("the mixed-axis or tail assumptions are violated")
     matrix, linear = ((alpha,),), (beta,)
-    masks, lost_cells = omitted_mass(length, params)
+    masks, lost_cells = omitted_mass(length, params, cut)
     lost_nodes = tiny = arb(0)
-    answer = acb(0)
-    stats = Counter()
     for axes in groups(box, params, stats):
         x, y = axes
         if y.spans or not x.spans:
             raise ArithmeticError("expected one long axis")
-        if x.fine and sum(lo for lo, hi in x.spans) >= CUT:
+        if x.fine and sum(lo for lo, hi in x.spans) >= cut:
             continue
         data = geometry(matrix, (x.width, y.width))
         factor = arb(y.width)*prod(hi-lo for lo, hi in x.spans)
         factor /= arb(prod(data.prefix_sq, start=Q(1))*(3 if x.fine else 1)).sqrt()
-        margin = RADIUS-x.spans[0][1]
+        margin = radius-x.spans[0][1]
         if margin <= 0:
             raise ArithmeticError("reference radius is too small")
         tail = (-arb.pi()*margin**2/2).exp()*prod(
             1+arb(2/h).sqrt() for h in data.gso[1])
         lost_nodes += factor*tail
-        for term in leaves(matrix, linear, axes, RADIUS**2, stats):
+        for term in leaves(matrix, linear, axes, radius**2, stats):
             if not (arb(term.den)*factor**2).contains(1):
                 raise ArithmeticError("prefactor mismatch")
             minimum = minimum_energy(term)
-            if minimum >= SMALL:
+            if minimum >= small:
                 tiny += factor*(-arb.pi()*minimum).exp()
                 stats["bounded_directly"] += 1
             else:
-                answer += factor*one_integral(term, x)
                 stats["integrated"] += 1
+                yield term, x, factor, minimum
     planned = count_schedule(box, params)
     if any(planned[key] != stats[key] for key in ("families", "subboxes")):
         raise ArithmeticError("the cell counts differ")
-    error = arb(0, (masks+lost_cells+lost_nodes+tiny).upper())
+    bounds.update(masks=masks, lost_cells=lost_cells, lost_nodes=lost_nodes, tiny=tiny)
+
+
+def evaluate(length, alpha, beta, b):
+    stats, bounds = Counter(), {}
+    answer = acb(0)
+    for term, x, factor, _ in retained_terms(length, alpha, beta, b, stats, bounds):
+        answer += factor*one_integral(term, x)
+    error = arb(0, sum(bounds.values()).upper())
     value = answer+acb(error, error)
-    bounds = dict(masks=masks, lost_cells=lost_cells, lost_nodes=lost_nodes, tiny=tiny)
     return value, stats, bounds
 
 

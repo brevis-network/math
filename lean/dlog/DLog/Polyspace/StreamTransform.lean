@@ -85,28 +85,49 @@ theorem packed_eq (g h : (ZMod p)ˣ) (U r : ℕ) (k : Fin d × Fin d) (t : ℕ) 
       ContinuousSolver.request g h U r k t := by
   simp only [packed, ContinuousSolver.request, AuxStream.matrix_eq, AuxStream.vector_eq]
 
-/-- One fixed-point integer after streaming the auxiliary frequencies. -/
-def rounded (x : AuxStream.Data r d) (p U : ℕ) (k : Fin d × Fin d) : ℤ :=
+/-- Share the generator and logarithm scan across positive transform rules. -/
+def roundedWith (f : Task d → ℚ × ℚ) (x : AuxStream.Data r d)
+    (p U : ℕ) (k : Fin d × Fin d) : ℤ :=
   let v := AuxStream.sum (r - 1) fun t =>
-    realProduct (AuxStream.negative p r t x.w) (transform (packed x p U k t))
+    realProduct (AuxStream.negative p r t x.w) (f (packed x p U k t))
   round (v / ((r-1 : ℕ) : ℚ))
+
+theorem roundedWith_eq (f : Task d → ℚ × ℚ) (g h : (ZMod p)ˣ) (U r : ℕ)
+    (k : Fin d × Fin d) :
+    roundedWith f (AuxStream.prepare g h d r) p U k =
+      RationalInput.rounded (r-1) (RationalInput.transform (Exponentials.negativeRoot p) r)
+        (fun t => f (ContinuousSolver.request g h U r k t)) := by
+  simp only [roundedWith, AuxStream.sum_eq, AuxStream.negative_eq, packed_eq, RationalInput.rounded]
+
+def residueWith (f : Task d → ℚ × ℚ) (g h : (ZMod p)ˣ) (U r : ℕ) : ℕ :=
+  let x := AuxStream.prepare g h d r
+  (∑ k ∈ Recover.indices p d U, (roundedWith f x p U k : ZMod r)).val
+
+theorem residueWith_eq (f : Task d → ℚ × ℚ) (g h : (ZMod p)ˣ) :
+    residueWith f g h = RationalInput.residues p (d := d)
+      (RationalInput.transform (Exponentials.negativeRoot p))
+      (fun U r k t => f (ContinuousSolver.request g h U r k t)) := by
+  funext U r
+  simp only [residueWith, roundedWith_eq, RationalInput.residues]
+
+/-- The original uniform-degree specialization. -/
+def rounded (x : AuxStream.Data r d) (p U : ℕ) (k : Fin d × Fin d) : ℤ :=
+  roundedWith transform x p U k
 
 theorem rounded_eq (g h : (ZMod p)ˣ) (U r : ℕ) (k : Fin d × Fin d) :
     rounded (AuxStream.prepare g h d r) p U k =
       RationalInput.rounded (r-1) (RationalInput.transform (Exponentials.negativeRoot p) r)
-        (fun t => transform (ContinuousSolver.request g h U r k t)) := by
-  simp only [rounded, AuxStream.sum_eq, AuxStream.negative_eq, packed_eq, RationalInput.rounded]
+        (fun t => transform (ContinuousSolver.request g h U r k t)) :=
+  roundedWith_eq transform g h U r k
 
-def residue (g h : (ZMod p)ˣ) (d U r : ℕ) : ℕ :=
-  let x := AuxStream.prepare g h d r
-  (∑ k ∈ Recover.indices p d U, (rounded x p U k : ZMod r)).val
+def residue (g h : (ZMod p)ˣ) (d : ℕ) : ℕ → ℕ → ℕ :=
+  residueWith (d := d) transform g h
 
 theorem residue_eq (g h : (ZMod p)ˣ) (d : ℕ) :
     residue g h d = RationalInput.residues p (d := d)
       (RationalInput.transform (Exponentials.negativeRoot p))
-      (fun U r k t => transform (ContinuousSolver.request g h U r k t)) := by
-  funext U r
-  simp only [residue, rounded_eq, RationalInput.residues]
+      (fun U r k t => transform (ContinuousSolver.request g h U r k t)) :=
+  residueWith_eq transform g h
 
 /-- The general branch always uses the finite continuous transform,
 even for small inputs. Its conservative numerical constants are large. -/

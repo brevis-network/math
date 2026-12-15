@@ -4,6 +4,8 @@
 
 The solver returns the least $x\ge 0$ with $g^x=h$ or detects nonmembership. The timed examples use the short-interval branch and perform the lattice sums, weighted Fourier inversion and streamed block reconstruction. Two separate experiments check complete bilinear sums with one long axis. The full conservative long-interval schedule is too large to time on these inputs.
 
+The [subsequent modular experiments](MOMENTS.md) check both long sums with exact rational moments, test a 9,215-degree cell and carry a moving-axis calculation through weighted inversion and small-field reconstruction. The historical measurements below are unchanged.
+
 ## Run the examples
 
 Run these commands from the directory containing `continuous_prefix.py`, with the DLog Python dependencies installed. The recorded runs used CPython 3.12.12 and python-flint 0.9.0.

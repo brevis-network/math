@@ -6,9 +6,9 @@
 
 ### [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/)
 
-`dlog` · 13 December 2026 · [Version 2.2](https://github.com/kzoacn/math/tree/dlog-v2.2)
+`dlog` · 16 December 2026 · [Version 2.3](https://github.com/kzoacn/math/tree/dlog-v2.3) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v2.3)
 
-[PDF](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Short proof guide](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/short-proof.md) · [TeX](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/build/) · [Citation](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/CITATION.cff) · [Formalization](lean/dlog/) · [Experiments](experiments/dlog/)
+[PDF](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Short proof guide](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/short-proof.md) · [中文导读](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/GUIDE.zh.md) · [TeX](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/build/) · [Citation](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/CITATION.cff) · [Formalization](lean/dlog/) · [Experiments](experiments/dlog/)
 
 The polynomial-space result is Theorem 1.1. Start with [the least-exponent statement](lean/dlog/DLog/Polyspace/DiscreteLog.lean#L51), [polynomial divisibility](lean/dlog/DLog/Polyspace/DiscreteLog.lean#L59) or [the weighted work theorem](lean/dlog/DLog/Polyspace/DiscreteLog.lean#L91).
 
@@ -24,6 +24,11 @@ The polynomial-space result is Theorem 1.1. Start with [the least-exponent state
 | [§8](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/build/cost.tex) | Bit time and working space | [Weighted work](lean/dlog/DLog/Polyspace/ContinuousCost.lean) · [Storage inequalities](lean/dlog/DLog/Polyspace/Resources.lean) |
 | [§9](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/build/evidence.tex) | Formal scope, checks and limitations | [Reproduction](lean/dlog/verification/) · [Reference solver](experiments/dlog/CONTINUOUS_PREFIX.md) · [Comparisons](experiments/dlog/benchmarks/) |
 | [Appendix A](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/build/reduction.tex) | Exact lattice reduction and intermediate bit lengths | [Kannan reduction](lean/dlog/DLog/Kannan.lean) · [Realization](lean/dlog/DLog/Realization.lean) |
+
+#### New in version 2.3
+
+- [Adaptive solver and correctness](lean/dlog/DLog/Polyspace/MomentTransform.lean) · [Unscaled moments](lean/dlog/DLog/Polyspace/MomentTable.lean) · [Binary splitting](lean/dlog/DLog/Polyspace/MomentSplit.lean) · [Local storage](lean/dlog/DLog/Polyspace/MomentStorage.lean)
+- [Numerical results and reproduction](experiments/dlog/MOMENTS.md) · [Centered remainder](lean/dlog/DLog/Polyspace/MomentError.lean) · [Exact Lean and Python comparisons](lean/dlog/verification/moments.txt)
 
 [Earlier versions](history.md) retain their original code and paper snapshots.
 

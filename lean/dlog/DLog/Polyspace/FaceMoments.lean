@@ -696,25 +696,31 @@ theorem denominator_pos {q : ℕ} (hq : 0 < q) (N l : ℕ) :
 
 variable [CharZero K] {R : Type*} [CommRing R]
 
-/-- Clear each one-variable monomial integral by the same factorial.
-The coefficient homomorphism can, for instance, embed Gaussian integers. -/
-theorem cube_denominator (φ : R →+* K) {f : MvPolynomial ι K} (g : MvPolynomial ι R)
-    (r : K) (hg : MvPolynomial.map φ g = C r * f) (L : ℕ) (hf : f.totalDegree ≤ L) :
-    ((L+1).factorial : K) ^ Fintype.card ι * (r * cube f) ∈ φ.range := by
+/-- Any common multiple of the one-variable monomial denominators works. -/
+theorem cube_clear (φ : R →+* K) {f : MvPolynomial ι K} (g : MvPolynomial ι R)
+    (r : K) (hg : MvPolynomial.map φ g = C r * f) (L : ℕ) (hf : f.totalDegree ≤ L)
+    (U : ℕ) (hu : ∀ j ≤ L, j+1 ∣ U) :
+    (U : K) ^ Fintype.card ι * (r * cube f) ∈ φ.range := by
   have hc (d : ι →₀ ℕ) : φ (coeff d g) = r * coeff d f := by
     rw [← coeff_map, hg, coeff_C_mul]
   rw [f.as_sum, map_sum, mul_sum, mul_sum]
   refine Subring.sum_mem _ fun d hd => ?_
-  refine RingHom.mem_range.mpr ⟨coeff d g * ∏ i, (↑((L+1).factorial / (d i+1)) : R), ?_⟩
-  have hdiv (i : ι) : d i + 1 ∣ (L+1).factorial := by
+  refine RingHom.mem_range.mpr ⟨coeff d g * ∏ i, (↑(U / (d i+1)) : R), ?_⟩
+  have hdiv (i : ι) : d i + 1 ∣ U := by
     have hi := (le_degreeOf_of_mem_support i hd).trans ((degreeOf_le_totalDegree f i).trans hf)
-    exact Nat.dvd_factorial (Nat.succ_pos _) (Nat.succ_le_succ hi)
-  have hfactor (i : ι) : φ (↑((L+1).factorial / (d i+1)) : R) =
-      ((L+1).factorial : K) * ((d i : K)+1)⁻¹ := by
+    exact hu _ hi
+  have hfactor (i : ι) : φ (↑(U / (d i+1)) : R) =
+      (U : K) * ((d i : K)+1)⁻¹ := by
     rw [map_natCast, Nat.cast_div_charZero (hdiv i), Nat.cast_add_one, div_eq_mul_inv]
   rw [map_mul, hc, map_prod, cube_monomial]
   simp only [hfactor, prod_mul_distrib, prod_const, card_univ]
   ring
+
+/-- The original factorial choice of common multiple. -/
+theorem cube_denominator (φ : R →+* K) {f : MvPolynomial ι K} (g : MvPolynomial ι R)
+    (r : K) (hg : MvPolynomial.map φ g = C r * f) (L : ℕ) (hf : f.totalDegree ≤ L) :
+    ((L+1).factorial : K) ^ Fintype.card ι * (r * cube f) ∈ φ.range :=
+  cube_clear φ g r hg L hf _ fun _ hj => Nat.dvd_factorial (Nat.succ_pos _) (Nat.succ_le_succ hj)
 
 /-- The same denominator works at every Taylor order up to the cutoff. -/
 theorem moment_denominator (φ : R →+* K) {p : MvPolynomial ι K}

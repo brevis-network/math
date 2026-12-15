@@ -1,6 +1,6 @@
 # Why the polynomial-space algorithm works
 
-[Preprint v2.2](paper.pdf) · [Formal statements](../../lean/dlog/DLog/Polyspace/DiscreteLog.lean) · [Worked computations](../../experiments/dlog/CONTINUOUS_PREFIX.md)
+[Preprint v2.3](paper.pdf) · [Formal statements](../../lean/dlog/DLog/Polyspace/DiscreteLog.lean) · [Worked computations](../../experiments/dlog/CONTINUOUS_PREFIX.md)
 
 Let $q=p^m$. The field is presented by a monic irreducible polynomial of degree $m$ over $\mathbb F_p$. For any nonzero $g,h$, we want the least $x\ge0$ with $g^x=h$, including a decision when no solution exists. The bound is deterministic worst-case $L_q[1/2,2\sqrt6]$ bit time and $(\log q)^{O(1)}$ working bits. This guide explains where the coefficient and the space saving enter. The linked sections supply the estimates and the proof of the bit bounds.
 
@@ -66,6 +66,8 @@ Subtract the reference phase, which can be reduced modulo one exactly. The remai
 
 A table of all faces would be exponentially large. Instead, for each prescribed pair of nested faces split every path at its unique halfway face. Recompute each half sequentially. For a dimension gap $a$, the sum takes $2^{O(a)}$ matrix operations. Scale the transfers to clear powers of two in their denominators and compute modulo a sufficiently large power of two. Every full path has the same length. A common denominator bound for the final integral then recovers it exactly. This also controls the space needed for the fractions. See [§7](build/integration.tex).
 
+A second option is to recover each divided moment of the unscaled quadratic. If its coefficients have common denominator $S$, each order $j\le N$ is cleared by $S^j j!\operatorname{lcm}(1,\ldots,2N+1)^s$ on an $s$-dimensional cube. The modular computation adds a known binary shift. Bound each term separately to allow cancellation, then substitute the dyadic approximation to $\pi$ by [binary splitting](../../lean/dlog/DLog/Polyspace/MomentSplit.lean). Its denominator no longer enters the face modulus. The [adaptive solver](../../lean/dlog/DLog/Polyspace/MomentTransform.lean#L162) returns the original answer even when the selected degrees differ.
+
 ## 6. Optimize the exponent
 
 Write $\ell=\log_2 n$, $X=\sqrt{n\ell}$ and $d\sim c\sqrt{n/\ell}$. We have $\log_2 R_0=2n/d+O(\ell)$. Searches, block rescans and direct Fourier weights cost $R_0^3\operatorname{poly}(n)$. The $R_0^2\operatorname{poly}(n)$ bilinear sums each cost at most $2^{O(d)}X^{3d}\operatorname{poly}(n)$. The scale choices account for $2d$ powers of $X$ and the lattice tree for the other $d$.
@@ -78,4 +80,4 @@ $$
 
 Taking $c=\sqrt{8/3}$ gives $2\sqrt6$. Each traversal retains one path and polynomial-bit data. [Section 8](build/cost.tex) and [Appendix A](build/reduction.tex) give the bit analysis. No step searches for smooth numbers or assumes a smoothness estimate.
 
-[Section 9](build/evidence.tex) distinguishes the verified weighted work from the machine analysis and the small-field measurements. The constants are large even for very short digit intervals.
+[Section 9](build/evidence.tex) distinguishes the verified weighted work from the machine analysis and the small-field measurements. The [moving-center experiments](../../experiments/dlog/MOMENTS.md) cover two complete sums with one moving axis and 32 individual cells with two moving axes. The constants are large even for very short digit intervals.

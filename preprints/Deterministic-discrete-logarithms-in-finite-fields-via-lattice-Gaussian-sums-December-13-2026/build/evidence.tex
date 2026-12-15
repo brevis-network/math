@@ -2,9 +2,10 @@
 
 The proof of \tref{thm:main} is the mathematical argument above
 together with Appendix~\ref{sec:reduction}. The accompanying
-repository~\cite{code} contains the Lean 4 development, a Python
-implementation, independent checks and timing records. The bit bounds
-are asymptotic and the explicit precision constants are large.
+repository~\cite{code} contains the formalization in Lean
+4~\cite{lean} with Mathlib~\cite{mathlib}, a Python implementation,
+independent checks and timing records. The bit bounds are asymptotic
+and the explicit precision constants are large.
 
 \subsection{Scope of the formalization}\label{sec:lean}
 
@@ -42,6 +43,15 @@ allowing a face calculation even at internal nodes. The fixed
 polynomial and singly exponential weights absorb local costs.
 \end{itemize}
 
+The alternative transform of \sref{sec:defer} is also formalized.
+At a fixed degree, \code{MomentSplit.moments\_eq} identifies the
+binary split with evaluation of the scaled Taylor integral. Changing
+the degree can change a rounded intermediate value. The theorem
+\code{DLog.MomentTransform.solve\_eq} instead identifies the two
+final answers, using correctness and uniqueness of the least exponent.
+\code{DLog.MomentTransform.main} proves the block and weighted work
+bounds for the adaptive algorithm.
+
 Lean also bounds several storage requirements. For $n\ge32$,
 $\ceil{\log_2 W}\le1000(n+1)^4$ in the formal schedule. For
 each frequency the signed partial sums on the $128\lambda$ grid
@@ -53,7 +63,12 @@ coefficients is at most $2^L$ in absolute value, the selected exponent
 of the power-of-two modulus is at most
 $4096(s'+N+L+1)^9$, where $s'$ is the cube dimension and $N$ the
 Taylor degree. The proof also bounds every transfer entry and vertex
-moment. The full multitape bit-time and peak-space estimates,
+moment. For the unscaled input of \sref{sec:defer},
+\code{MomentWorkspace.payload\_le} bounds the bits for the pending
+modular matrices and the result by $82080(s'+N+L+1)^{12}$ under
+the same coefficient size convention. This counts an encoding of
+the matrix entries. It excludes temporary arithmetic, indices and
+the rest of the solver. The full multitape bit-time and peak-space estimates,
 including the explicit remainder in~\eqref{eq:main}, are proved by
 hand.
 
@@ -62,8 +77,12 @@ The rational transform and the prime-field solver
 field wrapper uses noncomputable Mathlib operations on quotient rings.
 Its theorem concerns the mathematically specified algorithm. The
 Python implementation and measured runs are checked separately.
+With Lean 4.33.1 the kernel replay covered 274 library modules and
+ten supplementary modules. An audit of the library found 15,054
+declarations, including 10,414 theorems, with no axioms beyond
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 
-\subsection{Short axes in the reference implementation}\label{sec:short}
+\subsection{The reference implementation}\label{sec:short}
 
 The implementation uses \eqref{eq:digits} and can tighten the
 coefficient bound with actual base degrees and coefficient sums.
@@ -95,13 +114,24 @@ and Gaussian one at a time. Even $2^{8\lambda}$ such errors and
 roundings fit in the accuracy budget. For a mixed box the implementation
 uses~\eqref{eq:ball} and rounds the final sum to the same output grid.
 
-For long axes, the Python program applies the face transfers to a
-vector of scaled moments $M_j=S^j j! I_j$, with $S$ a multiple of
-the coefficient denominator. It chooses an additional binary shift
-per dimension to remove powers of two from the local denominators.
-Every path passes through the same dimensions, so the total scale
-is independent of the path. This is a vector implementation of the
-common scaling argument in \lref{lem:moments}.
+For long axes, the Python program applies the transfers to scaled
+moments $S^j j! I_j$ of the unscaled quadratic as in \sref{sec:defer}.
+An additional binary shift per dimension clears powers of two
+from the local denominators. Every path passes through the same
+dimensions, so the total shift is independent of the path.
+
+For $s\le4$ one can feed successive root orders directly to
+\eqref{eq:splitmoment}. In layer $k$ a face with $l$ free variables
+computes order $j=k-l$ when $0\le j\le N+s-l$. Visit lower dimensions
+first. In~\eqref{eq:face1} the previous order on this face and the
+same order on a child both belong to layer $k-1$. In~\eqref{eq:face2}
+the next order on a child is already in layer $k$. Two layers use
+at most $2\cdot3^4=162$ complex residue slots, independent of $N$.
+\code{MomentLayers.root} verifies this scheduling argument given
+the local recurrences. Larger dimensions use the middle-face split
+to avoid storing all faces. On ten test cells, independent Lean and
+Python calculations agreed exactly on 53 complex rational moments
+and on evaluation at $-5/24$.
 
 \subsection{What the experiments test}
 
@@ -112,7 +142,8 @@ There were 269 solvable pairs. Of 3,899 nonempty prefixes, ten had
 positive counts divisible by $p$. These tests exercise the lift,
 root selection, short multipliers, signed CRT and bisection.
 
-The complete numerical solver was also run on small fields.
+We retain the short-axis runs of version 2.2 here and in
+Tables~\ref{tab:timings} and~\ref{tab:storage}.
 In $\F_4$ with $Y^2=Y+1$, base $Y$ and target $Y+1$, the counts for
 prefix lengths $3,1,2$ were $1,0,0$, giving the least exponent two.
 The computation used 38 scalar evaluations and 6,963 lattice sums.
@@ -122,17 +153,91 @@ in 377.61 seconds. For $\F_9$ with $Y^2=2$ the target $2$ gave
 exponent two in 156.97 seconds, again with base $Y$. The latter
 two figures are single runs. All three examples used short axes.
 
-Two further checks cover sums with one long axis and a singleton
-second axis. They evaluate
-$\sum_{x=0}^{L-1}\ee(\alpha x+\beta)$ with the same moving centers
-and enumeration, integrating one variable analytically and using
-complex ball quadrature for the other. At $L=257$, $\alpha=1/3$,
-$\beta=1/5$ the absolute discrepancy from direct summation was
-below $3.48\cdot10^{-55}$. At $L=2^{31}-1$, $\alpha=1/(L-1)$,
-$\beta=3/(L-1)$ it was below $3.98\cdot10^{-47}$ relative to the
-identity that a full period cancels and one term remains. Both
-bounds include the example-specific truncation estimates. The
-modular moment routine was separately checked on individual cells.
+\subsection{Checks with moving centers}\label{sec:checks}
+
+\paragraph{Two complete sums.}
+Fix the second axis at one, leaving
+$\sum_{x=0}^{L-1}\ee(\alpha x+\beta)$. We checked every retained
+integral in two complete sums. The checks use the same geometric
+traversal with example-specific truncations and degrees. They use
+Arb and Acb ball arithmetic~\cite{arb} through python-flint 0.9.0.
+For each term, write $q_0=z_*+w$, centering the real and imaginary
+ranges at their midpoints. Given $-\operatorname{Re}q_0\ge l\ge0$
+and $|w|\le H$, the segment from $\pi z_*$ to $\pi q_0$ lies
+in the half-plane $\operatorname{Re}z\le-\pi l$. Thus
+\[
+ |e^{\pi q_0}-e^{\pi z_*}E_{k-1}(\pi w)|
+ \le e^{-\pi l}(\pi H)^k/k!.
+\]
+We used rational energy extrema and the affine phase to bound $H$,
+selected $k$ by interval comparisons and evaluated the exact moments
+of $w$ at $\pi$ in ball arithmetic. A separate calculation integrated
+one coordinate with the error function and used complex ball
+quadrature~\cite{quad} for the other. The enclosures overlapped
+for all 19,201 integrated terms.
+
+For $L=257$ we used $(\alpha,\beta)=(1/3,1/5)$ and a direct sum
+as reference. For $L=2^{31}-1$ we used
+$(\alpha,\beta)=(1,3)/(L-1)$. A full period then cancels, leaving
+$\ee(\beta)$. The bounds in Table~\ref{tab:moving} include the
+window error, omitted cells, lattice tails and terms bounded
+directly by their minimum energy.
+
+\begin{table}[ht]
+\centering
+\caption{Complete sums with one moving axis. The last column bounds
+the absolute discrepancy from the reference after summation.}
+\label{tab:moving}
+\smallskip
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & Cells visited & Terms integrated & Moments & Discrepancy \\
+\midrule
+257 & 201,537 & 3,540 & 84,531 & $<2^{-280}$ \\
+2,147,483,647 & 678,445 & 15,661 & 1,834,809 & $<2^{-1240}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{One cell at the solver's precision.}
+For the cell with $L=257$, $s_0=257/64$, $0\le t\le3$ and
+$3\le v\le6$, the unscaled exponent is
+$-s_0^2/9-(t+v)^2/3+2\ii s_0t/3$. Mapping to the unit cube gives
+$C=s_0\sqrt{27}\,\ee(1/30)$ in~\eqref{eq:integral} and
+$24H_*<256\lambda$ with $\lambda=36$. The adaptive rule in
+\sref{sec:integration} gives $N=9,215$. We used 9,216 working
+bits and 4,608 fractional output bits. A separate error-function
+formula enclosed each component within half a grid unit of its
+returned integer after scaling. The modulus selector gives
+85,212,246 bits with $\pi'$ in the coefficients and 301,253 bits
+with the scalar deferred. We ran only the smaller modulus.
+With this same modulus, two fresh Python processes returned
+identical integers. Peak resident memory was 4,125,932 KiB for
+full face vectors and 363,924 KiB for the two layers. These
+measurements include the interpreter and arithmetic temporaries.
+
+\paragraph{Two moving axes.}
+For sides 257 and 263 we checked 32 four-dimensional cells. An
+independent expansion of just the coupling between two coordinates
+$u,t$ gives products of lower-dimensional integrals. After absorbing
+constant and linear terms the coupling is
+$2\pi\ii c(u-1/2)(t-1/2)$ on the unit square. Its expansion through
+order $k-1$ has error at most $(\pi|c|/2)^k/k!$ before the external
+amplitude, since the remaining real exponent is nonpositive.
+Each cell agreed with the separate calculation to absolute error
+below $2^{-280}$. This check covers individual terms of the box.
+
+\paragraph{Weighted inversion and search.}
+For $r=7$ the length-257 sum of $[2\cdot3^x]_7$ is 900.
+Three positive frequencies and conjugate symmetry recovered
+$4\bmod 7$. To exercise the search with moving centers at small
+sizes, a separate test forced a two-point digit through the
+continuous branch. It checked all 13 nonzero ordered pairs over
+$\F_3$ and $\F_4$, including 576 auxiliary residues and 35 nonempty
+prefixes. The default rule treats such digits as short. We have
+no complete two-long-axis sum or full solver timing with a naturally
+long axis.
 
 \subsection{Comparison on small prime fields}
 
@@ -144,6 +249,7 @@ in three fresh processes per input, excluding imports and independent
 answer checks. All nine cases used short axes. For $2^x=12\bmod 23$,
 the program evaluated $2{,}724{,}304$ lattice sums.
 
+\newpage
 \begin{table}[ht]
 \centering
 \caption{Median wall time per call. The prefix column is in seconds.
@@ -171,16 +277,18 @@ $p$ & $g$ & $h$ & $o$ & $x$ & Prefix (s) & BSGS ($\mu$s)
 \end{table}
 
 For each control we took the median of 21 batch averages over
-4,096 calls each. Baby-step giant-step (BSGS) rebuilds its table
-using the bound $p-1$. Pollard's rho~\cite[Chapter~3]{hac} receives
-the exact order in one experiment. In the other it first computes
-the order by successive powers. Both timings include the membership
-test, random starts and retries on noninvertible collisions. On the
+4,096 calls each. Our controls adapt Algorithms~3.56 and~3.60
+of~\cite{hac}. Baby-step giant-step (BSGS) rebuilds its table
+using the bound $p-1$. The textbook rho algorithm assumes prime
+order. Our Pollard rho control allows composite orders and restarts
+on noninvertible collisions. It receives the exact order in one
+experiment and computes it by successive powers in the other.
+Both timings include the membership test, random starts and retries. On the
 two insoluble inputs the membership test ends the calculation before
 any random walk. The raw records, seeds and verification commands
 are available in~\cite{code}.
 
-\subsection{Scale of the computation}
+\subsection{Operation counts and memory}
 
 BSGS has the shortest median time on the seven soluble inputs in
 Table~\ref{tab:timings}. Table~\ref{tab:storage} gives operation
@@ -212,7 +320,11 @@ $q$ & $g$ & $h$ & Trials & Evaluations & Lattice sums & Peak RSS (KiB)\\
 \end{tabular}
 \end{table}
 
-For an illustration with long axes let $n=64$, $d=6$ and $b=66$.
+\clearpage
+\subsection{Limits of the measurements}\label{sec:limits}
+
+To see the gap between evaluating a cell and solving a long-axis
+instance, take $n=64$, $d=6$ and $b=66$.
 Take two copies of the last digit box of $[0,2^{64}-1)$, with side
 lengths $2048,2048,2048,2048,2048,511$ in \sref{sec:bases}. Here
 $\lambda=234$, $\Delta=3$, and the two values of $J$ in
@@ -234,11 +346,33 @@ retained rectangles for one frequency. This count uses truncated
 polynomial products. We have no timing for a complete solve with such
 long axes and infer no practical crossover point.
 
-\subsection*{Provenance and availability}
+\subsection*{Reproduction and provenance}
+The versioned materials in~\cite{code} separate the following checks.
+From the repository root, use \code{make RESULT=dlog} followed by
+one of the targets below. The records give the toolchain versions
+and the individual commands.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Target & Scope \\
+\midrule
+\code{check-paper} & Rebuild the source archive and compare the PDF bytes.\\
+\code{check-results} & Recompute the tables from recorded data.\\
+\code{test} & Run the Python solver and benchmark tests.\\
+\code{check-lean} & Build, audit dependencies and replay the proofs.\\
+\code{check-moments} & Repeat the numerical checks in \sref{sec:checks}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two resident memory measurements for the shifted cell are
+separate runs. The numerical checks compare the computed integers
+and enclosures. They impose no threshold on measured time or memory.
+
 The author proposed the research objective. OpenAI Codex contributed
 substantially to the algorithm design, mathematical derivations,
 Lean formalization, experiment code, computational checks and drafting
-of this manuscript. The versioned materials are available in~\cite{code}.
+of this manuscript.
 This preprint and its LaTeX sources are distributed under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 The Lean development and software use the MIT License.

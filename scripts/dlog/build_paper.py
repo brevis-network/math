@@ -1,6 +1,7 @@
 """Compile the pdfLaTeX sources as they will appear in the submission archive."""
 
 import argparse
+from calendar import timegm
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -17,7 +18,7 @@ PAPER = ROOT / "preprints" / (
     "Deterministic-discrete-logarithms-in-finite-fields-via-"
     "lattice-Gaussian-sums-December-13-2026"
 )
-STAMP = (2026, 12, 13, 0, 0, 0)
+STAMP = (2026, 12, 16, 0, 0, 0)
 PDF = PAPER / "paper.pdf"
 SOURCE_HASH = PAPER / "hexagon-source.sha256"
 SUBMISSION = ROOT / "dist" / HERE.name / "hexagon-source.zip"
@@ -46,7 +47,7 @@ def compile_paper(source_zip):
         with ZipFile(BytesIO(source_zip)) as bundle:
             bundle.extractall(work)
         env = os.environ.copy()
-        env.update(SOURCE_DATE_EPOCH="1797120000", FORCE_SOURCE_DATE="1",
+        env.update(SOURCE_DATE_EPOCH=str(timegm(STAMP)), FORCE_SOURCE_DATE="1",
                    TEXMFHOME=str(work / "empty-texmf"))
         for _ in range(3):
             result = subprocess.run(
@@ -78,6 +79,8 @@ def main():
     if args.check:
         if not SOURCE_HASH.is_file() or SOURCE_HASH.read_bytes() != checksum:
             raise SystemExit("The source ZIP differs from the recorded SHA-256 digest.")
+        if SUBMISSION.exists() and SUBMISSION.read_bytes() != data:
+            raise SystemExit("The local ZIP is stale. Rebuild it with make RESULT=dlog paper.")
         if not PDF.is_file() or document != PDF.read_bytes():
             raise SystemExit("PDF differs. Check the TeX distribution, fonts and source files.")
         print("The source ZIP matches its digest and the rebuilt PDF is byte-identical.")

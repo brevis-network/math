@@ -2,6 +2,81 @@ import DLog
 
 /-! Selected proof dependencies of the polynomial-space construction. -/
 
+-- Denominators, binary splitting and integer sizes
+#print axioms FaceMoments.cube_clear
+#print axioms ModularIntegral.input_clears_of_dvd
+#print axioms DLog.MomentDenominator.axisDen_dvd
+#print axioms DLog.MomentDenominator.axisDen_pos
+#print axioms DLog.MomentDenominator.axisDen_clears
+#print axioms DLog.MomentDenominator.coefficientDen_dvd
+#print axioms DLog.MomentDenominator.coefficientDen_pos
+#print axioms DLog.MomentDenominator.clears
+#print axioms DLog.MomentDenominator.row_clears
+#print axioms DLog.MomentDenominator.shared_pos
+#print axioms DLog.MomentDenominator.shared_clears
+#print axioms DLog.MomentDenominator.shared_dvd
+#print axioms DLog.MomentDenominator.shared_le
+#print axioms DLog.MomentSplit.join_empty
+#print axioms DLog.MomentSplit.join_assoc
+#print axioms DLog.MomentSplit.linear_add
+#print axioms DLog.MomentSplit.split_eq
+#print axioms DLog.MomentSplit.linear_gain
+#print axioms DLog.MomentSplit.aligned
+#print axioms DLog.MomentSplit.exactValue_eq
+#print axioms DLog.MomentSplit.integers_eq
+#print axioms DLog.MomentSplit.rows_eq
+#print axioms DLog.MomentSplit.compatible
+#print axioms DLog.MomentSplit.evaluate_eq
+#print axioms DLog.MomentSplit.moments_eq
+#print axioms DLog.MomentStorage.combine
+#print axioms DLog.MomentStorage.intervals
+#print axioms DLog.MomentStorage.encoded_bound
+#print axioms DLog.MomentStorage.input_size
+#print axioms DLog.MomentStorage.main
+#print axioms DLog.MomentTable.encoding_size
+#print axioms DLog.MomentTable.horner_height
+#print axioms DLog.MomentTable.evaluate_size
+
+-- Deferred scalar and centered Taylor calculation
+#print axioms DLog.MomentTable.decodeRow_eq
+#print axioms DLog.MomentTable.readRows_eq
+#print axioms DLog.MomentTable.guardBits_bound
+#print axioms DLog.MomentTable.moment_bound
+#print axioms DLog.MomentTable.compute_eq
+#print axioms DLog.MomentTable.horner_eq
+#print axioms DLog.MomentTable.evaluateAt_eq
+#print axioms DLog.MomentTable.valueAt_integral
+#print axioms DLog.MomentTable.moments_eq
+#print axioms DLog.MomentTable.row_size
+#print axioms DLog.MomentTable.guardBits_le
+#print axioms DLog.MomentTable.precision
+#print axioms DLog.MomentError.segment
+#print axioms DLog.MomentError.integrated
+#print axioms DLog.MomentError.Mixed.min_base
+#print axioms DLog.MomentError.Mixed.energy_bounds
+#print axioms DLog.MomentError.Mixed.ordered
+#print axioms DLog.MomentError.Mixed.leaf_q
+#print axioms DLog.MomentError.Mixed.radius
+#print axioms DLog.MomentError.Mixed.error
+#print axioms DLog.MomentTransform.output_eq
+#print axioms DLog.MomentTransform.instrumented
+#print axioms DLog.MomentTransform.positive
+#print axioms DLog.MomentTransform.valid
+#print axioms DLog.MomentTransform.size
+#print axioms DLog.MomentTransform.total_eq
+#print axioms DLog.MomentTransform.partial_sums
+#print axioms DLog.MomentTransform.refines
+#print axioms DLog.MomentTransform.close
+#print axioms DLog.MomentTransform.prime_eq
+#print axioms DLog.MomentTransform.prime_correct
+#print axioms DLog.MomentTransform.prime_main
+#print axioms DLog.MomentTransform.count_correct
+#print axioms DLog.MomentTransform.solve_eq
+#print axioms DLog.MomentTransform.solve_correct
+#print axioms DLog.MomentTransform.main
+#print axioms DLog.StreamTransform.roundedWith_eq
+#print axioms DLog.StreamTransform.residueWith_eq
+
 -- AllFields
 #print axioms DLog.AllFields.correct
 #print axioms DLog.AllFields.exact_prefix

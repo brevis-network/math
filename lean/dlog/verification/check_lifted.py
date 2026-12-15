@@ -22,7 +22,8 @@ def main():
         paths = [str(Path(x).resolve()) for x in env.get("LEAN_PATH", "").split(os.pathsep) if x]
         env["LEAN_PATH"] = os.pathsep.join([out, *paths])
         env["LEAN_NUM_THREADS"] = "1"
-        for name in ("PrimeField", "Extension", "RootCRT", "SingleRoot", "Blocks"):
+        for name in ("PrimeField", "Extension", "RootCRT", "SingleRoot", "Blocks",
+                     "MomentRows", "MomentWorkspace", "MomentLayers", "Coupled", "Moments"):
             file = name + ".lean"
             copyfile(src/file, tmp/file)
             print("Compiling", file, flush=True)

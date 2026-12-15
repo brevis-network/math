@@ -20,6 +20,17 @@ python3 -B audit_prefix.py --schedule --fields 2 3 4 5 7 8 9 11 13 | diff - veri
 python3 -B measure_prefix.py --summarize verification | diff - verification/prefix-summary.csv
 ~~~
 
+## Moving centers in version 2.3
+
+Run `make RESULT=dlog check-moments MOMENT_WORKERS=4` at the repository root to compare all four numerical transcripts. The [method and precision guide](../MOMENTS.md) includes the independent references and the separate memory measurement commands.
+
+| Record | Coverage |
+| --- | --- |
+| [Single moving axis](moment-boxes.txt) | Both complete sums in Table 2 and the 19,201 term comparisons. |
+| [Two moving axes](moment-coupled.txt) | 32 four-dimensional cells for side lengths 257 and 263. |
+| [Weighted inversion and search](moment-recovery.txt) | One residue at length 257 and a forced moving axis for all 13 input pairs over the fields of order three and four. |
+| [Shifted cell](moment-cell.txt) · [Memory](moment-memory.txt) | The adaptive degree of 9,215, grid rounding and peak process RSS with two different traversals. |
+
 ## Earlier numerical checks and transcripts
 
 The text files in this directory pair commands with selected output. Run the Python commands from `experiments/dlog/` after [installing the dependencies](../README.md), with assertions enabled. Commands in the records start with `$`. Some transcripts omit progress lines or individual traces. The 98 tests in [the original log](core.txt) predate the [five block reconstruction tests](blocks.txt). The [benchmark data](../benchmarks/README.md) keep the timed runs separate from these correctness checks.

@@ -27,6 +27,10 @@ status:
   scope: >-
     Correctness for all promised field inputs, a polynomial bound on block
     size, an eventual bound on weighted work, and local storage estimates.
+    An adaptive variant recovers unscaled moments in one modular traversal
+    and evaluates the Taylor polynomial by binary splitting. Its answers
+    agree with the original solver. The centered remainder estimate is
+    specialized to the mixed-cell experiments.
     The prime-field specialization accepts natural numbers. The construction
     supplies the primes, reduction and finite rational transform. It uses
     no order, generator or smoothness oracle.
@@ -84,6 +88,34 @@ status:
       file: DLog/Polyspace/Resources.lean
     - declaration: DLog.Resources.crt
       file: DLog/Polyspace/Resources.lean
+    - declaration: DLog.MomentDenominator.row_clears
+      file: DLog/Polyspace/MomentDenominator.lean
+    - declaration: DLog.MomentTable.compute_eq
+      file: DLog/Polyspace/MomentTable.lean
+    - declaration: DLog.MomentTable.precision
+      file: DLog/Polyspace/MomentTable.lean
+    - declaration: DLog.MomentSplit.moments_eq
+      file: DLog/Polyspace/MomentSplit.lean
+    - declaration: DLog.MomentStorage.main
+      file: DLog/Polyspace/MomentStorage.lean
+    - declaration: DLog.MomentError.Mixed.error
+      file: DLog/Polyspace/MomentError.lean
+    - declaration: DLog.MomentTransform.refines
+      file: DLog/Polyspace/MomentTransform.lean
+    - declaration: DLog.MomentTransform.prime_main
+      file: DLog/Polyspace/MomentTransform.lean
+    - declaration: DLog.MomentTransform.solve_eq
+      file: DLog/Polyspace/MomentTransform.lean
+    - declaration: DLog.MomentTransform.main
+      file: DLog/Polyspace/MomentTransform.lean
+    - declaration: MomentRows.main
+      file: verification/MomentRows.lean
+    - declaration: MomentWorkspace.adapted_payload
+      file: verification/MomentWorkspace.lean
+    - declaration: MomentLayers.root
+      file: verification/MomentLayers.lean
+    - declaration: Coupled.error
+      file: verification/Coupled.lean
 
 fidelity:
   divergences: >-

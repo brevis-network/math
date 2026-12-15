@@ -77,7 +77,20 @@ run_cmd do
     ``DLog.UniformTail.gridBox, ``DLog.LeafCount.value, ``PrefixBlocks.reference,
     ``PrefixBlocks.Input.digitSum, ``PrefixBlocks.Input.count, ``PrefixBlocks.Input.prepared,
     ``PrefixBlocks.Input.algorithm, ``ModularIntegral.integrate]
+  let moments := [``DLog.MomentTransform.transform, ``DLog.MomentTransform.total,
+    ``DLog.LeafCount.familyScanWith, ``DLog.Direct.changes, ``DLog.LeafProgram.leafWith,
+    ``DLog.LeafProgram.adaptive, ``DLog.IntegralError.Leaf.adaptiveDegree,
+    ``DLog.MomentTable.compute, ``DLog.MomentTable.readRows, ``DLog.MomentDenominator.axisDen,
+    ``DLog.MomentSplit.split, ``DLog.MomentSplit.join, ``DLog.MomentDenominator.coefficientDen,
+    ``DLog.MomentTable.guardBits, ``ModularIntegral.scan, ``ModularIntegral.tableRun,
+    ``FacePaths.cube, ``DLog.AuxStream.negative, ``DLog.AuxStream.logarithm,
+    ``DLog.FiniteField.bisect, ``DLog.Kannan.reduce, ``DLog.BallStream.fold]
+  let noUniform := noTables ++ [``DLog.StreamTransform.transform, ``ModularIntegral.computeTaylor,
+    ``DLog.MomentTable.valueAt, ``DLog.IntegralError.Leaf.moments]
   for (start, expected, excluded) in [
+      (``DLog.MomentTransform.solve, moments ++ fullBlocks, noUniform),
+      (``DLog.MomentTransform.prime, moments ++ [``DLog.PrimeStream.solve,
+        ``DLog.PrimeStream.Source.cofactors, ``DLog.AuxStream.prepare], noUniform),
       (``DLog.DiscreteLog.solve, retained ++ fullBlocks, noTables),
       (``DLog.StreamTransform.solve, retained ++ [``DLog.PrimeStream.solve,
         ``DLog.PrimeStream.Source.cofactors, ``DLog.AuxStream.prepare], noTables),

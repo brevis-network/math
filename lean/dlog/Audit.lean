@@ -49,6 +49,20 @@ run_cmd do
 #print axioms PrefixBlocks.FieldInput.canonical_supply
 #print axioms ModularIntegral.computeTaylor_eq
 
+-- Deferred scalar evaluation and centered mixed quadrature.
+#print axioms DLog.MomentTable.compute_eq
+#print axioms DLog.MomentTable.moments_eq
+#print axioms DLog.MomentTable.row_size
+#print axioms DLog.MomentTable.precision
+#print axioms DLog.MomentDenominator.shared_clears
+#print axioms DLog.MomentSplit.evaluate_eq
+#print axioms DLog.MomentStorage.main
+#print axioms DLog.MomentError.Mixed.error
+#print axioms DLog.MomentTransform.refines
+#print axioms DLog.MomentTransform.prime_correct
+#print axioms DLog.MomentTransform.solve_eq
+#print axioms DLog.MomentTransform.main
+
 -- Prerequisites and earlier variants.
 #print axioms DLog.Measured.main
 #print axioms DLog.Measured.operations_le

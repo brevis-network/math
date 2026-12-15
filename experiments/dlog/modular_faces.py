@@ -11,6 +11,7 @@ matrices nor an expanded Taylor polynomial are constructed. A fixed-size
 leaf cache avoids repeated work on small cubes.
 """
 
+from dataclasses import dataclass
 from functools import lru_cache
 from itertools import combinations, product
 from math import factorial, lcm
@@ -102,6 +103,15 @@ def _correction(bits, odd):
     return (-pow(2, -bits, odd)) % odd
 
 
+@dataclass(frozen=True)
+class _Rule:
+    dim: int
+    shift: int
+    denominator: int
+    children: tuple
+    factor: tuple | None
+
+
 class _Cube:
     def __init__(self, real, imag, degree):
         self.real, self.imag, self.n = real, imag, degree
@@ -123,6 +133,7 @@ class _Cube:
         self.bits = self.denom.bit_length() + extra + 2
         # FLINT avoids slow Python long division for large moduli.
         self.integer = fmpz if self.bits >= 3072 else int
+        self.unit = self.integer(self.unit)
         self.mask = (self.integer(1) << self.bits) - 1
         self.cache = {}
 
@@ -147,12 +158,15 @@ class _Cube:
             y = (y + (((y % odd)*a % odd) << k)) // odd
         return (x << shift) & self.mask, (y << shift) & self.mask
 
-    def vertex(self, c):
-        """Here M_j=(S*c)**j. Keep small signed integer representatives."""
+    def vertex_base(self, c):
         x0, y0 = (v*self.scale for v in c)
         if x0.q != 1 or y0.q != 1:
             raise ArithmeticError("nonintegral scaled vertex")
-        a, b = self.integer(x0.p), self.integer(y0.p)
+        return self.integer(x0.p), self.integer(y0.p)
+
+    def vertex(self, c):
+        """Here M_j=(S*c)**j. Keep small signed integer representatives."""
+        a, b = self.vertex_base(c)
         x, y = self.integer(1), self.integer(0)
         out = [(x, y)]
         for _ in range(self.n+self.s):
@@ -160,8 +174,8 @@ class _Cube:
             out.append((x, y))
         return out
 
-    def transition(self, face, edge=None):
-        """Apply an edge, or combine all children before forward substitution."""
+    def rule(self, face, edge=None):
+        """Prepare the same integral transfer for vector and diagonal traversal."""
         free, vectors, factor = _face(self.real, self.imag, face)
         dim = len(free)
         size = self.n+self.s-dim+1
@@ -183,41 +197,87 @@ class _Cube:
                 if not any(coefficient):
                     continue
                 pairs.append((coefficient, multiplier))
-                children.append((coord, side))
-        if not pairs:
-            return [(0, 0)]*size
+                children.append(face[:coord]+(side,)+face[coord+1:])
         if not offset:
             pairs.append((factor, self.scale >> e))
         den, nums = self.coefficients(pairs)
+        weights = tuple((child, nums[2*i], nums[2*i+1]) for i, child in enumerate(children))
+        return _Rule(dim, e, den*self.odd if offset else den, weights,
+                     None if offset else nums[-2:])
+
+    def step(self, rule, j, x, y, previous):
+        """Finish one moment by cancelling the binary part of the divisor."""
+        if rule.factor is None:
+            # M_j uses M_{j+1}/(S*(j+1)). Only the odd inverse is needed.
+            divisor = j+1
+        else:
+            # (dim+2j) M_j = boundary_j + j*S*f*M_{j-1}.
+            c, d = rule.factor
+            u, v = previous
+            x, y = x+j*(c*u-d*v), y+j*(c*v+d*u)
+            divisor = rule.dim+2*j
+        t = _valuation(divisor)
+        return self.divide(x, y, rule.denominator*(divisor >> t), rule.shift-t)
+
+    def transition(self, face, edge=None):
+        """Apply an edge, or combine all children before forward substitution."""
+        rule = self.rule(face, edge)
+        size = self.n+self.s-rule.dim+1
+        offset = int(rule.factor is None)
         acc = [(0, 0)]*size
-        for pos, (coord, side) in enumerate(children):
-            a, b = nums[2*pos:2*pos+2]
-            if edge is None:
-                values = self.complete(face[:coord]+(side,)+face[coord+1:])
-            else:
-                values = edge[2]
+        if not rule.children:
+            return acc
+        for child, a, b in rule.children:
+            values = self.complete(child) if edge is None else edge[2]
             for j in range(size):
                 x, y = values[j+offset]
                 u, v = acc[j]
                 acc[j] = u + a*x-b*y, v + a*y+b*x
-        if offset:
-            # M_j uses M_{j+1}/(S*(j+1)). Apply only the odd inverse.
-            for j, (x, y) in enumerate(acc, 1):
-                t = _valuation(j)
-                acc[j-1] = self.divide(x, y, den*self.odd*(j >> t), e-t)
-            return acc
-        # (dim+2j) M_j = boundary_j + j*S*f*M_{j-1}.
-        # Both terms have been divided by 2**e, restored after cancelling
-        # the exact binary part of dim+2j.
-        c, d = nums[-2:]
-        u = v = self.integer(0)
+        previous = (self.integer(0), self.integer(0))
         for j, (x, y) in enumerate(acc):
-            divisor = dim+2*j
-            t = _valuation(divisor)
-            u, v = self.divide(x+j*(c*u-d*v), y+j*(c*v+d*u),
-                               den*(divisor >> t), e-t)
-            acc[j] = u, v
+            previous = acc[j] = self.step(rule, j, x, y, previous)
         return acc
+
+    def diagonal(self):
+        """Stream the root in ascending order for the bounded leaf dimension.
+
+        At time k, a face with d free variables computes order j=k-d.
+        A singular edge needs order j+1 of a child of dimension d-1,
+        already computed at time k. Regular edges use time k-1, as does
+        the face's own previous moment. Retain only these two layers.
+        """
+        if self.s > _LEAF_DIM:
+            raise ValueError("diagonal traversal is limited to small cubes")
+        root = (-1,)*self.s
+        vertices, rules = [], []
+        for face in product((-1, 0, 1), repeat=self.s):
+            if -1 in face:
+                rules.append((face, self.rule(face)))
+            else:
+                a, b = self.vertex_base(_face(self.real, self.imag, face)[2])
+                vertices.append((face, a, b))
+        rules.sort(key=lambda item: item[1].dim)
+        zero = (self.integer(0), self.integer(0))
+        previous = {}
+        for k in range(self.n+self.s+1):
+            current = {}
+            for face, a, b in vertices:
+                if not k:
+                    current[face] = (self.integer(1), self.integer(0))
+                else:
+                    x, y = previous[face]
+                    current[face] = ((a*x-b*y) & self.mask, (a*y+b*x) & self.mask)
+            for face, rule in rules:
+                if rule.dim > k:
+                    break
+                x, y = zero
+                for child, a, b in rule.children:
+                    u, v = (current if rule.factor is None else previous)[child]
+                    x, y = x+a*u-b*v, y+a*v+b*u
+                current[face] = self.step(rule, k-rule.dim, x, y, previous.get(face, zero))
+            if k >= self.s:
+                yield current[root]
+            previous = current
 
     def lift(self, face, target, values):
         """Apply the sum of all path products by a middle-face split."""
@@ -283,20 +343,74 @@ class _Cube:
             x = (a + scale*x) & self.mask
             y = (b + scale*y) & self.mask
 
-        def recover(v):
-            half = self.integer(1) << (self.bits-1)
-            z = ((v*self.unit + half) & self.mask) - half
-            return Q(z, self.denom)
-        return recover(x), recover(y)
+        return Q(self.centered(x), self.denom), Q(self.centered(y), self.denom)
+
+    def centered(self, v):
+        half = self.integer(1) << (self.bits-1)
+        return ((v*self.unit + half) & self.mask) - half
+
+    def rows(self):
+        """Recover the divided moments in descending order with one traversal.
+
+        At row j the denominator is unit * 2**sum(h) * S**j * j!.
+        This divides the final denominator. Each individual moment has
+        magnitude at most min((1+height)**n, exp(height)), so the same
+        modular width used for the Taylor sum also works for every row.
+        """
+        terms = self.complete((-1,)*self.s)
+        den = self.integer(self.denom)
+        for j in range(self.n, -1, -1):
+            x, y = terms[j]
+            yield j, self.centered(x), self.centered(y), den
+            if j:
+                den //= self.scale*j
+
+    def scaled(self, scalar, *, stream=True):
+        """Evaluate the exact moment polynomial at a rational scalar.
+
+        Row j represents z_j / D_j with D_j = unit * 2**sum(h) * S**j * j!.
+        For a/b = scalar, a segment [l,r) returns the numerator of
+        sum(I_j * (a/b)**(j-l)) on D_(r-1) * b**(r-1-l). Its third
+        component aligns the denominator of the preceding segment.
+        Delay powers of two until the shift. Binary splitting keeps
+        the large scalar denominator out of all face computations.
+        """
+        if stream and self.s <= _LEAF_DIM:
+            terms = self.diagonal()
+        else:
+            terms = iter(self.complete((-1,)*self.s))
+            self.cache.clear()
+        a, b = scalar.p, scalar.q
+        shift = _valuation(int(b))
+        odd = b >> shift
+        base = odd*self.scale
+        powers = {}
+
+        def segment(lo, hi):
+            if hi-lo == 1:
+                # Left subtree first, so the stream is read in increasing order.
+                x, y = next(terms)
+                return self.centered(x), self.centered(y), lo*base
+            mid = (lo+hi)//2
+            x, y, left = segment(lo, mid)
+            u, v, right = segment(mid, hi)
+            if mid-lo not in powers:
+                powers[mid-lo] = a**(mid-lo)
+            weight = powers[mid-lo]
+            bits = (hi-mid)*shift
+            return ((x*right << bits) + u*weight, (y*right << bits) + v*weight,
+                    left*right)
+
+        x, y, _ = segment(0, self.n+1)
+        del segment
+        if next(terms, None) is not None:
+            raise ArithmeticError("unexpected extra root moment")
+        den = (self.denom * odd**self.n) << (shift*self.n)
+        return Q(x, den), Q(y, den)
 
 
-def integrate_polynomial(real, imag, degree):
-    """Return (Re, Im) as fmpq for the exact integral of E_degree(q).
-
-    q = (1,x).T * (real + i*imag) * (1,x) uses symmetric homogeneous
-    rational matrices, with all factors such as an approximation to pi
-    already included. The unit cube may have dimension zero.
-    """
+def _inputs(real, imag, degree):
+    """Normalize the symmetric homogeneous matrices for all interfaces."""
     degree = index(degree)
     size = len(real)
     if (degree < 0 or size == 0 or len(imag) != size
@@ -306,6 +420,42 @@ def integrate_polynomial(real, imag, degree):
     if any(m[i][j] != m[j][i] for m in (real, imag)
            for i in range(size) for j in range(i)):
         raise ValueError("both homogeneous matrices must be symmetric")
+    return real, imag, degree
+
+
+def moment_rows(real, imag, degree):
+    """Yield (j, x, y, d) with (x+i*y)/d = integral(q**j/j!) exactly.
+
+    The order runs from degree through zero for Horner evaluation.
+    The rational matrices define q in the same convention as
+    integrate_polynomial. A scalar such as pi can be applied later.
+    """
+    real, imag, degree = _inputs(real, imag, degree)
+    if not degree:
+        return iter(((0, 1, 0, 1),))
+    return _Cube(real, imag, degree).rows()
+
+
+def integrate_scaled(real, imag, degree, scalar, *, stream=True):
+    """Return the exact integral of E_degree(scalar*q) for rational scalar.
+
+    stream=False retains the full vectors for a traversal comparison.
+    """
+    real, imag, degree = _inputs(real, imag, degree)
+    scalar = Q(scalar)
+    if not degree or not scalar:
+        return Q(1), Q(0)
+    return _Cube(real, imag, degree).scaled(scalar, stream=stream)
+
+
+def integrate_polynomial(real, imag, degree):
+    """Return (Re, Im) as fmpq for the exact integral of E_degree(q).
+
+    q = (1,x).T * (real + i*imag) * (1,x) uses symmetric homogeneous
+    rational matrices, with all factors such as an approximation to pi
+    already included. The unit cube may have dimension zero.
+    """
+    real, imag, degree = _inputs(real, imag, degree)
     if not degree:
         return Q(1), Q(0)
     return _Cube(real, imag, degree).compute()

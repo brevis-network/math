@@ -204,17 +204,15 @@ def leaves(matrix, linear, axes, radius2, stats=None):
         yield Leaf(sign, den, phase, re, im)
 
 
-def polynomial_integral(leaf, degree, work):
-    """Integrate a rational Taylor polynomial by modular path summation."""
-    from modular_faces import integrate_polynomial
+def polynomial_integral(leaf, degree, work, *, stream=True):
+    """Recover exact moments first, then apply the dyadic pi approximation."""
+    from modular_faces import integrate_scaled
 
     pi = Q(pi_fixed(work), 1 << work)
-    matrices = (tuple(tuple(pi*t for t in row) for row in form)
-                for form in (leaf.real, leaf.imag))
-    return integrate_polynomial(*matrices, degree)
+    return integrate_scaled(leaf.real, leaf.imag, degree, pi, stream=stream)
 
 
-def contribution(leaf, degree, work, output):
+def contribution(leaf, degree, work, output, *, stream=True):
     """Compute the two integer numerators at a fixed output precision.
 
     On the full schedule, |1/sqrt(den)| <= 2**(10*lambda). The final
@@ -222,7 +220,7 @@ def contribution(leaf, degree, work, output):
     """
     if output > work:
         raise ValueError("insufficient work precision")
-    a, b = polynomial_integral(leaf, degree, work)
+    a, b = polynomial_integral(leaf, degree, work, stream=stream)
     root_bits = work+6
     angle_bits = work + (work+15)//16 + 6
     root = leaf.sign*inverse_sqrt(leaf.den, root_bits)

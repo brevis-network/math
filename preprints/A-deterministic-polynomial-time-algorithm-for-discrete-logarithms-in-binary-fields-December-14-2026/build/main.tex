@@ -96,17 +96,19 @@ pdfkeywords={finite fields, discrete logarithms, elliptic curves, polynomial tim
 \numberwithin{equation}{section}
 \title{A deterministic polynomial-time algorithm for discrete logarithms in binary fields}
 \author{Kaiyi Zhang}
-\date{14 December 2026}
+\newcommand{\affiliation}{Tsinghua University}
+\date{16 December 2026}
 \makeatletter
 \renewcommand{\maketitle}{%
   \thispagestyle{opening}
   \begin{center}
-  {\footnotesize\sffamily\bfseries\color{teal} PREPRINT V1.2\qquad 14 DECEMBER 2026}\\[12pt]
+  {\footnotesize\sffamily\bfseries\color{teal} PREPRINT V1.3\qquad 16 DECEMBER 2026}\\[10pt]
   \begin{minipage}{.81\linewidth}\centering
   {\LARGE\bfseries \@title\par}
-  \end{minipage}\\[9pt]
-  {\large \@author}
-  \end{center}\medskip}
+  \end{minipage}\\[7.824pt]% Keep the abstract at its original position.
+  {\large \@author}\\
+  {\small\color{muted}\affiliation}
+  \end{center}}
 \makeatother
 \renewenvironment{abstract}{\begin{quote}\small\textbf{Abstract.}\enspace}{\end{quote}}
 \begin{document}
@@ -157,7 +159,7 @@ degree of the base over $\F_2$.
 \textbf{Verification and provenance.}
 This preprint was produced with substantial assistance from OpenAI
 Codex and awaits peer review. See \cref{sec:checks} for the
-\href{https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2}{proof files},
+\href{https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.3}{proof files},
 tests and scope of human and machine verification.
 
 \input{overview}

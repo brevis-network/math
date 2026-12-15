@@ -11,7 +11,7 @@ $Q=q^2$. An unweighted incidence row is the indicator that a
 point of the nonsplit quadric lies in the plane, counting a
 point of tangency just once.
 
-\begin{lemma}\label{lem:mixed}
+\begin{lemma}\label[lemma]{lem:mixed}
 Given $O(Q)$ planes over $k$, a product of the unweighted
 incidence matrix or its transpose with a binary vector, over
 the integers, takes $Q^{13/10+o(1)}$ bit time and
@@ -346,7 +346,7 @@ bits one at a time, recombine the counts by carries, and apply
 the sparse corrections. This gives the asserted bounds.
 \end{proof}
 
-\begin{corollary}\label{cor:mixed-space}
+\begin{corollary}\label[corollary]{cor:mixed-space}
 For the problem of \cref{thm:main}, one can retain
 $\widetilde O(n^4)$ working bits in deterministic
 $n^{66/5+o(1)}$ bit time, or $n^{40/3+o(1)}$ without

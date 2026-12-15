@@ -52,7 +52,7 @@ Any bounded list of exceptional degrees can use enumeration.
 
 \subsection{Exact sums defined by polynomial conditions}
 
-\begin{lemma}\label{lem:coded}
+\begin{lemma}\label[lemma]{lem:coded}
 Let $x,y,t$ be lists of coordinates over $k_0$, of total
 length $O(H)$. The lengths of $x$ and $y$ are each at most
 $2H+o(H)$. Let $P_j(x,y,t)$ be $O(H)$ polynomials over $k_0$
@@ -227,7 +227,7 @@ All vector spaces and ranks in this subsection are over $\mathbb K$.
 Only the indices use the small binary field $k_0$. Write
 $\psi(z)=(-1)^{\Tr_{k_0/\F_2}z}$.
 
-\begin{lemma}\label{lem:fold}
+\begin{lemma}\label[lemma]{lem:fold}
 Let $\mathcal X=k_0^j$ have size $N_0=a^j$ with $j\ge1$.
 Take $v\ne0$ uniformly in $\mathcal X$, $u$ uniformly in
 $v^\perp$, and $\lambda$ independently uniformly in $k_0$.
@@ -341,7 +341,7 @@ unconditional mean $\Phi_0/a$. Dividing its upper bound by
 the probability of the conditioning event proves the lemma.
 \end{proof}
 
-\begin{corollary}\label{cor:stack-fold}
+\begin{corollary}\label[corollary]{cor:stack-fold}
 For an array indexed by at most $6H$ coordinates over $k_0$,
 there is a random integer matrix $S_*$ with $q^{2+o(1)}$ rows
 which is injective on any fixed subspace of dimension
@@ -547,7 +547,7 @@ negative parts and base-$2$ slots of $O(l)$ bits to avoid
 cross-slot carries, then apply integer multiplication~\cite{HH}.
 All parameters used by a product can be retained for reuse.
 
-\begin{lemma}\label{lem:fold-module}
+\begin{lemma}\label[lemma]{lem:fold-module}
 With probability $1-O(n/q)$ the rows of $A$ generate the row
 module of $B_0,H_1$ over $\Z_{(\ell)}$ simultaneously for all
 primes $\ell\mid L$.
@@ -744,7 +744,7 @@ bits. Trial count has constant expectation. Since $q=n^{2+o(1)}$
 the claimed bounds follow.
 \end{proof}
 
-\begin{corollary}\label{cor:fold-advice}
+\begin{corollary}\label[corollary]{cor:fold-advice}
 One can prepare the $O(n^2)$-bit table and its generator in
 \cref{thm:online,cor:verify} by a Las Vegas algorithm in
 $n^{8+o(1)}$ expected bit time and $n^{4+o(1)}$ working bits.

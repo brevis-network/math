@@ -2,6 +2,12 @@
 
 ## 16 December 2026
 
+### Discrete logarithms in binary fields, version 1.3
+
+[Family 002](CONTENTS.md#family-002) · [Release](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.3) · [Tagged source](https://github.com/kzoacn/math/tree/binary-dlog-v1.3)
+
+The [title page](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) and [citation metadata](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/CITATION.cff) list Kaiyi Zhang’s affiliation as Tsinghua University. The TeX sources now specify the reference types for 33 lemmas, propositions and corollaries. The mathematical results, Lean proofs and experiments are unchanged.
+
 ### Discrete logarithms, version 2.4
 
 [Family 001](CONTENTS.md#family-001) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v2.4) · [Tagged source](https://github.com/kzoacn/math/tree/dlog-v2.4)
@@ -38,7 +44,7 @@ This first public version joins the earlier Chinese search argument with a joint
 
 [Family 002](CONTENTS.md#family-002) · [Release](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2) · [Tagged source](https://github.com/kzoacn/math/tree/binary-dlog-v1.2)
 
-The [abstract](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) now opens with the equation to be solved and the time and space bounds. The full input and output specification remains in Theorem 1.1. The rest of the abstract and all mathematical results are unchanged.
+The [abstract](https://github.com/kzoacn/math/blob/binary-dlog-v1.2/preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) now opens with the equation to be solved and the time and space bounds. The full input and output specification remains in Theorem 1.1. The rest of the abstract and all mathematical results are unchanged.
 
 ### Discrete logarithms in binary fields, version 1.1
 

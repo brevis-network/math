@@ -1,6 +1,6 @@
 # A deterministic polynomial-time algorithm for discrete logarithms in binary fields
 
-**Kaiyi Zhang** · Preprint v1.2 · 14 December 2026 · 117 pages
+**Kaiyi Zhang** · Tsinghua University · Preprint v1.3 · 16 December 2026 · 117 pages
 
 [Paper](paper.pdf) · [Proof guide](short-proof.md) · [TeX](build/main.tex) · [Statement](../../lean/binary-dlog/formal/BinaryPT/PublicStatement.lean) · [Lean proof](../../lean/binary-dlog/formal/BinaryPT/Solve.lean) · [Experiments](../../experiments/binary-dlog/tests/README.md) · [Citation](CITATION.cff) · [中文](README.zh.md)
 
@@ -21,7 +21,7 @@ We prove correctness and polynomial running time in Lean 4 and derive the stated
 
 ## Reproduce the checks
 
-From a checkout of [this tag](https://github.com/kzoacn/math/tree/binary-dlog-v1.2), run the following from the repository root. The selector keeps this project separate from the general finite-field project `dlog`.
+From a checkout of [this tag](https://github.com/kzoacn/math/tree/binary-dlog-v1.3), run the following from the repository root. The selector keeps this project separate from the general finite-field project `dlog`.
 
 | Command | What it does |
 |---|---|
@@ -36,7 +36,7 @@ The tests require Python 3.10 or later with assertions enabled. The paper uses p
 
 ## Standalone downloads
 
-Choose one [release archive](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2). Each includes the paper, source files, recorded tests and verification scripts.
+Choose one [release archive](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.3). Each includes the paper, source files, recorded tests and verification scripts.
 
 | File | Additional content |
 |---|---|

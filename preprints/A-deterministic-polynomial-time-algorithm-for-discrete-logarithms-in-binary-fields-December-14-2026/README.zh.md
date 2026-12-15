@@ -1,6 +1,6 @@
 # 特征二有限域离散对数的确定性多项式时间算法
 
-**Kaiyi Zhang** · 预印本 v1.2 · 2026 年 12 月 14 日 · [English](README.md) · [英文证明导读](short-proof.md) · [引用信息](CITATION.cff) · [版本与附件](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2)
+**Kaiyi Zhang** · Tsinghua University · 预印本 v1.3 · 2026 年 12 月 16 日 · [English](README.md) · [英文证明导读](short-proof.md) · [引用信息](CITATION.cff) · [版本与附件](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.3)
 
 **摘要**　我们给出一个在经典计算机上求解 $\mathbb{F}_{2^n}^{\times}$ 中离散对数问题 $g^x=h$ 的确定性多项式时间算法。计入全部预处理，算法的时间复杂度为 $\widetilde{O}(n^{14})$，空间复杂度为 $\widetilde{O}(n^9)$。无需预先提供生成元、阶、建议串或因数分解。
 

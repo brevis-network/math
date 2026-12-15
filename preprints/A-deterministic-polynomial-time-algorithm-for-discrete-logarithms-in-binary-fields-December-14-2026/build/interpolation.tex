@@ -37,7 +37,7 @@ exact.
 We first prove a lemma explaining why a sparse subset of the field
 suffices. For a polynomial or rational function $P$, write
 $\ord_\xi P$ for its order at $\xi$.
-\begin{lemma}\label{lem:interpolate}
+\begin{lemma}\label[lemma]{lem:interpolate}
 Let $d\ge2$ and $s\ge32d$. Suppose $W,G\in J[T]$, $W\ne0$,
 $\deg W,\deg G\le2ds$ and
 \[
@@ -283,7 +283,7 @@ would admit exponent zero with a different choice of multiplier.
 This contradicts recovery and proves generation.
 \end{proof}
 
-\begin{corollary}[A separate advice bound]\label{cor:shortadvice}
+\begin{corollary}[A separate advice bound]\label[corollary]{cor:shortadvice}
 The discrete logarithm problem of \cref{thm:main} lies in
 $\mathrm{FP}/\mathrm{poly}$ with $O(n^3)$ advice bits.
 \end{corollary}

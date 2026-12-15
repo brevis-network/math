@@ -36,7 +36,7 @@ The polynomial-space result is Theorem 1.1. Start with [the least-exponent state
 
 ### [A deterministic polynomial-time algorithm for discrete logarithms in binary fields](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/)
 
-`binary-dlog` · 14 December 2026 · [Version 1.2](https://github.com/kzoacn/math/tree/binary-dlog-v1.2) · [Release](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.2)
+`binary-dlog` · 16 December 2026 · [Version 1.3](https://github.com/kzoacn/math/tree/binary-dlog-v1.3) · [Release](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.3)
 
 [PDF](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) · [Short proof guide](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/short-proof.md) · [TeX](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/main.tex) · [Citation](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/CITATION.cff) · [中文导读](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/GUIDE.zh.md) · [Formalization](lean/binary-dlog/) · [Experiments](experiments/binary-dlog/)
 

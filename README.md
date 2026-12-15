@@ -1,14 +1,16 @@
-<h1 align="center">Discrete logarithms</h1>
+<h1 align="center">Math</h1>
 
 <p align="center">
-  Deterministic algorithms for elliptic curves and finite fields<br>
+  Mathematical preprints, formal proofs, and reproducible experiments<br>
   <a href="CONTENTS.md">Papers</a> ·
-  <a href="https://github.com/kzoacn/math/releases">Releases</a> ·
-  <a href="history.md">History</a> ·
-  <a href="LICENSE">Licenses</a>
+  <a href="lean/">Lean 4</a> ·
+  <a href="experiments/">Experiments</a> ·
+  <a href="scripts/">Build guides</a>
 </p>
 
 ## Results
+
+### Discrete logarithms
 
 | Preprint | Worst-case time and Lean 4 scope |
 | :--- | :--- |
@@ -20,16 +22,15 @@
 
 The [Lean theorem for elliptic curves](lean/ec-dlog-lean/certified/ECSolve/Verification.lean) leaves $c>0$ unspecified. Both $\sqrt{12}$ bounds await full formal verification.
 
+*These preprints await independent review. The elliptic curve and binary field papers are primarily AI-generated.*
+
 ## Reproduction
 
-- `make list` shows all available projects.
-- `make RESULT=ec-dlog-lean examples` runs seven elliptic curve examples with Python 3.10 or later.
-
-[Build guides](scripts/) · [Lean proofs](lean/) · [Experiments](experiments/)
+Run `make list` at the repository root, then follow the [build guide](scripts/) for your project.
 
 ---
 
-*These preprints await independent review. The elliptic curve and binary field papers are primarily AI-generated.*
+[Releases](https://github.com/kzoacn/math/releases) · [Version history](history.md) · [Licenses](LICENSE)
 
 [single]: preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/proof-guide.md
 [single-pdf]: preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf

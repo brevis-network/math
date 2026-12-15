@@ -1,33 +1,52 @@
-# Math
+<h1 align="center">Discrete logarithms</h1>
 
-Mathematical preprints, Lean formalizations and reproducible experiments.
-
-[Contents](CONTENTS.md) · [Version history](history.md) · [Licenses](LICENSE)
+<p align="center">
+  Deterministic algorithms for elliptic curves and finite fields<br>
+  <a href="CONTENTS.md">Papers</a> ·
+  <a href="https://github.com/kzoacn/math/releases">Releases</a> ·
+  <a href="history.md">History</a> ·
+  <a href="LICENSE">Licenses</a>
+</p>
 
 ## Results
 
-| Project | Paper | Formalization | Experiments |
-| --- | --- | --- | --- |
-| `ec-dlog-sqrt12` · v1 | [Elliptic Curve Discrete Logarithms in L[1/2] Time](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/) · [PDF](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf) · [Proof guide](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/proof-guide.md) · [中文导读](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/GUIDE.zh.md) | [Conditional Lean checks](lean/ec-dlog-sqrt12/) · [Existence theorem](lean/ec-dlog-lean/certified/ECSolve/Verification.lean) | [Seven checks](experiments/ec-dlog-sqrt12/) · [Reproduction](scripts/ec-dlog-sqrt12/) · [Downloads](https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1) |
-| `ec-dlog-lean` · v1 | [A machine-checked subexponential algorithm for elliptic curve discrete logarithms](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/) · [PDF](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/paper.pdf) · [Proof guide](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/proof-guide.md) | [Problem](lean/ec-dlog-lean/certified/ECSolve/Specification.lean) · [Theorem](lean/ec-dlog-lean/certified/ECSolve/Verification.lean) · [Kernel checks](lean/ec-dlog-lean/checks/) | [Seven examples](experiments/ec-dlog-lean/) · [Reproduction](scripts/ec-dlog-lean/) · [Downloads](https://github.com/kzoacn/math/releases/tag/ec-dlog-lean-v1) |
-| `ec-dlog` · v1 | [A deterministic subexponential algorithm for elliptic curve discrete logarithms](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/) · [PDF](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/paper.pdf) · [Proof guide](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/short-proof.md) | [Partial Lean checks](lean/ec-dlog/) · [Scope](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/verification.tex) | [Fixed examples](experiments/ec-dlog/) · [Reproduction](scripts/ec-dlog/) · [Source ZIP](https://raw.githubusercontent.com/kzoacn/math/main/preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/hexagon-source.zip) |
-| `binary-dlog` · v1.3 | [A deterministic polynomial-time algorithm for discrete logarithms in binary fields](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/) · [PDF](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf) · [Proof guide](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/short-proof.md) | [Specification](lean/binary-dlog/formal/BinaryPT/PublicStatement.lean#L57) · [Theorem](lean/binary-dlog/formal/BinaryPT/Solve.lean#L14) · [Lean guide](lean/binary-dlog/) | [Reference code](experiments/binary-dlog/reference/) · [Checks](experiments/binary-dlog/) · [Downloads](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.3) |
-| `dlog` · v2.4 | [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/) · [PDF](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Proof guide](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/short-proof.md) · [中文导读](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/GUIDE.zh.md) | [Main theorem](lean/dlog/DLog/Polyspace/DiscreteLog.lean#L91) · [Lean guide](lean/dlog/) | [Solver](experiments/dlog/continuous_prefix.py) · [Checks](experiments/dlog/CONTINUOUS_PREFIX.md) · [Moving axes](experiments/dlog/MOMENTS.md) · [Timings](experiments/dlog/benchmarks/) |
+| Preprint | Worst-case time and Lean 4 scope |
+| :--- | :--- |
+| **Elliptic curves · single-tape algorithm**<br>[PDF][single-pdf] · [Guide][single] · [中&#8288;文][single-zh] | $L_q[1/2,\sqrt{12}]$<br>[Conditional time bounds](lean/ec-dlog-sqrt12/) |
+| **Elliptic curves · machine-checked search**<br>[PDF][verified-pdf] · [Guide][verified] · [中&#8288;文][verified-zh] | $L_q[1/2,c]$<br>[Correctness and bit time](lean/ec-dlog-lean/) |
+| **Elliptic curves · multitape algorithm**<br>[PDF][multi-pdf] · [Guide][multi] · [中&#8288;文][multi-zh] | $L_q[1/2,\sqrt{12}]$<br>[Selected lemmas](lean/ec-dlog/) |
+| **Binary fields** $\mathbb{F}_{2^n}$<br>[PDF][binary-pdf] · [Guide][binary] · [中&#8288;文][binary-zh] | $\widetilde O(n^{14})$<br>[Correctness and polynomial time](lean/binary-dlog/) |
+| **General finite fields**<br>[PDF][field-pdf] · [Guide][field] · [中&#8288;文][field-zh] | $L_q[1/2,2\sqrt{6}]$<br>[Correctness and weighted cost](lean/dlog/) |
 
-**Explicit single-tape bound.** [Theorem 1.2](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf) gives a mathematical argument for deterministic worst-case time $L_q[1/2,\sqrt{12}]$ on elliptic curves over arbitrary explicit finite fields. The head evaluates each node without revisiting the long coefficient arrays during the numerical sums. The [Lean supplements](lean/ec-dlog-sqrt12/) assume the head stays in the specified region and the stage costs hold. The [complete formal theorem](lean/ec-dlog-lean/certified/ECSolve/Verification.lean) concerns a different algorithm with an unspecified constant. This primarily AI-generated manuscript awaits human review.
-
-**Verified elliptic curve search.** The [16 December companion](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/) proves in Lean 4 that a fixed deterministic single-tape machine finds the least logarithm or reports failure in worst-case $L_q[1/2,c]$ bit time for some absolute $c>0$. It covers all explicitly presented finite fields. A second output format includes the base order. The time constant remains existential. Nanoda and con-leche checked the two exported search theorems. The manuscript is primarily AI-generated and awaits human review. [中文导读](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/GUIDE.zh.md)
-
-**Elliptic curves, earlier algorithm.** The [preprint](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/) proposes deterministic search on arbitrary smooth elliptic curves over explicit finite fields in worst-case bit time $L_q[1/2,\sqrt{12}]$ and $2^{O(\sqrt{\log q})}$ working bits. It finds the least nonnegative solution or reports nonmembership, without a supplied point order. In characteristic at least five separate decision and evaluation problems have a proposed constant of $2$. The text is primarily AI-generated and awaits independent review. [Claims and limitations](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/results.md) · [中文导读](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/GUIDE.zh.md)
-
-**Binary fields.** [Preprint v1.3](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/) presents a deterministic polynomial-time algorithm for discrete logarithms in binary fields. Including all preprocessing, the algorithm runs in $\widetilde{O}(n^{14})$ time and uses $\widetilde{O}(n^9)$ space. It needs no supplied generator, order, advice, or factorization. Lean 4 verifies correctness and polynomial running time. The paper derives the explicit bit bounds separately. The manuscript is primarily AI-generated and awaits independent human review. [Verification scope](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/checks.tex) · [中文导读](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/GUIDE.zh.md)
-
-**Finite-field discrete logarithms.** [Version 2.4](https://github.com/kzoacn/math/releases/tag/dlog-v2.4) gives a deterministic algorithm with worst-case bit time $L_q[1/2,2\sqrt{6}]$ and polynomial working space. It finds the least nonnegative exponent or proves nonmembership. It requires no smoothness hypothesis or factorization of $q-1$. The constants make the result theoretical.
-
-Lean proves correctness for the polynomial-basis input, bounds weighted work and verifies individual storage bounds. The [adaptive solver](lean/dlog/DLog/Polyspace/MomentTransform.lean#L162) returns the same answer as the original. The [experiments](experiments/dlog/MOMENTS.md) include two complete sums with one moving axis, 32 coupled cells and a 9,215-degree integral. The [preprint](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) proves the multitape bit-time and peak-space bounds. The earlier signed-ball algorithm is preserved in [v1.1](https://github.com/kzoacn/math/tree/dlog-v1.1).
+The [Lean theorem for elliptic curves](lean/ec-dlog-lean/certified/ECSolve/Verification.lean) leaves $c>0$ unspecified. Both $\sqrt{12}$ bounds await full formal verification.
 
 ## Reproduction
 
-For the single-tape $\sqrt{12}$ bound, run `make RESULT=ec-dlog-sqrt12 check-results check-paper`. The [instructions](scripts/ec-dlog-sqrt12/) also cover Lean replay and the [interactive comparison](https://github.com/kzoacn/math/releases/download/ec-dlog-sqrt12-v1/cost-guide.html).
+- `make list` shows all available projects.
+- `make RESULT=ec-dlog-lean examples` runs seven elliptic curve examples with Python 3.10 or later.
 
-Each project has a directory in [preprints](preprints/). Its short name selects the associated [Lean](lean/), [experiment](experiments/) and [script](scripts/) directories. Run `make list` to see available projects. For the verified elliptic curve result run `make RESULT=ec-dlog-lean check-results`. For the earlier proposal, `make RESULT=ec-dlog examples` runs the [printed examples](experiments/ec-dlog/paper_examples.py) with the Python standard library. Start with `make RESULT=binary-dlog check-results` for the [binary-field checks](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/README.md#reproduce-the-checks). For `dlog`, the [reproduction guide](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/README.md#reproduction) covers the build, Lean checks and timing tables.
+[Build guides](scripts/) · [Lean proofs](lean/) · [Experiments](experiments/)
+
+---
+
+*These preprints await independent review. The elliptic curve and binary field papers are primarily AI-generated.*
+
+[single]: preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/proof-guide.md
+[single-pdf]: preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf
+[single-zh]: preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/GUIDE.zh.md
+
+[verified]: preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/proof-guide.md
+[verified-pdf]: preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/paper.pdf
+[verified-zh]: preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/GUIDE.zh.md
+
+[multi]: preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/short-proof.md
+[multi-pdf]: preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/paper.pdf
+[multi-zh]: preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/GUIDE.zh.md
+
+[binary]: preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/short-proof.md
+[binary-pdf]: preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf
+[binary-zh]: preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/GUIDE.zh.md
+
+[field]: preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/short-proof.md
+[field-pdf]: preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf
+[field-zh]: preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/GUIDE.zh.md

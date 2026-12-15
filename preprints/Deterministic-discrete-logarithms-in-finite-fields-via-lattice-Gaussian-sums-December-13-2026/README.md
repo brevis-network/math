@@ -1,8 +1,8 @@
 # [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](paper.pdf)
 
-**Preprint v2.3** · 16 December 2026 · [Family 001](https://github.com/kzoacn/math/blob/dlog-v2.3/CONTENTS.md#family-001) · [Hexagon v1, previous text](https://hexagonmath.org/2612.01628v1)
+**Preprint v2.4** · 16 December 2026 · [Family 001](https://github.com/kzoacn/math/blob/dlog-v2.4/CONTENTS.md#family-001) · [Hexagon v1, previous text](https://hexagonmath.org/2612.01628v1)
 
-[PDF](paper.pdf) · [Proof guide](short-proof.md) · [中文导读](GUIDE.zh.md) · [pdfLaTeX](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v2.3/hexagon-source.zip) · [Lean](../../lean/dlog/) · [Moving centers](../../experiments/dlog/MOMENTS.md) · [Solver](../../experiments/dlog/CONTINUOUS_PREFIX.md) · [Timings](../../experiments/dlog/benchmarks/)
+[PDF](paper.pdf) · [Proof guide](short-proof.md) · [中文导读](GUIDE.zh.md) · [pdfLaTeX](build/) · [Source ZIP](https://github.com/kzoacn/math/releases/download/dlog-v2.4/hexagon-source.zip) · [Lean](../../lean/dlog/) · [Moving centers](../../experiments/dlog/MOMENTS.md) · [Solver](../../experiments/dlog/CONTINUOUS_PREFIX.md) · [Timings](../../experiments/dlog/benchmarks/)
 
 ## Abstract
 
@@ -14,11 +14,13 @@ We count solutions in a prefix of the exponent range and lift the count to chara
 
 ## What changed
 
+Version 2.4 lists Tsinghua University under Kaiyi Zhang on the title page and in the citation metadata. The mathematical text, references, code, proofs and data are unchanged from [v2.3](https://github.com/kzoacn/math/releases/tag/dlog-v2.3). Reference [25] identifies the original release of these proofs and experiments.
+
 Version 2.3 preserves Theorem 1.1 and the short-axis timing records of [v2.2](https://github.com/kzoacn/math/releases/tag/dlog-v2.2). The paper now compares earlier algorithms for arbitrary finite fields, uniform theta truncation and integration over faces. [Section 7.2](build/integration.tex) explains how to apply the scalar after recovering the moments. [Section 9](build/evidence.tex) reports the adaptive Lean proof, two complete moving-axis sums and checks of weighted inversion and coupled cells.
 
 | Version | Deterministic bit-time upper bound | Working bits | Main technique |
 | --- | --- | --- | --- |
-| **v2.3** | $L_q[1/2,2\sqrt{6}]$ | $(\log q)^{O(1)}$ | Prefix search, partial Poisson summation and modular integration |
+| **v2.4** | $L_q[1/2,2\sqrt{6}]$ | $(\log q)^{O(1)}$ | Prefix search, partial Poisson summation and modular integration |
 | [v1.1](https://github.com/kzoacn/math/tree/dlog-v1.1) | $L_q[1/2,\sqrt{6}]$ | $\exp(O(\sqrt{\ln q}))$ | Signed-digit balls, paired quadrature and normalized theta duplication |
 
 The coefficient in $L_q[1/2,c]=\exp((c+o(1))\sqrt{\ln q\ln\ln q})$ multiplies the exponent. The two bounds describe a time-space tradeoff. The [comparison data](../../experiments/dlog/benchmarks/) illustrate the scale of the constants on small instances. No crossover is claimed.
@@ -44,7 +46,7 @@ Run the following from the repository root. Use Python 3.12 with the [pinned dep
 | `make RESULT=dlog verify` | Run the preceding four checks and compare exact moments between Lean and Python. |
 | `make RESULT=dlog check-moments MOMENT_WORKERS=4` | Separately rerun the long numerical checks and compare four transcripts. |
 
-The paper was built with pdfTeX 1.40.25 from TeX Live 2023 using AMS packages, PSNFSS and Pazo fonts, Latin Modern, microtype, geometry, booktabs, fancyhdr, xcolor and hyperref. Other TeX distributions or fonts can change the PDF bytes. From [build/](build/), three passes of `pdflatex -no-shell-escape -halt-on-error main.tex` suffice. The bibliography is embedded. The Hexagon ZIP contains only the twelve TeX files at its root. The [project archive](https://github.com/kzoacn/math/releases/download/dlog-v2.3/math-dlog-v2.3.zip) also contains the PDF, Lean and Python sources, verification records, licenses and Makefile. The default build target uses the project name `dlog`.
+The paper was built with pdfTeX 1.40.25 from TeX Live 2023 using AMS packages, PSNFSS and Pazo fonts, Latin Modern, microtype, geometry, booktabs, fancyhdr, xcolor and hyperref. Other TeX distributions or fonts can change the PDF bytes. From [build/](build/), three passes of `pdflatex -no-shell-escape -halt-on-error main.tex` suffice. The bibliography is embedded. The Hexagon ZIP contains only the twelve TeX files at its root. The [project archive](https://github.com/kzoacn/math/releases/download/dlog-v2.4/math-dlog-v2.4.zip) also contains the PDF, Lean and Python sources, verification records, licenses and Makefile. The default build target uses the project name `dlog`.
 
 ## Formal statements
 
@@ -56,4 +58,4 @@ The paper was built with pdfTeX 1.40.25 from TeX Live 2023 using AMS packages, P
 
 ## Citation
 
-Use the [citation metadata](CITATION.cff) and the [version 2.3 release](https://github.com/kzoacn/math/releases/tag/dlog-v2.3). The mathematical manuscript and this companion material are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Software and Lean sources use [MIT](../../lean/dlog/LICENSE). This is an unrefereed preprint.
+Use the [citation metadata](CITATION.cff) and the [version 2.4 release](https://github.com/kzoacn/math/releases/tag/dlog-v2.4). The mathematical manuscript and this companion material are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Software and Lean sources use [MIT](../../lean/dlog/LICENSE). This is an unrefereed preprint.

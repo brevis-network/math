@@ -1,6 +1,6 @@
 # Why the polynomial-space algorithm works
 
-[Preprint v2.3](paper.pdf) · [Formal statements](../../lean/dlog/DLog/Polyspace/DiscreteLog.lean) · [Worked computations](../../experiments/dlog/CONTINUOUS_PREFIX.md)
+[Preprint v2.4](paper.pdf) · [Formal statements](../../lean/dlog/DLog/Polyspace/DiscreteLog.lean) · [Worked computations](../../experiments/dlog/CONTINUOUS_PREFIX.md)
 
 Let $q=p^m$. The field is presented by a monic irreducible polynomial of degree $m$ over $\mathbb F_p$. For any nonzero $g,h$, we want the least $x\ge0$ with $g^x=h$, including a decision when no solution exists. The bound is deterministic worst-case $L_q[1/2,2\sqrt6]$ bit time and $(\log q)^{O(1)}$ working bits. This guide explains where the coefficient and the space saving enter. The linked sections supply the estimates and the proof of the bit bounds.
 

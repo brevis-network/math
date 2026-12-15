@@ -2,6 +2,12 @@
 
 ## 16 December 2026
 
+### Discrete logarithms, version 2.4
+
+[Family 001](CONTENTS.md#family-001) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v2.4) · [Tagged source](https://github.com/kzoacn/math/tree/dlog-v2.4)
+
+The title page and citation metadata list Kaiyi Zhang's affiliation as Tsinghua University. The body of the paper, including the references to the v2.3 proofs and experiments, is unchanged.
+
 ### Discrete logarithms, version 2.3
 
 [Family 001](CONTENTS.md#family-001) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v2.3) · [Tagged source](https://github.com/kzoacn/math/tree/dlog-v2.3) · [Previous Hexagon version](https://hexagonmath.org/2612.01628v1)

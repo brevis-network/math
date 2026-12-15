@@ -6,7 +6,7 @@
 
 ### [Deterministic discrete logarithms in finite fields via lattice Gaussian sums](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/)
 
-`dlog` · 16 December 2026 · [Version 2.3](https://github.com/kzoacn/math/tree/dlog-v2.3) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v2.3)
+`dlog` · 16 December 2026 · [Version 2.4](https://github.com/kzoacn/math/tree/dlog-v2.4) · [Release](https://github.com/kzoacn/math/releases/tag/dlog-v2.4)
 
 [PDF](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf) · [Short proof guide](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/short-proof.md) · [中文导读](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/GUIDE.zh.md) · [TeX](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/build/) · [Citation](preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/CITATION.cff) · [Formalization](lean/dlog/) · [Experiments](experiments/dlog/)
 

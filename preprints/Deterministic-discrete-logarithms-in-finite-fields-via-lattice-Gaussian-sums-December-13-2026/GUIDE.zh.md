@@ -1,10 +1,10 @@
 # 如何复核有限域离散对数的多项式空间算法
 
-[英文预印本 v2.3](paper.pdf) · [简证](short-proof.md) · [Lean 证明索引](../../lean/dlog/README.md) · [数值实验](../../experiments/dlog/MOMENTS.md) · [版本记录](https://github.com/kzoacn/math/blob/dlog-v2.3/history.md)
+[英文预印本 v2.4](paper.pdf) · [简证](short-proof.md) · [Lean 证明索引](../../lean/dlog/README.md) · [数值实验](../../experiments/dlog/MOMENTS.md) · [版本记录](https://github.com/kzoacn/math/blob/dlog-v2.4/history.md)
 
 给定素数 $p$、首一不可约多项式 $f$ 和幂基表示的两个非零元素 $g,h$，记 $q=p^{\deg f}$。目标是求出使 $g^x=h$ 的最小非负整数，或判定无解。输入无需给出 $g$ 的阶或 $q-1$ 的分解。
 
-[定理 1.1](build/introduction.tex) 给出的确定性最坏情形位时间上界为 $L_q[1/2,2\sqrt{6}]$，工作空间为 $(\log q)^{O(1)}$ 位。v2.3 保留了这两个上界。此次修订补充了前人工作、积分算法、自适应阶数的 Lean 证明和数值复核。
+[定理 1.1](build/introduction.tex) 给出的确定性最坏情形位时间上界为 $L_q[1/2,2\sqrt{6}]$，工作空间为 $(\log q)^{O(1)}$ 位。v2.3 保留了这两个上界。该版补充了前人工作、积分算法、自适应阶数的 Lean 证明和数值复核。v2.4 在首页及引用元数据中列出作者单位 Tsinghua University，正文、证明和实验与 v2.3 相同。
 
 ## 从一个小例子读起
 

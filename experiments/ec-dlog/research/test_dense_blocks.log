@@ -1,0 +1,5 @@
+First crossing of 45: 4 length/band pairs, 7 different squarefree products
+First crossing of 2100: 2 length/band pairs, 10 different squarefree products
+First crossing of 9700: 5 length/band pairs, 14 different squarefree products
+GF(16): 1820 Vandermonde restrictions, 65536 seeds, 611 missed sets, fourth central moment 70565/2048
+Checked 101 choices of alpha and the higher moment safety margin.

@@ -1,0 +1,6 @@
+'ECIdentity.Roadmap.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.Roadmap.at_most_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.Roadmap.below_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.Roadmap.quadrature_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.Roadmap.frequency_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.Roadmap.shared_target' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,49 @@
+\clearpage
+\pdfbookmark[0]{主常数的核算}{bounds}
+\noindent{\small\sffamily\bfseries\color{pine}读数说明}\par
+\vspace{5pt}
+\noindent{\Large\bfseries\sffamily\color{navy}怎样判断一个改进是否达标}\par
+\vspace{5pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\smallskip
+取 \(d\sim t\sqrt{n/\log_2 n}\)，\(t>0\)，\(\log_2 Y=(1/t+o(1))X\)。
+在给定参数 \(A,v>0,\ R\ge0\) 下，若完整代价为
+\[
+ T\le2^{o(X)}\bigl(Y^{A+o(1)}n^{(v+o(1))d}+Y^{R+o(1)}\bigr),
+\]
+应同时计入随每组窗口重复的计算和独立重算。对这份上界的最优时间常数为
+\[
+     \min_{t>0}\max\{A/t+vt,R/t\}
+       =\begin{cases}
+         2\sqrt{Av} & R\le 2A,\\
+         R\sqrt{v/(R-A)} & R>2A .
+        \end{cases}
+\]
+第一种情形取 \(t=\sqrt{A/v}\)，第二种取交点 \(t=\sqrt{(R-A)/v}\)。
+后者在第一项的最小点右边，交点左右分别由递减、递增函数控制。
+
+\section*{一般曲线为什么把目标定在三}
+一般方法需要约 \(Y^2\) 个原域节点。按斜率展开后，低位壳的总频率数约为 \(Y^4\)。
+每个倍乘商再给出一条区间，全部尺度选择的成本为 \(n^{(1/2+o(1))d}\)。
+用 \(R=12\) 保守计入重算，所得基准为 \(A=6,v=1/2\)。
+写 \(A=6-\delta,\ v=1/2-\varepsilon,\ \delta\ge0\)。在此模型中达到三等价于
+\[
+                   \boxed{\delta+16\varepsilon\ge2}.
+\]
+充分性取 \(t=4\)。反向必须有 \(t\ge4\)，再用恒等式
+\[
+\begin{aligned}
+t^2(2-\delta-16\varepsilon)
+ &=16\bigl(6-\delta+(1/2-\varepsilon)t^2-3t\bigr)\\
+ &\hspace{1em}-6(t-4)^2-\delta(t^2-16)\le0.
+\end{aligned}
+\]
+若能取 \(R=10\)，则先做到 \(A=5,v=1/2\) 就达到近期目标。
+这些是现有成本式的判据，没有给一般算法作下界。
+
+\section*{本稿的两条路径}
+两条路径都用有限域判零幂 \(q-1\)，在端点把它拆为 \(d\) 个 Frobenius 块。
+每块只用一个带符号的区间。相应的 Tate 精度为 \(Y^{1+o(1)}\)，
+低位壳的总频率数为 \(Y^{2+o(1)}\)。于是 \(A=3,v=1/2\)，
+只要 \(R\le6\) 即得到 \(\sqrt6\)。关键是让不同块之间合用分支，
+又能在最后准确还原每个指定点。

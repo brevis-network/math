@@ -1,0 +1,428 @@
+\section{多项式空间的进一步估计}\label{sec:poly}
+本附录把定理~\ref{thm:lessspace} 的多项式空间常数进一步缩小。
+用一个线性同余隔开同一整数的不同表示，用分圆多项式把消去数拆成更少的增量，
+并用另一个逐阶有限的锥展开控制积分维数。这里不用附录~\ref{sec:residue} 的模形式引理。
+
+\begin{theorem}\label{thm:poly}
+对定理~\ref{thm:main} 的一般输入，有确定性经典算法，同时满足
+\[
+ \log_2 T\le(\sqrt{24}+\sqrt{80}+o(1))\sqrt{n\log_2 n},
+ \qquad S_{\rm work}=n^{O(1)} .
+\]
+\end{theorem}
+
+\subsection{进制和标量数字}
+设 $X=\sqrt{n\log_2 n}$，取
+\[
+ a=\left\lceil c\sqrt{n/\lceil\log_2 n\rceil}\right\rceil,\quad
+ d=\lceil a/u\rceil,\quad g=\lceil\sqrt{\log_2 n}\rceil,\quad B=2^{\lceil n/a\rceil}.
+\]
+其中 $u,c>0$ 为末尾选定的常数。写 $V\lesssim W$ 表示 $V\le W B^{o(1)}$。
+$B$ 只衡量大小，实际取三的幂作为进制。令 $j_+$ 是使 $3^{j_+ag}>2^n$ 的最小正整数，
+$j_-=\lfloor j_+/3\rfloor$。对 $j_-\le j\le j_+$ 取
+\[
+ b_0=3^j,\qquad \beta=b_0^g,\qquad
+ h=\min\{h'\ge1:b_0^{h'd}>2^n\},\qquad Y=b_0^h=3^{m}.
+\]
+此处 $m=jh$ 记三进位数参数。于是 $\beta\lesssim B$，$h=O(g)$，
+$Y=B^{u+o(1)}$，并且 $2^{O(ag)}=B^{o(1)}$。下文均考虑充分大的 $n$。
+
+\notehead{分离进位}
+对 $1\le k\le a$，在中心 $C$ 考虑整数
+$i=C+\sum_{j<k}\beta^j x_j$，其中 $\|x\|^2\le N_x=a(\beta-1)^2/4$。
+若 $x,x'$ 表示同一个整数，按引理~\ref{lem:balanced} 写它们的差为
+$\beta t_{j+1}-t_j$，$t_0=t_k=0$。
+由反三角不等式，$(\beta-1)\|t\|\le\|x-x'\|\le\sqrt a(\beta-1)$，
+故 $\sum_j |t_j|\le\sum_j t_j^2\le a$。
+按弱组合和符号枚举，非零进位至多 $2^{3a}$ 种。
+取 $2^{4a}(a+1)$ 与其两倍之间的素数 $L_H$。
+每个非零进位给出模 $L_H$ 的非零多项式 $\sum_{j=1}^{k-1}t_j Z^{j-1}$。
+它们的根的总数小于 $L_H$。枚举可取 $\theta$ 避开全部根。
+令 $c_0=0$，按 $\beta c_{j-1}-c_j=\theta^{j-1}\bmod L_H$ 选 $c_j$。
+则 $H(x)=\sum c_j x_j\bmod L_H$ 在同一整数的各表示上互异。
+$k=1$ 时取模数一即可。构造、遍历余类和施加同余的频率代价均只多 $B^{o(1)}$ 倍。
+
+\notehead{选中心和取回数位}
+列出全部 $8a\beta^k$。最小量级为 $B^{1/3+o(1)}$，最大者超过 $2^n$。
+固定 $k$ 时相邻之比至多 $3^{ga}$。
+又 $(k+1)j_-\le k j_+$，故将全部数排序后相邻之比也至多 $3^{ga}$。
+小阶依次枚举至最小值和换基所需列数的四倍加四二者的最大值。
+对其余基点阶 $r$，取不超过 $r$ 的最大一项，则
+$8a\le r/\beta^k\le8a\,3^{ga}$。
+在定阶前，遍历这些进制、位数以及 $C=A\beta^k$，
+其中 $4a\le A\le 8a\,3^{ga}+1$。球内有 $|i-C|\le\sqrt a(\beta^k-1)/2$，
+且离中心不超过 $(\beta^k-1)/2$ 的整数都有球内的平衡表示。
+对正确的进制和位数，距 $r/\beta^k$
+最近的 $A$ 保证 $r$ 有平衡表示，整个球的投影在 $(0,2r)$ 内。
+分离进位后，至少一个余类恰有一次命中。
+已知 $r$ 后，用相同进制和位数取 $0\le A\le\lceil r/\beta^k\rceil$，
+因投影长度小于 $r$，同样可检测任一剩余类的解。
+
+在指定球和余类上先求 $\sum\Omega$。若它非零，
+取原域中乘法阶大于 $2\lfloor\sqrt{N_x}\rfloor$ 的 $\gamma_0$，
+再求各 $\sum\gamma_0^{x_j}\Omega$。恰有一命中时，两个和的比值就是相应的 $\gamma_0^{x_j}$。
+顺序试幂只需 $B^{1+o(1)}$ 的独立代价。
+定阶时错误的中心可能有多次命中，所得候选都要检查数位、球、同余及点等式。
+所有通过者都是 $r$ 的正倍数，且正确中心的单命中余类必给出 $r$，
+故取最小者即可。求解时对通过者取模 $r$ 的最小非负代表。
+同一球内的基础和与各数位和使用相同端点。总查询次数为 $B^{o(1)}$。
+
+\subsection{分圆多项式与较少的增量}
+取 $2\le N\le\lfloor d^{1/3}\rfloor$ 的无平方因子偶数，
+要求 $3\nmid N$，并使 $N/\varphi(N)$ 最大。
+对任意 $w\ge2$，除三以外不超过 $w$ 的全部素数之积最终会成为候选，
+其比值至少为 $\sum_{1\le i\le w,\ 3\nmid i}1/i$。故 $N/\varphi(N)\to\infty$。
+令 $L=\lfloor N/(8\varphi(N))\rfloor$、$R=Y^L$。
+例如取 $w=\lfloor\sqrt{\log_2 d}\rfloor$ 时，$w^w\le d^{1/3}$ 对充分大的 $d$ 成立，
+故 $L=\Omega(\log\log d)$。同时 $N^2=o(d)$。
+以下只需考虑 $L\ge1$ 且 $m\ge8N\varphi(N)$。这两个条件最终成立，
+实际检查未通过时可回到定理~\ref{thm:main}。
+\begin{lemma}\label{lem:cyclo}
+若 $1\le s\le Lm$，模 $3^s$ 的每个单位均可用 $O(N^2)$ 个不大于 $Y$ 的正奇数之积表示。
+它们可在 $n^{O(1)}$ 位时间内确定性求出。
+\end{lemma}
+\begin{proof}
+令 $D=N\lfloor m/(4N\varphi(N))\rfloor$。
+充分大时 $m/(8\varphi(N))\le D\le m/(4\varphi(N))$。
+首先选一个小于 $2\cdot3^D$ 的正奇数，匹配目标模 $3^{\min(D,s)}$。
+若已匹配至 $3^j$，$j=D,2D,\ldots<s$，则目标除以当前积在模
+$3^{j+D}$ 下为 $1+3^j v$。末步若超过 $s$，任选目标的单位提升即可。
+
+在 $2,4,6$ 中选 $r\equiv-v\bmod3$。先取 $r-1$ 个与一模 $3^D$ 同余的正偶数 $y_i$，
+再取正偶数 $y_r$ 使
+\[
+ y_r^N\equiv -v-r+1\pmod{3^D}.
+\]
+右边模三为一且 $3\nmid N$，所以从一开始逐位提升简单根即可。
+各 $y_i$ 可取小于 $2\cdot3^D$ 且与三互素。因为 $N\mid j$，$j\ge D$ 且 $r$ 为偶数，
+\[
+ \prod_{i=1}^r\big((3^{j/N}y_i)^N-1\big)
+ \equiv 1-3^j\sum_i y_i^N\equiv1+3^j v\pmod{3^{j+D}} .
+\]
+将每个括号分解为 $\prod_{e\mid N}\Phi_e(3^{j/N}y_i)$，
+$\Phi_e$ 为第 $e$ 个分圆多项式。每个因子为正奇数且与三互素。
+由单位根乘积，$\Phi_e(x)\le(x+1)^{\varphi(e)}$（$x>1$）。
+因 $\varphi(e)\le\varphi(N)$，各因子的三进对数不超过
+\[
+ \varphi(N)(j/N+D+1)
+ \le m/8+m/4+\varphi(N)<m .
+\]
+步数为 $O(N)$，每步至多 $6N$ 个因子。
+按正约数 $e$ 递增，将 $x^e-1$ 除以真约数 $f\mid e$ 对应的
+$\Phi_f(x)$ 的积，即得 $\Phi_e(x)$。
+所有中间整数的位长均为 $n^{O(1)}$。
+\end{proof}
+
+对奇数消去数 $M$ 从低位向高位做 $J_0=\lceil d/L\rceil$ 轮。
+对当前整数 $M_i$（$M_0=M$），若模 $R$ 为零，则令 $b_i'=0$。
+否则将余数提出 $3^v$，用引理~\ref{lem:cyclo} 在模 $3^{Lm-v}$ 下匹配剩余单位，
+再乘回 $3^v$ 得到 $b_i'$。其中 $3^v$ 可拆成至多 $L$ 个不大于 $Y$ 的三的幂。
+始终令 $M_{i+1}=(M_i-b_i')/R$，允许负值。
+因 $|b_i'|\le Y^{O(N^2)}$ 且 $R^{J_0}\ge Y^d>M$，
+末项 $|M_{J_0}|\le Y^{O(N^2)}$。按进制 $Y$ 展开其绝对值，
+每个正偶数数字拆成该数字减一与一，再附整体符号，共 $O(N^2)$ 个非零项。
+由此 $M$ 是以下各项的和
+\[
+ b_i' R^i\quad(b_i'\ne0),\qquad
+ \text{以及 } R^{J_0}M_{J_0} \text{ 的带符号数字项}.
+\]
+
+令这些非零项为增量，总数至多 $\lceil d/L\rceil+O(N^2)=o(d)$。
+在式~\eqref{eq:weight} 中允许带符号的端点，取 $C_{-b,V}=-C_{b,V}$。
+各端点按位置保留重数。行列式望远镜只用端点差及首尾值，故命题~\ref{prop:gate} 对此仍成立。
+每项的倍乘商先拆出 $Y$ 的幂，再用引理~\ref{lem:cyclo} 的小因子，
+共至多 $d+O(L+N^2)=d+o(d)$ 个商。平方用式~\eqref{eq:dup}，
+故变动的普通 theta 下标只有 $o(d)$ 个。
+
+换基时把每个端点、两相邻端点之和及每个倍乘商之前的完整乘积前缀 $\rho$
+都按细进制 $b_0$ 展开。处理第 $i$ 块的单位因子时，前缀包括 $R^i$ 和此前已乘的三的幂。
+这些整数的绝对值至多是所有增量绝对值之和，
+对端点之和再乘二，故均至多 $Y^{d+O(L+N^2)}$。
+因此所需细进制位数为 $h(d+O(L+N^2))=O(ag)$。
+再与 $i=A\beta^k+\sum_{v<k}\beta^v x_v$ 卷积，全部下标共用
+$b_0^\mu e_1$ 与秩二时的 $b_0^\mu e_2$，最大 $\mu$ 只增加 $gk$。
+总列数为 $O(ag)=o(X)$，与各乘积前缀的数目无关。
+仍可试有限偏移，保留 $e_1$ 并扣回首列系数。因 $b_0,\ |A|\le B^{o(1)}$，
+而球中 $|x_v|\lesssim B$，每个卷积系数及偏移补偿的绝对值均 $\lesssim B$。
+故普通网与商的下标同时满足 $H_W,H_C\lesssim B$。
+取原域截断上界 $K=B^{2+2u+o(1)}$，且 $K\ge4Y^2 B^2$。
+分支数 $2^{o(X)}$ 可吸收到 $B^{o(1)}$。
+
+
+\subsection{逐阶有限的有向锥}
+对倍数 $b$ 的商，写
+\[
+ T_l=l(l-1)/2,\quad w=bl+k,\quad e_b=T_l+T_{\nu+1}+\nu k,\quad
+ q_b=w-b^2\nu-b/2,\quad \eta=k+1/2 .
+\]
+$b$ 是正奇数，$q_b,\eta$ 均为非零半整数。
+\begin{lemma}
+有逐阶有限的恒等式
+\begin{equation}
+ \Lambda(t)\calH_b(Z,t)=
+ \sum_{l,\nu,k\in\Z}(-1)^{l+\nu}(1_{q_b<0}-1_{k<0})t^{e_b}Z^w .
+ \label{eq:finitecone}
+\end{equation}
+\end{lemma}
+\begin{proof}
+从式~\eqref{eq:cone} 出发，固定 $\nu,w,e_b$。
+代入 $k=w-bl$ 后，$l$ 至多有两个值。
+反射 $l'=1+2b\nu-l,\ k'=w-bl'$ 保持上述三个量且使 $(-1)^l$ 反号。
+因 $1_{\nu\ge0}-1_{q_b<0}$ 在这两个位置相同，故可以替换第一个指示函数。
+对每个 $w,e_b$，原式按引理~\ref{lem:cone} 配对后只有有限个 $\nu$ 贡献。
+新式的有限性由配方得到
+\begin{equation}
+ e_b=\frac12(w/b-1/2)^2+\frac12(k/b)^2+T_{\nu+1}-\frac18-\frac{q_b k}{b^2}.
+ \label{eq:conecomplete}
+\end{equation}
+当新差非零时 $q_b k\le0$，故 $e_b$ 作为整数非负。
+若 $e_b\le K$，则
+\[
+ |l|,|\nu|\le6\sqrt K,\quad
+ |k|,|w|\le3b\sqrt K,\quad |q_b|\le10b^2\sqrt K,\quad |q_b\eta|\le6b^2K.
+\]
+最后一式用 $|q_b k|\le b^2(K+1/8)$ 及 $|\eta-k|=1/2$。
+这证明新式逐阶有限并与原式相同。
+\end{proof}
+
+令 $L_\lambda$ 是不小于 $100 K^2$ 的最小二次幂，
+$m_0=\lceil\log_2(n+2)\rceil$，$R_0$ 是不小于 $L_\lambda^{2/m_0}$ 的最小二次幂。
+按斜率 $\lambda_j=R_0^j/L_\lambda$，
+用 $H_j=1_{-q_b\ge\lambda_j\eta}$ 在 $0\le j<m_0$ 取差 $H_j-H_{j+1}$。
+在式~\eqref{eq:finitecone} 的 $e_b\le K$ 非零项上，
+$1/L_\lambda<|q_b|/|\eta|<L_\lambda$，因为两个量都是非零半整数。
+故差求和还原原系数。在原差为零时各分段差也为零。
+第 $j$ 段若有非零贡献，则
+\[
+ q_b^2\le6b^2 K\lambda_{j+1},\qquad \lambda_j\eta^2\le6b^2K.
+\]
+直接保留整数 $k$，即使它比 $l,\nu$ 的取值范围大。
+将半平面差拆开后，每个商只引入 $l,\nu,k$ 三个变量及一条线性限制。
+因此总维数 $D$ 和线性区间数 $s$ 满足
+\begin{equation}
+ D\le a+3d+o(a),\qquad s\le d+o(a).
+ \label{eq:polydim}
+\end{equation}
+所有分段及拆项的组合数仍为 $B^{o(1)}$。
+
+\notehead{普通次数与标量提升}
+令 $E$ 为所有商的 $e_b$ 加上普通及平方 theta 变动因子的 $t$ 次数。
+显式保留 $0\le E\le K$。与附录~\ref{sec:residue} 一样，以 $t$ 插值，
+但只把单位的\emph{固定系数}吸入幂底，保留 $t^E$。
+仅依赖 $x$ 的整数值二次式以 $1,x_i,\binom{x_i}2,x_ix_j$ 展开。
+吸收系数后，各变动单项式绝对值至多 $B^{2+o(1)}$。
+交叉项有普通下标 $l$ 或商中的 $w=bl+k$ 乘一个关于 $x$ 的仿射式。
+普通位置使用 $H_W\lesssim B$，商使用 $H_C\lesssim B$ 及 $|w|\le3b\sqrt K$。
+故两类交叉指数的绝对值之和均以 $Y(1+\sqrt K)B^{1+o(1)}\lesssim K$ 为界。
+特征二时省略式~\eqref{eq:dup} 中固定和恒为零的分支。
+由此，严格移位后单位上的指数总和可取 $J=K B^{o(1)}$，
+原域普通插值的点数至多 $KJ B^{o(1)}$。
+用引理~\ref{lem:perpoint} 和式~\eqref{eq:transpose} 逐点求值。
+
+原域节点 $\lambda$ 非零。在该点将 $\lambda$ 也视为幂底。
+因 $0\le E\le K$，提升全部幂底为整数多项式的总指数仍不超过 $K B^{o(1)}$，
+把这个上界也记为 $J$。由附录~\ref{sec:direct}，
+每个原域点所需的素数数量及数值均至多 $J B^{o(1)}$。
+好根处须避开包括 $\lambda$ 在内的各幂底的零点。
+保留整数符号，按式~\eqref{eq:dft} 合并指数，记所得二次式为 $P(z)$。
+在半平面差为零的位置，$E$ 可能为负。那里直接按模 $\ell-1$ 的指数解释，
+两侧使用相同的移位和延拓，仍可在整数和中相消。
+
+\subsection{对球和总次数作两次反演}
+记 $z$ 为所有变量。对固定的斜率分段，定义有理二次多项式
+\begin{equation}
+ \begin{aligned}
+ U(z)=\frac1{512(D+1)}\bigg(&\frac{\|x\|^2}{N_x+1}
+   +\sum_{\text{普通位置}}\frac{l^2}{K}\\
+ &+\sum_{\text{商}}\left(
+ \frac{l^2+\nu^2}{K}+\frac{w^2+k^2}{b^2 K}
+ +\frac{q_b^2}{b^2 K\lambda_{j+1}}+\frac{\lambda_j\eta^2}{b^2 K}\right)\bigg).
+ \end{aligned}
+ \label{eq:windowU}
+\end{equation}
+这里每项使用该商自己的下标和斜率。
+有效支撑满足 $0\le U\le1$。由上式中各坐标的纯平方项，
+可取 $W=2^{O(X)}$ 使 $U(z)\ge\|z\|^2/W^2$，
+其实二次部分 $A$ 满足 $\|A\|_2,\|A^{-1}\|_2\le2^{O(X)}$。
+在全部整数点上，包括拆开半平面之差后出现的点，都有
+\[
+ \|x\|^2\le512(D+1)(N_x+1)U,\qquad
+ |E|\le 2^{16}(D+1)^2 K R_0(1+U).
+\]
+确实，式~\eqref{eq:conecomplete} 中的乘积满足
+$|q_b\eta|/(b^2 K)\le512(D+1)\sqrt{R_0}\,U$，且 $|k|\le2|\eta|$，
+其余各项由式~\eqref{eq:windowU} 直接控制。
+
+设 $B_*=(1+8W)^D$，则 $\sum_z\exp(-\pi U(z)/64)\le B_*=2^{O(n)}$。
+在式~\eqref{eq:dft} 所求的整数和中，乘入附录~\ref{sec:balls} 的
+$F_m(U)=1-(1-\exp(-\pi U/32))^m$，
+取 $m=\lceil\log_2(2^{d_1+12}\ell^2 B_*)\rceil$，其中 $d_1$ 是实际商数。
+支撑上 $|1-F_m(U)|\le4^{-m}$，每项的整数代表 $f_{P(z)\bmod(\ell-1)}$ 至多 $\ell$，
+故替换误差小于 $1/32$。现在各半平面差可分开计算。
+取 $L_2=128(m+\lceil\log_2(m+1)\rceil+8)$。
+在 $U>L_2$ 处，全部拆开项的质量至多
+$2^{d_1}\ell^2mB_*\exp(-\pi L_2/64)<1/64$。
+
+在 $U\le L_2$ 中将半平面条件改成覆盖该范围的整数区间，
+将球及总次数权换成同余选择
+\[
+ \sum_{j=0}^{N_x}1_{\|x\|^2\equiv j\bmod T_x},\qquad
+ \sum_{j=0}^K 1_{E\equiv j\bmod T_E}.
+\]
+分别取 $T_x,T_E$ 大于相应统计量在此范围内的绝对值上界及所用截断值的两倍。
+于是 $T_x\lesssim B^2,T_E\lesssim K$，因为 $R_0=B^{o(1)}$。
+范围内没有混叠，范围外两个选择器的模也均至多一。
+故这次代换也只引入小于 $1/32$ 的误差。
+
+对两个同余、进位同余和有限域幂代表同时作有限 Fourier 反演，展开 $F_m$。
+每个解析调用形如
+\[
+ \sum_{z\in\Z^D}\exp(-\pi jU(z)/32)\e(Q_1(z))
+ \prod_{\alpha=1}^{s}1_{I_\alpha}(p_\alpha(z)),\qquad 1\le j\le m ,
+\]
+其中 $Q_1$ 为有理二次式，$p_\alpha$ 为整仿射式。
+每项模长至多 $B_*$，所有权重绝对值之和至多
+$2^{m+d_1}(N_x+1)(K+1)\ell^3=2^{O(n)}$。
+使用附录~\ref{sec:residue} 的同一保护位分配，外部所需精度为 $O(n)$，
+数值误差小于 $1/8$。先把一组中的各个符号和频率合并，再舍入到最近整数。
+
+\subsection{正定二次权下的线性区间}\label{sec:spd}
+为更精确地计算上节的代价，证明一个同时计入维数和区间数的界。
+\begin{lemma}\label{lem:spd}
+设 $1\le D=O(a)$，$0\le s\le D$，$A_0$ 为有理正定对称矩阵，
+$a_0\in\Q^D$，$c_0\in\Q_{\ge0}$，
+$U_0(z)=\|z-a_0\|_{A_0}^2+c_0$，其中 $\|x\|_A^2=x^\top A x$。
+设 $\|A_0\|_2,\|A_0^{-1}\|_2$、整矩阵 $C$ 的条目绝对值及整数区间端点的绝对值
+至多 $2^{O(X)}$。给定至多二次的有理相位 $Q$，
+若全部输入位长为 $n^{O(1)}$，则可将
+\begin{equation}
+ \sum_{z\in\Z^D}\exp(-\pi U_0(z))\e(Q(z))\prod_{i=1}^s1_{I_i}((Cz)_i)
+ \label{eq:gaussintervals}
+\end{equation}
+计算到绝对误差 $2^{-M_0}$，$M_0=O(n)$，所需位时间为 $n^{(D+s)/2+o(a)}$，
+工作位数为 $n^{O(1)}$。不要求 $C$ 满秩。
+\end{lemma}
+\begin{proof}
+采用引理~\ref{lem:sharp} 的连续积分证明，以下给出度量与维数变化影响的各步。
+取 $\beta_0=\Theta(X)$ 使假设中的数量、区间长度和 $D+1$ 均以 $2^{\beta_0}$ 为界。
+例如矩阵范数可用最大行和控制。取
+$\lambda=2^{24}(M_0+(D+1)\beta_0+1)=O(n)$。
+未加区间的高斯在任意中心的绝对质量不超过 $B_1=(1+2^{\beta_0/2})^D$。
+
+\notehead{积分和配方}
+仅对 $s$ 个区间采用式~\eqref{eq:continuous} 的积分表示。
+平滑前后每个指示函数的值都在 $[0,1]$ 内，单轴逐点误差小于 $2^{-\lambda}$。
+半轴上以 $\lfloor\sqrt{\lambda/(2s)}\rfloor$ 为段长，用相同的矩形截断。记
+\[
+ J_{\max}=\left\lceil\log_2\left(2^{1+\beta_0}2^{\lceil(\log_2\lambda)/2\rceil}\right)\right\rceil .
+\]
+两次总误差至多
+\[
+ B_1\big(s2^{-\lambda}+(2+4J_{\max})^s\exp(-961\pi\lambda/6)\big)
+ <2^{-M_0-6}.
+\]
+共 $G_0\le2^{16s}(1+4J_{\max})^s\le n^{s/2+o(a)}$ 个积分组。
+若 $s=0$，直接取一组且无积分变量。
+
+每组设宽度矩阵为 $S$，参考端点向量为 $b$，中心位移为 $\zeta(v)$。
+令 $V=S^{-1}C,\ y(v)=S^{-1}(b-Ca_0)+\zeta(v)$。配方得
+\[
+ \begin{aligned}
+ U_0(z)+\|V(z-a_0)-y(v)\|^2&=\|z-a(v)\|_A^2+c(v),\\
+ A=A_0+V^\top V,\qquad a(v)&=a_0+A^{-1}V^\top y(v),\\
+ c(v)&=c_0+y(v)^\top(I-VA^{-1}V^\top)y(v).
+ \end{aligned}
+\]
+由 $V^\top V\preceq A$ 知 $0\preceq VA^{-1}V^\top\preceq I$。
+以 $\zeta=0$ 时的中心与常数为 $a^0,c^0$，于是
+\[
+ \|a(v)-a^0\|_A\le32\sqrt\lambda,\qquad
+ |\sqrt{c(v)}-\sqrt{c^0}|\le32\sqrt\lambda .
+\]
+第二式来自将 $\sqrt{c_0}$ 添作一个坐标后的反三角不等式。
+若 $c^0>128^2\lambda$，省去该组，代价至多 $B_1\exp(-96^2\pi\lambda)$。
+否则 $0\le c(v)\le160^2\lambda$，把 $\exp(-\pi c(v))$ 并入积分权。
+
+\notehead{两次求和与度量}
+每组从 $M_0+\lceil\log_2 G_0\rceil+6$ 位精度开始，奇偶递归将
+$A,a(v)$ 换为 $4A,(a(v)-\epsilon)/2$。位移范数不变，深度至多 $\beta_0$，
+Gram 元素精度需求仍小于 $\lambda$ 位。
+当前矩阵 $A'\succeq I$ 时，在参考中心枚举欧氏半径 $128\sqrt\lambda$ 的整数点，
+只保留参考 $A'$ 范数在此半径内者。删去的点的实际范数至少 $96\sqrt\lambda$，
+故绝对尾界为 $\exp(-4608\pi\lambda)(1+\sqrt2)^D$。
+
+在非底层，设 $B'=2A'$，两个子和中心的和与差记为 $a',b'$。
+双线性相位为 $x^\top D_1 y+f^\top x+g^\top y+c_1$。对 $y$ 作 Poisson 求和，
+式~\eqref{eq:poisson1} 的外因子为 $(\det B')^{-1/2}\e(c_1+f^\top a')$，
+数据替换为
+\[
+ G=\begin{pmatrix}B'&0\\0&(B')^{-1}\end{pmatrix},\quad
+ F=\begin{pmatrix}I&0\\-D_1^\top&I\end{pmatrix},\quad
+ h=\binom{-a'}{-g},\qquad \xi=G^{-1}\binom{f}{-b'} .
+\]
+用 $\la x,y\ra_G=x^\top Gy$ 作内积。
+令 $\alpha=(\Delta a',0),\ \gamma=(0,B'\Delta b')$，其中 $\Delta$ 表示相对参考中心的变化。
+则 $h=h^0-\alpha,\ \xi=\xi^0-\gamma$。由平行四边形恒等式，
+$\|\alpha\|_G^2+\|\gamma\|_G^2\le2048\lambda$。
+对前缀列 $C_1$，对偶基为 $C_1(C_1^\top G C_1)^{-1}$，投影是该对偶基乘 $C_1^\top G$。
+式~\eqref{eq:poisson2} 由实等距变换得出，
+$f^\top\Delta a'=\la\xi^0,\alpha\ra_G$，故相位增量正是式~\eqref{eq:moving} 在此内积下的值。
+
+宽度不小于 $(8\sqrt\lambda)^{-1}$，$A\succeq A_0$，递归至多使矩阵放大 $4^{\beta_0}$。
+因此对充分大的 $n$，$G,G^{-1}$ 的算子范数至多 $2^{16\beta_0}$。
+相位系数先约到模一代表，故从标准坐标到此内积空间的 $F$ 及其逆算子范数
+均不超过 $W_1=2^{32\beta_0}$。格变换总放大至多 $W_1^{3D}$。
+HKZ 与交替对偶的几何估计在等距下不变，正交长度平方及体积平方仍由有理 Gram 子式计算。
+整数列提升时用 $\|x\|_2\le\|G^{-1}\|_2^{1/2}\|x\|_G$，
+投影和反序对偶仍可由完整基重建，故位长论证保持有效。
+
+以参考半径 $128\sqrt\lambda$ 使用式~\eqref{eq:quantnodes}。
+省略点的实际范数大于 $64\sqrt\lambda$，高斯尾小于 $2^{-10\lambda}$。
+每个保留点的积分至多有 $4s$ 个变量。实指数另含 $-c(v)-c(v')$，
+底层只有 $-c(v)$，因而单位立方体上指数为 $\pi q$，其中
+$\Re q\le0,\ |q|\le2^{18}\lambda$。外因子至多 $W_1^{3D}\lambda^{2D}<2^\lambda$。
+取 $2^{24}\lambda$ 阶 Taylor 多项式，沿用引理~\ref{lem:sharp} 的面矩递推、
+模二幂求值和舍入精度，每点只需 $2^{O(D)} n^{O(1)}$ 位时间和多项式工作位。
+全部尾误差、积分误差及舍入误差满足各层容差。
+
+每组的总位时间为
+\[
+ 2^{O(D)}(D+\lambda/D)^D n^{O(1)}\le n^{D/2+o(a)} .
+\]
+最后一步对小 $D$ 也成立，因为 $D\log(a/D)=O(a)$，而
+$\log(n/a)=(1/2+o(1))\log n$。乘组数即得结论。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:poly} 的证明]
+在式~\eqref{eq:windowU} 中对 $jU/32$ 配方，用引理~\ref{lem:spd}。
+线性限制清分母后各整数和所需端点的位长均为 $O(X)$。
+由式~\eqref{eq:polydim}，每次解析求和耗时 $n^{(a+4d)/2+o(a)}$。
+原域节点数至多 $KJ B^{o(1)}$，每点所需素数数和每素数的幂频率数均至多 $J B^{o(1)}$。
+进位、中心、见证权、符号、斜率及分支的成本共 $B^{o(1)}$ 倍。
+故总解析代价至多
+\[
+ (KJ) J^2 (KB^2) B^{o(1)} n^{(a+4d)/2+o(a)}
+ =B^{12+10u+o(1)} n^{(a+4d)/2+o(a)} .
+\]
+
+其余计算按全部节点合计。寻找原域几何公比耗时至多 $K^6 B^{o(1)}$。
+固定幂底和式~\eqref{eq:transpose} 的权重按引理~\ref{lem:perpoint}
+和附录~\ref{sec:space} 逐点计算一次，共至多 $K^6J B^{o(1)}$。
+每个原域节点的短乘子和重扫仅需 $J^3 B^{o(1)}$。
+幂频率放在总次数和球频率循环外，每个好根计算式~\eqref{eq:dft} 的全部第一括号
+只需 $J^2 B^{o(1)}$ 位时间。总次数和球频率的系数都是归一化的有限几何和。
+零频率内和分别取 $K+1$ 和 $N_x+1$，其余频率的几何和分母模长分别至少为
+$4/T_E$ 和 $4/T_x$，故额外 $O(n)$ 位精度足够。
+这些计算都可顺序进行，固定算术开销总计至多 $K^7 B^{o(1)}$。
+
+于是
+\[
+ \log_2 T\le\left(\max\left\{
+ \frac{12+10u}{c}+\frac{1+4/u}{2}c,\,
+ \frac{14+14u}{c}
+ \right\}+o(1)\right)X .
+\]
+取 $u=\sqrt{24/5}$、$c=\sqrt{24}$。第一项为 $\sqrt{24}+\sqrt{80}$，
+由 $14+14u<2(12+10u)$ 知第二项较小。整个计算只保存单组的短数据、
+多项式位长的整数、格基和递归栈，故所需工作位数为 $n^{O(1)}$。
+\end{proof}

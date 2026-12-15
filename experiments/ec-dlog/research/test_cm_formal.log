@@ -1,0 +1,21 @@
+q 5 D 4 l 1 q within precision True accepted True comparisons 6
+q 25 D 4 l 1 q within precision False accepted True comparisons 62
+q 125 D 4 l 1 q within precision False accepted True comparisons 294
+q 7 D 3 l 1 q within precision True accepted True comparisons 22
+q 49 D 3 l 1 q within precision False accepted True comparisons 94
+q 7 D 19 l 5 q within precision True accepted True comparisons 20
+q 37 D 11 l 3 q within precision False accepted True comparisons 60
+q 59 D 11 l 3 q within precision False accepted True comparisons 148
+q 137 D 7 l 2 q within precision False accepted True comparisons 294
+q 163 D 8 l 2 q within precision False accepted True comparisons 330
+q 13 D 43 l 11 q within precision True accepted True comparisons 32
+q 23 D 43 l 11 q within precision True accepted True comparisons 32
+q 7 D 3 l 3 q within precision True accepted True comparisons 22
+q 49 D 3 l 3 q within precision False accepted True comparisons 94
+q 13 D 4 l 5 q within precision True accepted True comparisons 38
+q 37 D 11 l 5 q within precision False accepted True comparisons 60
+q 73 D 3 l 1 q within precision False accepted False comparisons 0
+q 193 D 4 l 1 q within precision False accepted False comparisons 0
+q 37 D 11 l 3 q within precision False accepted False comparisons 0
+total 1608
+PASS

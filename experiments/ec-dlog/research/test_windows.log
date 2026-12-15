@@ -1,0 +1,9 @@
+Exact shells: 25 residue rows, 2401 two-stage queries (625 positive).
+False cap at (1,1) gives -29/3 as expected.
+Geometric identity, 24 signed frequencies: 1.182e-221
+Three-window grid R=5: 2.49819e-38
+Common reciprocal extrapolation degree 8: 5.05726e-26
+Common reciprocal extrapolation degree 16: 3.81484e-45
+Common reciprocal extrapolation degree 24: 2.61315e-63
+Two coupled windows, 97 damping nodes: 6.05689e-43
+PASS

@@ -1,0 +1,26 @@
+\section{Bit bounds for search}\label{sec:cost}
+
+\begin{proof}[Proof of Theorem~\ref{theorem:search}]
+Use the algorithm of Section~\ref{sec:search}. For each weighted sum the procedure of Section~\ref{sec:tate} has at most $\SM$ branches. Process each choice of the differences in Section~\ref{sec:shells} with common positive shifts, accumulating the signed node values. There are at most $\SM$ choices since $d\log_2(2g+4)=o(\sqrt n)$. There are at most $K\SM\le Y^2\SM$ outer nodes. Theorem~\ref{theorem:windows} applied to Proposition~\ref{proposition:frequencies} gives time per node at most
+\[
+             \SM Y^4 n^{(1/2+o(1))d}
+\]
+for the auxiliary sums, since $\log_2(2L)=O(X_n)$ and $d\log\log(n+4)=o(\sqrt n)$. This includes the generation of shell tables, auxiliary fields, interpolation coefficients, precision management, rounding and CRT. Their large lists are generated sequentially. Only the short tables and the current Gaussian computation use more than polynomial working bits.
+
+The separate work per node for the fixed bases and \eqref{eq:transpose} is at most $\SM K^5$ by Lemma~\ref{lemma:pernode}. There is no factor for the number of auxiliary frequencies in this cost. Finding geometric nodes costs at most $\SM K^6$ in total. Combining, and including the $\SM$ queries for order, isolation and recovery, gives
+\begin{align}
+ T &\le \SM\big(Y^{12}+Y^6 n^{(1/2+o(1))d}\big),&
+ S &\le \SM \ \text{bits}.\label{eq:total}
+\end{align}
+All short tables fit in this space even under sequential scans on a multitape machine. Long axes are traversed with counters of polynomial bit length. The lattice routine in Appendix~\ref{app:gaussian} includes the cost of scanning its own tables.
+
+Since $g=\lceil a/d\rceil$, $\log_2 Y=(1/\alpha+o(1))X_n$. Thus
+\[
+ \log_2 T\le
+    \left(\max\{12/\alpha,6/\alpha+\alpha/2\}+o(1)\right)X_n .
+\]
+Take $\alpha=\sqrt{12}$. The parameters may use integer comparisons with $\lceil\log_2 n\rceil$ and integer square roots. Their rounding changes only the lower order terms. All preliminary group operations and the CRT of the component solutions take polynomial time in addition to the stated search costs.
+\end{proof}
+
+\head{Where an improvement is required}
+The term $6/\alpha+\alpha/2$ alone is at least $\sqrt{12}$ for every positive $\alpha$. Faster evaluation of fixed series alone cannot lower the constant in this estimate. The $6$ counts two powers of $Y$ for the scalar nodes and four for the low levels. In the decision problems below one can use ordinary nets with short coefficients, removing the long series and one family of digit levels. Finding a particular integer in a group orbit still requires a separate argument.

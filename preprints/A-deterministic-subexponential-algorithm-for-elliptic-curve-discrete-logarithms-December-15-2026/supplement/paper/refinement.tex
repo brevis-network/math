@@ -1,0 +1,316 @@
+\section{一个有显式主常数的版本}\label{sec:constant}
+本附录另给一种时间估计。为缩小常数，在辅助素数上使用稠密的截断系数表和插值表。
+定理~\ref{thm:main} 的多项式空间版本不依赖本附录的加强。
+
+\begin{theorem}\label{thm:dense}
+在定理~\ref{thm:main} 的输入条件下，另有确定性经典算法满足
+\[
+ \log_2 T\le (8\sqrt6+o(1))\sqrt{n\log_2 n},
+ \qquad \log_2 S_{\rm work}=O(\sqrt{n\log_2 n}).
+\]
+即位时间为 $L_q[1/2,8\sqrt6]$。这里不声称这个主常数同时满足多项式空间。
+\end{theorem}
+
+\subsection{二次相位的精细估计}
+先说明解析代价，以下 $B_0$ 表示任意盒边长上限。
+\begin{lemma}\label{lem:sharp}
+在定理~\ref{thm:quadratic} 中，若维数 $D=\Theta(\sqrt{n/\log n})$，
+$\log B_0=O(\sqrt{n\log n})$，$M=O(n)$，输入位长 $N=n^{O(1)}$，
+则位时间可以取 $n^{(1+o(1))D}$，工作位数为 $n^{O(1)}$。
+\end{lemma}
+
+\begin{proof}
+与附录~\ref{sec:quadratic} 相比，保留平滑的连续中心，在整个积分组上做 Gram 恢复。
+下面给出定量推导。移动中心、交替对偶约化和面矩的原理参见参考稿~\cite[第 5--7 节、附录 A]{zhang}，
+完整逐项估计另见 \texttt{integrated-gram.md}。
+
+\notehead{积分分组}
+令 $\beta=\lceil\log_2(2B_0)\rceil$，
+$\omega=\lceil\log_2(16+M+D+\beta)\rceil$，
+$\lambda=2^{16}\big(M+(D+1)(\beta+\omega+1)\big)=O(n)$。
+此时 $\log_2\lambda\le18+2\omega$，
+$M+(D+1)(1+\beta+\log_2\lambda)<\lambda/10^4$，可用于以下精度与体积估计。
+沿用附录~\ref{sec:quadratic} 的 $G_{s,a},E_s$。
+取 $A=2^{\lceil(\log_2\lambda)/2\rceil}$，
+每轴平滑到 $s_J$，其中 $J=\lceil\log_2(2AL)\rceil$、$s_j=L2^{-j}$。
+各轴 $\ell^1$ 误差小于 $2^{-\lambda}$。
+粗尺度 $E_L$ 保留原积分，令 $\epsilon_a=1,\epsilon_b=-1$。
+对细尺度使用
+\begin{equation}
+ E_s(x)-E_{2s}(x)
+ =\sum_{c\in\{a,b\},\,\sigma=\pm1}\frac{\epsilon_c\sigma}{\sqrt3}
+ \int_{0}^{\infty}\!\!\int_{0}^{\infty}
+ \exp(-\pi(t+u)^2/3)\,G_{s,c+\sigma st}(x)\,\mathrm dt\,\mathrm du .
+ \label{eq:continuous}
+\end{equation}
+事实上归一化高斯满足 $\rho_1*\rho_{\sqrt3}=\rho_2$。
+故 $\Phi(v)-\Phi(v/2)$ 等于 $\rho_1$ 与
+$1_{(0,\infty)}-\Phi(\cdot/\sqrt3)$ 的卷积，按正负半轴拆开即得。
+
+每轴选一项，共 $D$ 至 $2D$ 个积分变量，合记为 $v$。
+保持粗尺度的 $[0,1]$，细尺度半轴按长度
+$\Delta_0=\lfloor\sqrt{\lambda/(2D)}\rfloor$ 分段。
+仅保留上端点向量的平方范数至多 $1024\lambda$ 的矩形。
+被删矩形内 $\|v\|>31\sqrt\lambda$。
+绝对积分权乘 $\exp(\pi\|v\|^2/6)$ 后，粗尺度每轴质量小于二，
+细尺度每项至多 $\sqrt3/\pi$。故总截断误差至多
+\[
+ (1+B_0)^D(2+4J_{\max})^D\exp(-961\pi\lambda/6)<2^{-M-5},
+ \qquad J_{\max}=\lceil\log_2(2AB_0)\rceil .
+\]
+细尺度上端点为 $j_i\Delta_0$，其中 $\sum j_i^2\le8192D$，
+因而 $\sum j_i\le128D$。矩形数不超过 $\binom{130D}{2D}<2^{16D}$。
+连同各轴选择，组数至多 $G=2^{16D}(1+4J_{\max})^D$。
+
+每组为对矩形 $\mathcal R$ 的积分
+\[
+ \int_{\mathcal R}\sum_{z\in\Z^D}
+ \exp(-\pi\|S^{-1}(z-a_0)-\zeta(v)\|^2)\e(Q(z))\,\mathrm d\mu(v).
+\]
+各 $\zeta_i$ 为 $t_i$ 或 $\sigma_i t_i$，
+$\mathrm d\mu$ 为式~\eqref{eq:continuous} 的带符号权与粗尺度权之积，
+总变差至多一。初始容差为 $2^{-M-\lceil\log_2G\rceil-6}$。
+按附录~\ref{sec:quadratic} 的奇偶递归将 $S,a_0$ 改为 $S/2,(a_0-\epsilon)/2$，
+保持 $\mu,\zeta$ 不变。递归深度不超过 $\lceil\log_2 B_0\rceil$，
+Gram 元素的全部精度需求小于 $\lambda$ 位。
+
+\notehead{变化的中心}
+Gram 乘积的两组变量 $v,v'$ 独立。
+变换至式~\eqref{eq:bilinear} 后，$R=S/\sqrt2$，取两个参考中心 $a^0,b^0$，
+实际中心为
+\[
+ a=a^0+R\alpha_1,\qquad b=b^0+R\gamma_2,\qquad
+ \alpha_1=(\zeta(v)+\zeta(v'))/\sqrt2,\quad
+ \gamma_2=(\zeta(v)-\zeta(v'))/\sqrt2 .
+\]
+取 $\alpha=(\alpha_1,0)$、$\gamma=(0,\gamma_2)$，
+有 $\|\alpha\|^2+\|\gamma\|^2\le2048\lambda$。
+在式~\eqref{eq:poisson2} 中，令 $t^0,\xi^0$ 对应参考中心，
+$X_0=P^\perp t^0,\ Y_0=w-P\xi^0$。
+实际的 $t,\xi$ 分别为 $t^0-\alpha,\xi^0-\gamma$，
+高斯自变量为 $(X_0-P^\perp\alpha,Y_0+P\gamma)$。
+算入式~\eqref{eq:poisson1} 的外相位后，总相位增量为
+\begin{equation}
+ -\la\gamma,X_0\ra-\la Y_0,\alpha\ra+\la\gamma,P^\perp\alpha\ra.
+ \label{eq:moving}
+\end{equation}
+这是因为 $f^\top R\alpha_1=\la\xi^0,\alpha\ra$ 恰好消去大频率项。
+参考相位可精确模一。
+
+\notehead{更精细的格枚举}
+这里需要秩 $s=2D$ 的 HKZ 位时间 $2^{O(s)}s^{s/2}N_0^{O(1)}$，
+$N_0$ 为格输入位长。对附录~\ref{sec:quadratic} 的算法，
+在检测失败时把交换改成对首两列作精确二维 Gauss 约化。
+二维约化即参数一的 LLL。若交换前第二列平方长在首列的 $[3/4,1)$ 倍内，
+交换后最近乘子只可能为 $0,\pm1$，旧首列及其加减旧第二列都不短于旧第二列，
+此次必为最后一次交换。其余交换按 $3/4$ 降势。终止时首列最短，
+因为第二正交长度至少为首长的 $\sqrt3/2$，且已大小约化。
+
+失败时 $h_2\le\lambda_1$，因原首列并非最短且最短向量投影非零。
+新首长由式~\eqref{eq:hkzblock} 满足
+$h'_1/\lambda_1\le\sqrt{2h_1/\lambda_1}$，且 $h'_1<\sqrt{3/4}\,h_1$。
+先把对数比缩到常数，再按固定比缩短，至多失败 $O(\log(s+1))$ 次。
+$h'_2=h_1h_2/h'_1\le h_1$，不改变统一位长论证。
+保留原枚举节点数，递推为
+$T_s\le C\log_2(s+1)T_{s-1}+C^s s^{s/2}$，得到所需约化界。
+
+分界按参考稿~\cite[引理 6.1]{zhang} 选择。
+将当前基作 HKZ，令 $t$ 是前缀体积（含空前缀）首次最小的位置。
+若 $t=0$，返回分界零。否则递归处理前 $t$ 列的反序对偶基，
+若返回新基 $C'$ 和分界 $j$，则以前者的反序对偶替换原前缀，返回 $t-j$。
+递归输入的体积大于一，故从第二层起严格降秩。
+投影后缀和反序对偶前缀的正交长度表互换递归角色，
+留下的原后缀构成每个初始乘积都至少为一的 HKZ 段。
+归纳得到两张表均为若干这种段的拼接。
+
+为控制有理位长，可以在原格完整基中保存连续的活动列，
+每次投影掉其左边的列，然后按需取反序对偶。
+在对偶层若输出 $A=C^\vee U$，$C^\vee=C(C^\top C)^{-1}$，$U$ 整可逆，
+则对原活动列右乘 $U^{-\top}J$，$J$ 为反序矩阵。
+所得投影基为 $A^\vee J$，保留最右 $t$ 列并投影掉其左边的列，
+就得到 $A$ 的前 $t$ 列的反序对偶。此结论由两基的配对矩阵为 $J$ 可见。
+原始 $F,F^{-1}$ 的算子范数至多
+$W=64(D+1)\lambda\,2^{\lceil\log_2 B_0\rceil}B_0$。
+若一轮正交长度和倒数至多 $H_0$，则大小约化后各列长至多 $\sqrt s H_0$，
+输出的各 HKZ 长度至多此数，首长至少 $1/H_0$。
+由相邻长度比下界，输出长度及倒数均至多 $2^s H_0$。
+经过 $s+1$ 轮仍至多 $2^{s(s+1)}W$。
+大小约化的单位上三角因子及其逆的范数均至多 $(s+1)^s$。
+各轮输入是上轮约化输出的某前缀或反序对偶，故输入输出的算子范数及张成空间内的逆范数
+均有多项式对数，整数变换亦然。从完整基重建投影和对偶即得统一位长。
+
+若正交和的长度为 $h_i$，则对 $\theta\ge\sqrt s$，
+$\prod_i\max(1,\theta/h_i)\le\theta^s$。
+每段开头连续的 $h_i\le\theta$ 由初始乘积界处理。
+余下从每个 $h_i>\theta$ 开启一块，长 $j$、首项 $h$ 的块由
+式~\eqref{eq:hkzblock} 贡献至多 $j^{j/2}(\theta/h)^{j-1}\le\theta^j$。
+取 $U=128\sqrt\lambda$，只枚举 $\|X_0\|^2+\|Y_0\|^2\le U^2$。
+省略点的实际高斯长度均超过 $64\sqrt\lambda$，
+式~\eqref{eq:tail} 的同一论证及放大因子 $W^{3D}<2^\lambda$ 给出小于 $2^{-10\lambda}$ 的尾误差。
+取 $\theta=\max(\sqrt s,U/\sqrt s)$，把第 $i$ 层长度为 $u$ 的节点指示函数
+以 $\exp(\pi s-\pi u^2/\theta^2)$ 控制，按后缀逐轴求和。
+节点总数至多
+\begin{equation}
+ (s+1)\exp(\pi s)(2\theta)^s\le2^{O(D)}(D+\lambda/D)^D.
+ \label{eq:quantnodes}
+\end{equation}
+底层宽度均至多一时直接以参考中心枚举半径 $U$ 的点，
+至多 $(1+2U)^D$ 个，在同一界内。对每一点保留 $\e(Q(z))$ 作为积分外因子。
+
+
+\notehead{积分的位代价}
+将保留格点的积分矩形仿射变换到立方体，得到
+\[
+ C_0\int_{[0,1]^r}\exp(\pi q(x))\,\mathrm dx,\qquad r\le4D .
+\]
+这里 $q$ 是有理复系数二次式，为负的实际高斯长度平方、
+两份积分权的负二次式及式~\eqref{eq:moving} 的 $2\ii$ 倍之和。
+底层只有一份积分，直接用位移后的负长度平方与对数权。
+由位移与参考半径界得 $\Re q\le0$、$|q|\le2^{16}\lambda$，
+且 $|C_0|\le W^{3D}\lambda^{2D}<2^\lambda$。
+参考相位、体积和常数权均已计入 $C_0$。
+把 $C_0,\pi$ 以误差 $2^{-32\lambda}$ 的二进有理数近似，令 $p=\pi' q$，
+$\pi'$ 是所取正近似。把 $\exp(p)$ 截到 $T=2^{22}\lambda$ 次，
+因 $|p|\le2^{18}\lambda$，余项不超过 $2^{-T}$。
+
+这里需要避免按 $T^r$ 个单项式展开。沿用参考稿~\cite[引理 7.1]{zhang} 的面矩递推。
+在具有 $l$ 个自由坐标的面上写 $p=x^\top A x+b^\top x+c$，$A=A^\top$。
+令 $I_j$ 为 $p^j/j!$ 的积分，$I_{-1}=0$。
+令 $I_{j,+},I_{j,-}$ 分别为再将一个坐标固定为一或零后的 $l$ 维积分向量。
+若可解 $2Az=b$，则积分梯度和散度给出
+\[
+ (l+2j)I_j=\symbf{1}^\top I_{j,+}
+ +z^\top(I_{j,+}-I_{j,-})+(2c-z^\top b)I_{j-1}.
+\]
+确切地，令 $M_{j-1}$ 是 $x p^{j-1}/(j-1)!$ 的积分，$M_{-1}=0$，
+则两条式子分别为 $I_{j,+}-I_{j,-}=2AM_{j-1}+bI_{j-1}$ 及
+$\symbf{1}^\top I_{j,+}=(l+2j)I_j-b^\top M_{j-1}-2cI_{j-1}$。
+若 $b\notin\operatorname{im}A$，可解 $Ad=0,\ b^\top d=1$，
+沿 $d$ 求导得 $I_j=d^\top(I_{j+1,+}-I_{j+1,-})$。转置均不作复共轭。
+
+每个面保留到 $T+r-l$ 阶，顶点直接求值，其余面由各直接子面的向量经有理复矩阵线性组合得到。
+单个矩阵的构造只涉及固定线性方程及多项式长度的前代，分母可由这些步的分母之积控制。
+对从整立方体到固定顶点的全部路径矩阵积求和，按中点面分治。
+维数差 $a$ 时中点有 $\binom a{\lfloor a/2\rfloor}$ 种，沿任一递归分支各维数差之和为 $O(r)$，
+因此包括全部顶点只需 $2^{O(r)}$ 次矩阵运算。
+
+为使相加路径的分母始终可控，扫过所有面，取全部边矩阵和顶点向量的实、虚部既约分母的最大二进赋值 $h$。
+各边矩阵和顶点向量均先乘 $2^h$，使所有分母变成奇数。
+若 $D_0$ 是 $p$ 的所有实、虚系数的公分母，
+$D_1=D_0^T T!((2T+1)!)^r$ 能清除最终积分的分母，
+因为 Taylor 多项式的次数至多 $2T$。
+在模 $2^{h(r+1)+\lceil\log_2 D_1\rceil+4}$ 的复整数环中执行分治，
+最后乘 $D_1$。每条路径总缩放相同，且未缩放的 Taylor 积分模长小于二，
+故中心代表无歧义。除去 $D_1 2^{h(r+1)}$ 就精确恢复积分。
+模数位长和矩阵边长均为多项式。
+
+以 $16\lambda$ 个二进小数位舍入各点贡献。由上述界及 $\Re q\le0$，
+单点误差小于 $2^{-14\lambda}$，点数小于 $2^\lambda$，故满足各层精度要求。
+对每组仅作一条奇偶递归，每层调用 $2^{O(D)}$ 次格计算。
+将式~\eqref{eq:quantnodes} 乘组数和每点代价得到
+\[
+ 2^{O(D)}
+ \big[(\beta+\log_2\lambda)(D+\lambda/D)\big]^D (N+\lambda)^{O(1)}
+\le n^{(1+o(1))D}.
+\]
+这里括号中两个因子各为 $O(\sqrt{n\log n})$。这证明引理。
+\end{proof}
+
+\subsection{两个进制与平方因子}
+以下记 $U\preccurlyeq B^a$ 表示 $U\le n^{O(1)} B^a$。
+取 $d\sim c\sqrt{n/\log_2 n}$ 为偶数，$B=2^{\lceil n/d\rceil}+1$。
+标量 $i$ 用 $d$ 位进制 $B$，消去数 $M$ 用 $d/2$ 位进制 $R=B^2$。
+对当前正整数 $m\ge R$，取 $a=m\bmod R$。若 $a$ 奇，输出 $a$，否则输出 $a+R$。
+输出的正奇数 $b<2R$ 不大于 $m$，用 $(m-b)/R$ 接续。
+最后的正数若为偶，只将其拆成两个奇数。
+因而至多有 $t\le d/2+1$ 个增量 $bR^j$，$0\le j<d/2$。
+式~\eqref{eq:chain} 以 $R$ 代 $B$，每项仍只有 $h_1\le d/2$ 个商。
+
+使用式~\eqref{eq:columns} 及相同的偏移。
+普通网的下标界 $H_W\preccurlyeq B^3$，
+因为卷积中每个乘积至多是 $O(B^2)$ 乘一个进制 $B$ 的数字。
+所有商的下标均来自 $R^j V$，只把原数字平移偶数个位置，
+故其下标界 $H_C\preccurlyeq B$。于是
+\[
+ e_0,\ J,\ K,\ A_*\ \preccurlyeq B^6 ,
+\]
+其中清分母时分别用 $H_W^2$ 和 $(H_C+2)^2 b^2$。
+
+每项含一个普通网值、$t-1$ 个普通网值的平方以及至多 $d/2$ 个商。
+对平方使用
+\begin{equation}
+ \Theta(Z,t')^2=
+ \sum_{\epsilon=0}^1(-1)^\epsilon
+ \left(\sum_{j\in\Z}(t')^{j(j+\epsilon-1)}Z^{2j+\epsilon}\right)
+ \left(\sum_{a\in\Z}(t')^{a(a-\epsilon)}\right).
+ \label{eq:dup}
+\end{equation}
+把原来的两个下标写为 $j+a,j+\epsilon-a$ 即得，右侧第二个括号不依赖 $Z$。
+它在 $\epsilon=0,1$ 时的常数项分别为一和二，故在辅助特征 $\ell>3$ 时都是单位。
+因此一个平方只增加一个变量。每组的维数
+\[
+ d\le D\le d+t+3d/2\le 3d+1 .
+\]
+额外两种奇偶选择只使组合数增加 $2^{O(d)}$ 因子。
+
+\subsection{用 Tate 参数本身插值}
+$t=t(S)=-S+O(S^2)$ 有复合逆 $S=S(t)$。在辅助域内可同等地用 $t$ 作截断参数，
+所有固定底数都先与 $S(t)$ 复合，最终将所得截断结果再与 $t(S)$ 复合并截断。
+这样 $t$ 自身作为普通幂底的次数为一，其他底数的代表次数均至多 $K$。
+取 $A=\lceil\sqrt{2K}\rceil+2$。
+式~\eqref{eq:theta}、\eqref{eq:dup} 的 theta 下标可限于 $[-A,A+1]$。
+式~\eqref{eq:four} 的矩形变量 $a,c$ 各限于 $[0,A]$，$1\le\nu\le A$，
+而 $k$ 仍取 $[0,K]$。被省略的项均在 $K$ 阶以上。
+
+$A\preccurlyeq B^3$。对 $t$ 以外的幂底，普通网的交叉项至多 $O(A H_W)$，
+商的交叉项至多 $O(H_C(b(A+1)+K+1))$。
+二次尺度项分别为 $O(H_W^2)$ 与 $O(b^2 H_C^2)$。
+故除 $t$ 外的总指数在统一移位后至多 $B^7 n^{O(1)}$。
+$t$ 的总指数含 $\nu k$，至多 $B^9 n^{O(1)}$。
+因此对应式~\eqref{eq:ordinary} 的普通多项式总次数满足
+\[
+ \deg\widehat H\ \preccurlyeq K B^7+B^9\ \preccurlyeq B^{13}.
+\]
+可以另取 $K\ge m+1$。所有固定单位的常数项在好素数下非零，
+避开的根数至多 $n^{O(1)}K$。取足够大固定多项式 $P(n)$，
+在 $[P(n)B^{13},2P(n)B^{13}]$ 内选取 $A_*+4$ 个好素数，
+素数定理保证供给，有限个小输入可以直接处理。
+这里使用稠密表格，没有逐层系数插值法对辅助素数的额外下限。
+
+\begin{proof}[定理~\ref{thm:dense} 的证明]
+令 $X=\sqrt{n\log_2 n}$。以下按多带图灵机逐项计费。
+$2^{O(d)}n^{O(1)}=B^{o(1)}$，$\log_2 B=(1/c+o(1))X$。
+辅助素数数目至多 $B^{6+o(1)}$，每个素数上有至多 $B^{13+o(1)}$ 个好点，
+每点至多 $B^{13+o(1)}$ 个频率。每次频率调用的精度位数为 $O(n)$，
+由引理~\ref{lem:sharp} 得到总解析代价
+\begin{equation}
+ B^{32+o(1)}\,n^{(3+o(1))d}.
+ \label{eq:denseanalytic}
+\end{equation}
+
+核对其他操作的独立开销。试除、生成元枚举、普通多项式逐点求值和负号傅里叶因子
+均可在每个素数每组 $\ell^4 n^{O(1)}$ 位时间内完成。
+例如每点先将所有底数的指数和相位系数保存在 $n^{O(1)}$ 位的短表中，
+再开始频率循环，故不需要在每个格节点上查阅长表。
+朴素 Lagrange 插值逐个形成基多项式并顺序加到输出，
+至多 $\ell^3$ 次域运算，即使每次重新顺扫长度 $O(\ell)$ 的表仍在该界内。
+
+截断级数可用逐阶递推。一次长度 $K+1$ 的乘法在带上用移位累加，
+顺扫 $O(K)$ 次，耗费 $K^2 n^{O(1)}$ 位时间。单位求逆和简单根的下一阶
+都可通过取当前近似的残量并除以常数项导数获得。
+式~\eqref{eq:TateX} 中至多 $K^2$ 个下标对，先求一次 $U$ 的截断逆供复用，各次幂用二进制乘法链，
+每次残量可在 $K^4 n^{O(1)}$ 位时间求出。
+即使重新算 $K$ 次也在 $K^5 n^{O(1)}$ 内。复合逆、固定 theta 级数及分支权亦在此界内。
+收集每素数的 $K+1$ 个系数，按系数顺扫全部表并用普通 CRT，
+表长和合并模数位长分别至多 $B^{12+o(1)}$ 和 $B^{6+o(1)}$，
+逐次合并即使按每次合并平方位长计，代价也低于 $B^{58+o(1)}$。
+由此其余位时间总计至多 $B^{6+4\cdot13+o(1)}=B^{58+o(1)}$，
+与式~\eqref{eq:denseanalytic} 相加。因此
+\[
+ \log_2 T\le
+ \big(\max\{32/c+3c,\ 58/c\}+o(1)\big)X .
+\]
+取 $c=\sqrt{32/3}$，得 $32/c+3c=8\sqrt6>58/c$。
+表格空间以总时间为上界已经满足定理。有限个小输入可设枚举回退，
+不影响渐近式。
+\end{proof}

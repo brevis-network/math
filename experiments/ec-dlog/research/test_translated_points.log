@@ -1,0 +1,5 @@
+Models and degrees tested=11, over nonprime fields=6, directions=14, shifts=88.
+Norm/trace indicators=4856, descended points=4988, kernel pairs=3238.
+Single bounds=112, pair bounds=112, seeds detecting a given direction=770, missed=20.
+Self-pairing trivial on all 8 nonzero rational 3-torsion points of y^2=x^3+5 over F_61.
+PASS

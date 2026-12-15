@@ -1,0 +1,4 @@
+q=19 m=12 ell=127 twist=28 b-order=28 rows=1200 columns=365 Gram-pairs=3 projected-rank=1 ratios=OK
+q=23 m=20 ell=292561 twist=28 b-order=28 rows=1728 columns=533 Gram-pairs=3 projected-rank=1 ratios=OK
+q=27 m=20 ell=61 twist=36 b-order=36 rows=3136 columns=734 Gram-pairs=6 projected-rank=1 ratios=OK
+PASS

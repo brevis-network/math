@@ -1,6 +1,6 @@
 # Contents
 
-[Family 001 · General finite fields](#family-001) · [Family 002 · Binary fields](#family-002)
+[Family 001 · General finite fields](#family-001) · [Family 002 · Binary fields](#family-002) · [Family 003 · Elliptic curves](#family-003)
 
 ## Family 001
 
@@ -46,3 +46,23 @@ The manuscript gives a deterministic polynomial-time algorithm for the order and
 | [§§14–21](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/adaptive.tex) | Where do the faster deterministic bounds come from? | [Time](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/budget.tex) · [Space](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/projector.tex) · [Supplementary Lean results](lean/binary-dlog/extra/) |
 | [§§22–28](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/stationary.tex) | Which smaller examples and alternative representations are covered? | [Singular grids](experiments/binary-dlog/tests/check_singular.py) · [Numerical checks](experiments/binary-dlog/tests/) · [Opaque labels](lean/binary-dlog/oracle/) |
 | [§29](preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/build/checks.tex) | What exactly is proved in Lean? | [Single-tape problem](lean/binary-dlog/formal/BinaryPT/PublicStatement.lean) · [Bit-level problem](lean/binary-dlog/bare/BitDLPStatement.lean) · [Numerical exponent](lean/binary-dlog/priced/SingleStatement.lean) |
+
+## Family 003
+
+### [A deterministic subexponential algorithm for elliptic curve discrete logarithms](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/)
+
+`ec-dlog` · 15 December 2026 · Version 1 · [Claims and limitations](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/results.md)
+
+[PDF](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/paper.pdf) · [Short proof guide](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/short-proof.md) · [TeX](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/main.tex) · [Citation](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/CITATION.cff) · [中文导读](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/GUIDE.zh.md) · [Lean checks](lean/ec-dlog/) · [Experiments](experiments/ec-dlog/) · [Build guide](scripts/ec-dlog/)
+
+Theorem 1.1 proposes a bound for the least nonnegative logarithm or a correct no-solution decision. Theorem 1.2 concerns membership, order testing and quotient evaluation in characteristic at least five. The latter tasks have different outputs. See §13 for the scope of verification and AI disclosure.
+
+| Paper | Argument | Verification material |
+| --- | --- | --- |
+| [§§2–3](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/nets.tex) | Regular quotients, telescoping and [balanced search](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/search.tex) | [Telescoping](lean/ec-dlog/formal/ECIdentity/Telescope.lean) · [Net identities](experiments/ec-dlog/checks/net_identities.py) |
+| [§§4–5](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/tate.tex) | Common formal branch and [weights on redundant digits](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/shells.tex) | [Tate identities](experiments/ec-dlog/checks/tate_identities.py) · [Shell examples](experiments/ec-dlog/checks/residue_shell.py) |
+| [§§6–7](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/arithmetic.tex) | Auxiliary primes and [joint interval evaluation](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/windows.tex) | [Short intervals](lean/ec-dlog/research/ShortWindow.lean) · [Half grid](lean/ec-dlog/research/HalfGrid.lean) |
+| [§§8–9](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/storage.tex) | Scalar recomputation and [bit bounds](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/cost.tex) | [Streaming projections](experiments/ec-dlog/checks/stream_projection.py) · [Conditional cost arithmetic](lean/ec-dlog/research/WindowCost.lean) |
+| [§§10–12](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/membership.tex) | Subgroup membership, [kernel evaluation](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/kernel.tex) and [order testing](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/order.tex) | [Quotient identities](lean/ec-dlog/research/GluedQuotient.lean) · [Order examples](experiments/ec-dlog/research/test_order_reflection.log) |
+| [§13](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/verification.tex) | Verification limits and provenance | [Audit](lean/ec-dlog/formal/Audit.lean) · [Fixed checks](experiments/ec-dlog/) |
+| [Appendix A](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/gaussian.tex) | Normalized Gaussian recursion and closest vectors | [Gram identities](lean/ec-dlog/formal/ECIdentity/Gram.lean) · [Gaussian tests](experiments/ec-dlog/checks/gaussian_identities.py) |

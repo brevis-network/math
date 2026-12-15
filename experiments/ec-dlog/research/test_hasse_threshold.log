@@ -1,0 +1,9 @@
+Harman bounds: 648 parameter sets with four exact margins, 8400 rounding checks
+Binary masks: 627 nonzero frequencies, 727 Parseval identities, 237949 missed starts
+F_5 raw=80 normal=20 fibre=4 even=6 odd=8
+F_7 raw=252 normal=42 fibre=6 even=10 odd=16
+F_11 raw=1100 normal=110 fibre=10 even=24 odd=40
+F_13 raw=1872 normal=156 fibre=12 even=37 odd=56
+F_17 raw=4352 normal=272 fibre=16 even=73 odd=96
+F_19 raw=6156 normal=342 fibre=18 even=111 odd=120
+Canonical pairs meeting the two order conditions: 28368

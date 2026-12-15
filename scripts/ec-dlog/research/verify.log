@@ -1,0 +1,241 @@
+Checked original manifest with 145 entries.
+Sample log and manuscript: 22 modules
+Markdown: 30 files, 254 local links
+TeX: 16 included sources, 141 labels, 18 bibliography entries
+PDF: 59 pages, 399 internal links, 22 external links
+Lean log: 64 modules, 7479 constants, 5634 theorem entries, 2202 named reports
+PASS: bundle consistency
+Reproduced test_windows.log
+Reproduced test_ternary_cone.log
+Reproduced test_ternary_lift.log
+Reproduced test_supersingular.log
+Reproduced test_modular_generators.log
+Reproduced test_shift_norm.log
+Reproduced test_graph_interpolation.log
+Reproduced test_odd_incidence.log
+Reproduced test_linear_shift.log
+Reproduced test_effective_transfer.log
+Reproduced test_principal_readout.log
+Reproduced test_local_product.log
+Reproduced test_trace_difference.log
+Reproduced test_cauchy_probes.log
+Reproduced test_uncolored.log
+Reproduced test_elliptic_moments.log
+Reproduced test_prime_power_jets.log
+Reproduced test_hankel_covers.log
+Reproduced test_signed_covers.log
+Reproduced test_minor_ratios.log
+Reproduced test_projective_moments.log
+Reproduced test_reciprocal_rank.log
+Reproduced test_self_tate.log
+Reproduced test_translated_points.log
+Reproduced test_addition_moments.log
+Reproduced test_scaled_covers.log
+Reproduced test_wide_phases.log
+Reproduced test_ordinary_orbits.log
+Reproduced test_orbit_search.log
+Reproduced test_trace_three.log
+Reproduced test_miller_moments.log
+Reproduced test_sliced_pairings.log
+Reproduced test_shell_cutoff.log
+Reproduced test_positive_windows.log
+Reproduced test_frobenius_residue.log
+Reproduced test_cyclotomic_blocks.log
+Reproduced test_smooth_part.log
+Reproduced test_short_intervals.log
+Reproduced test_frobenius_digits.log
+Reproduced test_relation_oracle.log
+Reproduced test_hermitian_lifting.log
+Reproduced test_ulmer_sections.log
+Reproduced test_projective_orbits.log
+Reproduced test_reciprocal_orbits.log
+Reproduced test_affine_cubic.log
+Reproduced test_quadratic_cubic.log
+Reproduced test_ball_selection.log
+Reproduced test_cross_ratio.log
+Reproduced test_pencil_search.log
+Reproduced test_trace_pencil.log
+Reproduced test_pencil_minor.log
+Reproduced test_exterior_labels.log
+Reproduced test_pair_sampling.log
+Reproduced test_hasse_products.log
+Reproduced test_dense_blocks.log
+Reproduced test_hasse_threshold.log
+Reproduced test_primitive_shells.log
+Reproduced test_affine_strips.log
+Reproduced test_overlap_fibres.log
+Reproduced test_overlap_seeds.log
+Reproduced test_dense_fibres.log
+Reproduced test_four_sevenths.log
+Reproduced test_short_characters.log
+Reproduced test_large_pairings.log
+Reproduced test_divisor_probes.log
+Reproduced test_periodic_probes.log
+Reproduced test_cubic_convolution.log
+Reproduced test_polar_support.log
+Reproduced test_carry_feedback.log
+Reproduced test_isolated_probes.log
+Reproduced test_theta_projection.log
+Reproduced test_short_sections.log
+Reproduced test_cm_orders.log
+Reproduced test_cm_extension.log
+Reproduced test_cm_ascent.log
+Reproduced test_cm_cyclotomic.log
+Reproduced test_centered_cone.log
+Reproduced test_reflection_orbits.log
+Reproduced test_triangular_slices.log
+Reproduced test_cm_formal.log
+Reproduced test_cm_image.log
+Reproduced test_cm_blocks.log
+Reproduced test_common_energy.log
+Reproduced test_diagonal_cones.log
+Reproduced test_shell_geometry.log
+Reproduced test_shell_orders.log
+Reproduced test_shell_divisors.log
+Reproduced test_kernel_oracle.log
+Reproduced test_kernel_at_infinity.log
+Reproduced test_orthogonal_trace.log
+Reproduced test_kernel_general.log
+Reproduced test_kernel_primary.log
+Reproduced test_order_reflection.log
+Reproduced test_glued_quotient.log
+Reproduced test_joint_membership.log
+Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)
+Checking Rate
+Verified 105 named reports.
+Checking ConstantFour
+Verified 6 named reports.
+Checking ConstantTargets
+Verified 12 named reports.
+Checking ShortWindow
+Verified 38 named reports.
+Checking HalfGrid
+Verified 183 named reports.
+Checking TernaryProjection
+Verified 127 named reports.
+Checking WindowCost
+Verified 6 named reports.
+Checking ShiftNorm
+Verified 14 named reports.
+Checking CornerProjection
+Verified 19 named reports.
+Checking Uncolored
+Verified 13 named reports.
+Checking TraceEnergy
+Verified 13 named reports.
+Checking AdditionMoment
+Verified 9 named reports.
+Checking PositiveWindows
+Verified 11 named reports.
+Checking FrobeniusResidue
+Verified 9 named reports.
+Checking CyclotomicBlocks
+Verified 11 named reports.
+Checking FrobeniusDigits
+Verified 11 named reports.
+Checking HermitianLift
+Verified 10 named reports.
+Checking RelationOracle
+Verified 7 named reports.
+Checking ProjectiveRoots
+Verified 7 named reports.
+Checking AffineCubic
+Verified 11 named reports.
+Checking QuadraticCubic
+Verified 10 named reports.
+Checking SubfieldSelection
+Verified 13 named reports.
+Checking PairSampling
+Verified 10 named reports.
+Checking HasseThreshold
+Verified 14 named reports.
+Checking PrimitiveShells
+Verified 10 named reports.
+Checking AffineStrips
+Verified 12 named reports.
+Checking OverlapFibres
+Verified 16 named reports.
+Checking DenseFibres
+Verified 12 named reports.
+Checking FourSevenths
+Verified 17 named reports.
+Checking ShortCharacters
+Verified 17 named reports.
+Checking LargePairings
+Verified 17 named reports.
+Checking DivisorProbes
+Verified 19 named reports.
+Checking IsolatedProbes
+Verified 14 named reports.
+Checking ThetaProjection
+Verified 16 named reports.
+Checking CMRelations
+Verified 21 named reports.
+Checking CenteredCone
+Verified 26 named reports.
+Checking CMArithmetic
+Verified 22 named reports.
+Checking CommonEnergy
+Verified 17 named reports.
+Checking ShellRank
+Verified 17 named reports.
+Checking KernelTrace
+Verified 19 named reports.
+Checking GluedQuotient
+Verified 20 named reports.
+Module audit ECIdentity.Rate 211 constants 175 theorem entries
+Module audit ECIdentity.ConstantFour 12 constants 11 theorem entries
+Module audit ECIdentity.ConstantTargets 12 constants 12 theorem entries
+Module audit ECIdentity.ShortWindow 66 constants 60 theorem entries
+Module audit ECIdentity.HalfGrid 408 constants 340 theorem entries
+Module audit ECIdentity.TernaryProjection 293 constants 207 theorem entries
+Module audit ECIdentity.WindowCost 6 constants 6 theorem entries
+Module audit ECIdentity.ShiftNorm 147 constants 134 theorem entries
+Module audit ECIdentity.CornerProjection 37 constants 34 theorem entries
+Module audit ECIdentity.Uncolored 42 constants 40 theorem entries
+Module audit ECIdentity.TraceEnergy 37 constants 36 theorem entries
+Module audit ECIdentity.AdditionMoment 36 constants 28 theorem entries
+Module audit ECIdentity.PositiveWindows 14 constants 13 theorem entries
+Module audit ECIdentity.FrobeniusResidue 14 constants 13 theorem entries
+Module audit ECIdentity.CyclotomicBlocks 15 constants 14 theorem entries
+Module audit ECIdentity.FrobeniusDigits 14 constants 14 theorem entries
+Module audit ECIdentity.HermitianLift 10 constants 10 theorem entries
+Module audit ECIdentity.RelationOracle 8 constants 8 theorem entries
+Module audit ECIdentity.ProjectiveRoots 14 constants 14 theorem entries
+Module audit ECIdentity.AffineCubic 18 constants 18 theorem entries
+Module audit ECIdentity.QuadraticCubic 38 constants 38 theorem entries
+Module audit ECIdentity.SubfieldSelection 20 constants 20 theorem entries
+Module audit ECIdentity.PairSampling 19 constants 19 theorem entries
+Module audit ECIdentity.HasseThreshold 14 constants 14 theorem entries
+Module audit ECIdentity.PrimitiveShells 11 constants 11 theorem entries
+Module audit ECIdentity.AffineStrips 17 constants 16 theorem entries
+Module audit ECIdentity.OverlapFibres 31 constants 24 theorem entries
+Module audit ECIdentity.DenseFibres 16 constants 16 theorem entries
+Module audit ECIdentity.FourSevenths 17 constants 17 theorem entries
+Module audit ECIdentity.ShortCharacters 20 constants 20 theorem entries
+Module audit ECIdentity.LargePairings 22 constants 22 theorem entries
+Module audit ECIdentity.DivisorProbes 20 constants 20 theorem entries
+Module audit ECIdentity.IsolatedProbes 21 constants 21 theorem entries
+Module audit ECIdentity.ThetaProjection 23 constants 23 theorem entries
+Module audit ECIdentity.CMRelations 26 constants 25 theorem entries
+Module audit ECIdentity.CenteredCone 58 constants 49 theorem entries
+Module audit ECIdentity.CMArithmetic 23 constants 23 theorem entries
+Module audit ECIdentity.CommonEnergy 33 constants 30 theorem entries
+Module audit ECIdentity.ShellRank 41 constants 39 theorem entries
+Module audit ECIdentity.KernelTrace 24 constants 23 theorem entries
+Module audit ECIdentity.GluedQuotient 22 constants 22 theorem entries
+Kernel declaration audit passed for 41 modules, 1930 constants, 1679 theorem entries
+Supplement has 18 nonempty pages.
+Generators note has 8 nonempty pages and 10 bookmarks.
+Frobenius graph note has 18 nonempty pages and 20 bookmarks.
+Subset moments note has 18 nonempty pages and 29 bookmarks.
+Ordinary pairing note has 21 nonempty pages and 30 bookmarks.
+Constants note has 29 nonempty pages and 46 bookmarks.
+Tables note has 49 nonempty pages and 73 bookmarks.
+Group orders note has 35 nonempty pages and 60 bookmarks.
+Large-characteristic pairing note has 15 nonempty pages and 22 bookmarks.
+Periodic sum note has 22 nonempty pages and 38 bookmarks.
+Short endomorphism note has 24 nonempty pages and 45 bookmarks.
+Cones and shells note has 24 nonempty pages and 46 bookmarks.
+Cyclic quotient note has 25 nonempty pages and 46 bookmarks.
+PASS

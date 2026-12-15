@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for mathematical claims and the software snapshot for reproducibility materials."
+title: "Elliptic curve discrete logarithms in Lean and Python"
+type: software
+version: "1"
+date-released: 2026-12-15
+authors:
+  - given-names: Kaiyi
+    family-names: Zhang
+    affiliation: Tsinghua University
+repository-code: "https://github.com/kzoacn/math"
+url: "https://github.com/kzoacn/math/tree/main/lean/ec-dlog"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "A deterministic subexponential algorithm for elliptic curve discrete logarithms"
+  authors:
+    - given-names: Kaiyi
+      family-names: Zhang
+      affiliation: Tsinghua University
+  year: 2026
+  version: "1"
+  notes: "Research preprint, 15 December 2026. Primarily AI-generated and awaiting independent review."
+  url: "https://github.com/kzoacn/math/tree/main/preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026"
+  license: CC-BY-4.0

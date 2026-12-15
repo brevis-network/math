@@ -1,0 +1,54 @@
+\clearpage
+\pdfbookmark[0]{验证与引用范围}{verification}
+\noindent{\small\sffamily\bfseries\color{pine}核验记录}\par
+\vspace{5pt}
+\noindent{\Large\bfseries\sffamily\color{navy}证据和依赖范围}\par
+\vspace{5pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\smallskip
+\fontsize{10.2pt}{15.1pt}\selectfont
+本稿的两个候选结论都以椭圆网的通用环恒等式及原域插值为前提。下列核验只涉及所列步骤。
+第五部分的计数子程序仍是位复杂度证明，未用实验时间估计主常数。
+
+\section*{独立的有限检查}
+\begin{description}[leftmargin=0pt,labelwidth=0pt,labelsep=0pt,style=nextline,itemsep=5pt]
+\item[\color{pine}标量、扭曲与命中]
+在 23,640 个标量表示上检验形式约化，其中 600 个使用重根。
+八组有限域数据包含二、四、六次缩放。在 \(\mathbb F_{5^3}\) 上取两个块，
+用八个联合分支直接核验次数 84 的界和末端插值。
+\item[\color{pine}关系格]
+在整数商群上检查最小层、同余分开和有二扭时的中点问题。
+用四个三角基核对逆矩阵界和严格扩格的判据，再做 1,080 组余类恢复。
+\item[\color{pine}截面与共同参数]
+对三种根排列共做 320 次转移及 40 次原域迹核验。
+另外四组有限域数据检查共同开根，包括重复端点和有关联的输入。
+在两个纤维上进行了 160 次迹矩阵和多项式差商的交叉检验。
+\item[\color{pine}换格和斜带]
+检查 20,464 对同标号向量和 2,000 组数位传递。另检验 19,600 个端点恒等式，
+其中 1,272 个例子的几何公比为一且斜带非空。在 1,995 个无例外位置核对二项式权消去。
+\end{description}
+
+\section*{形式核查}
+\begin{center}
+\begin{tabular}{@{}lrp{7.3cm}@{}}
+\toprule
+Lean 模块 & 命名项 & 核验内容\\
+\midrule
+\texttt{ConstantTargets} & 12 & 成本式的最优点及达标条件\\
+\texttt{FrobeniusDigits} & 11 & 数位递推、单步和多步缩减、共轭判零\\
+\texttt{RelationOracle} & 7 & 中点、整数球和余类恢复\\
+\texttt{HermitianLift} & 10 & 曲线代入、加性换元和轨道求和\\
+\texttt{FrobeniusResidue} & 9 & 单根系数公式与逐位短代表\\
+\texttt{PrimitiveShells} & 10 & 最短向量的标号、轨道支撑和数位传递\\
+\texttt{AffineStrips} & 12 & 差分消去、平移误差和例外集的估计\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{原稿与文献}
+第三部分采用
+\href{https://arxiv.org/pdf/1002.3313}{Ulmer 的 Explicit points on the Legendre curve}，
+其中定理 8.2 控制高度配对。第四部分采用分裂乘法约化的分量群公式。
+各节的文献名可链接至引用位置。
+研究包的 \texttt{research/verify.sh} 核对原稿摘要、有限例子和新增 Lean 声明。
+原稿的几何、分析和位时间结论尚须分别复核，以上检查不替代这些工作。

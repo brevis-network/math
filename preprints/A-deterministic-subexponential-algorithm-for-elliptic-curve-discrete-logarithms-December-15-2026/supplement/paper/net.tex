@@ -1,0 +1,224 @@
+\section{椭圆网和正则的倍乘商}\label{sec:net}
+
+\subsection{定义与恒等式}
+对曲线~\eqref{eq:curve} 上一列仿射点 $R_1,\ldots,R_s$，设 $x_j=x(R_j)$、
+$y_j=y(R_j)$、$Z_j=2y_j+a_1 x_j+a_3$。在本稿中总要求 $x_j$ 两两不同且 $Z_j\ne0$。
+也就是说没有两点相同或互逆，且没有二扭点。记
+\[
+ R_v=\sum_{j=1}^{s}[v_j]R_j,\quad
+ A_j(v)=2v_j^2-v_j\sum_i v_i,\quad B_{ij}(v)=v_iv_j,\quad
+ D_v=\sum_j A_j(v)+\sum_{i<j}B_{ij}(v)
+ \quad(v\in\Z^s).
+\]
+下标为单个字母的 $R_j$ 指基点，下标为向量的 $R_v$ 指相应点和。
+采用 Stange~\cite{stange} 的椭圆网函数 $W_v=\Psi_v(R_1,\ldots,R_s)$。
+在复数上取 $\sigma(z)=z+O(z^5)$，
+$x(z)=\wp(z)-b_2/12$、$2y(z)+a_1x(z)+a_3=-\wp'(z)$，其中
+$b_2=a_1^2+4a_2$。若 $z_j$ 对应 $R_j$，则
+\begin{equation}
+ W_v=\frac{\sigma(\sum_j v_j z_j)}
+ {\prod_j\sigma(z_j)^{A_j(v)}
+  \prod_{i<j}\sigma(z_i+z_j)^{B_{ij}(v)}} .
+ \label{eq:sigma}
+\end{equation}
+这个符号约定给出 $W_0=0$、$W_{-v}=-W_v$、$W_{e_i}=W_{e_i+e_j}=1$（$i\ne j$）、
+$W_{2e_i}=Z_i$。下文用 $e_i$ 表示标准基向量。
+
+先说明如何在任意特征下理解式~\eqref{eq:sigma}，同时给出需要的大小估计。
+以 $a_1,a_2,a_3,a_4,a_6,x_1,\ldots,x_s$ 为独立不定元，记
+\[
+ L(X)=a_1 X+a_3,\quad N(X)=X^3+a_2X^2+a_4X+a_6,\quad
+ L_i=L(x_i),\quad N_i=N(x_i).
+\]
+令 $\mathcal A$ 为这些不定元的整数多项式环添入 $Y_i$ 后，模去
+$Y_i^2+L_iY_i-N_i$ 的商环。写
+\begin{equation}
+ Z_i=2Y_i+L_i,\quad E_i=Z_i^2=L_i^2+4N_i,\qquad
+ D=\prod_i E_i\prod_{i<j}(x_j-x_i).
+ \label{eq:ring}
+\end{equation}
+$\mathcal A$ 以 $Y_I=\prod_{i\in I}Y_i$ 为自由基，因为每条方程对相应的 $Y_i$ 首一。
+特别地它没有整数挠元。它还是整环。事实上在 $\Q(a_1,\ldots,a_6)$ 上通用曲线光滑且几何整，
+其仿射开集的 $s$ 重积亦然，自由性保证局部化前的环注入其中。
+以下在 $\mathcal A[1/D]$ 中证明恒等式，随后专门化。不需要专门化后的点保持线性无关。
+
+\begin{lemma}[合流公式]\label{lem:det}
+$W_v$ 属于 $\mathcal A[1/D]$。在任意满足上述条件的域和曲线上，
+\begin{equation}
+ W_v=0 \quad\Longleftrightarrow\quad R_v=O .
+ \label{eq:zero}
+\end{equation}
+若 $\|v\|_1\le H$，$H\ge1$，则 $D^{H^2}W_v\in\mathcal A$。
+其自由基系数的总次数与系数绝对值之和的对数均为 $(s+H)^{O(1)}$。
+\end{lemma}
+
+\begin{proof}
+$v=0$ 时结论直接成立。去掉零分量，记 $m_i=|v_i|$，
+$\epsilon_i=\operatorname{sgn}(v_i)$，$K=\sum m_i$，$h_i=\binom{m_i}{2}$。
+以 $x-x_i=u$ 作 $\epsilon_i R_i$ 处的局部参数，记相应的纵坐标为 $\eta_i(u)$。
+按极阶递增取 $K$ 个函数 $1,x,y,x^2,xy,\ldots$，极阶集合为 $0,2,3,\ldots,K$。
+设这些函数为 $f_j$，构造矩阵
+\[
+ \mathcal M_{(i,h),j}=[u^h]f_j(x_i+u,\eta_i(u)),\qquad 0\le h<m_i ,
+\]
+行按 $i,h$ 的字典序排列。则
+\begin{equation}
+ W_v=(-1)^{\sum h_i}
+ \prod_i\epsilon_i^{\,m_iK+\sum_{j>i}m_im_j}
+ \frac{\det\mathcal M\ \prod_i(-\epsilon_i Z_i)^{h_i}}
+ {\displaystyle\prod_{i<j,\ \epsilon_i=\epsilon_j}(x_j-x_i)^{m_i m_j}} .
+ \label{eq:confluent}
+\end{equation}
+为证明此式，先取 $K$ 个一般位置的复变量 $w_a$。有
+\[
+ \det(f_j(w_a))_{a,j}
+ =\frac{\sigma(\sum_a w_a)\prod_{a<b}\sigma(w_a-w_b)}
+ {\prod_a\sigma(w_a)^K}.
+\]
+固定前 $K-1$ 个变量，右端由准周期公式为椭圆函数。
+两侧在 $O$ 的极阶至多 $K$，在前 $K-1$ 个点处均消失，且无其他极点。
+Riemann--Roch 给出一维空间。比较最后一个变量趋于零时的最高极项，
+两边都归约到规模 $K-1$ 的公式，规模一时均为 $1$。
+
+令第 $i$ 组变量为 $\epsilon_i z_i+\delta_{ia}$。
+除以组内的 $\prod_{a<b}(\delta_{ib}-\delta_{ia})$ 后令 $\delta_{ia}\to0$。
+左侧出现 $x'(\epsilon_i z_i)=-\epsilon_i Z_i$ 的 $h_i$ 次幂。
+右侧组内差给出 $(-1)^{h_i}$。组间同号的差使用
+\[
+ \sigma(u-v)\sigma(u+v)=(\wp(v)-\wp(u))\sigma(u)^2\sigma(v)^2 ,
+\]
+异号的差直接给出带符号的 $\sigma(z_i+z_j)$。
+合并幂次即为式~\eqref{eq:confluent}。它可以作为本稿中任意特征的代数定义。
+在目标域中，矩阵奇异当且仅当 $L(K[O])$ 中有非零函数在各 $\epsilon_i R_i$
+至少消失 $m_i$ 阶。总零点度为 $K$，由属一曲线的主除子判据，这恰好等价于 $R_v=O$。
+此处取局部展开系数，未在小特征中除以阶乘。
+
+最后写 $\eta_i(u)=\sum_{h\ge0}b_hu^h$，$b_0=Y_i$ 或 $-Y_i-L_i$。
+逐项比较方程得
+\[
+ b_h=\frac{\epsilon_i Z_i}{E_i}
+ \left([u^h]N(x_i+u)-a_1 b_{h-1}-\sum_{j=1}^{h-1}b_j b_{h-j}\right)
+ \quad(h\ge1).
+\]
+由归纳 $U_h=E_i^{2h-1}b_h\in\mathcal A$。给行 $(i,h)$ 乘 $E_i^{2h}$ 即可清分母。
+各组总指数为 $m_i(m_i-1)$，横坐标差的幂也不超过 $H^2$，故可统一乘 $D^{H^2}$。
+
+给系数变量、横坐标权一，$Y_i$ 权二。对自由基表示定义
+$\|F\|=\sum_I\|F_I\|_1\,8^{4|I|}$，其中下标 $1$ 指整数系数绝对值之和。
+用 $Y_i^2=N_i-L_iY_i$ 约化不会增加加权次数和该范数。
+对 $h\ge2$，上式等价于
+\[
+ U_h=\epsilon_i Z_i\left(
+ E_i^{2h-2}[u^h]N(x_i+u)-a_1E_i U_{h-1}
+ -\sum_{j=1}^{h-1} U_jU_{h-j}\right).
+\]
+记加权次数为 $\delta$，第 $a$ 个 Catalan 数为 $\mathrm{Cat}_a$。
+由于 $Z_i,E_i$ 的范数均不超过 $8^5$，加权次数分别至多二和四，
+由上述递推归纳得到
+\[
+ \delta(U_h)\le12h-2,\qquad
+ \|U_h\|\le\mathrm{Cat}_{h-1}\,8^{20h-6}\le8^{21h}.
+\]
+确切地，$\|U_1\|\le8^{12}$。对 $h\ge2$，二次卷积项用
+$\sum_{j=1}^{h-1}\mathrm{Cat}_{j-1}\mathrm{Cat}_{h-j-1}=\mathrm{Cat}_{h-1}$
+得上界 $\mathrm{Cat}_{h-1}8^{20h-7}$，其余两项至多
+$\mathrm{Cat}_{h-2}8^{20h-15}$ 与 $8^{10h-2}$。
+清分母后矩阵每项的加权次数至多 $16K$、范数至多 $8^{30K}$，
+这是将 $E_i^{2h}b_j$ 与 $(x_i+u)^a$ 的系数卷积的直接上界。
+行列式有 $K!$ 项，另有 $\sum h_i\le K^2/2$ 个 $Z_i$ 因子。
+补齐 $D^{H^2}$ 只乘入它的部分因子。用
+$\delta(D)\le4s^2$、$\|D\|\le8^{5s^2}$ 的逐因子估计，得到
+\[
+ \delta(D^{H^2}W_v)\le24s^2H^2,\qquad
+ \|D^{H^2}W_v\|\le8^{40s^2H^2}.
+\]
+\end{proof}
+
+\subsection{奇倍乘商及其在零点处的值}
+式~\eqref{eq:sigma} 的加法公式给出
+\begin{equation}
+ W_{u+v}W_{u-v}=(x(R_v)-x(R_u))W_u^2W_v^2
+ \quad (R_u,R_v\ne O).
+ \label{eq:polar}
+\end{equation}
+三组循环相加，得到处处成立的 Ward 关系
+\begin{equation}
+ W_{u+v}W_{u-v}W_w^2+
+ W_{v+w}W_{v-w}W_u^2+
+ W_{w+u}W_{w-u}W_v^2=0 .
+ \label{eq:ward}
+\end{equation}
+实际上先在复数一般位置上推导即可。式~\eqref{eq:polar} 只在光滑族中
+$R_u,R_v\ne O$ 的开集上使用，此时两个横坐标均正则。
+式~\eqref{eq:ward} 不含和点的横坐标，在整个 $\mathcal A[1/D]$ 中成立。
+整数向量本身为零时也可用奇性直接核对。
+
+记 $\psi_b$ 为单点的第 $b$ 个除法多项式。对奇数 $b>0$ 写
+\[
+ \psi_b(x)=\sum_{j=0}^{L_b} c_{bj} x^j,\qquad L_b=(b^2-1)/2,\qquad c_{b,L_b}=b.
+\]
+这是整数通用多项式的形式次数和首项。若 $p\mid b$，仍使用这个 $L_b$。
+取 $e=e_1$，定义
+\begin{equation}
+ X_v=x_1 W_v^2-W_{v+e}W_{v-e},\qquad
+ C_{b,v}=\sum_{j=0}^{L_b} c_{bj} X_v^j (W_v^2)^{L_b-j}.
+ \label{eq:regular}
+\end{equation}
+\begin{lemma}\label{lem:quotient}
+有 $W_{bv}=W_v C_{b,v}$。若 $R_v=O$，则
+\[
+ X_v=-W_{v+e}W_{v-e}\ne0,\qquad C_{b,v}=b X_v^{L_b}.
+\]
+特别地 $C_{b,0}=b$。对正奇数 $a,b$ 有
+$C_{ab,v}=C_{a,bv} C_{b,v}$，即使某些中间网值为零也成立。
+若 $\|v\|_1\le H$，则 $D^{(H+2)^2 b^2}C_{b,v}$ 的自由基系数为整数多项式，
+次数和对数范数为 $O(s^2(H+2)^2 b^2)$。
+\end{lemma}
+\begin{proof}
+在特征零一般位置，式~\eqref{eq:polar} 给出 $X_v=x(R_v)W_v^2$，
+而式~\eqref{eq:sigma} 直接给出 $W_{bv}=\psi_b(R_v) W_v^{b^2}$。
+当 $v\ne0$ 为整数向量时，$W_v$ 在通用整环中非零，因而可以在该环中约去，
+得到所述乘法和复合恒等式。专门化后，在 $R_v=O$ 处，$R_{v\pm e}=\pm R_1$，
+由式~\eqref{eq:zero} 可知 $X_v\ne0$，并且式~\eqref{eq:regular} 只剩最高次项。
+若 $v=0$，则 $X_0=1$，所有等式直接成立。
+
+补充除法多项式的大小论证。通用 $Z=2y+a_1x+a_3$，
+$Z^2=F(x)=4x^3+b_2 x^2+2b_4x+b_6$，其中 $b_4=a_1a_3+2a_4$，
+$b_6=a_3^2+4a_6$。记 $\varepsilon_j$ 为 $j$ 偶时的一、奇时的零，令
+$\psi_j=Z^{\varepsilon_j}P_j(x)$。标准除法多项式初值~\cite{silverman} 满足
+$P_1=P_2=1$，$P_3,P_4$ 的次数分别为 $4,6$，首项为 $3x^4,2x^6$。
+由式~\eqref{eq:ward} 得
+\begin{align*}
+ P_{2k+1}&=F^{2\varepsilon_k}P_{k+2}P_k^3-
+ F^{2(1-\varepsilon_k)}P_{k-1}P_{k+1}^3 &&(k\ge2),\\
+ P_{2k}&=P_k(P_{k+2}P_{k-1}^2-P_{k-2}P_{k+1}^2) &&(k\ge3).
+\end{align*}
+给 $x$ 权二、$a_i$ 权 $i$，归纳得权 $j^2-1-3\varepsilon_j$。
+首项系数为 $j/2^{\varepsilon_j}$，也可比较 $\sigma(jz)/\sigma(z)^{j^2}$ 在 $z=0$ 的首项。
+再证 $\|P_j\|_1\le8^{\max(0,j^2-3)}$。初值中 $\|P_3\|_1\le40$、
+$\|P_4\|_1\le256$，且 $\|F\|_1\le20$。
+每个递推项按重数有四个子下标，平方和在奇、偶两式中分别为 $j^2+3,j^2+6$。
+各下标扣三，出现一时加回二，至多一次。故奇、偶两式的范数分别不超过
+$2\cdot20^2\cdot8^{j^2-7}$ 和 $2\cdot8^{j^2-4}$，归纳成立。
+令 $L=(H+2)^2$、$U=s^2L\ge4$。引理~\ref{lem:det} 用于 $v,v\pm e$，
+得到 $D^{2L}X_v$ 与 $D^{2L}W_v^2$ 的加权次数均至多 $49U$，
+范数均至多 $2\cdot8^{80U}\le8^{80U+1}$。
+式~\eqref{eq:regular} 的齐次次数是 $L_b$，清分母后再乘 $D^L$。因而
+\begin{align*}
+ \delta(D^{Lb^2}C_{b,v})&\le4U+b^2-1+49U L_b\le25U b^2,\\
+ \|D^{Lb^2}C_{b,v}\|&\le8^{5U+\max(0,b^2-3)+(80U+1)L_b}\le8^{41U b^2}.
+\end{align*}
+\end{proof}
+
+\subsection{大下标的少量预计算}\label{sec:precompute}
+在秩一或二中，任意给定 $v$ 的 $W_v$ 可用 $O(\log(2+\|v\|_\infty))$ 次域运算确定性求出。
+事实上，若 $v$ 有奇分量，取 $a$ 为逐分量模二的非负代表，故 $W_a=1$。
+若全为偶数，取 $a=2e_1$，故 $W_a=Z_1\ne0$。置 $u=(v+a)/2$、$w=(v-a)/2$。
+由式~\eqref{eq:ward}，
+\begin{equation}
+ W_v W_a=W_{u+e}W_{u-e}W_w^2-W_{w+e}W_{w-e}W_u^2 .
+ \label{eq:halve}
+\end{equation}
+每个新下标距 $v/2$ 的无穷范数至多二。第 $j$ 层的全部下标距 $v/2^j$ 至多四，
+缓存后每层只有常数个值。半径四以内直接用式~\eqref{eq:confluent}。
+递推不除以任何可能为零的中间网值。

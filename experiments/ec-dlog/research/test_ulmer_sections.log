@@ -1,0 +1,11 @@
+p=5 m=1 type=1 D=626 h=8 transitions=32 rational_traces=4 parity_sums=0
+p=5 m=1 type=2 D=626 h=8 transitions=32 rational_traces=4 parity_sums=0
+p=5 m=1 type=3 D=626 h=8 transitions=32 rational_traces=4 parity_sums=2
+p=7 m=1 type=1 D=2402 h=8 transitions=32 rational_traces=4 parity_sums=0
+p=7 m=1 type=2 D=2402 h=8 transitions=32 rational_traces=4 parity_sums=0
+p=7 m=1 type=3 D=2402 h=8 transitions=32 rational_traces=4 parity_sums=2
+p=5 m=2 type=1 D=390626 h=8 transitions=32 rational_traces=4 parity_sums=0
+p=5 m=3 type=1 D=626 h=8 transitions=32 rational_traces=4 parity_sums=0
+p=5 m=3 type=2 D=626 h=8 transitions=32 rational_traces=4 parity_sums=0
+p=5 m=3 type=3 D=626 h=8 transitions=32 rational_traces=4 parity_sums=2
+PASS

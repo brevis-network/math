@@ -1,0 +1,6 @@
+Checked 455 exponent tuples and Fourier tail cutoffs.
+U=1048576 A=4096 D=39 N=7116 max_multiplicity=3 interval_hits=3977 square_hits=21
+U=4194304 A=8192 D=106 N=36648 max_multiplicity=3 interval_hits=40917 square_hits=127
+U=16777216 A=16384 D=178 N=124242 max_multiplicity=3 interval_hits=278955 square_hits=394
+Triangular density transform, 248 segments, 6 frequencies, error < 1e-60.
+PASS

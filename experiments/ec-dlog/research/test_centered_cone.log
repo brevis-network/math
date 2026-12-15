@@ -1,0 +1,5 @@
+precision 20 {'cases': 9, 'negative': 0, 'negative shifted terms': 136, 'nonzero': 4350, 'shifted': 12, 'terms': 7124, 'xwall': 54, 'ywall': 50}
+precision 79 {'cases': 29, 'negative': 0, 'nonzero': 186347, 'terms': 258852, 'xwall': 324, 'ywall': 350}
+precision 160 {'cases': 4, 'negative': 0, 'nonzero': 97332, 'terms': 122224, 'xwall': 82, 'ywall': 96}
+all {'cases': 42, 'negative': 0, 'negative shifted terms': 136, 'nonzero': 288029, 'shifted': 12, 'terms': 388200, 'xwall': 460, 'ywall': 496}
+PASS

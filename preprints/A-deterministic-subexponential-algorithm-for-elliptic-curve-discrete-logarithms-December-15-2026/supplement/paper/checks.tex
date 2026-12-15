@@ -1,0 +1,329 @@
+\section{验证范围与复核要点}\label{sec:checks}
+
+\subsection{形式化验证的边界}
+\begingroup
+\fontsize{10pt}{14.5pt}\selectfont
+部分证明已用 Lean 4 和 mathlib 形式化。
+编译及公理报告见 \mbox{\texttt{verification/lean.log}}。
+审计允许的公理为 \texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}。
+各定理仍有各自明列的前提。以下按论证分组，文件名省略后缀 \texttt{.lean}。
+\begin{itemize}
+\item \texttt{JetHeight} 和 \texttt{JetSpecialize} 以有符号的合流行列式为定义，
+验证通用坐标环的整环性、局部展开、整系数清分母、多线性约化、专门化
+和引理~\ref{lem:det} 的次数及范数界。该定义与 $\sigma$ 公式的等价性仍需几何论证。
+\item \texttt{Division} 使用 mathlib 中的除法多项式，检查奇数形式首项、
+齐次化和零点延拓。\texttt{DivisionHeight} 核查其加权齐次性、变量范围和整数系数的范数界。
+\texttt{JetQuotient} 验证有符号合流式代入倍乘商后的整系数代表和乘积界。
+\texttt{Orbit} 从通用网、仿射极化和倍点等输入推出特化轨道上的支撑判据。
+\texttt{Telescope}、\texttt{Support}、\texttt{Witness} 把式~\eqref{eq:gate} 的约消与特化
+连接到周期、倍增、二分和成员判定。
+\item \texttt{Search} 由抽象网支撑条件验证倍增和二分轨迹。
+余因子问题至多使用 $3\lceil\log_2 M\rceil+2$ 次区间查询。
+另验证素数幂的逐位条件和三分量合并。\texttt{Digits} 检查首差数字盒、奇增量、
+无进位卷积以及避开重合点的偏移。
+\texttt{Pullback} 对归一化的网验证式~\eqref{eq:pullback}、\eqref{eq:pullbackC}
+和前缀变基中的二次指数及统一上界。几何网的识别仍用正文论证。
+\texttt{Edge} 和 \texttt{Radix} 从实际数字和端点生成含重复因子的乘积表，
+给出 $2d^2$ 个片段的上界及每片加权和的恢复条件。
+\item \texttt{Scales} 在单个 $\sigma$ 与 theta 比较式的前提下核对各指数。
+\texttt{Boxes}、\texttt{Duplication} 在截断环中验证有限三重积、式~\eqref{eq:four}、
+平方公式及相应的短截断。\texttt{TateChange} 验证整数系数、长方程变换及五个参数的逐阶唯一性。
+\texttt{Joint} 从 Tate 表达式出发，核对多个因子的联合展开、整数盒双射、
+维数与边长，以及各指数的整值性和二次上界。
+\item \texttt{TateAddition} 由有限 theta 恒等式推导式~\eqref{eq:tatepolar}、Ward 关系及倍点规范。
+\texttt{Uniqueness} 对极化相同的网刻画剩余符号歧义，给出秩三反例及用常数项消除歧义的条件。
+\texttt{NodalDet} 核查结点行列式、零一下标的初值和素数参数的乘性独立性。
+\item \texttt{NodalPrimes} 与 \texttt{SplitFibre} 由有界素数初值在每个足够大的辅助特征下
+构造纵坐标的两个分支，证明它们穷尽全部根，且求值与截断相容。
+\texttt{TateParameter} 直接对式~\eqref{eq:TateX} 的尾项证明阶数增益，给出 $U_i$ 的唯一提升及逆参数。
+\texttt{TateModel} 把逐个网值和商的几何等式转成截断模型。
+若已给出普通网值公式及非关系处的乘法公式，则可用相邻网值补上关系处的商。
+\item \texttt{Branches} 检查多线性插值和普通多项式代表。
+\texttt{Implicit} 检查式~\eqref{eq:lagrange} 的权截断和隐式根。
+\texttt{Projection} 使用几何节点的 Lagrange 基验证低阶系数权及其递推。
+\texttt{ResidueKernel} 在任意交换环的参数理想下证明式~\eqref{eq:smallres}。
+\texttt{ShortCRT} 验证式~\eqref{eq:allcoeff}、取整与模原域的恢复。
+\item \texttt{Flatten}、\texttt{ExplicitPowers} 和 \texttt{PowerBudget} 核查联合展开中的实际幂指数、
+普通代表的次数界以及先插值再截断的顺序。
+\texttt{ExactNode} 选取节点上的生成元与有界指数，连接复数相位误差与精确舍入。
+\texttt{Reassembly} 和 \texttt{MixedRecovery} 验证式~\eqref{eq:family} 的输入提升、
+乘积的整数高度、逐支组合及原域重构。
+\item \texttt{Synthesis} 将这些结论合并。给定逐因子的模型和精度条件，
+每个整数盒上按相位表得到的域值等于原加权和。
+\texttt{PrimeSupply} 和 \texttt{Uniform} 证明辅助素数的数值、个数和逐个素数所需的相位数上界。
+\item \texttt{Fourier} 检查有限 Fourier 反演、复数误差与精确取整。
+\texttt{Gram} 检查奇偶双射、相位变换和单列恢复的稳定性。
+\texttt{Poisson} 证明两次求和的绝对收敛与变换公式，并在给定满足连续块条件的格基
+及相应切点时，从输入的尺度界推导放大因子上界和有限截断误差。
+\texttt{LatticeBudget} 从 HKZ 连续块体积界出发核查切分、分段乘积、
+三角格的节点数和高斯尾估计。
+\texttt{Doubling} 验证正定度量下的壳计数、无限和倍增与多层误差传播，
+其中最近点表及局部舍入精度为输入条件。
+\texttt{Window} 在给定质量界与反射的条件下，处理径向权、混叠、绝对收敛和误差。
+\item \texttt{Balanced}、\texttt{Shell} 核查唯一最短表示、未知阶的中心选择与见证提取。
+\texttt{Cone}、\texttt{Sector} 核查有符号展开、反射与斜率分段。
+\texttt{Residue} 从截断计数矩阵的相容性出发，证明权重存在、
+多层总权为一及线性消元的正确性。
+\item \texttt{Oriented} 证明式~\eqref{eq:finitecone} 的反射、逐阶有限性和分段公式。
+\texttt{CarryHash} 证明整数球内进位的计数、公共避根点的存在、同值分离与单命中数位恢复。
+\texttt{Cyclotomic} 证明单位提升、分圆因子界、分块及带符号端点界。
+\item \texttt{Rate} 在给定各步骤成本的前提下，从带取整的分块参数验证
+$L_q[1/2]$ 量级和各项成本合并时的主常数。
+\end{itemize}
+\notehead{从总归约回读}
+\texttt{MainReduction} 的 \texttt{odd\_component} 在通用网、特化零点和几何变基等条件下，
+同时给出定阶与求解两段轨迹，以及各自所需的前缀归约。
+计入可以复用的起点值，共至多 $3\lceil\log_2 M\rceil+3$ 次前缀查询。
+\texttt{SeededModel} 的 \texttt{from\_covers} 进一步选择所有前缀共用的结点参数，
+构造所需分支和尺度单位。此时仍需给出每支的逐因子几何公式。
+它还证明存在满足精度条件的二进有理近似。
+
+\begingroup
+\setlength{\rightskip}{0pt plus 25pt}
+\texttt{RationalPrefix} 的 \texttt{odd\_component} 将全部辅助素数的几何条件归约到有理系数上的等式。
+\mbox{\texttt{IntegralBase}}、\mbox{\texttt{CentreUnits}} 和 \mbox{\texttt{IntegralFibre}} 给出共同系数环、
+单位条件及曲线族的求值同态。\mbox{\texttt{ParameterTransport}} 和 \mbox{\texttt{SeriesTransport}}
+证明坐标变换和级数求值都与系数环之间的映射相容。
+\mbox{\texttt{BaseReduction}} 从 $\Q[[S]]$ 上的普通网值比较和奇倍乘法则推出各分支的几何公式，
+包括约化后分母为零的情形。以这两条等式为前提，即可得到每片的相位数、
+精度条件和原域重构。计算近似值的代价另由附录~\ref{sec:quadratic} 论证。
+\par\endgroup
+
+通用网的几何构造、解析函数比较、模形式的尖点与同余定理、
+格算法的位代价和所有步骤合并后的总复杂度仍依赖手写证明。
+这些局部定理没有构成对定理~\ref{thm:main} 或各主常数的完整机器证明。
+\par\endgroup
+
+\subsection{固定样本的交叉检验}
+以下列出可重跑的 22 个脚本。样本包括有意违反中间条件的对照。
+文件名均相对于 \texttt{checks/}，省略后缀 \texttt{.py}。
+\begingroup
+\small
+\setlength\LTleft{\fill}
+\setlength\LTright{\fill}
+\setlength{\defaultaddspace}{2.4pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{longtable}{@{}p{.27\linewidth}p{\dimexpr.73\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{检查文件} & \textbf{实际检查范围}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{net\_identities} &
+七个小有限域中的合流式、点群律、除法多项式、580 组换基、
+384 组行列式及 128 组望远镜等式。含 31 次内部权为零。\\
+\addlinespace
+\texttt{components} &
+八条曲线上 92 个非零特征扭点的局部展开与两种直线乘积，1,568 次加性检验。
+两个非循环群中，六个子群内和 24 个子群外目标的整周期判别。\\
+\addlinespace
+\texttt{tate\_identities} &
+五个倍数的 Laurent 恒等式至 $t^{18}$。
+两个曲线族各用六个辅助素数和四个分支，重构到 $S^{26}$ 和 $S^{70}$。\\
+\addlinespace
+\texttt{rank\_four} &
+五个有限域中共 80 个分支。独立计算秩四的合流行列式与 theta 展开至 $S^{12}$，
+核对 1,840 个网值和 1,600 个商，含 104 个结点分母为零的商和 48 个符号对照。\\
+\addlinespace
+\texttt{series\_arithmetic} &
+61 个好点插值、三个坏点、27 个隐式系数等式和 36 组带符号 CRT。\\
+\addlinespace
+\texttt{joint\_identity} &
+联合展开平方与倍乘商，用 $t$ 插值后换回 $S$，与割线和除法多项式直接计算的结果比较。\\
+\addlinespace
+\texttt{witness\_product} &
+两个曲线族上带权式的逐项换基、四个纵坐标分支、带符号 CRT 与原域恢复。
+与有理系数自由模计算比较 9,816 个系数位置。\\
+\addlinespace
+\texttt{gaussian\_identities} &
+100 位十进制精度下检验 22 个等式及两组符号反转的对照。
+最大观测绝对误差小于 $1.3\cdot10^{-50}$。\\
+\addlinespace
+\texttt{certified\_scalar} &
+用 160 位球算术联算径向筛选、Gram 恢复、二维格约化、两次 Poisson 求和与取整。
+额外测试全部对角元都很小的分支。\\
+\addlinespace
+\texttt{moment\_identities} &
+五个复有理二次式的 35 个立方体矩、两类面递推、二进模重构和 343 组移动中心相位。\\
+\addlinespace
+\texttt{balanced\_identities} &
+2,776 个最短表示和 $3\,783\,181$ 个剩余类代表，含特征二、三中较大壳上发生相消的例子。\\
+\addlinespace
+\texttt{ball\_identities} &
+651 次归一化倍增、径向壳及整数球的数值比较，三项负对照。含三重与四重并列最近点。\\
+\addlinespace
+\texttt{cone\_identities} &
+15 组单锥、两个商与一个普通 theta 的联合截断，及模 503 的普通插值。\\
+\addlinespace
+\texttt{damped\_identities} &
+121 组半整数位移、伸缩和阻尼积分、外推权及径向混叠。15 个偶频对照均识别出符号错误。\\
+\addlinespace
+\texttt{integral\_tate} &
+$\F_8,\F_9,\F_{16},\F_{25},\F_{27},\F_{49}$ 上共 24 个分支，含 12 次结点处可去零点。\\
+\addlinespace
+\texttt{short\_multiplier} &
+扩张次数一至四的 766 个标量点值、2,598 个坐标同余，包含重根。\\
+\addlinespace
+\texttt{residue\_shell} &
+层与特征互素的 40 个系统共 366,200 条方程，两种七层样例，以及层被特征整除时的不相容对照。\\
+\addlinespace
+\texttt{sector\_identity} &
+5,635 个斜率边界检查，含原始支撑外的反射对。将分层表示与普通插值合并核对。\\
+\addlinespace
+\texttt{stream\_projection} &
+248 行几何权重、6,666 个二项系数与 $3\,464\,643$ 个留数网格点。
+故意缩短一个插值轴时得到错误系数。\\
+\addlinespace
+\texttt{window\_identity} &
+七组有向锥与四盒的 22,746 个非零 Laurent 系数。
+23,350 对同值表示分离成功，固定 $\theta=1$ 的对照出现 2,022 组碰撞。\\
+\addlinespace
+\texttt{cyclotomic} &
+32 个缩尺单位积与三个按引理步长构造的样本、604 个带符号分块，以及重复端点、负号和零内部权的加性网对照。\\
+\addlinespace
+\texttt{harmonic\_products} &
+补充笔记中的替代构造。对八、十六、二十阶整数矩证书，验证模三幂的 256、1,024、1,600 位提升。\\
+\end{longtable}
+\endgroup
+
+\Needspace{8\baselineskip}
+\begin{example}
+取整数曲线 $y^2-y=x^3-x$ 上两点 $P=(0,1)$、$Q=(1,1)$。
+令 $\delta=x(Q)-x(P)$，考虑
+$\delta^{10} C_{3,(1,1)} W_{(2,1)} W_{(2,0)}$。
+在式~\eqref{eq:family} 的一次插值形式中取 $\alpha=1,\lambda_1=2,\lambda_2=3$，
+使用带符号整数代表，取 $a_6(S)=S(1-S)$。
+一方面，把 $X=\delta^2 x(P+Q)$ 写成纵坐标差的二次式，代入 $\psi_3$，
+在 $\Z[S,Y_1,Y_2]$ 中清分母并约化到多线性代表，再置两纵坐标为一。
+所得多项式次数为 21，系数绝对值之和为 $49\,139\,521\,215\,485\,505$。
+另一方面，以 Tate 展开及式~\eqref{eq:branches} 逐个辅助素数计算，
+保留到 26 阶，所有系数一致。两边在 $S=1$ 重构的带符号整数均为 $-7$。
+这也可以手算，因 $x(P+Q)=-1$、$W_{(2,1)}=W_{(2,0)}=1$、
+$\psi_3(x)=3x^4-6x^2+3x-1$。
+\end{example}
+
+\begin{example}
+取 $\F_8=\F_2[\alpha]$，$\alpha^3+\alpha+1=0$，
+$y^2+y=x^3+\alpha x+1$，$P=(1,\alpha^2)$，$Q=(\alpha,\alpha)$。
+对上例相同的网乘积，令 $h=S^3+S$，
+取曲线系数 $(1+h,0,h,S,h)$，横坐标 $2+h,6+S$，
+纵坐标代入值 $S^2,S$。用式~\eqref{eq:branches} 得到的多项式次数为 55。
+按系数做带符号 CRT，模二后代入 $S=\alpha$，结果为 $\alpha+1$，
+与在 $\F_8$ 中用群律和除法多项式独立计算所得相同。
+\end{example}
+
+\Needspace{9\baselineskip}
+\begin{example}
+沿用后一条多项式族，在辅助特征 $4001$、$K=3$ 下检验
+\[
+ \sum_{i=-1}^1 (1+S)^{\binom i2}\,W_{(i,1)}^2 C_{3,(-i,1)}.
+\]
+式~\eqref{eq:dup} 和四盒公式给出 $110\,592$ 项，按指数合并后有 $17\,403$ 组非零项。
+两个分支的普通代表均用 590 个好点插值。
+换回 $S$ 后，前四个系数分别为 $(2806,3341,129,3046)$ 和 $(657,2056,1948,3057)$。
+这一小例直接枚举标量和，用于核对多个代数步骤的衔接，没有测量渐近算法的运行时间。
+\end{example}
+
+\begin{example}\label{ex:whole}
+在 $\F_{43}$ 上取 $y^2+xy=x^3+x+20$，$P=(2,16), Q=(6,34)=[2]P$，
+$P$ 的阶为五。取 $M=5$、端点 $0,1,2,5$ 和 $V=(i,-1)$。
+用列 $e_1,-e_2$ 换基后分别计算式~\eqref{eq:weight} 的三项。
+在 $\F_{49}$ 上另取 $\alpha^2+3\alpha+5=0$，
+$y^2+xy=x^3+\alpha x-4\alpha-19$，
+$P=(2,\alpha+3), Q=(6,\alpha+3)=[2]P$，仍取相同的下标与端点。
+每例在 18 个辅助素数上合并四个分支，CRT 模数的位长是 1,034。
+所核对的整系数多项式最高次数分别为 298 和 514。回到原域得到
+\[
+ \begin{array}{c|c|c|c|c}
+ i&\F_{43}\ \text{三项}&\Omega & \F_{49}\ \text{三项}&\Omega\\\hline
+ 0&(0,25,18)&0&(0,1,6)&0\\
+ 1&(18,25,0)&0&(6\alpha+2,\alpha+5,0)&0\\
+ 2&(17,17,8)&42&(5,5,1)&4
+ \end{array}
+\]
+另在第一个辅助素数上用 4,096 个节点作插值。
+全阶检查使用已经截断的网因子，逐个底数展开的四盒插值检查到 $S^3$。
+另在辅助素数 17 上独立作 24 次 128 位复球反演和取整检查。
+上述曲线例子直接展开小型标量和，快速格高斯步骤另作检验。
+\end{example}
+
+\Needspace{16\baselineskip}
+\begin{example}\label{ex:rankfour}
+取四个结点素数 $(2,3,5,7)$ 和正分支。设
+\[
+ (a_1,a_2,a_3,a_4,a_6)=(1+S+S^3,\,3S-2S^2,\,2S+S^2,\,-S+S^2+S^3,\,S-S^3)
+\]
+以及 $x_i=\xi_i+(2i-1)S+iS^2$，$1\le i\le4$。
+取 $\ell=53,59$，两者都大于 $3+7^2$。此时一元、二元的固定分母均为单位，
+但下表中 $Z_v^*(0)$ 的有理初值模 $\ell$ 恰为一。
+直接在曲线方程上逐阶提升纵坐标，用不作除法的行列式展开，再按式~\eqref{eq:regular} 计算。
+独立按式~\eqref{eq:theta}、\eqref{eq:Ctheta} 和四盒公式求值，两边到 $S^{12}$ 完全一致。
+首项如下。
+\[
+ \begin{array}{c|c|c|c|cc}
+ \ell &v&Z_v^*(0)\text{ 的有理初值}&W_v\bmod S^2&C_{3,v}(0)&C_{5,v}(0)\\ \hline
+ 53 &(1,-1,-1,-2)&245/192&43S&20&23\\
+ 59 &(1,2,-2,1)&25/84&7S&7&22
+ \end{array}
+\]
+另在 $\F_{16},\F_{25},\F_{27}$ 上取参数 $A,B,AB,B^2$，使 $v=(1,-1,-1,1)$ 对应的
+$Z_v^*$ 恒等于一。三个例子的 $W_v$ 都在全截断范围内为零。
+在特征三时 $C_{3,v}$ 同样为零，而 $C_{5,v}$ 有非零常数项。特征五时两者角色对调。
+
+取 $v=e_1+e_2+e_3$、$v'=e_1+e_2-e_3$ 做符号对照。
+在 48 组特征不为二且两个网值的截断都非零的分支上，
+将所有网值乘以式~\eqref{eq:theta} 后讨论的符号 $(-1)^{v_1v_2v_3}$，
+仍有 $W_v W_{v'}=x_3-x(R_1+R_2)$，右边由割线独立计算。
+但单个 $W_v$ 已与合流式不符，故有必要检验零一下标。
+\end{example}
+
+\Needspace{9\baselineskip}
+\begin{example}
+在 $\F_{65537}$ 上取 $b=3,\ Z=1+t+t^2+t^4$，考察 $\Lambda(t)\calH_b(Z,t)$ 到九阶。
+取 $B=5,u=2$。按斜率与公共层权展开后，共有 $45\,073$ 个非零权项。
+合并相同的幂指数元组得 $14\,833$ 项，其中最大的显式 $t$ 次数为 223。
+吸收固定整数系数后，普通多项式的次数上界为 988。
+使用 1,024 个节点插值，取回前十个系数
+\[
+ (3,-6,-5,-19,-35,80,75,230,617,349)\pmod{65537}.
+\]
+它们和式~\eqref{eq:jacobi} 的直接乘积逐项一致。
+此例特意取 $Z(0)=1$，因此不能直接逆转 $\Theta(Z,t)$ 的常数项。
+\end{example}
+
+\Needspace{11\baselineskip}
+\begin{example}\label{ex:certified}
+取 $\ell=7,\ g=3$，令 $f_j$ 为 $g^j$ 的标准正整数代表。
+求 $x^2\le5$ 上 $f_{P(x)\bmod6}$ 的整数和，其中 $P(x)=\binom x2-2x+2$。
+用式~\eqref{eq:manyfilters} 的单壳变量版本，取周期 32 和高斯权
+$\exp(-\pi x^2/6)$。与六个幂频率组合后，共 192 个相位和。
+Gram 递归每个和只访问三层。2,304 次双线性求和中有 2,256 次使用秩一对偶前缀，
+其余取空前缀，共保留 175,892 个格点。
+用 160 位实球和复球运算计入数值舍入及半径六之外的高斯尾，
+所求实部位于 $19.00000052884222008464\pm 5\cdot10^{-21}$。
+此值仍含同余混叠。假命中必有 $x^2\ge32$，故混叠误差至多
+\[
+ 6\exp(5\pi/6)\exp(-32\pi/12)(1+\sqrt{12})<0.0845 .
+\]
+合并后区间内唯一的整数为 19，模七是五。逐项计算五个整数输入给出同一答案。
+\end{example}
+
+\Needspace{12\baselineskip}
+\subsection{优先复核的问题}
+\begin{enumerate}[label=\arabic*.]
+\item 式~\eqref{eq:gate} 在通用整环中约消后才专门化，在原域中直接除以 $W_V$ 会丢掉全部命中项。
+\item 式~\eqref{eq:pullbackC} 中的 $J^{b^2-1}$ 必须保留。样本中存在 $W_v=0$ 而换基前后未补尺度的商值不同的情形。
+\item 式~\eqref{eq:ordinary} 从代表多项式形成，式~\eqref{eq:branches} 的组合结束并重构系数后才代入 $S=\alpha$。
+\item 多项式空间版本用到固定层数的系数查询、每个商只有四种盒选择和 Gram 恢复每层只递归一个子和。
+若分别展开各因子的全部系数或频率，本文的复杂度估计将不再适用。
+\item 附录~\ref{sec:residue} 用 $p\nmid DB$ 把另一尖点的常数项变为模 $p$ 的单位。
+分层后的反射先在原域中证明。辅助域中拆开的半平面必须保留相同的幂底表。
+\item 附录~\ref{sec:poly} 允许负进位，端点按位置计重。
+式~\eqref{eq:windowU} 的次数估计须覆盖拆开半平面后新增的点，否则同余筛选可能混叠。
+\end{enumerate}
+
+\notehead{来源和复现}
+本稿与配套证明由 OpenAI Codex 根据研究问题及所给参考稿生成。
+复核入口见 \texttt{README.md}。配套目录 \texttt{formal/} 包含上述定理，
+\texttt{checks/} 包含固定样例。本稿未经独立同行评审，尚无实际规模的端到端运行数据。

@@ -1,0 +1,30 @@
+\pdfbookmark[0]{两项成本与结论范围}{opening}
+\noindent{\small\sffamily\bfseries\color{pine}椭圆曲线离散对数\qquad 主常数研究系列}
+\hfill {\small\sffamily\color{slate}2026 年 12 月 15 日}\par
+\vspace{15pt}
+\noindent{\fontsize{22pt}{28pt}\selectfont\bfseries\sffamily\color{navy}
+倍乘商的短表示与公共壳权的长度}\par
+\vspace{5pt}
+\noindent{\large\sffamily\color{pine}共用次数的四个三角数与嵌套模数的射影曲线}\par
+\vspace{7pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\medskip
+对显式有限域 $\mathbb F_q$ 上的光滑椭圆曲线，给定两点 $P,Q$，求 $[i]P=Q$ 的最小非负解或判无解。取 $n=3+\lceil\log_2q\rceil$，$X=\sqrt{n\log_2n}$。一般输入上已有的手写候选界为经典确定性最坏位时间 $2^{(\sqrt{12}+o(1))X}$，工作位 $2^{O(\sqrt n)}$。本文研究降低它所需的两项费用，未宣称达到新的通用时间常数。
+\section*{第一至四部分\qquad 倍乘商中的长轴}
+Tate 级数的倍乘商用三个整数 $l,\nu,k$ 表示，$k$ 可长达 $Y^2$。逐个保留商的次数时，在许多位置任何整数解的 $|k|$ 都有这个量级。若四个以上的商只需共同保持一次总和，则每个非零系数都能由 $Y^{1+o(1)}$ 长的坐标表示。两种计数没有冲突。短表示允许离开原来的锥，且尚未给出低成本的正确权重。即使在公共总次数下，保留锥条件或要求某些循环对称性都会重新遇到障碍。
+\section*{第五至八部分\qquad 一层到底要多少个壳}
+将下标按 $B$ 进制拆成短整数。若某层有 $h$ 个坐标，取 $A^2\equiv-1\pmod B$，把每个余类写成 $r+As$，代价为 $r^2+s^2$。以所有坐标的代价总和为壳号，给每一壳赋权，使每个余类向量的表示总权恰好为一。记可行权表最短连续前缀的末序号为 $m_h(B)$。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+模数与高度 & 对实际乘积空间的结论 & 位置 \\
+\midrule
+固定 $B$，任意 $h$ & $m_h(B)\le hD_B$ & 第六部分 \\
+固定 $B$，$h\to\infty$ & $m_h(B)/h\to D_B$ & 第六部分 \\
+$B=5^v$，$h\gg\log B/\sqrt{\log\log B}$ & $m_h(B)\sim 3hB^2/50$ & 第七、八部分 \\
+\bottomrule
+\end{tabular}
+\end{center}
+上表取特征零或不整除 $2B$ 的特征。这里 $D_B$ 是射影像的次数，当 $B$ 为素数时为 $(B-1)^2/16$。第八部分允许更一般的约数链，尚不涵盖任意增长的大素数模数。\par
+\smallskip
+\noindent{\small\color{slate}本文由 OpenAI Codex 辅助撰写。各部分分别编号，前四部分用 $t$ 记原展开参数，后四部分用 $T$ 记壳权级数的变量。末页列出有限检验及 Lean 证明的范围。}

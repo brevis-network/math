@@ -1,0 +1,42 @@
+\pdfbookmark[0]{结论与参数}{opening}
+\noindent{\small\sffamily\bfseries\color{pine}椭圆曲线离散对数\qquad 主常数研究系列}
+\hfill {\small\sffamily\color{slate}2026 年 12 月 15 日}\par
+\vspace{15pt}
+\noindent{\fontsize{22pt}{28pt}\selectfont\bfseries\sffamily\color{navy}
+短自同态与椭圆曲线的消去关系}\par
+\vspace{5pt}
+\noindent{\large\sffamily\color{pine}小判别式、导子上升和已知整数块的理想指标}\par
+\vspace{7pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\medskip
+给定显式有限域 $\mathbb F_q$、任意光滑长 Weierstrass 曲线及两点 $P,Q$，求 $[i]P=Q$ 的最小非负解或判定无解。以下限定 $p=\operatorname{char}\mathbb F_q\ge5$。设
+\[
+   n=3+\lceil\log_2 q\rceil,\qquad s=\lceil\sqrt n\rceil,\qquad
+   X=\sqrt{n\log_2 n},\qquad B=2^{Cs},
+\]
+其中 $C$ 为固定正整数。经典确定性最坏位时间写成 $\log_2 T\le(c+o(1))X$，工作位为 $2^{O(s)}$。本文给出下表中的候选上界。一般曲线仍保留原有的 $\sqrt{12}$。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+曲线或分量的条件 & 候选常数 $c$ & 依据 \\
+\midrule
+有下述关系且两系数至多 $q^\rho 2^{O(s)}$ & $\sqrt{12\rho}$ & 第二部分 \\
+普通曲线的实际序判别式绝对值 $D\le B$ & $\sqrt6$ & 第三部分 \\
+基本判别式绝对值 $D_K\le B$，导子 $B$ 光滑 & $\sqrt6$ & 第四部分 \\
+再有 $\nu^h=\pi$，其中 $h\mid [\mathbb F_q:\mathbb F_p]$ & $\sqrt{6\tau\varphi(h)/h}$ & 第五部分 \\
+实际序判别式小，最大互素块至多 $q^\sigma$ & $\sqrt{6\sigma}$ & 第六、八部分 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{为什么只计算一条倍乘链}
+若 $\alpha$ 的次数及其显式系数的扩域次数均为 $2^{O(s)}$，记 $\delta$ 为其微分。设存在
+\[
+          [a]P=\alpha([b]P),\quad [a]Q=\alpha([b]Q),\quad a-b\delta\ne0.
+\]
+在 $R=[i]P-Q$ 上比较 $x/y$ 的两个有理表示。交叉相乘后在原点除去一个一重零点，所得两项中各有一个正则倍乘商。第一部分将其余的高权表达式分别改写成至多五个普通网的乘积之和。完整的标量 $i$ 仍在原长度范围内搜索。
+\section*{如何取得这样的关系}
+普通曲线的 Frobenius $\pi$ 在有理点上恒等，微分为零。小判别式使 $\pi-1$ 可以写作 $[a]-[b]\alpha$，两个整数均为 $O(\sqrt q)$。沿导子的上升同源还可扩大这一范围。当 $\pi$ 在虚二次域内有合适的根时，可对每个圆分因子分别这样做。若 $D_K\mid h$，则 $\tau=1/2$，其余取 $\tau=1$。
+
+第六部分给出不枚举核点的重构。第七部分在可处理整份素数幂时一次上升多层。第八部分把任一互素块转为一个短向量问题，并说明哪些重复因子也能处理。
+
+\noindent{\small\color{slate}首行单列取得关系的代价，末行单列发现互素块的代价，中间三行包括搜索、域扩张和全部恢复。均不要求给出点阶、群阶分解或子群承诺。各部分独立编号。本文由 OpenAI Codex 辅助撰写，八部分依赖原研究稿和手写引理，末两页单列有限检验及形式化范围。}

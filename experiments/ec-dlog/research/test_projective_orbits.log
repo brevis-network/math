@@ -1,0 +1,13 @@
+p=7 m=1 r=3 translate twist=0 roots=344 period=21 orbits=18
+p=7 m=1 r=3 translate twist=1 roots=344 period=21 orbits=18
+p=5 m=2 r=3 translate twist=0 roots=126 period=15 orbits=10
+p=5 m=2 r=3 translate twist=1 roots=126 period=15 orbits=10
+p=5 m=4 r=3 negative twist=0 roots=126 period=6 orbits=24
+p=5 m=4 r=3 negative twist=1 roots=126 period=6 orbits=24
+p=5 m=4 r=3 reciprocal twist=0 roots=126 period=6 orbits=24
+p=5 m=4 r=3 reciprocal twist=1 roots=126 period=6 orbits=24
+p=7 m=2 r=3 negative twist=0 roots=344 period=6 orbits=61
+p=7 m=2 r=3 negative twist=1 roots=344 period=6 orbits=61
+p=7 m=4 r=3 reciprocal twist=0 roots=344 period=6 orbits=61
+p=7 m=4 r=3 reciprocal twist=1 roots=344 period=6 orbits=61
+PASS

@@ -1,0 +1,12 @@
+arithmetic {'indices': 16732, 'larger than m': 3539, 'roots by common divisor': 176} composite 65 root 18
+p 13 N 18 g 3 gamma norm 2 {'inert': 44, 'no': 24, 'primitive': 44, 'yes': 42}
+p 37 N 36 g 6 gamma norm 1 {'inert': 31, 'no': 29, 'yes': 37}
+p 41 N 50 g 5 gamma norm 2 {'no': 31, 'primitive': 41, 'split first': 48, 'split second': 48, 'yes': 41}
+p 73 N 90 g 3 gamma norm 10 {'inert': 44, 'no': 25, 'primitive': 85, 'yes': 41}
+p 101 N 100 g 10 gamma norm 1 {'no': 33, 'split first': 40, 'split second': 40, 'yes': 39}
+p 181 N 162 g 9 gamma norm 2 {'inert': 81, 'no': 29, 'primitive': 39, 'yes': 37}
+p 241 N 250 g 5 gamma norm 10 {'no': 30, 'primitive': 84, 'shared root': 48, 'split first': 48, 'split second': 48, 'yes': 42}
+p 421 N 450 g 15 gamma norm 2 {'inert': 44, 'no': 26, 'primitive': 40, 'split first': 38, 'split second': 38, 'yes': 40}
+p 521 N 500 g 10 gamma norm 5 {'no': 35, 'primitive': 37, 'shared root': 32, 'split first': 32, 'split second': 30, 'yes': 37}
+total {'inert': 244, 'no': 262, 'primitive': 370, 'shared root': 80, 'split first': 206, 'split second': 204, 'yes': 356}
+PASS

@@ -1,0 +1,15 @@
+Formal scalar expansions=23640 including repeated roots=600
+B=25 t=-10 carry_vectors=2400 representatives=870 max_class=191
+B=25 t=4 carry_vectors=2400 representatives=909 max_class=189
+B=49 t=14 carry_vectors=2400 representatives=878 max_class=183
+B=121 t=9 carry_vectors=2400 representatives=910 max_class=184
+p=5 m=3 twist=2 trace_B=-1 repeated=False blocks=[25, 5] checks=9 orbit_x=3
+Shared-branch interpolation: degree<=84, 8 joint branches, endpoint verified.
+p=5 m=5 twist=4 trace_B=-6 repeated=False blocks=[25, 25, 5] checks=9 orbit_x=5
+p=5 m=3 twist=6 trace_B=-10 repeated=True blocks=[25, 5] checks=9 orbit_x=3
+p=7 m=5 twist=6 trace_B=2 repeated=False blocks=[49, 49, 7] checks=9 orbit_x=8
+p=11 m=5 twist=2 trace_B=-13 repeated=False blocks=[121, 121, 11] checks=9 orbit_x=5
+p=11 m=3 twist=4 trace_B=-22 repeated=True blocks=[121, 11] checks=9 orbit_x=3
+p=13 m=7 twist=1 trace_B=-22 repeated=False blocks=[169, 169, 169, 13] checks=9 orbit_x=7
+p=13 m=3 twist=6 trace_B=-22 repeated=False blocks=[169, 13] checks=9 orbit_x=7
+PASS

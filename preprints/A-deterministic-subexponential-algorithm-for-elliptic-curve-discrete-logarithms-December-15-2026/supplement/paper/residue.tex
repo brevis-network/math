@@ -1,0 +1,421 @@
+\section{用模形式给冗余表示分配权重}\label{sec:residue}
+
+\begin{theorem}\label{thm:residue}
+在定理~\ref{thm:main} 的输入条件下，有确定性经典算法满足
+\[
+ \log_2 T\le(3\sqrt2+o(1))\sqrt{n\log_2 n},\qquad
+ \log_2 S_{\rm work}=O(\sqrt{n\log_2 n}).
+\]
+即位时间为 $L_q[1/2,3\sqrt2]$。
+\end{theorem}
+
+这一步改进用到模形式的同余定理和 $q$ 展开原理。
+它们保证一组有限线性方程有解。算法本身只须解这些方程。
+原先 $\Theta$ 和 $\calH_b$ 的下标中，有的绝对值可达到 $Y^{2+o(1)}$。
+现在把它们拆成多个短数位，每层对所有坐标只增加一个二次型约束。
+即使一种整数有多种表示，其所有表示的权在原特征中的和仍然为一。
+该方法与引理~\ref{lem:balanced} 的用途不同。平衡数位用于找到唯一的解，
+以下的权重用于保证给定的每个 theta 下标都按原来的系数计入。
+
+\subsection{一个适用于任意特征的壳权引理}
+令 $A\ge2$，取参数
+\begin{equation}
+ (\epsilon,u,B,D)=
+ \begin{cases}
+  (0,A,A^2+1,4),&p\ne2,\\
+  (1,-A,A^2+A+1,3),&p=2.
+ \end{cases}
+ \label{eq:modulus}
+\end{equation}
+$p$ 为奇数时要求 $A$ 偶且 $p\nmid B$。三个连续偶数模 $p$ 两两不同，
+故其中必有一个可用。$p=2$ 时取 $3\mid A$。
+于是 $B$ 为奇数，$N_0=DB>4$ 且 $p\nmid N_0$。设
+\[
+ Q(r,s)=r^2+\epsilon rs+s^2,\qquad \pi_B(r,s)=r+us\bmod B.
+\]
+对 $j\ge1$ 和 $z\in(\Z/B\Z)^j$，记
+\[
+ a_k(z)=\#\{(r,s)\in\Z^j\times\Z^j:
+       r+us\equiv z\bmod B,\ \sum_{i=1}^j Q(r_i,s_i)=k\},
+ \qquad M_j=\lfloor jN_0^2/12\rfloor .
+\]
+
+\begin{lemma}\label{lem:residue}
+存在 $c^{(j)}_0,\ldots,c^{(j)}_{M_j}\in\F_p$ 使
+\begin{equation}
+ \sum_{k=0}^{M_j}c^{(j)}_k a_k(z)=1\quad\text{对每个 }z\in(\Z/B\Z)^j .
+ \label{eq:shellweight}
+\end{equation}
+可用 $(B+j+\log p)^{O(1)}$ 确定性位时间与工作位求出一组这样的权。
+\end{lemma}
+
+\begin{proof}
+\notehead{层和变换}
+对正定二次型 $Q$ 取平方范数 $2Q$ 的内积。
+$\pi_B$ 的核格 $L$ 在基 $(B,0),(-u,1)$ 下的 Gram 矩阵为
+\[
+ G=B G_0,\qquad
+ G_0=\begin{pmatrix}2B&\epsilon-2u\\ \epsilon-2u&2\end{pmatrix},
+ \qquad \det G_0=D,
+\]
+因为 $u^2-\epsilon u+1=B$。
+这是偶格，$N_0G^{-1}=\operatorname{adj}(G_0)$ 是对角元均为偶数的整矩阵。
+故格的层整除 $N_0$。另外 $\Z^2\subseteq L^\vee$。
+每个剩余类选出 $L^j$ 在其对偶格中的一个陪集，
+其 $Q$ 值之和模一为零。
+
+记 $\mathfrak q=\e(\tau)$，$\Im\tau>0$，$\theta_z(\tau)=\sum_{k\ge0}a_k(z)\mathfrak q^k$。
+此处的 $\mathfrak q$ 与域大小 $q$ 无关。
+这些函数是 $\Gamma_1(N_0)$ 上权 $j$ 的全纯模形式。为核实这一点，
+令 $\mathcal D=(L^\vee/L)^j$，同时考虑所有陪集的 theta 级数。
+将 $\tau$ 换为 $\tau+1$ 时，各分量乘以其二次型值对应的单位相位。
+对 $S_0=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$，
+标准 Poisson 求和给出
+\[
+ (\theta_\delta|_j S_0)(\tau)=\tau^{-j}\theta_\delta(-1/\tau)
+ =\frac{(-\ii)^j}{\sqrt{|\mathcal D|}}
+ \sum_{\gamma\in\mathcal D}\e(-\la\gamma,\delta\ra)\theta_\gamma(\tau).
+\]
+改换 $\gamma$ 的正负不影响此式。
+各分量在无穷点都只有非负次数，所以在每个尖点全纯。
+这是偶签名 $2j$ 的 Weil 表示，主同余群 $\Gamma(N_0)$ 作用平凡
+\cite[定义 5.1、5.10，引理 5.12、5.13]{stromberg}。
+$\Gamma_1(N_0)$ 中每个矩阵模 $N_0$ 都是平移矩阵的幂，
+且所选的陪集在平移下不变。故上述模形式没有附加特征。
+变换式中只有零陪集贡献常数项，所以
+\begin{equation}
+ [\mathfrak q^0](\theta_z|_j S_0)=\frac{(-\ii)^j}{(B\sqrt D)^j}
+ \label{eq:cuspconstant}
+\end{equation}
+与 $z$ 无关。
+
+\notehead{模素数的线性关系}
+设整数组合 $F=\sum_z b_z\theta_z$ 到 $M_j$ 阶为止的系数全为零模 $p$。
+由于 $[\mathrm{SL}_2(\Z):\Gamma_1(N_0)]=
+ N_0^2\prod_{\ell\mid N_0,\ \ell\ {\rm prime}}(1-\ell^{-2})\le N_0^2$，
+Sturm 同余定理~\cite[定理 9.18]{sturm} 给出 $F/p$ 在无穷尖点的全部展开系数为整数。
+再由 $q$ 展开原理~\cite[定理 12.3.4，注 12.3.5]{diamondim}，
+复模形式 $F/p$ 在零尖点的系数亦属于 $\Z[1/N_0,\zeta_{N_0}]$，
+其中 $\zeta_{N_0}=\e(1/N_0)$。
+其他尖点允许有分数指数。对式~\eqref{eq:cuspconstant} 取常数项，
+在包含 $\ii,\sqrt D,\zeta_{N_0}$ 的数域中任取一个 $p$ 上方的素理想。
+因 $p\nmid N_0$，因子 $(-\ii)^j/(B\sqrt D)^j$ 在此处是单位，
+从而 $p\mid\sum_z b_z$。这里选取判别式三的格使特征二也适用。
+
+将模 $p$ 关系提升为整数关系的系数，以上结论意味着
+$(a_k(z))_{0\le k\le M_j}$ 这些列的每个 $\F_p$ 线性关系的系数和为零。
+故把所有列送到一在列空间上给出良定义的线性泛函。
+将其线性延拓到全空间即得式~\eqref{eq:shellweight}。
+
+\notehead{求出权重}
+在 $\mathcal A_j=\F_p[T]/(T^{M_j+1})$ 内为每个 $b\bmod B$ 求
+$V_b=\sum_{\pi_B(r,s)=b,\ Q(r,s)\le M_j}T^{Q(r,s)}$。
+因 $2Q\ge r^2+s^2$，直接枚举即可。
+在 $\mathcal A_j\oplus\F_p$ 中从 $(1,1)$ 出发，执行 $j$ 层。
+每一层将上一层一组基的每个 $(V,z)$ 替换为所有 $(VV_b,z)$，
+再用消元取基。由于每个转移都是线性的，第 $k$ 层恰好张成
+$(\prod_{i=1}^k V_{b_i},1)$ 的全体。
+最后一层每个基向量给出方程 $\sum_l c^{(j)}_l[T^l]V=z$。
+矩阵的行数始终只需保留 $M_j+2$。
+朴素卷积和消元的位时间及空间满足引理的界，未逐个列出 $B^j$ 个剩余类。
+\end{proof}
+
+\subsection{按斜率划分下标}
+取 $a=\lceil\sqrt n\rceil$，在式~\eqref{eq:modulus} 中从 $2^{\lceil n/(2a)\rceil}$
+开始取第一个合适的 $A$。用 $B$ 代替附录~\ref{sec:balls} 中的 $\beta$。
+仍有 $B^a>2^n,\ \log_2 B=n/a+O(1)$。
+保留 $d\sim c\sqrt{n/\log_2 n}$、$g=\lceil a/d\rceil$、$Y=B^g$。
+于是 $g=O(\sqrt{\log n})$，$B^{O(1)}n^{O(1)}=Y^{o(1)}$。
+以下使用附录~\ref{sec:direct} 的原域变换、截断阶 $K$ 和
+附录~\ref{sec:balls} 的标量壳 $\|x\|^2=H$。
+式~\eqref{eq:ballheight} 中 $K/Y^2$ 的上界是 $B,n$ 的固定次多项式。
+
+对式~\eqref{eq:cone} 中的每个商，记 $w=bl+k$。给定 $0<\lambda<\infty$，令
+\[
+ H_0=1_{\nu\ge0},\qquad H_\lambda=1_{2\nu\ge\lambda(2k+1)},
+ \qquad H_\infty=1_{k<0}.
+\]
+这些符号仅在本小节描述半平面。取 $\lambda_j=B^{2j}/(4K)$，$0\le j\le g$。
+作恒等分解
+\begin{equation}
+ \chi=(H_0-H_{\lambda_0})
+  +\sum_{j=0}^{g-1}(H_{\lambda_j}-H_{\lambda_{j+1}})
+  +(H_{\lambda_g}-H_\infty).
+ \label{eq:slope}
+\end{equation}
+每当 $k\ge0$ 时，$H_\lambda$ 关于 $\lambda$ 不增。每当 $k<0$ 时，它不减。
+所以每个非零差都在原有的两个象限内。
+得益于这个性质，$E$ 的每个加数均非负。特别地，$E\le K$ 时
+\[
+ |\nu|\,|k+1/2|\le T_{\nu+1}+\nu k\le K .
+\]
+对负的 $\nu,k$，第一条不等式只需 $T_{\nu+1}\ge0$，正象限则用 $T_{\nu+1}\ge\nu/2$。
+
+选定一商的一个差，分下列三种情形。
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 首段若 $\nu\ne0$ 且 $E\le K$，非零差要求
+$|\nu|/|k+1/2|\le\lambda_0$，所以 $\nu^2\le1/4$，矛盾。
+只保留 $\nu=0$，此时差为 $1_{k\ge0}$。
+以下展开 $L=2l-1$ 和 $w$，层数分别为 $g,2g$，依次由 $L,w$ 求 $l,k$。
+\item 中段的非零差要求
+$\lambda_j\le|\nu|/|k+1/2|\le\lambda_{j+1}$ 且 $\nu\ne0$。
+因此若 $E\le K$，
+\[
+ |\nu|\le\sqrt{K\lambda_{j+1}}=B^{j+1}/2,\qquad
+ |k|\le 1+2K/B^j .
+\]
+以下展开 $l,\nu,k$，层数分别为 $g,j,2g-j$。
+\item 末段的非零差有 $|\nu|/|k+1/2|\ge\lambda_g$。
+若 $E\le K$，则 $|\nu|\le\sqrt{2K}$、$|k|\le1+2K/Y$。
+以下对 $l,\nu,k$ 都取 $g$ 层。
+\end{enumerate}
+各普通 theta 的 $l$ 也取 $g$ 层。
+端点是否包含由式~\eqref{eq:slope} 的同一个不等式决定，等号不会被重复计入。
+即使对所有商分段再分成两个半平面，组数也至多 $(2g+4)^d=Y^{o(1)}$。
+除首段固定 $\nu=0$ 外，暂时在每个组内保留两个半平面之差。
+
+\subsection{下标分层与反射不变性}
+将每个指定的整数 $y$ 用上面给出的 $m_y$ 层表示为
+\begin{equation}
+ y=\sum_{j=0}^{m_y-1} B^j(r_{y,j}+us_{y,j})+B^{m_y}v_y .
+ \label{eq:redundant}
+\end{equation}
+零层时取 $y=v_y$。在第 $j$ 层，对仍需展开的全部 $h_j$ 个坐标只施加一个共同约束
+\[
+ R_j=\sum_{y:\,j<m_y}Q(r_{y,j},s_{y,j})\le M_{h_j},
+ \qquad \text{并赋权 }c^{(h_j)}_{R_j}.
+\]
+空层略去。给定每个原始整数，所有表示的总权重是 $\F_p$ 中的一。
+确实，选定最下层的 $(r,s)$ 后，每个新整数 $(y-r-us)/B$ 唯一确定。
+某维不再展开时其值就是顶位。由最末层向前归纳，每层使用式~\eqref{eq:shellweight} 即可。
+不要求不同坐标的余数相互独立。
+
+设 $M_*=\max(\{M_{h_j}\}\cup\{0\})$。由几何级数有
+\[
+ |v_y|\le |y|/B^{m_y}+(1+|u|)\sqrt{2M_*}/(B-1).
+\]
+对普通 $l$ 取 $|l|\le2\sqrt K$ 的范围。首段取 $|L|\le5\sqrt K,\ |w|\le4K$，
+其余段对 $l$ 取同普通 $l$ 的范围，对 $\nu,k$ 取上节的各段范围。
+这时右边均为 $B^{O(1)}n^{O(1)}$。
+将上界向上取整、平方、按坐标求和得 $V_*$。
+另施加一个共同的顶位约束 $R_*=\sum_y v_y^2\le V_*$，不改变上述范围内的任何表示。
+于是所有短数位都有 $B^{O(1)}n^{O(1)}$ 的绝对值界，
+总维数为 $O(a+gd)=O(\sqrt n)$。
+
+反过来，在这个有限集合中 $|y|\le B^{m_y}Y^{o(1)}$。
+故各中段 $|\nu k|\le B^j B^{2g-j}Y^{o(1)}$，末段同样有 $|\nu k|\le Y^{2+o(1)}$，
+首段 $\nu=0$。所以包括两个半平面可能相消的位置在内，
+\begin{equation}
+ |l|,|\nu|\le Y^{1+o(1)},\qquad |w|,|k|\le Y^{2+o(1)},\qquad |E|\le Y^{2+o(1)} .
+ \label{eq:digitorders}
+\end{equation}
+
+首段的 $L$ 须为奇数。写 $L=r_0+\sum a_i z_i$，其中 $z_i$ 表示该坐标除 $r_0$ 外的其他数位。
+取 $r_0=1+2z_*-\sum(a_i\bmod2)z_i$。这给出所有使 $L$ 奇的表示且一一对应。
+$z_*$ 的绝对值仍受短数位界的固定次多项式控制，
+$l=(L+1)/2,\nu,k,w$ 都成为整数系数仿射函数。
+此处的二是对整数下标作除法，与原特征无关。
+
+\begin{lemma}\label{lem:redtruncate}
+以式~\eqref{eq:slope}、\eqref{eq:redundant} 的有限表示及公共层权展开各普通 theta 和各商。
+此时可省略显式约束 $E\le K$ 及式~\eqref{eq:radii} 中的 $U$ 截断。
+所得加权和在原域中模 $t^{K+1}$ 等于原来的和。
+\end{lemma}
+\begin{proof}
+保留各差时，非零项的 $E$ 均非负，$E>K$ 的项在截断时消失。
+在首段若 $k,k'=k+b(2l-1)$ 均非负，
+将表示 $L$ 的所有数位和顶位一起取负。这使 $l$ 变为 $1-l$，
+保持 $w$ 及其数位不变，故将 $k$ 变为 $k'$。
+各 $R_j,R_*$ 不变，符号反转，形成无不动点的反射。
+这一步在奇偶换元前理解即可。它也适用于表示可能在顶位处被截去的很大 $w$。
+对多商仍取第一个可反射位置。
+
+由引理~\ref{lem:cone} 的未配对项估计和各段的界，$E\le K$ 时所有剩余下标
+均落在保证完整表示的范围内。因此每段的下标组合都按总权一计入。
+合并各段得所述结论。
+这里的反射是\emph{原域中的}等式。下文把大系数吸入不同标量幂底后，
+不要求反射对在任一辅助素数上仍相消。
+\end{proof}
+
+
+\subsection{把大系数吸收到固定底数中}
+先在原域解出 $S(t)$。因 $t(S)=-S+O(S^2)$，逐阶求逆只需除以 $-1$。
+所有固定单位都与 $S(t)$ 复合后截到 $t^K$。此时 $t^E$ 是一个单项式。
+
+令 $z$ 汇集标量数字 $x$、所有低位和顶位（含奇偶换元）。
+它们在有限域求和的下标集上满足 $|z_i|\le B^{O(1)}n^{O(1)}$。
+幂指数都是关于 $z$ 的整数值二次式。用
+\begin{equation}
+ 1,\quad z_i,\quad \binom{z_i}{2},\quad z_i z_j\quad(i<j)
+ \label{eq:integerbasis}
+\end{equation}
+作基，其系数均为整数，可由在 $0,e_i,2e_i,e_i+e_j$ 的取值作差得到。
+把 $V^{aP(z)}$ 写为 $(V^a)^{P(z)}$，其中 $P$ 是式~\eqref{eq:integerbasis} 中的一项。
+先对所有单位底数如此处理，$V^a$ 在截断环中用重复平方及单位逆元求得，
+因 $a$ 的位长是 $n^{O(1)}$。再用统一移位和逆元使各 $P$ 非负。
+取这些截断底数的普通代表，数目为 $n^{O(1)}$，次数至多 $K$，
+指数总和至多 $B^{O(1)}n^{O(1)}$。
+
+保持整数符号、层权和 $t^E$，只对半平面差非零的位置定义普通多项式。
+由式~\eqref{eq:digitorders}，其次数至多
+\[
+ K\,B^{O(1)}n^{O(1)}+\max|E|\le Y^{2+o(1)}.
+\]
+取同量级的原域好点 $\lambda$ 作插值，避开零及各固定代表的根。
+在每个好点上，还可以把 $\lambda^E$ 按式~\eqref{eq:integerbasis} 作第二次分解，
+把大整数系数吸收到非零的原域标量中。然后作统一移位及补偿。
+这使全部需要提升的幂的指数总和至多 $B^{O(1)}n^{O(1)}$。
+$\lambda\ne0$，故在同一个有限支撑中，即使 $E$ 在半平面差为零的位置取负值，
+其标量幂仍有意义。分开计算两个指示函数时使用同一张底数表和同一组移位，
+这些额外位置便在相减时严格抵消。
+
+\notehead{标量提升}
+在好点把每个标量取幂基代表，并逐个把 $\F_p$ 中的层权取为 $[0,p)$ 中的整数。
+如附录~\ref{sec:direct} 所述得到整数多项式 $Z(T)$。
+这里 $\deg Z$、$\log_2(2+\|Z\|_1)$ 均至多 $B^{O(1)}n^{O(1)}$，
+因为总维数是 $O(\sqrt n)$，总项数至多 $2^{O(n)}$，层权只有 $2g$ 个。
+所以这一步也可以直接用辅助素数下的普通插值。
+跳过使某幂底代表成为零多项式的素数，选取大于次数上界加全部幂底次数之和再加二的素数，
+逐点排除各幂底的根。素数个数、素数数值及每素数点数均可限制在 $B^{O(1)}n^{O(1)}$。
+层权可以等于零，无须给它们取对数。带符号 CRT 还原 $Z(T)$ 后模 $(p,f)$，
+得到该好点的原域标量值。这里免去了短乘子的计算。
+
+用所有好点恢复普通多项式后才按 $t^{K+1}$ 截断，换回 $t(S)$，
+乘入 $D^{e_0}$ 并合并纵坐标分支。最后按附录~\ref{sec:direct} 在 $S=1$ 取值。
+这说明只剩下辅助素数上带有多个二次型约束的二次相位求和。
+
+\subsection{多个壳的同时提取}
+需要的统计量为
+\[
+ J_i(z)\in\{\|x\|^2,R_*,R_0,\ldots,R_{2g-1}\},
+\]
+略去没有自由变量的常数约束。对第 $i$ 个统计量记规定上限为 $m_i$，
+权序列为 $a_{i,0},\dots,a_{i,m_i}$。
+标量壳只在 $H$ 取一，顶位权恒为一，低层使用上述公共壳权模辅助素数的非负代表。
+可以让标量壳的上限取 $N$。记辅助素数为 $\ell$。
+每个权的绝对值至多 $\ell$。
+定义
+\[
+ \mathcal U(z)=\sum_i \frac{J_i(z)}{m_i+1}.
+\]
+奇偶换元前，这个二次型由各轴平方和 $Q$ 的正倍数组成，
+且 $Q(r,s)\ge(r^2+s^2)/2$。
+换元是原整数格到其奇偶子集的双射，在实数上是可逆仿射变换。
+故 $\mathcal U$ 有正定的二次部分且实最小值为零，且
+\begin{equation}
+ \sum_{z\in\Z^r}\exp(-\pi\mathcal U(z)/2)\le
+ B_0=(1+2\sqrt{1+\max_i m_i})^r=2^{O(n)} ,
+ \label{eq:newmass}
+\end{equation}
+其中 $r=O(\sqrt n)$。约束全为空时可直接处理常数项。
+
+各半平面条件是有理线性不等式，清分母后，仿射函数在上述有限支撑上的绝对值
+由逐轴数位界可知至多 $Y^{O(1)}$。把相应半轴换为覆盖全部这部分取值的有限整数区间。
+这样附录~\ref{sec:balls} 的每个商只产生一条区间限制。
+在固定的半平面选择下，令 $\sigma_0(z)$ 是其外符号乘 $(-1)^{\sum l+\sum\nu}$。
+在辅助好点所需求的整数可以写为
+\[
+ \sum_{z}\sigma_0(z)\, f_{P(z)\bmod(\ell-1)}
+ \prod_i \big(a_{i,J_i(z)}1_{J_i(z)\le m_i}\big),
+\]
+其中 $z$ 限于上述区间条件，括号在越界时规定为零。
+$P$ 由所有非零底数的幂指数组合而成。各因子都是整数，
+因此把该和精确至误差小于 $1/2$ 后即可按式~\eqref{eq:dft} 的方法恢复。
+
+取 $L_i=(m_i+1)P_0$，用以下表达式替代第 $i$ 个括号
+\begin{equation}
+ \exp\left(-\frac{\pi J_i}{m_i+1}\right)
+ \sum_{j=0}^{m_i} a_{i,j}\exp\left(\frac{\pi j}{m_i+1}\right)
+              1_{J_i\equiv j\bmod L_i}.
+ \label{eq:manyfilters}
+\end{equation}
+在规定范围内代换精确。在域外有额外贡献时，必有某个 $J_i\ge L_i$，
+从而 $\mathcal U(z)\ge P_0$。设统计量数为 $s_0\le2g+2$。
+由式~\eqref{eq:newmass}，全部额外项的绝对质量至多
+$\ell(\ell\exp(\pi))^{s_0}B_0\exp(-\pi P_0/2)$。
+取整数 $P_0=O(n)$ 使它小于 $1/16$ 即可。
+
+用有限 Fourier 反演处理每个同余条件及 $f$。每个频率组合所需的和形如
+\begin{equation}
+ \sum_z \exp(-\pi\mathcal U(z))\e(Q_1(z))
+     \prod_{\alpha=1}^{h_1}1_{I_\alpha}(p_\alpha(z)),
+ \label{eq:affinebox}
+\end{equation}
+其中 $p_\alpha$ 是整仿射函数，$Q_1$ 是含
+$v_iJ_i/L_i$ 及符号在内的有理二次相位，$h_1\le d$。
+所有外部权重的绝对值之和至多
+$\ell^2\prod_i((m_i+1)\ell\exp(\pi))=2^{O(n)}$。
+由式~\eqref{eq:newmass}，单个和的模至多 $B_0$。
+因此要使数值误差小于 $1/8$，每个和、外部权及乘加留 $O(n)$ 位绝对精度就够。
+例如取每项的误差不超过 $1/(128N_1(B_0+1)(W_0+1))$，
+其中 $N_1$ 是频率组合数、$W_0$ 是上述权重和上界。
+按此精度计算外部权时，各轴直接求长度 $m_i+1$ 的和，
+各乘数的模与一的最大值之积也仅为 $2^{O(n)}$。
+所有计算都可使用统一的二进网格。
+
+\subsection{仿射区间求积及成本}
+\begin{lemma}\label{lem:affinepair}
+式~\eqref{eq:affinebox} 在 $O(n)$ 位绝对精度下，
+所需位时间为 $2^{O(\sqrt n)}n^{(3/4+o(1))d}$，工作位数为 $2^{O(\sqrt n)}$。
+\end{lemma}
+\begin{proof}
+若轴数为奇，先补 $p_i=0$ 和包含零的单点区间，以下用 $d+1$ 代替区间数上界 $d$ 即可。
+将长 $L'$ 的整数区间以半整数 $a,b=a+L'$ 为端点。记
+$E_s(y)=\Phi((y-a)/s)-\Phi((y-b)/s)$，$s_j=L'2^{-j}$。
+若目标精度为 $M$，置 $T=M+\lceil\log_2 B_0\rceil+d+32$，
+取 $A_0$ 为平方至少为 $4T$ 的最小二次幂，
+$J=\lceil\log_2(2A_0 L')\rceil$。
+在整数点上，$E_{s_J}$ 与区间指示函数之差小于 $2^{-4T}$。
+两者均在 $[0,1]$ 内，故总误差至多 $d B_0 2^{-4T}$。
+
+将每轴展开成 $E_{L'}+\sum_{j=1}^J(E_{s_j}-E_{2s_j})$。
+细尺度再分两个端点。取 $F=\Phi-1/2$，每次选择给出的窗口除符号外形如
+\[
+ F(z_i)-F(z_i-1)\quad\text{或}\quad F(z_i)-F(z_i/2),
+\]
+其中 $z_i$ 是相应 $p_i$ 减去端点再除以宽度。组数至多 $(1+2J_{\max})^d\le n^{(1/2+o(1))d}$，
+因 $\log_2 L'=O(X)$。每个窗口的模至多 $2^5\exp(-\pi z_i^2/4)$，
+第一种用 $(z_i-v)^2\ge z_i^2/2-1$（$v\in[0,1]$），第二种用高斯尾界。
+
+各组都可使用引理~\ref{lem:pair} 证明中的成对求积。这里公共阻尼取为
+$\exp(-\pi\epsilon\sum_i z_i^2)$，无须附加 $2u_i v_i$。
+在 $\Re\epsilon>-1/8$ 上，整组求和模长至多 $2^{5d}B_0$，
+故按该引理在四附近作 $O(n)$ 点外推即可。
+对任意一对，式~\eqref{eq:plackett} 的四组参数满足
+$u^2+w^2\le2(z_i^2+z_j^2)+4$。
+在同一复邻域上，四角合计模长仍至多 $2^{12}\exp(-\pi(z_i^2+z_j^2))$，
+因为阻尼实节点至少是四。取引理~\ref{lem:pair} 中的 $b_0$ 为
+$5(d+1)+\lceil\log_2 B_0\rceil$，将组数对数加到目标精度。
+其余各步的增量界、节点数及精度论证同样适用，只要求各 $z_i$ 是有理仿射函数。
+这给出单组的因子 $n^{(1/4+o(1))d}$，乘上组数即得引理。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:residue} 的证明]
+标量壳与顶位的频率数是 $B^{O(1)}n^{O(1)}$。
+每层 $M_{h_j}\le B^2 n^{O(1)}$，故低层频率数的乘积满足
+\[
+ \prod_{j<2g} L_j\le(B^2 n^{O(1)})^{2g}=Y^{4+o(1)} .
+\]
+这里 $\log_2(n^{O(g)})=O((\log n)^{3/2})=o(X)$。
+辅助素数、辅助点及幂频率只需 $B^{O(1)}n^{O(1)}$ 的费用。
+纵坐标分支、原始壳查询、斜率选择和符号的总数为 $Y^{o(1)}$。
+因此解析部分的总位时间为
+\[
+ \underbrace{Y^{2+o(1)}}_{\text{原域好点}}
+ \underbrace{Y^{4+o(1)}}_{\text{低层频率组合}}
+ \underbrace{n^{(3/4+o(1))d}}_{\text{仿射区间求积}} .
+\]
+原域固定级数、复合及复合逆按附录~\ref{sec:constant} 的稠密表方法用
+$K^5 n^{O(1)}\le Y^{10+o(1)}$ 位时间，
+原域普通插值按点数四次幂计只需 $Y^{8+o(1)}$。
+每个原域点先算好短表，后续频率循环都在独立工作带上进行，
+每次扫描权表只引入 $B^{O(1)}n^{O(1)}$ 因子。
+本地 CRT 与多项式插值也在这一代价内。
+因此取 $c=\sqrt8$ 时
+\[
+ \log_2 T\le\left(\max\{6/c+3c/4,\ 10/c\}+o(1)\right)X
+      =(3\sqrt2+o(1))X .
+\]
+按总时间界定空间已经足够。
+\end{proof}
+

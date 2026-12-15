@@ -1,0 +1,8 @@
+cross p=5 h=5 e=3 J=1 labels=126 rank=9 nonzero=[124, 126]
+cross p=5 h=5 e=3 J=2 labels=126 rank=19 nonzero=[124, 124]
+cross p=7 h=4 e=3 J=1 labels=344 rank=7 nonzero=[344, 342]
+cross p=7 h=5 e=3 J=2 labels=344 rank=19 nonzero=[344, 344]
+cyclic p=5 h=4 e=3 labels=126 rank=7 nonzero=[124, 126]
+cyclic p=5 h=5 e=3 labels=126 rank=9 nonzero=[124, 126]
+cyclic p=7 h=5 e=3 labels=344 rank=9 nonzero=[343, 343]
+PASS

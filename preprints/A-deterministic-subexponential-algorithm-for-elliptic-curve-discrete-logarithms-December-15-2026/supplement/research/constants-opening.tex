@@ -1,0 +1,49 @@
+\pdfbookmark[0]{结论、范围与目标}{abstract}
+\noindent{\small\sffamily\bfseries\color{pine}有限域与椭圆曲线\qquad 研究稿}
+\hfill{\small\sffamily\color{slate}2026 年 12 月 15 日}\par
+\vspace{15pt}
+\begin{flushleft}
+{\fontsize{21pt}{28pt}\selectfont\sffamily\bfseries\color{navy}
+椭圆曲线离散对数的时间主常数}\par
+\vspace{6pt}
+{\large\color{pine}\sffamily Frobenius 进制、短关系与求和方法的限制}\par
+\end{flushleft}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\smallskip
+给定显式有限域 \(\mathbb F_q\)、一条光滑长 Weierstrass 曲线和两点 \(P,Q\)，
+求满足 \([i]P=Q\) 的最小非负整数，或判定无解。
+不预设群阶、点阶、因数分解或子群成员资格。
+令 \(q=p^m,\ n=3+\lceil\log_2q\rceil,\ X=\sqrt{n\log_2 n}\)。
+以经典确定性最坏位时间的上界 \(\log_2 T\le(c+o(1))X\) 比较各算法。
+以下结果都保留 \(2^{O(\sqrt n)}\) 工作位。
+
+\section*{两类可降低常数的输入}
+\begin{description}[leftmargin=0pt,labelwidth=0pt,labelsep=0pt,style=nextline,itemsep=4pt]
+\item[\color{pine}第一部分\quad 小子域中的 \(j\) 不变量]
+令 \(f=[\mathbb F_p(j(E)):\mathbb F_p]\)。
+只要 \(f\log_2p=O(\sqrt n)\)，就可用 \(c\le\sqrt6\)。
+用二次环表示标量，使分块间的系数共轭只需平移一列点。
+覆盖任意扭曲，输入点的坐标可以生成整个大域。
+\item[\color{pine}第二至五部分\quad 逐域计算例外同构类数]
+若 \(p\ge5,\ 2^{v_2(m)}\log_2 p=O(\sqrt X)\)，可检验一批辅助点有无短整数关系。
+通过时可取 \(c\le\sqrt6\)。在每个这样的域内，
+至多 \(O(q\,2^{-40\sqrt n})\) 个同构类可能不能通过。
+例如固定 \(p=11\) 且 \(m\) 为增长的奇数时，适用的同构类比例趋于一。
+\end{description}
+
+\section*{一般曲线的目标}
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+范围与进度 & 主常数 & 适用性\\
+\midrule
+一般曲线手写基准 & \(\sqrt{12}\) & 无特征限制\\
+近期目标 & \(\sqrt{10}\) & 仍需降低主求和费用\\
+主要目标 & \(3\) & 仍需覆盖最坏输入\\
+本稿两类输入 & \(\sqrt6\) & 条件及例外集见上文\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small\color{slate}第六、七部分讨论换格和用斜带拆分长下标的限制，只适用于所列模型。前五部分的候选证明采用原稿的网值、Tate 展开、公共壳权及归一化格和。
+未使用 RH 或 GRH。有限检验和 Lean 核查的范围列在末页。
+大素域与所有例外曲线尚未得到同样的改进。各部分独立编号。本稿由 OpenAI Codex 辅助撰写，待独立复核。}

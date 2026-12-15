@@ -1,0 +1,3 @@
+Endpoint identities: 19600, resonant nonempty 1272, empty strips 2992, reversed 464
+Affine shifts: 300 intervals, 227 actual exceptions covered
+Scalar filters on binomial weights: 1995 clean starts (1161 all zero), 705 excluded

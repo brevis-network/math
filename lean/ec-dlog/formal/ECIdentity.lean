@@ -1,0 +1,70 @@
+import ECIdentity.Telescope
+import ECIdentity.Support
+import ECIdentity.Boxes
+import ECIdentity.Branches
+import ECIdentity.Gram
+import ECIdentity.Implicit
+import ECIdentity.Duplication
+import ECIdentity.Witness
+import ECIdentity.Fourier
+import ECIdentity.Scales
+import ECIdentity.Balanced
+import ECIdentity.Cone
+import ECIdentity.Shell
+import ECIdentity.Division
+import ECIdentity.Orbit
+import ECIdentity.TateChange
+import ECIdentity.Window
+import ECIdentity.Residue
+import ECIdentity.Sector
+import ECIdentity.Projection
+import ECIdentity.ResidueKernel
+import ECIdentity.CarryHash
+import ECIdentity.Oriented
+import ECIdentity.ShortCRT
+import ECIdentity.Doubling
+import ECIdentity.TateAddition
+import ECIdentity.Uniqueness
+import ECIdentity.NodalDet
+import ECIdentity.Digits
+import ECIdentity.Rate
+import ECIdentity.Search
+import ECIdentity.LatticeBudget
+import ECIdentity.Cyclotomic
+import ECIdentity.JetHeight
+import ECIdentity.Poisson
+import ECIdentity.Pullback
+import ECIdentity.JetSpecialize
+import ECIdentity.Joint
+import ECIdentity.DivisionHeight
+import ECIdentity.JetQuotient
+import ECIdentity.Edge
+import ECIdentity.Flatten
+import ECIdentity.ExactNode
+import ECIdentity.Reassembly
+import ECIdentity.MixedRecovery
+import ECIdentity.Synthesis
+import ECIdentity.ExplicitPowers
+import ECIdentity.PowerBudget
+import ECIdentity.PrimeSupply
+import ECIdentity.Uniform
+import ECIdentity.Radix
+import ECIdentity.MainReduction
+import ECIdentity.NodalPrimes
+import ECIdentity.SplitFibre
+import ECIdentity.TateParameter
+import ECIdentity.TateModel
+import ECIdentity.SeededModel
+import ECIdentity.IntegralBase
+import ECIdentity.CentreUnits
+import ECIdentity.IntegralFibre
+import ECIdentity.ParameterTransport
+import ECIdentity.SeriesTransport
+import ECIdentity.BaseReduction
+import ECIdentity.RationalPrefix
+
+/-!
+Local algebraic, analytic and asymptotic results accompanying the manuscript.
+The cost theorems depend on bounds for individual stages. No theorem here
+verifies the bit cost of the whole procedure from a curve input.
+-/

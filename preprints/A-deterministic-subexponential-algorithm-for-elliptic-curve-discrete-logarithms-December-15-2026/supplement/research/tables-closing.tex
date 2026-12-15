@@ -1,0 +1,40 @@
+\clearpage
+\pdfbookmark[0]{核验材料与边界}{audit}
+\noindent{\Large\bfseries\sffamily\color{navy}核验材料与边界}\par
+\vspace{5pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+
+\section*{代数与计数引理}
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Lean 源码 & 条目 & 检查的内容\\
+\midrule
+\texttt{ProjectiveRoots} & 7 & 含线性项的截面和互为倒数的两张表\\
+\texttt{AffineCubic} & 11 & 三根换元、坐标差、碰撞与二阶矩估计\\
+\texttt{QuadraticCubic} & 10 & 对合、退化条件、平方恒等式\\
+\texttt{SubfieldSelection} & 13 & 交比转移、二次返回及选点的局部预算\\
+\texttt{OverlapFibres} & 16 & 三次判别式、共用平方根和抽样估计\\
+\texttt{DenseFibres} & 12 & 余维、平移计数与共同列的概率估计\\
+\bottomrule
+\end{tabular}
+\end{center}
+这些文件与同名的公理报告在 \texttt{research/} 目录。检查以 Lean 内核接受的局部命题为准。特别地，二阶矩估计引理以一阶和二阶上界为输入，不能代替各条曲线的点数估计。
+
+\section*{有限域与整数小例}
+\begin{description}[leftmargin=0pt,labelwidth=0pt,labelsep=0pt,style=nextline,itemsep=4pt]
+\item[\color{pine}第一至四部分]
+射影根表和互为倒数的两份共轭共二十组核对。三根仿射插值使用十张表，每张有两种扭曲。二次插值使用十六张表，另有三组覆盖统计和六个结点分支。
+\item[\color{pine}第五至七部分]
+在四个小群中对照整数球和字符和。在五个域系统中检查交比方程和平方类秩，另用三个符号矩阵核对迹多项式的单项和开方前缀。
+\item[\color{pine}第八、九部分]
+对四个三元多项式核对 112 个根子集的分解障碍。在三个域上得到次数 20、20、24 的满次数平面截面，验证其绝对不可约性。十张完整的迹零表各在两个扭曲上核对平方根、两个不动点和群迹。
+\item[\color{pine}第十、十一部分]
+检查 14,754 组多项式系数、2,530 组分块及七个域上的 1,008 次连接恒等式。另核对 2,100 个联合分布和 496 个两次抽样概率。
+\item[\color{pine}第十二、十三部分]
+四个小空间中核对 840 个加性映射的秩，另在四个域中枚举全部参数对和共同列，并用 19,449 次多项式最大公因式计算核对纤维大小。
+\end{description}
+
+\section*{复核方法}
+在项目根目录运行 \texttt{bash research/verify.sh}，可另传已编译的 Lake 依赖包父目录。脚本重跑固定测试、比较各自记录，并从源码检查局部引理。正文中的曲线与纤维积的几何、未分歧字符和的应用、各个连接族同计数算法的衔接以及整条位时间仍需手工复核。各参数很小时短关系检查可能失败，有限核验只比较所列出的等式与构造。

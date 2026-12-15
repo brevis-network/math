@@ -1,0 +1,6 @@
+'ECIdentity.WindowCost.general_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.WindowCost.small_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.WindowCost.first_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.WindowCost.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.WindowCost.cost_to_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.WindowCost.general_target' depends on axioms: [propext, Classical.choice, Quot.sound]

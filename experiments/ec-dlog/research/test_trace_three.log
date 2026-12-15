@@ -1,0 +1,7 @@
+m= 4 c=8 r=3 rank=4 shifts=1 seeds=14 missed=3 odd-order=7
+m= 4 c=8 r=3 rank=4 shifts=2 seeds=12 missed=0 odd-order=7
+m= 4 c=10 r=3 rank=4 shifts=2 seeds=12 missed=0 odd-order=7
+m=16 c=2304 r=15 rank=16 shifts=2 seeds=8 missed=0 odd-order=32767
+m=16 c=2461 r=15 rank=16 shifts=2 seeds=8 missed=0 odd-order=32767
+Compatible anchors=94, prime directions=158, full odd-component checks=51, target comparisons=1736.
+PASS

@@ -1,0 +1,9 @@
+Graph 5^9, h=5, e=4: 210 linearized maps, min rank 2, peak on a translated parabola 2/3125
+Graph 7^8, h=4, e=3: 210 linearized maps, min rank 1, peak on a translated parabola 2/2401
+Graph 11^7, h=3, e=2: 210 linearized maps, min rank 0, peak on a translated parabola 2/1331
+Graph 13^9, h=3, e=7: 210 linearized maps, min rank 0, peak on a translated parabola 2/2197
+Coverage 5^3, J=3: gcd checks 369, parameters 125, moment identities 4, shared columns [(0, 11571), (1, 3429), (2, 504), (3, 121)]
+Coverage 7^3, J=3: gcd checks 1023, parameters 343, moment identities 4, shared columns [(0, 65310), (1, 43731), (2, 8208), (3, 400)]
+Coverage 5^4, J=4: gcd checks 2492, parameters 625, moment identities 5, shared columns [(0, 217912), (1, 125664), (2, 39168), (3, 7040), (4, 841)]
+Coverage 5^5, J=5: gcd checks 15565, parameters 3125, moment identities 6, shared columns [(0, 4181736), (1, 3795090), (2, 1471020), (3, 285210), (4, 30360), (5, 2209)]
+Verified the two exponential factors and 99 subset bounds.

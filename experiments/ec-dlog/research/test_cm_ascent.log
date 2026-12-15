@@ -1,0 +1,10 @@
+nonscalar matrices 712
+p 73 D 3 ell 2 height 3 parallel 3 order 21 comparisons 63
+p 193 D 4 ell 2 height 2 parallel 2 order 13 comparisons 26
+p 233 D 4 ell 2 height 3 parallel 2 order 13 comparisons 39
+p 439 D 3 ell 3 height 2 parallel 3 order 26 comparisons 104
+p 349 D 4 ell 3 height 2 parallel 2 order 170 comparisons 680
+p 101 D 4 ell 5 height 1 parallel 2 order 2 comparisons 4
+p 109 D 4 ell 5 height 1 parallel 2 order 58 comparisons 116
+total ascending steps 14 log or no-solution comparisons 1032
+PASS

@@ -1,0 +1,94 @@
+\documentclass[UTF8,zihao=-4,fontset=none,a4paper,scheme=plain]{ctexart}
+\usepackage[margin=26mm,top=24mm,bottom=24mm,headheight=14pt,footskip=25pt]{geometry}
+\usepackage{xcolor,amsthm,amsmath,booktabs,enumitem,array,needspace,longtable}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.94]
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\setmathfont{TeX Gyre Pagella Math}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans CJK SC}
+\definecolor{navy}{HTML}{133756}
+\definecolor{pine}{HTML}{00675E}
+\definecolor{slate}{HTML}{3C5565}
+\definecolor{ink}{HTML}{162733}
+\definecolor{rulecol}{HTML}{A6C6C4}
+\usepackage[unicode,bookmarksnumbered=true,colorlinks=true,linkcolor=navy,urlcolor=pine,citecolor=pine]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={有限域椭圆曲线离散对数的确定性次指数算法},pdfsubject={椭圆网、Tate 曲线与格高斯和},pdfauthor={研究稿},pdfkeywords={elliptic curves, discrete logarithms, theta functions, lattice Gaussian sums}}
+\ctexset{section={format=\Large\bfseries\sffamily\color{navy},beforeskip=15pt plus 3pt minus 3pt,afterskip=7pt plus 2pt minus 2pt},
+subsection={format=\large\bfseries\sffamily\color{pine},beforeskip=12pt plus 3pt minus 3pt,afterskip=5pt plus 1pt minus 1pt}}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\newtheoremstyle{paperthm}{7pt}{7pt}{\normalfont}{}{\color{navy}\bfseries\sffamily}{\hspace{0.5em}}{0pt}{}
+\theoremstyle{paperthm}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{prop}[theorem]{命题}
+\newtheorem{cor}[theorem]{推论}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{说明}
+\numberwithin{equation}{section}
+\renewcommand{\qedsymbol}{\textcolor{pine}{\rule{0.55em}{0.55em}}}
+\renewcommand{\arraystretch}{1.18}
+\setlist{nosep,leftmargin=2em,topsep=4pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.2pt plus .5pt}
+\linespread{1.12}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks[1]
+\widowpenalty=8000 \clubpenalty=8000
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\SL}{\mathcal S}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\vv}{\boldsymbol v}
+\newcommand{\uu}{\boldsymbol u}
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\notehead}[1]{\par\smallskip\noindent{\bfseries\sffamily\color{navy}#1}\hspace{.6em}}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\revdate}{2026 年 12 月 14 日}
+\begin{document}
+\color{ink}
+\fontsize{10.65pt}{16.1pt}\selectfont
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\input{intro}
+\input{net}
+\input{support}
+\input{tate}
+\input{arithmetic}
+\input{algorithm}
+\appendix
+\input{quadratic}
+\input{refinement}
+\input{balls}
+\input{direct}
+\input{residue}
+\input{space}
+\input{poly}
+\input{orders}
+\input{checks}
+\input{bibliography}
+\end{document}

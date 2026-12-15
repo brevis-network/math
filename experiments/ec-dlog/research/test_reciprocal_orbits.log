@@ -1,0 +1,9 @@
+q=5 k=125 sign=1 labels=126 conjugation and local permutations OK
+q=7 k=343 sign=-1 labels=344 conjugation and local permutations OK
+q=25 k=125 sign=1 labels=126 conjugation and local permutations OK
+q=49 k=343 sign=-1 labels=344 conjugation and local permutations OK
+k=3 cusp_orders=(24,-24) good_products=6
+k=5 cusp_orders=(120,-120) good_products=24
+k=7 cusp_orders=(336,-336) good_products=48
+k=9 cusp_orders=(720,-720) good_products=80
+PASS

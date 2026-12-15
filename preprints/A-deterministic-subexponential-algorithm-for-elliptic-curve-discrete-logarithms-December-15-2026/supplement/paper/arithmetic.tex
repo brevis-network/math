@@ -1,0 +1,238 @@
+\section{辅助域中的精确求和与低空间重构}\label{sec:arithmetic}
+本节分两步证明位复杂度。先允许存放次数为 $(nB)^{O(1)}$ 的整张表，
+给出精确算法和时间界。随后用逐个系数重算取得多项式空间。
+所有隐含常数都与 $d$ 无关。
+
+\subsection{标量求和的精度}
+\begin{lemma}\label{lem:scalar}
+设 $\ell$ 为奇素数，$b_\rho\in\F_\ell^\times$，$P_\rho$ 是在整数盒 $\calB'$ 上取整数值的
+有理二次或更低次多项式。若盒维数为 $D'$，边长至多 $L'$，输入总位长为 $N'$，则
+\[
+ \sum_{z'\in\calB'}\prod_\rho b_\rho^{P_\rho(z')}\in\F_\ell
+\]
+可用 $\ell^{O(1)}(2+D'+\log(2L')+\log\ell)^{O(D')}(N')^{O(1)}$ 位时间
+和 $(N'+D'+\log(2L')+\log\ell)^{O(1)}$ 工作位精确计算。
+\end{lemma}
+\begin{proof}
+用枚举找出 $\F_\ell^\times$ 的生成元 $g$，写 $b_\rho=g^{\alpha_\rho}$。
+设 $\kappa=\ell-1$，$P=\sum_\rho\alpha_\rho P_\rho$，
+$f_j$ 为 $g^j$ 在 $[1,\ell-1]$ 中的整数代表，$\e(x)=\exp(2\pi\ii x)$。
+按参考稿~\cite[第 4 节]{zhang} 的反演方法，有整数等式
+\begin{equation}
+ \sum_{z'\in\calB'} f_{P(z')\bmod\kappa}
+ =\frac{1}{\kappa}\sum_{h=0}^{\kappa-1}
+ \left(\sum_{j=0}^{\kappa-1} f_j \e(-hj/\kappa)\right)
+ \left(\sum_{z'\in\calB'} \e(hP(z')/\kappa)\right).
+ \label{eq:dft}
+\end{equation}
+诸如 $\binom{z_i}{2}$ 的系数保留为有理数，无须模偶数 $\kappa$ 除以二。
+两个括号的模分别至多 $\ell^2$、$|\calB'|$。
+将两者以绝对误差 $2^{-m_0}$ 计算，其中
+\[
+ m_0=10+2\lceil\log_2\ell\rceil+D'\lceil\log_2(2L')\rceil .
+\]
+精确乘加并除以 $\kappa$ 后，实部误差小于 $1/2$。
+舍入再模 $\ell$ 即得答案。第一个括号逐项求值，多留 $2\lceil\log_2\ell\rceil+4$ 位，
+第二个用附录~\ref{sec:quadratic} 的定理~\ref{thm:quadratic}。
+生成元、幂指数和所有频率都可顺序枚举，所计费的素数是辅助素数 $\ell$。
+\end{proof}
+
+\subsection{插值的顺序}
+固定足够大的辅助素数 $\ell\ne p$。选择素数时排除使
+$u_i$、$1\pm u_i$、$\xi_i-\xi_j$、$\xi_i(2\lambda_i-1)$、
+$1-u_i^{\pm1}u_j^{\pm1}$（$i\ne j$）中任一有理数的分子或分母为零的素数。
+一个统一的充分条件是 $\ell>3+\lambda_s^2$。
+此时所有 $\lambda_i,\lambda_i-1,2\lambda_i-1$ 仍非零，
+各 $\xi_i$ 非零且互异。由 $u/(1-u)^2$ 在 $u$ 和 $u^{-1}$ 上相等，
+不同下标的任意两支参数之积都不为一。
+不需保证 $Z_v^*(0)-1$ 可逆。式~\eqref{eq:four} 已消掉该处分母。
+式~\eqref{eq:TateX} 至~\eqref{eq:isomorphism} 的递推只需逆转已保证非零的常数项或导数。
+具体地，$D(0)$ 和固定 theta 分母都是单位。解 $t,\gamma,U_i,Y_i^\pm$ 的初始导数分别为
+$1,4,(1+U_i(0))/(1-U_i(0))^3,\pm\xi_i(2\lambda_i-1)$，也都是单位。
+更具体地，令 $H_0=3+\lambda_s^2$。上述初值与导数所需逆元均在
+$\mathcal R_0=\Z[1/(H_0!)]$ 中。消去可去分母后，式~\eqref{eq:theta}、\eqref{eq:Ctheta} 两边均属于
+$\mathcal R_0[[S]]$，由它到 $\Q[[S]]$ 的单射知两边相等。对所有素数 $\ell>H_0$ 都可逐系数约化。
+这个环只用于证明，算法无须计算阶乘，可直接在
+$\mathcal R=\F_\ell[S]/(S^{K+1})$ 中计算。
+
+固定一组分支和商的盒选择。对式~\eqref{eq:quadtemplate} 中每个带负指数的单位，
+取统一界 $|P_\rho|\le L_\rho$，写为
+$U_\rho^{P_\rho+L_\rho}(U_\rho^{-1})^{L_\rho}$。乘积中的指数均非负。
+取所有幂底和相应用到的逆元在 $\mathcal R$ 内次数至多 $K$ 的多项式代表，
+记为 $\widehat U_\rho$。定义\emph{普通多项式}
+\begin{equation}
+ \widehat H(S)=\sum_{z'\in\calB'}\prod_\rho
+ \widehat U_\rho(S)^{P_\rho^+(z')}\ \in\F_\ell[S] .
+ \label{eq:ordinary}
+\end{equation}
+这个多项式取模 $S^{K+1}$ 就是所求的截断和。
+这里不能把 $\mathcal R$ 中的元素直接代入非零的 $S$，
+也不能在截断环里先把幂指数模 $\ell-1$。
+
+记 $R=1+BH+K$。除 $t$ 和外部幂底外，各因子共用以下 $3+2s+s^2$ 个单位
+\[
+ -1,\quad \gamma\Lambda,\quad \Lambda,\quad
+ U_i,\quad \Theta(U_i,t),\quad \Theta(U_iU_j,t).
+\]
+最后一组只用 $i<j$，其余位置填一。由
+$A_i(v)+\sum_{j>i}v_iv_j=v_i(v_i-\sum_{j<i}v_j)$
+可知 $|D_v|\le H^2$，且 $|A_i(v)|,|B_{ij}(v)|\le H^2$。
+四盒中 $Z$ 的幂指数绝对值至多 $2b(K+1)$，
+而 $\big|\binom{bv_i}2-\binom{v_i}2\big|\le b^2H^2$。
+所以单个因子给每个单位的指数绝对值至多 $R^2$，其中交叉项已计入
+$b^2H^2+2bH(K+1)\le R^2$。显式 $t$ 指数非负且至多 $2R^2$，
+因第一类盒中 $j\le2K+1$，第二类盒中 $T_l+T_{\nu+1}+\nu k\le K(K+1)+K^2$，
+这里 $T_l=\binom l2$。
+
+每个单位移位 $hR^2$ 并补逆元，总贡献至多 $3hR^2$。
+外部幂在构造 $F$ 时已经移位，总指数至多 $2J$，不再重复移位。
+记所用底数和逆元的总个数为 $N_B$，可取 $N_B=1+2(3+2s+s^2+a)$。
+由此得到普通多项式中每个被加数的总指数界
+\[
+ E_*=2J+(11+6s+3s^2)h(1+BH+K)^2.
+\]
+故 $\deg\widehat H\le K E_*$。每个代表是非零多项式，$t(S)$ 也有非零一次项。
+排除各代表的根至多损失 $K N_B$ 个点。取
+$\ell> K E_*+K N_B+1$，在 $K E_*+1$ 个好点上用引理~\ref{lem:scalar}，
+插值得到普通多项式后再保留至 $S^K$。所有选择可共用同一套固定底数。
+把各盒的值相加并乘回 $D^{e_0}$，得到式~\eqref{eq:linearform} 中 $F$ 的分支值 $F_\epsilon$。
+
+对 $Y_i$ 逐变量作二点插值。两个根之差在 $\mathcal R$ 中可逆，故
+\begin{equation}
+ G(S)\equiv
+ \sum_{\epsilon\in\{\pm1\}^s} F_\epsilon
+ \prod_{i=1}^s
+  \frac{\widehat y_i(S)-Y_i^{-\epsilon_i}}
+       {Y_i^{\epsilon_i}-Y_i^{-\epsilon_i}}
+ \pmod{S^{K+1}} .
+ \label{eq:branches}
+\end{equation}
+单个分支一般是无限级数。完成式~\eqref{eq:branches} 的线性组合后，
+由引理~\ref{lem:height} 知结果的普通次数至多 $K$。
+保留的 $K+1$ 个系数已经给出整个 $G(S)\bmod\ell$。
+这一过程不要求不可约多项式 $f$ 在任何辅助域上分裂，也无须对幂基变量另做一次插值。
+
+上述下限和额外排除的素数个数都是 $(nB)^{O(1)}$。
+取 $r=A_*+4$ 个不同的好素数即可有足够的重构位数。
+若下限为 $H_*$，另有至多 $b_*$ 个例外，令
+$L_*=H_*+1+b_*+r$、$v=1+\lceil\log_2 L_*\rceil$。试除到 $16L_*v$ 即够。
+确实，取 $m_*=8vL_*$。中心二项式系数不小于 $2^{m_*}$，
+其中每个素数的幂因子至多为 $2m_*$，因为阶乘赋值公式的每一级至多贡献一。
+又 $2m_*\le2^{8v}$，故至少有 $L_*$ 个不同素因子。
+所有辅助素数的\emph{数值}为 $(nB)^{O(1)}$，其位长为 $O(\log(nB))$。
+带符号中国剩余定理恢复各整数系数，再用式~\eqref{eq:recover}。
+
+\begin{prop}\label{prop:joint}
+对推论~\ref{cor:apply} 构造的式~\eqref{eq:sum}，各仿射、二次式系数及盒端点的位长
+都是 $n^{O(1)}$。这些和有确定性精确算法，位时间为
+\[
+ (nB)^{O(1)}n^{O(d)} .
+\]
+\end{prop}
+\begin{proof}
+纵坐标共 $2^s$ 个分支，倍乘商共 $4^{h_1}$ 组盒选择。
+每组选择的维数至多 $8d-1$，边长至多 $2K+B+2$。
+引理~\ref{lem:scalar} 的输入描述和精度位数为 $n^{O(1)}$，
+包括新增的二次交叉项。其余形式级数运算和普通插值仅涉及常数个多项式变量，
+朴素算法已可在 $(nB)^{O(1)}$ 位时间完成每组。固定底数的计算与各 $\epsilon_i$ 的选择相容，
+$2^s4^{h_1}\le 2^{5d}$。合并即得结论。
+\end{proof}
+
+\subsection{只按需计算单个系数}\label{sec:stream}
+下面消除内存中长度为 $(nB)^{O(1)}$ 的表。
+记 $U=nB$。允许把辅助素数的下限增大到又一个 $U^{O(1)}$，
+使下述每一层\emph{未截断}的普通多项式在每个变量上的次数都小于 $\ell-1$。
+这一要求只针对单层，不把所有层复合成一个多项式。
+
+\begin{lemma}[逐个系数求值]\label{lem:stream}
+在辅助域内，对式~\eqref{eq:ordinary} 所有固定底数、逆元和
+式~\eqref{eq:branches} 的固定权，都能以 $U^{O(1)}$ 位时间、$n^{O(1)}$ 工作位
+给出任一指定阶的系数。较低层的系数可以重复查询。
+\end{lemma}
+\begin{proof}
+\textbf{基本运算。}
+若 $P$ 是次数小于 $\ell-1$ 的普通多项式，则
+\begin{equation}
+ [S^i]P=\frac1{\ell-1}\sum_{x\in\F_\ell^\times}x^{-i}P(x)
+ \qquad(0\le i<\ell-1).
+ \label{eq:selector}
+\end{equation}
+二元时独立使用两次。若每个输入都由已截断的系数查询给出，
+可以按需在 $x$ 处形成其多项式代表的值，然后对多项之和、乘积和非负整数幂作同样处理。
+即使有 $U^{O(1)}$ 个因子，也只在一个点上顺序乘入，
+不会形成按因子数增加深度的卷积递归。
+取逆用常数项分离后的有限几何级数。取常数项为一的四次根可用有限二项级数，
+或用下述隐式方法。所有使用的阶数都小于 $\ell$。
+
+\textbf{隐式解。}
+设 $w=H(S,w)$，$H(0,0)=H_w(0,0)=0$。一般简单根方程 $F(S,w)=0$
+平移常数项后令 $H=w-F/F_w(0,0)$ 即可。为查询 $1\le i\le K$ 阶系数，用
+\begin{equation}
+ [S^i]w=\sum_{k=1}^{2i-1}\frac1k
+ [S^i W^{k-1}]H(S,W)^k .
+ \label{eq:lagrange}
+\end{equation}
+给出这一有限 Lagrange 公式的证明。对 $S,W$ 分别赋权二与一。
+$H$ 的每个单项式权至少二。逐阶比较可唯一解出 $w(0)=0$ 的分支，且
+$W-H=(W-w(S))V(S,W)$，其中 $V(0,0)=1$。
+在 $\F_\ell((W))[[S]]$ 中考虑
+\[
+ \frac{W(1-H_W)}{W-H}
+ =\frac{W}{W-w(S)}+\frac{WV_W}{V}
+ =(1-H_W)\sum_{k\ge0}H^k W^{-k}.
+\]
+右端按 $S^i$ 取系数后随 $k$ 增加而 $W$ 阶趋于无穷，故逐系数有意义。
+中间式的 $[W^{-1}]$ 为 $w(S)$。右端再取 $[S^iW^{-1}]$，并将第二项的下标平移一位，
+得到对 $k\ge1$ 求和的
+\[
+ [S^iW^{k-1}]H^k-[S^iW^{k-2}]H_W H^{k-1}.
+\]
+负次指标按零计。权下界表明 $k\ge2i$ 时两项都消失。
+由于 $\ell>2K$，对其余各项用 $\partial_W(H^k)=kH_W H^{k-1}$ 即得式~\eqref{eq:lagrange}。
+仅需 $H$ 的 $S$ 次数至多 $K$、$W$ 次数至多 $2K$ 的矩形截断。
+每个 $k$ 的普通幂在两轴上次数均不超过 $4K^2$，由式~\eqref{eq:selector} 提取。
+这里并未递归查询同一隐式解的前一阶。
+
+\textbf{逐层应用。}
+先由约数和得到 $S_j(t)$ 的单个系数，再计算式~\eqref{eq:tategamma}
+的简单隐式解 $t(S)$ 和 $\gamma(S)$。各 $Y_i^\pm$ 可从原二次方程独立提升。
+式~\eqref{eq:TateX} 中 $a,k\le K$ 已足够。
+把 $U=u_0+W$ 代入，$(u_0+W)^{-k}$ 的第 $j$ 个系数为
+$(-1)^j\binom{k+j-1}{j}u_0^{-k-j}$。
+其余有理项作相同的有限展开。于是各 $U_i$ 可独立用式~\eqref{eq:lagrange} 查询。
+随后是固定的 $\Theta(U_i,t)$、$\Theta(U_iU_j,t)$、$\Lambda$ 和各逆元。
+每层均先对输入取代表。即使直接计算 $\prod_{j=1}^K (1-t(S)^j)^3$，
+在输入 $t(S)$ 截至 $K$ 阶时普通次数也至多 $3K^2(K+1)/2$。
+所有层的普通次数上界只涉及 $K,s,h,E_*$ 的固定次多项式，不依赖辅助素数的数值。
+各 $i$ 的计算并列进行，层数有绝对常数上界。
+每层对单个查询只调用 $U^{O(1)}$ 次下一层，
+因此总时间仍为 $U^{O(1)}$，所存循环下标、域元素及参数只需 $n^{O(1)}$ 位。
+\end{proof}
+
+\begin{prop}\label{prop:polyspace}
+命题~\ref{prop:joint} 可同时满足 $n^{O(1)}$ 工作位界。
+\end{prop}
+\begin{proof}
+式~\eqref{eq:ordinary} 需要避开一些点。按顺序选取前 $\deg_{\max}+1$ 个好点，
+其中 $\deg_{\max}$ 为次数上界。每个 Lagrange 基多项式
+$\prod_{\mu\ne\lambda}(S-\mu)/(\lambda-\mu)$ 的指定系数可由式~\eqref{eq:selector} 求出。
+所选点可随时按同一顺序重新判定。
+分支只需一组符号位。由式~\eqref{eq:branches} 每次只求一个分支的贡献，
+单个系数所需的乘积用逐点乘入和单层插值求出。
+所有重算都在固定层数内，调用引理~\ref{lem:scalar} 的次数至多
+$2^{O(d)}U^{O(1)}$，各调用按顺序完成。
+
+最后，对 $G(S)$ 的一个整数系数 $c$，设保留的素数个数为 $r$，乘积为 $P_*$，
+$P_\ell=P_*/\ell$。有 $|c|<P_*/8$。取
+$u_\ell=[(c\bmod\ell)P_\ell^{-1}]_\ell$ 为非负代表。由 CRT，
+\[
+ \sum_\ell u_\ell P_\ell=c+w P_*,\qquad
+ \sum_\ell u_\ell/\ell=w+c/P_*,\qquad w\in\Z.
+\]
+把各分数向下截到 $\lceil\log_2(8r)\rceil$ 个二进小数位，和的误差至多 $1/8$，
+就近取整精确得到 $w$。重扫素数可分别得到 $P_\ell\bmod\ell$、$P_\ell\bmod p$
+及 $P_*\bmod p$。从第一式得到 $c\bmod p$。
+这一步沿用参考稿~\cite[第 3.3 节]{zhang} 的显式 CRT 技巧，不必存下 $P_*$。
+逐个系数乘上 $\alpha^j$ 再累加，最后使用式~\eqref{eq:recover}。
+位时间只多固定次多项式因子，所有工作位数均为 $n^{O(1)}$。
+\end{proof}

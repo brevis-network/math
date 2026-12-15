@@ -1,0 +1,48 @@
+Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)
+Working directory  formal
+Source SHA256  c32f8a3d96963d15757829f60241e46eddf9aa72918d1a01fb0dd41fab70bb19
+Command  lean -DwarningAsError=true ../research/ShortWindow.lean
+
+'ECIdentity.ShortWindow.ray_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.ray_Hstrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.crossing_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.half_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.difference_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.joint_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.insert_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.product_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.selected_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.expand_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.short_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.half_line_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.weighted_short_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.branch_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.rotation_identity' depends on axioms: [propext, Quot.sound]
+'ECIdentity.ShortWindow.rotation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.delta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.coarse_identity' depends on axioms: [propext, Quot.sound]
+'ECIdentity.ShortWindow.coarse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.recursion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.box_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.selected_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.child_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.half_line_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.recursive_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.scale_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.radius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.next_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.interval_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.interval_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.initial_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.congruence_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.equality_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.mem_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.terminal_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ShortWindow.branch_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Exit code  0
+Checked declarations  38
+36  [propext, Classical.choice, Quot.sound]
+2  [propext, Quot.sound]

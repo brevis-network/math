@@ -1,0 +1,25 @@
+\clearpage
+\pdfbookmark[0]{核验材料与未覆盖的输入}{audit}
+\noindent{\Large\sffamily\bfseries\color{navy}核验材料与未覆盖的输入}\par
+\vspace{5pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\smallskip
+\section*{有限域、整数与数值检查}
+\begin{description}[leftmargin=0pt,labelwidth=0pt,labelsep=0pt,style=nextline,itemsep=7pt]
+\item[\color{pine}\texttt{test\_pair\_sampling.py}]
+四种二进矩阵的全部种子都逐个核对，检查每对输出位置的联合分布，再用 408 个目标集检查遗漏次数和方差。在 $5,7,11,13$ 四个素域上，按曲线、点阶和逐次倍点的零值分组。六对域合计 377,280 个符合条件的三元组对都得到不同记录。另对含平方因子的整数做了 6,075 次整除及大小比较。
+\item[\color{pine}\texttt{test\_hasse\_products.py}]
+对 10,816 个有序乘积检查卷积和去重，在 49 个整数盒中比较相等和不同的比值。其余核对包括 36 个带平移的 Poisson 等式、294 个二阶矩周期和 2,700 个有理指数参数。Poisson 测试使用十二个均匀分布卷积的紧支撑样条，按显式的尾项上界作数值比较。
+\item[\color{pine}\texttt{test\_dense\_blocks.py}]
+三个小例按首次到达门槛的位置停止，核验不同排序的总质量。另在 $\mathbb F_{16}$ 上逐个检验 1,820 个四行子矩阵可逆，并枚举 65,536 份种子。对一个含五个元素的目标集，遗漏 611 次，前四阶中心矩与独立情形完全一致。另有 101 组指数换算。
+\item[\color{pine}\texttt{test\_hasse\_threshold.py}]
+逐个以分数运算检查 648 组参数的四项余量和 8,400 组位长。二进小偏差集检查包括 627 个非零频率和 727 组 Parseval 等式。在从 5 到 19 的六个素域内枚举横纵坐标均非零的三元组。对 28,368 个规范化后的合格组合，分别核实消去奇部前后的倍点记录。
+\item[\color{pine}\texttt{test\_four\_sevenths.py}]
+20,005 份有理参数检查取整和矩阶。六份 Fourier 反演、530 个幂和位移和 42 次两步 Hölder 估计核验有限等式与不等式。另核对 15,028 个有序组、36 份频率覆盖及 842 个有理指数。
+\end{description}
+
+\section*{局部形式化}
+\texttt{PairSampling.lean} 检查了有限二阶矩、未命中集合的上界、最大公因数估计、第三部分式 (9) 的三项指数与时间常数换算。\texttt{HasseThreshold.lean} 检查了第六部分四项幂次的余量、第七部分曲线缩放、遗漏概率与位长比较。\texttt{FourSevenths.lean} 核对第八、九部分的代数余量。三份文件共有 41 项命名引理的公理报告。由项目根目录执行 \texttt{bash research/verify.sh}，可另传已编译的 Lake 依赖包父目录。
+
+\section*{结论边界}
+局部核验不代替曲线计数、zeta 函数估计、Poisson 求和和整条算法的证明。附加的无零带只用于正文指定的计数。检查未通过时仍可退回原算法，尤其没有从很多曲线的结果推出对素数群阶的改进。若计数的分母改为点对、同源类或曲线方程的个数，需要另行处理各自的权重。

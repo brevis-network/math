@@ -1,0 +1,5 @@
+Schedules=600, digit and wrap constraints=113376, negative representatives=13247.
+Good offsets=111319, excluded offsets=2657.
+Enumerated tables=12, distinct subsets per table summed=391776, queries=11160, wrapped=2355, multiple=51.
+Exact recoveries=96, including first positive periods=12.
+PASS

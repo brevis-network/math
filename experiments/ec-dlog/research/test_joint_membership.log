@@ -1,0 +1,12 @@
+normalized 7 3 (1, 2, 2) vectors 9 64
+systems 5 M 3 yes, no, separately yes only, dependent [23, 33, 19, 8]
+normalized 31 5 (3, 4) vectors 25 16
+systems 5 M 5 yes, no, separately yes only, dependent [29, 33, 19, 10]
+normalized 43 7 (2, 3, 6) vectors 49 64
+systems 5 M 7 yes, no, separately yes only, dependent [32, 33, 19, 11]
+normalized 73 9 (4, 4, 7) vectors 81 64
+systems 7 M 9 yes, no, separately yes only, dependent [41, 48, 24, 35]
+normalized 157 13 (5, 12) vectors 169 16
+systems 5 M 13 yes, no, separately yes only, dependent [32, 33, 19, 11]
+total (157, 180, 100, 75)
+PASS

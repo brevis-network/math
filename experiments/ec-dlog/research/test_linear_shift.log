@@ -1,0 +1,4 @@
+Characteristics: [2, 3, 7, 11, 13, 17, 19, 23, 29]
+Cleared polynomial matrices: 60, at most 96 columns. Kernel dimension >1: 36. Characteristic divides M: 13.
+Queries: 370, at infinity: 60, both homogeneous values zero: 130.
+PASS

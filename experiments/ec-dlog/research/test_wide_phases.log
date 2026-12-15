@@ -1,0 +1,5 @@
+Partial Poisson examples=1, two-step Poisson comparisons=39.
+Composite-modulus Hankel vectors=324, outputs=355936, kernel bounds=5.
+Boundary combinations=12, commutator equalities=516, failures without boundary restriction=43.
+Singular wedge pairs=18, nonsingular=159, adjugate inequalities=531.
+PASS

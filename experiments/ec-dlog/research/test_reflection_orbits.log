@@ -1,0 +1,10 @@
+b 8 H 8 {'complete cancellation': 8, 'orbits': 40, 'other orbit contribution': 24, 'points': 880}
+b 9 H 10 {'complete cancellation': 18, 'orbits': 66, 'other orbit contribution': 42, 'points': 1452}
+b 10 H 12 {'complete cancellation': 34, 'orbits': 112, 'other orbit contribution': 56, 'points': 2464}
+b 13 H 9 {'complete cancellation': 18, 'orbits': 75, 'other orbit contribution': 33, 'points': 1650}
+b 16 H 16 {'complete cancellation': 62, 'orbits': 288, 'other orbit contribution': 114, 'points': 6336}
+b 19 H 14 {'complete cancellation': 48, 'orbits': 264, 'other orbit contribution': 95, 'points': 5808}
+b 31 H 18 {'complete cancellation': 84, 'orbits': 690, 'other orbit contribution': 166, 'points': 15180}
+b 37 H 12 {'complete cancellation': 38, 'orbits': 385, 'other orbit contribution': 82, 'points': 8470}
+all {'complete cancellation': 310, 'orbits': 1920, 'other orbit contribution': 612, 'points': 42240}
+PASS

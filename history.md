@@ -1,5 +1,13 @@
 # Version history
 
+## 15 December 2026
+
+### Elliptic curve discrete logarithms, version 1
+
+[Family 003](CONTENTS.md#family-003) · [English preprint](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/paper.pdf) · [TeX ZIP](https://raw.githubusercontent.com/kzoacn/math/main/preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/hexagon-source.zip) · [Chinese guide](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/GUIDE.zh.md)
+
+This first public version joins the earlier Chinese search argument with a joint interval calculation. The proposed general time constant is $\sqrt{12}$. The manuscript separately treats subgroup membership, checking a proposed order and known-order quotient evaluation. It includes the [limits of the machine checks](preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026/build/verification.tex). The repository preserves 14 Chinese PDFs, the original 145-file manifest, the later research notes, 104 distinct audited Lean modules and 117 archived fixed-example programs.
+
 ## 14 December 2026
 
 ### Discrete logarithms in binary fields, version 1.2

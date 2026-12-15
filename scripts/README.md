@@ -4,6 +4,7 @@ Run `make list` at the repository root to discover projects. The root [Makefile]
 
 | Project | Rules | Documentation |
 | --- | --- | --- |
+| [`ec-dlog`](ec-dlog/) | [Build and verification targets](ec-dlog/targets.mk) | [Reproduction guide](ec-dlog/README.md) |
 | [`binary-dlog`](binary-dlog/) | [Build and verification targets](binary-dlog/targets.mk) | [Reproduction guide](../preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/README.md#reproduce-the-checks) |
 | [`dlog`](dlog/) | [Build and verification targets](dlog/targets.mk) | [Reproduction guide](../preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/README.md#reproduction) |
 

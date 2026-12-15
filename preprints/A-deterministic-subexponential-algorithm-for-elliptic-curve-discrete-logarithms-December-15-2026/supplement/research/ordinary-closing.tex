@@ -1,0 +1,57 @@
+\clearpage
+\pdfbookmark[0]{附录　删点生成与复核}{checks}
+\noindent{\small\sffamily\bfseries\color{pine}附录\qquad 辅助引理与核验范围}\par
+\vspace{5pt}
+\noindent{\Large\bfseries\sffamily\color{navy}小域点差为什么能够生成 Jacobian}\par
+\vspace{5pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\smallskip
+设 \(C/\mathbb F_q\) 是光滑射影几何连通曲线，亏格为 \(g\ge1\)。
+从其有理点中删去至多 \(H\) 个点，余下的集合记为 \(Z\)。若
+\[
+                  q+1>(8g-2)\sqrt q+2H,
+\]
+则 \(Z\) 非空，且任取 \(z_0\in Z\)，点差 \([z-z_0]\) 生成 \(J(\mathbb F_q)\)。
+这里 \(J\) 为该曲线的 Jacobian。
+
+\textbf{证明}\quad 由 Hasse--Weil 界，
+\( |Z|\ge q+1-2g\sqrt q-H>0 \)。
+若点差只生成一个真子群 \(U\)，指数为 \(b\ge2\)，
+用第二部分第 3 节的 Lang 同源商及 Abel--Jacobi 拉回。
+该论证对任意有限指数成立，奇数条件仅用于该节前一段的满射。
+拉回几何连通，亏格为 \(1+b(g-1)\)，\(Z\) 的每个点在其上完全分裂。
+因此
+\[
+ b(q+1-2g\sqrt q-H)\le q+1+2(1+b(g-1))\sqrt q.
+\]
+移项除以 \(b-1\)，再用 \(b/(b-1)\le2\)，得到
+\(q+1\le(8g-2)\sqrt q+2H\)，矛盾。
+
+\section*{第三部分表中的三个因子}
+依次为二幂部分的阶、已取得的奇部分点的阶的最小公倍数 \(a\)，以及这些点的
+Weil 配对 \(e_a\) 的值的阶的最小公倍数 \(b\)。每次增添点后在新的 \(a\) 上重算配对。
+若所生成的奇部分是 \(\mathbb Z/a\oplus\mathbb Z/c\)，其中 \(c\mid a\)，
+交错性给出 \(b\mid c\)。所以 \(ab\) 是生成子群奇部分大小的下界。
+当三个因子的积已等于独立算得的群阶时，表的这一段前缀就足以生成全群。
+小例分解仅为验证提供对照。
+\section*{复核记录}
+下表中的脚本放在研究目录内，均以 SageMath 的 Python 解释器运行。
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+脚本 & 固定小例的检验对象\\
+\midrule
+\texttt{test\_self\_tate.py} & 19 个迹二模型，另有 13 个其他模型\\
+\texttt{test\_translated\_points.py} & 4,856 个范数或迹指示数，3,238 对核比较\\
+\texttt{test\_ordinary\_orbits.py} & 八张生成表的前缀，包括非循环奇数阶部分\\
+\texttt{test\_orbit\_search.py} & 19 个提升方程和 959 组轨道与维数条件\\
+\bottomrule
+\end{tabular}
+\end{center}
+在第一部分的小例中，有 626 个目标通过了配对同余，却在实际点乘时被排除。
+在第二部分所选的 \(y^2=x^3+5\) 模 61 的例子中，八个非零有理三扭点的
+自配对均为一。第三部分逐个核对生成子群的阶，第四部分另用枚举比较准确计数。
+这些检查均不代替渐近复杂度和几何证明。配对、生成集及计数三条证明尚未整体形式化。
+
+\noindent{\small\color{slate}相应的乘法群前提见《两张 Frobenius 图上的插值与小特征超奇异曲线的离散对数》
+第 1 至 9 节。仅需二元域时也可以使用二元乘法群研究稿的相应结论。}

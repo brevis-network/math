@@ -1,0 +1,62 @@
+\newcommand{\marklabel}[1]{{\small\sffamily\bfseries\color{pine}#1}}
+\pdfbookmark[0]{生成集定理与离散对数推论}{overview}
+\noindent\marklabel{有限域椭圆曲线\quad / \quad 独立研究稿}
+\hfill{\small\sffamily\color{slate}2026 年 12 月 14 日}\par
+\vspace{12pt}
+\begin{flushleft}
+{\fontsize{20pt}{27pt}\selectfont\sffamily\bfseries\color{navy}
+二元域上超奇异椭圆曲线的\\[2pt]确定性多项式时间生成集构造}\par
+\vspace{7pt}
+{\large\color{pine}\sffamily 从带十一阶点的曲线到任意长度的 Frobenius 轨道}
+\end{flushleft}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\medskip
+\noindent\textbf{生成集定理}\quad
+设 $m\ge1$，以不可约多项式给出 $\mathbb F_{2^m}$，
+以光滑长 Weierstrass 方程给出其上任意超奇异椭圆曲线 $E$。
+可以用经典确定性 $\operatorname{poly}(m)$ 位时间列出一组生成 $E(\mathbb F_{2^m})$ 的点。
+算法不需要群阶分解、挠点基或离散对数算法，也不用 GRH。
+
+\medskip
+\noindent\textbf{离散对数推论}\quad
+采用二元乘法群参考稿的定理 1.1 后，给定任意 $P,Q\in E(\mathbb F_{2^m})$，
+可在经典确定性多项式位时间内求 $[i]P=Q$ 的最小非负解，或判定无解。
+这里不要求输入 $P$ 的阶，也不要求它生成全群。
+
+\subsection*{为什么小域上的点能生成大域上的点群}
+选大小为 $\operatorname{poly}(m)$ 的小域 $k$，令 $K/k$ 次数为 $m$。
+一条带标记点的曲线 $D/k$ 有 $\ell+1$ 个循环 $\ell$ 阶子群。
+给它们安排一个长为 $m$ 的 Frobenius 轨道以及一个固定方向。
+取商后用十一阶标记点恢复参数，得到固定曲线 $B$ 上的点。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,inner sep=2pt,
+    every node/.style={font=\small,text=navy}]
+\node (a) at (0,0) {$L_0$};
+\node (b) at (2.8,0) {$L_1$};
+\node (c) at (5.1,0) {$\cdots$};
+\node (d) at (7.5,0) {$L_{m-1}$};
+\node (e) at (11.2,0) {$L_\infty$};
+\draw[->,slate] (a) -- node[above] {$g$} (b);
+\draw[->,slate] (b) -- (c);
+\draw[->,slate] (c) -- (d);
+\draw[->,slate] (d) to[out=155,in=25,looseness=.95] (a);
+\draw[->,slate] (e) edge[loop above] (e);
+\foreach \p/\lab in {a/0,b/1,d/{m-1},e/\infty}{
+  \draw[->,pine,thick] (\p.south) -- ++(0,-.85) node[below,text=pine] {$\pi_{\lab}(R)$};
+}
+\draw[rulecol] (9.35,.6)--(9.35,-1.7);
+\node at (3.75,-2.0) {\sffamily 在 $K$ 上有理的共轭像};
+\node at (11.2,-2.0) {\sffamily 在 $k$ 上有理的像};
+\end{tikzpicture}
+\end{center}
+\noindent
+在对应覆盖的 Jacobian 上，减去固定方向的拉回后，所有非对角项相消。
+有理点的像生成一个包含 $[\delta]B(K)$ 的子群，
+其中 $1\le\delta\le4\ell(\ell^2-1)$。只需补全小素数分量。
+经过同构和群迹，得到原曲线的生成集。
+
+\medskip
+\noindent\textbf{范围与复核}\quad
+第 1 至 7 节证明生成集定理，第 8 节给出依赖二元乘法群定理的推论，
+第 9 节报告缩尺核查。本稿由 OpenAI Codex 辅助撰写，尚待外部独立复核。
+本文未解决一般普通曲线的复杂度问题。

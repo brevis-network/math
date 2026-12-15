@@ -1,0 +1,18 @@
+p 13 D 4 degree 1 N 20 a,b -4 2 ord 10 weights 2 3 poles 3 indices 41
+p 17 D 4 degree 1 N 20 a,b -2 4 ord 10 weights 2 3 poles 3 indices 41
+p 101 D 4 a=0, short annihilator 10
+p 109 D 4 degree 1 N 116 a,b -4 -10 ord 58 weights 2 3 poles 3 indices 233
+p 7 D 3 degree 1 N 12 a,b -4 -2 ord 6 weights 2 3 poles 3 indices 25
+p 13 D 3 degree 1 N 9 a,b 3 3 ord 3 weights 2 3 poles 0 indices 13
+p 31 D 3 a=0, short annihilator 6
+p 103 D 3 degree 1 N 111 a,b -10 -11 ord 111 weights 2 3 poles 0 indices 445
+p 59 D 11 degree 3 N 75 a,b -9 -1 ord 75 weights 10 11 poles 2 indices 301
+p 71 D 11 degree 3 N 69 a,b 3 5 ord 69 weights 10 11 poles 2 indices 277
+p 113 D 11 degree 3 N 135 a,b -12 -1 ord 135 weights 10 11 poles 2 indices 541
+p 131 D 8 degree 3 N 114 a,b 3 -5 ord 114 weights 10 11 poles 5 indices 457
+p 137 D 7 degree 2 N 148 a,b -10 -8 ord 74 weights 6 7 poles 3 indices 297
+p 137 D 8 degree 3 N 132 a,b -6 -8 ord 66 weights 10 11 poles 11 indices 265
+p 163 D 8 degree 2 N 166 a,b -2 9 ord 166 weights 6 7 poles 1 indices 665
+p 179 D 7 degree 2 N 184 a,b 2 10 ord 92 weights 6 7 poles 3 indices 369
+curves 16 indices 3970 hits 70 poles 41
+PASS

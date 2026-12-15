@@ -1,0 +1,63 @@
+\section{Testing a proposed order by inversion}\label{sec:order}
+
+Return to odd $M$ prime to $p$ with $[M]P=O$, keeping $r$ unknown. We use the integral basis and $J$ of Section~\ref{sec:membership}. The case $M=1$ is immediate.
+
+\begin{proposition}\label{proposition:ordertest}
+Suppose $4r>J$. Then $r=M$ if and only if
+\begin{equation}\label{eq:ordertest}
+       S_U(u)=0\quad\text{for every }U\in E[2]^m\text{ with }a^tU=O
+                 \text{ and }u\in\{0,u_1,\ldots,u_{m-1}\}.
+\end{equation}
+\end{proposition}
+
+\subsection{The same projective involution for all subgroups}
+
+Use the projective space of the fixed product basis \eqref{eq:four}. Let $J_a$ change the signs of exactly the coordinates with $a^tU=O$ and let $\sigma(T,W)=(-T,W)$ on $Z$. For an exact cyclic subgroup $H_*$ of order $M$, Lemma~\ref{lemma:product} gives
+\begin{equation}\label{eq:exactreflection}
+             J_a\Phi_{H_*}(T,W)=\Phi_{H_*}(-T,W).
+\end{equation}
+At $T=O$ the indicated coordinates vanish. This proves necessity in Proposition~\ref{proposition:ordertest}. Such an $H_*$ always exists geometrically since $p\nmid M$. The algorithm has no need to find it.
+
+For any $H$ under consideration both $F$ and $\pi$ have odd degree, so $Z[4]$ maps bijectively to $X[4]$ and $Y[4]$. For $v\in Z[4]$ lift translation by $F(v)$ to $\LL^4$ and pull it back along $F$. The resulting lift commutes with the lifts of $K$ and $H\times0$. The commutator has order dividing both four and an odd number. Thus the action commutes with the trace in Lemma~\ref{lemma:trace} and descends along $\pi$. On the common projective space translation by $\pi(v)$ is given by a transformation $R_v$ independent of $H$, using the dual action on evaluation vectors.
+
+Conjugating translations in \eqref{eq:exactreflection} now gives
+\begin{equation}\label{eq:conjugate}
+                       J_a R_v J_a^{-1}=R_{\sigma v}.
+\end{equation}
+This equality holds on the full projective space. Indeed it holds on the nondegenerate irreducible image for $H_*$, and the fixed points of a projective transformation lie in the union of its projective eigenspaces. Consequently if $J_a$ fixes the origin of the image for $H$, it acts by $\sigma$ on its four-torsion and preserves that finite set.
+
+\subsection{Four-torsion detects the quadrics}
+
+\begin{lemma}\label{lemma:quadrics}
+If $(Y,\Th)$ is principally polarized with $\Th$ symmetric in characteristic different from two, a section of $\Th^8$ vanishing at all of $Y[4]$ is zero.
+\end{lemma}
+\begin{proof}
+Choose $\alpha\in\operatorname{Pic}^0(Y)$ so that the unique section up to scalar of $\Th\otimes\alpha\otimes\beta$ is nonzero at the origin for every $\beta\in\operatorname{Pic}^0(Y)[4]$. Each condition excludes a translate of a proper divisor by the principal polarization isomorphism. These finitely many exclusions are possible over the algebraic closure. Evaluation of sections of $[4]^*(\Th\otimes\alpha)$ on the fibre above the origin is injective. Indeed the character spaces for the finite \'etale quotient $[4]$ are the one-dimensional spaces
+\[
+                      H^0(Y,\Th\otimes\alpha\otimes\beta).
+\]
+This follows by twisting the descent action by each character, whose corresponding degree-zero bundle is in the kernel of $[4]^*$. Each character evaluates nontrivially on the fibre by construction, and the characters are independent. Since $[4]^*\Th\simeq\Th^{16}$, multiply the given section by any nonzero section of $\Th^8\otimes[4]^*\alpha$. The product is in the injective space and vanishes there. Integrality of $Y$ proves the assertion.
+\end{proof}
+
+If $J_a$ fixes the origin, pulling back a quadric of the image by $J_a$ gives a section of $\Th^8$ on $Y$ vanishing at every four-torsion point. It vanishes identically by Lemma~\ref{lemma:quadrics}. The quadrics cut out the image in the $\Th^4$ embedding by Mumford's theorem~\cite[\S4, Corollary, p.~349]{mumford}. Here $\Th^4$ is totally symmetric and its translation kernel is $Y[4]$ of order prime to $p$. Therefore $J_a$ preserves $Y$. Its restriction $\rho$ is a group automorphism by rigidity, since it fixes the origin. We have $\rho^2=1$ and it preserves the principal polarization, because it preserves the class of $\Th^4$ and the homomorphism group to the dual has no torsion.
+
+\subsection{Ruling out a nontrivial intersection}
+
+\begin{proof}[Proof of sufficiency in Proposition~\ref{proposition:ordertest}]
+The condition at $u=0$ fixes the origin under $J_a$. The other conditions fix $\pi(0,u_hP)$ under $\rho$. Put $v_h:E\to Y$, $v_h(T)=\pi(0,u_hT)$. The kernel of $(\rho-1)v_h$ contains $H$ and, by \eqref{eq:conjugate}, $E[4]$. These give $16r$ distinct points. If the map is nonzero it factors as an isogeny onto its image elliptic curve followed by the inclusion. Its pullback of $\Th$ has degree at least $16r$ since the restriction of an ample bundle has positive degree. But the parallelogram identity gives
+\[
+ \deg(((\rho-1)v_h)^*\Th)+\deg(((\rho+1)v_h)^*\Th)
+               =4\deg(v_h^*\Th)=4\|u_h\|^2 .
+\]
+The last equality uses $\pi^*\Th=F^*\LL$. Both degrees are nonnegative and $4J<16r$. Consequently $\rho$ fixes each image $v_h(E)$ pointwise. These images generate $B_1$ by the integral basis construction.
+
+Preservation of the polarization implies preservation of the connected orthogonal complement of $B_1$, which is $C$ by the product pullback and the dimensions. On this elliptic curve an automorphism squaring to one is $1$ or $-1$, since a composite of nonzero endomorphisms is nonzero. By \eqref{eq:conjugate} the action is negation on $C[4]$, so it is negation on $C$. Thus $C\cap B_1$ is killed by two. By \eqref{eq:intersection} it has odd order $D^2$, forcing $D=1$.
+\end{proof}
+
+\begin{example}\label{example:smallorder}
+The small-order check matters. With $M=901$, $a=(1,30)$ and $u=(30,-1)$ take $E:y^2=x^3+5x+8$ and $P=(0,14)$ over $\F_{47}$, viewed over $\F_{47^2}$ so that $M\le4q$. Its order is $53$. The four indicated coordinates vanish both at $0$ and at $uP$, although $r<M$. Indeed $30^2\equiv-1\bmod53$, so $uP=i([30]P)$ and the second test point already maps to the origin. In \eqref{eq:SU} the first label must be $O$. For the second label the sum at the origin is zero for $O$ and is the zero polynomial of degree at most two in $e$ for $(e,0)$. Here $4r\le J$ and direct testing detects the actual order.
+\end{example}
+
+\begin{proof}[Completion of Theorem~\ref{theorem:decision}]
+Given a proposed order $N$, reject if $[N]P\ne O$. Write $N=2^a p^b M$ with $\gcd(M,2p)=1$, using repeated division. When $a>0$ require $[N/2]P\ne O$, and when $b>0$ require $[N/p]P\ne O$. These tests certify the two valuations. Apply Proposition~\ref{proposition:ordertest} to $[2^ap^b]P$ and $M$ after testing small orders through at least $\lfloor J/4\rfloor$. A return gives the order directly. Otherwise $4r>J$ holds for this component. Proposition~\ref{proposition:ordinary} gives the claimed time and space, with $b$ in \eqref{eq:decost} determined by $M$. All comparisons use the full splitting algebra. The membership and evaluation parts were proved in Sections~\ref{sec:membership} and \ref{sec:kernel}.
+\end{proof}

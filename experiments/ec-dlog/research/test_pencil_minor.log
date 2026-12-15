@@ -1,0 +1,7 @@
+p=7 degree=3 precision=7 columns=6 minor_degree=11 bad=1
+p=7 degree=4 precision=13 columns=10 minor_degree=35 bad=2
+p=7 degree=5 precision=21 columns=15 minor_degree=85 bad=1
+p=11 degree=6 precision=31 columns=21 minor_degree=175 bad=1
+p=5 degree=5 precision=21 columns=15 minor_degree=100 bad=1
+p=7 degree=7 precision=43 columns=28 minor_degree=392 bad=1
+PASS

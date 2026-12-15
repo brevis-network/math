@@ -1,0 +1,3 @@
+Models=8, nonzero outer products=684, with O=128, equal=68, opposite=68.
+Subset trees=455, origin sums=75, endpoint states=230, moments=1005, mixed monomials=315, rank checks=70.
+PASS

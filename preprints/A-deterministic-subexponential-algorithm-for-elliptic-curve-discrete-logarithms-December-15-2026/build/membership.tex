@@ -1,0 +1,178 @@
+\section{Membership from complete sums of ordinary nets}\label{sec:membership}
+
+For the rest of the main text take $p\ge5$ and use a short equation $y^2=f(x)=x^3+A x+B_E$. In this section let $M$ be odd, $[M]P=O$ and $M\le4q$. Write $r=\ord(P)$, $H=\langle P\rangle$ and $D=M/r$. These are mathematical parameters, unknown to the membership algorithm. Assume $p\nmid M$, except that we also allow $p\mid M$ when the true order $r=M$ is supplied. The latter case will be used for evaluation in Section~\ref{sec:kernel}.
+
+Put
+\begin{equation}\label{eq:decost}
+ b=3+\lceil\log_2 M\rceil,\quad
+ T_b=n^{O(1)}2^{(2+o(1))\sqrt{b\log_2 b}},\quad
+ S_b=n^{O(1)}2^{O(\sqrt b)}\ \text{bits}.
+\end{equation}
+We will compute coordinates on a quotient of a product of elliptic curves. The quotient itself serves to prove separation. Its construction as a system of equations is unnecessary.
+
+\subsection{A primitive vector with a short orthogonal basis}
+
+Use the base construction of Section~\ref{sec:shells} for $b$ in place of $n$, and denote the resulting base by $B$. Thus $\log_2 B=\sqrt b+O(1)$. Let $k$ temporarily denote the largest integer with $\sum_{i=0}^k B^{2i}\le M$. Start a column $a$ with $1,B,\ldots,B^k$. The remainder is less than $B^{2(k+1)}$. Express each digit in its base-$B^2$ expansion as the sum of four squares by Lagrange's theorem and enumeration. For every nonzero square $v^2$ at place $i$ append $v B^i$. This gives
+\[
+        a^ta=M,\qquad m=\dim a=O(\sqrt b),\qquad 1\le v<B.
+\]
+If $e_i$ denotes the position of $B^i$ and $e_{i,v}$ each appended position, the columns
+\[
+     B e_i-e_{i+1}\quad(0\le i<k),\qquad v e_i-e_{i,v}
+\]
+form an integral basis $u_1,\ldots,u_{m-1}$ of $a^\perp\cap\Z^m$ by elimination from the last coordinate. Repeated entries are separately labelled. Write $J=\max_h\|u_h\|^2\le B^2+1$, or $J=0$ for an empty basis. The total construction costs $2^{O(\sqrt b)}n^{O(1)}$.
+
+\subsection{Descent and separation}
+
+Work geometrically over an algebraic closure. Write $X=E^m$, $L=\OO_E([O])$, $\LL=L^{\boxtimes m}$, $i(T)=aT$, $A_1=\ker(a^t:X\to E)$, and $N=\LL|_{A_1}$. Primitivity identifies $A_1$ with $E^{m-1}$ by a unimodular change of basis. Put
+\begin{equation}\label{eq:F}
+ Z=E\times A_1,\qquad F:Z\longrightarrow X,\qquad F(T,W)=i(T)+W .
+\end{equation}
+The kernel is the graph $(u,-i(u))$ over $E[M]$. All kernels and orders in this argument are understood as finite group schemes and their ranks. In particular $F$ has degree $M^2$. The theorem of the square and the see-saw principle~\cite{milne} give
+\[
+                 \cB=F^*\LL\simeq L^M\boxtimes N .
+\]
+Indeed on the first axis the exponent is $\sum a_i^2$, and translating by $W$ in the second changes the first restriction by the degree-zero class of $-a^tW=O$. On the second axis the restriction is $N$. Riemann--Roch for ample bundles on abelian varieties gives $h^0(\cB)=M^2$ and $h^0(N)=M$.
+
+Write $H^\perp$ for the annihilator of $H$ under the commutator pairing of $L^M$ on $E[M]$. The pairing is perfect~\cite[Corollary 8.20 and Lemma 8.22]{moonen}. Thus $H^\perp$ has order $M^2/r$ and contains $H$, which is cyclic. Define
+\begin{equation}\label{eq:descent}
+ K=\langle (R,0),(u,-i(u)):\ R\in H,\ u\in H^\perp\rangle,
+ \qquad \pi:Z\longrightarrow Y=Z/K .
+\end{equation}
+These subgroups meet trivially, so $|K|=M^2$. For the first take the lift of translations on $L^M$ given by
+\[
+                L^M\simeq\pi_H^*\OO_{E/H}(D[O]),\qquad \pi_H:E\to E/H .
+\]
+This follows since the sum of points of $H$ is zero. The second has the canonical lift on $F^*\LL$. They commute by orthogonality. Descent~\cite[\S8.11]{moonen} gives an ample bundle $\Th$ on $Y$ with $\pi^*\Th=\cB$ and $h^0(\Th)=1$. It is symmetric since both actions respect inversion. Thus $\Th$ defines a principal polarization.
+
+The subvarieties $C=\pi(E\times0)$ and $B_1=\pi(0\times A_1)$ are orthogonal for this polarization. The restrictions of $\pi$ have kernels $H$ and $i(H)$, respectively. In fact equality of $\pi(T,0)$ and $\pi(0,W)$ means $T=R+u$, $W=i(u)$ for $R\in H$, $u\in H^\perp$. Hence
+\begin{equation}\label{eq:intersection}
+          C\cap B_1\simeq H^\perp/H,\qquad |C\cap B_1|=D^2.
+\end{equation}
+If $r=M$, then $K=H\times i(H)$ and $Y=(E/H)\times(A_1/i(H))$. Its descended bundle is the external product of $\OO_{E/H}([O])$ and a principal bundle on the second factor.
+
+\begin{lemma}[Translation sum]\label{lemma:trace}
+For $\ell$ coprime to $M$, pull back along $F$, sum the lifted translations by $H$ on the first axis and descend. For $\ell>0$ this gives an isomorphism
+\[
+       \cT_\ell:H^0(X,\LL^\ell)\ \xrightarrow{\ \sim\ }\ H^0(Y,\Th^\ell).
+\]
+\end{lemma}
+\begin{proof}
+Put $v=F^*s$ and let $T_R$ act by the lift on the first factor to the indicated power. Then $\sum_{R\in H}T_R v$ is invariant under the two groups in \eqref{eq:descent}. Suppose it vanishes. Conjugate by the canonical lift of $(u,-i(u))\in\ker F$ for any test-algebra point $u\in E[M]$. It fixes $v$. The commutator gives
+\[
+             \sum_{R\in H} e(u,R)T_R v=0 ,
+\]
+where $e$ is the pairing of $L^M$ raised to $\ell$ with the corresponding commutator convention. This pairing remains perfect. By Cartier duality the map $u\mapsto e(u,P)$ from $E[M]$ onto $H^D=\mu_r$ is faithfully flat. Consequently
+\[
+          \sum_{j=0}^{r-1} Z_0^j T_{jP}v=0\quad\bmod (Z_0^r-1).
+\]
+The monomials are a basis even if the modulus has repeated roots. Its constant coordinate gives $v=0$, so $s=0$ by faithful flatness of $F$. Both spaces have dimension $\ell^m$. This proof uses a sum and does not divide by $r$.
+\end{proof}
+
+Take $\ell=4$. For $U\in E[2]$ use the following sections of $L^4$, expressed as rational functions in the frame of the fourth power of the origin section,
+\begin{equation}\label{eq:four}
+         b_O=2y,\qquad b_{(e,0)}=(x-e)^2-f'(e)\quad (f(e)=0).
+\end{equation}
+The three polynomials have rows $(1,-2e,-2e^2-A)$, giving a nonsingular Vandermonde matrix up to elementary operations. The odd function $2y$ completes a basis. Each is, up to scalar, the pullback by $[2]$ of the origin section translated by $U$. For $U=O$ this follows from the divisor of $2y$, and otherwise from
+\[
+      4f(x)(x([2]T)-e)=\big((x-e)^2-f'(e)\big)^2,\qquad x=x(T).
+\]
+Take all products indexed by $U\in E[2]^m$ and apply Lemma~\ref{lemma:trace}. Their projective evaluations give $\Phi_H(T,W)$. The cube of an ample bundle on an abelian variety is very ample~\cite[Theorem 2.2.11]{robert}. For the fourth power, given a subscheme of length at most two, choose a translate of the principal section of $\Th$ nonvanishing on its support. The complementary bundle is a translate of $\Th^3$ since the polarization homomorphism of $\Th^3$ is surjective. Multiply its sections by the chosen section to separate the subscheme. Thus $\Th^4$ is very ample, the vector is everywhere nonzero and
+\begin{equation}\label{eq:separate}
+     \Phi_H(T,W)=\Phi_H(T',W')\quad\Longleftrightarrow\quad
+                              (T-T',W-W')\in K .
+\end{equation}
+In particular membership of $Q$ in $H$ is equality of the two rows at $(Q,0)$ and $(O,0)$, tested by all two-column minors.
+
+\subsection{Formulas without unknown roots}
+
+We give the normalization carefully, including at zeros of individual net values. Assume $r>4$ after direct small-order checks. Use the rank-two net $W_{m,t}$ on $(P,S)$ and the one-point net $\psi_m(P)$. Define
+\begin{equation}\label{eq:gamma}
+ a_*=\psi_{M+1}(P),\qquad b_*=\frac{\psi_{M+2}(P)}{\psi_2(P)a_*},\qquad
+ \gamma_*=a_* b_*^{-(M+1)/2},\qquad D_S=\frac{\gamma_*^M}{W_{M,1}} .
+\end{equation}
+For $S\ne O,\pm P$ the denominators are nonzero, because $[M]P=O$ and $[2]P\ne O$. With $\delta$ the first unit vector write
+\begin{align}
+ B_O(v)&=W_{2v},\label{eq:Bzero}\\
+ B_{(e,0)}(v)&=\big((x(P)-e)W_v^2-W_{v+\delta}W_{v-\delta}\big)^2
+                            - f'(e)W_v^4.\label{eq:Be}
+\end{align}
+The same definitions apply in rank one. For $a^tu=0$ set
+\begin{align}
+ F_U(S)&=\sum_{j=0}^{M-1}\gamma_*^{-4j^2}D_S^{4j}
+                   \prod_i B_{U_i}(a_i j,a_i),\label{eq:FU}\\
+ S_U(u)&=\sum_{j=0}^{M-1}\gamma_*^{-4j^2}
+                   \prod_i B_{U_i}(a_i j+u_i).\label{eq:SU}
+\end{align}
+
+\begin{lemma}\label{lemma:rows}
+The rows in \eqref{eq:FU} and \eqref{eq:SU} give $\Phi_H(S,0)$ and $\Phi_H(O,uP)$, respectively, in the same projective basis.
+\end{lemma}
+\begin{proof}
+First work over $\C$ with period lattice $\Lambda$. Choose a representative $z_0$ of $P$ with $rz_0\in 2\Lambda$, possible since $r$ is odd. Put $\omega=Mz_0$,
+\[
+ g(z)=\exp(-\eta_\omega z^2/(2\omega))\sigma(z),\qquad
+ c(s)=g(s+z_0)/(g(s)g(z_0)),
+\]
+where $\eta$ is the sigma quasi-period. Both $rz_0$ and $\omega$ are periods of $g$. Let $s$ represent $S$. By quadratic cancellation in \eqref{eq:sigma},
+\begin{equation}\label{eq:period}
+ g(jz_0+ts)=W_{j,t}\,L_{j,t},\qquad
+ L_{j,t}=g(z_0)^{j^2}g(s)^{t^2}c(s)^{jt}.
+\end{equation}
+Periodicity gives $a_*=g(z_0)^{-M(M+2)}$, $b_*=g(z_0)^{-2M}$, $\gamma_*=g(z_0)^{-M}$ and $D_S=c(s)^M$. Write $q_U(z)=g(z)^4 b_U(z)$ using \eqref{eq:four}. Then
+\[
+             q_U(jz_0+ts)=L_{j,t}^4 B_U(j,t)
+\]
+by \eqref{eq:polar} and $g(2z)=2y(z)g(z)^4$. These identities extend through all individual zeros. The one-point version omits $s,c(s)$.
+
+In the resulting frame, first-axis translation acts by shifting the argument. To check the chosen lift, the origin section on the quotient pulls back in degree $r$ to
+\[
+ h_r(z)=g(z)^r\prod_{j=1}^{(r-1)/2}(x(z)-x([j]P)).
+\]
+It has simple zeros over $H$ and leading term $z$ at zero. The ratio under $z\mapsto z+z_0$ is constant. Indeed the sigma multipliers of this ratio for a period $\lambda$ reduce to $\exp(\eta_\lambda rz_0-\eta_{rz_0}\lambda)=1$ by the Legendre relation, and its divisor is zero. Oddness makes the constant its own inverse, and the odd period makes it one. The $D$th power therefore realizes the specified lift. For representatives $w$ of $W$ with $a^tw=0$ the quadratic frame splits because the cross term vanishes. Equivalently, under a change of $w$ by periods with weighted sum zero the product of quasi-periods has no dependence on the first variable, by additivity of $\eta$. Thus the translated product is $\prod_i q_{U_i}(a_i(s+jz_0)+w_i)$.
+
+For $W=0$ the product of the $L$ factors to the fourth power is
+$\gamma_*^{-4j^2}g(s)^{4M}D_S^{4j}$. For $S=O$, $w_i=u_i z_0$ the corresponding factor is $\gamma_*^{-4j^2}g(z_0)^{4\|u\|^2}$ because $a^tu=0$. Dropping the common nonzero factors gives exactly the asserted rows. Each translation occurs $D$ times, a unit under our assumptions.
+
+Here is a specialization argument that controls the relative scalars in the rows. Lift the equation over a mixed-characteristic complete discrete valuation ring and allow finite extension. Since $E[r]$ is finite flat, any special-fibre point lies on a component dominating the base. Normalizing such a component after extension gives a lift of $P$ of order $r$ since its reduction already has order $r$. The distinct multiples remain disjoint. Lift the two-torsion labels and any needed smooth point as well. The characteristic-zero calculations apply to the finitely generated field of the data after embedding into $\C$.
+
+Over the valuation ring the quotient section above is represented by the displayed monic product in the origin frame. Its divisor is the sum of the disjoint sections and its leading coefficient is one. Hence the lift fixing it and its $D$th power extend over the ring. Form the projective array of \emph{individual} translated evaluations, indexed by both $j$ and $U$, before summing. It has a unit among the $j=0$ coordinates by base point freeness of \eqref{eq:four}. The array of explicit summands also has a unit in that block. For an individual index $v$, if $W_v=0$ then $B_e(v)\ne0$ by \eqref{eq:regular}. Otherwise use \eqref{eq:four} at $R_v$. All explicit denominators are units. The two arrays agree projectively on the generic fibre, hence agree after reduction. Summing is legitimate because the reduced trace row is nonzero by Lemma~\ref{lemma:trace} and very ampleness. This proves the claim without inferring nonvanishing from a particular characteristic-zero coordinate.
+\end{proof}
+
+\subsection{The cost of ordinary translates}
+
+\begin{proposition}\label{proposition:ordinary}
+For the vector $a$ above, all rows \eqref{eq:FU} and \eqref{eq:SU} needed for $u=0,u_1,\ldots,u_{m-1}$ can be obtained within \eqref{eq:decost} after the small-order tests. For \eqref{eq:FU} one may use a point over a tower of monic algebras of bounded total rank over $k$, including fixed-length local expansions, with unit denominators.
+\end{proposition}
+\begin{proof}
+Denote $2^{O(\sqrt b)}$ by $D_b$, with the convention of Section~\ref{sec:introduction}. Small $b$ or $M\le n$ can be handled by direct enumeration for the requested tasks. Otherwise $\log_2 n\le b$. Test multiples up to a bound of size $D_b$ covering $4$, $\lfloor J/4\rfloor$ and the exclusions below. A return gives the actual small subgroup, sufficient for the decision problems. With known small order compute the kernel and map directly. The bound need only exceed fixed polynomials in $B,b$ determined by the construction below. For large $r$ we have $q\ge r/4$.
+
+Use $s_0=\lceil\sqrt b\rceil$, $l\sim\alpha\sqrt{b/\log_2 b}$, $g=\lceil s_0/l\rceil$, $Y=B^g$. Partition $0\le j<M$ by the most significant base-$Y$ digit differing from $M$, padding with zeros. This gives at most $l$ boxes of $l$ digit intervals. In each box use \eqref{eq:digits} with $g$ levels on every digit, imposing the common weights at each level and one top ball. The resulting digit itself must lie in its interval. The $l$ intervals have length at most $Y$. The top ball suffices by the same representation argument as for Lemma~\ref{lemma:finite}. We obtain
+\[
+                   j=\sum_{k=0}^{gl} B^k z_k
+\]
+with the $z_k$ integral linear forms of size $D_b$ in $O(\sqrt b)$ variables of size $D_b$ on the constrained set. Each $a_i$ is a single short digit times a power of $B$. Therefore we need only the columns for $B^kP,B^kS$ through $k=gl+\max_i\lfloor\log_B a_i\rfloor$ and short shifts. There are $O(\sqrt b)$ columns and every new index has norm at most $D_b$.
+
+Use the rank-six splitting algebra of $f$ for the labels of $E[2]$. Adjoin one formal root of the monic cubic and one root of the remaining monic quadratic. The last root is determined. The algebra is \'etale by smoothness. Its geometric components give all orderings, with addition of the three nonzero labels given by addition in $(\Z/2)^2$. We can test vanishing by all basis coordinates. Any other fixed-rank algebras in the calculation can have nilpotents. Unit tests use determinants of multiplication, equivalently nonvanishing on all geometric components.
+
+Retain $P$ as the first column and shift all others by small multiples of $P$ to avoid the origin, two-torsion and previously used columns up to sign on every component. Each component forbids only $O(\sqrt b)$ residues modulo $r$ at a step. The number of components is bounded by the fixed rank. One may select shifts by computing the one-point or two-point nets of the original index columns $v$, of $2v$, and of sums and differences with previous columns. The tests on reductions use Lemma~\ref{lemma:net}. For a good column, its coordinates are recovered by \eqref{eq:regular} and $2y(R_v)=W_{2v}/W_v^4$. This avoids any group law divisions by nonunits in computing the columns. The bounded recurrences of Section~\ref{sec:search} only divide by units. If $S$ specializes to a nonzero two-torsion point, first change to $(P,S+P)$ on this part, using
+\begin{equation}\label{eq:twochange}
+ W_{m,t}(P,S)=W_{m-t,t}(P,S+P)
+              (x(P)-x(S+P))^{mt-t^2}.
+\end{equation}
+This follows from \eqref{eq:change}, using the column $(-1,1)$. Here $r$ is odd and greater than four so $S+P$ is admissible. The instances below either need this change on all components or on none. In general one may separate the relevant factors using the kernel and image of a sufficiently high power of multiplication by $2y(S)$. The rational identity \eqref{eq:twochange} defines the required regular values also on infinitesimal neighborhoods.
+
+In \eqref{eq:Be} expand a constant number of choices per factor, pulling fixed coefficients outside. There are $D_b$ choices, each with $O(\sqrt b)$ ordinary nets and quadratic powers of fixed units, including \eqref{eq:gamma} and the corrections in \eqref{eq:change}. The number of rows and labels is at most $m4^m$ up to a constant. The degeneration of Section~\ref{sec:tate} works over these algebras. All factors sharing a column must use the same formal ordinate branch. The nodal abscissas can be chosen in the base field. The clearing exponent, truncation and ordinary interpolation degrees are all at most $D_b$, independent of the bit length $n$ of the field apart from the chosen integers $B,b$. Dense arithmetic now suffices. In the theta expansions impose just one additional constraint $\sum T_{l_i}\le K$ for all ordinary net factors. Its quadratic part is positive definite and the number of its frequencies is $D_b$. There are no multiplication quotients.
+
+For scalar interpolation in the base field, exclude roots of the norms of the ordinary unit representatives. The norms are nonzero at zero and their total degree is $D_b$. This explains the small-order threshold for the available field size. In particular a nonzero nonunit at a node is never silently treated as zero. Lift to ordinary integer polynomials in the field generator and the bounded number of other algebra generators, without reducing by the defining equations. The separate degrees and coefficient bit lengths are $D_b n^{O(1)}$. Interpolate over auxiliary primes in a product grid of this size to a fixed power. With the strict shifts of \eqref{eq:positives}, zero bases at auxiliary field nodes give zero there. All other nodes use \eqref{eq:integer}. Only after integer reconstruction reduce by the defining equations.
+
+There are $g$ low levels with $m_i+1\le B^2 b^{O(1)}$ and only a bounded number of other constraints with $m_i+1\le D_b$. Hence the number of frequency combinations is $D_b n^{O(1)}Y^2$. The input bit lengths for \eqref{eq:window} and all required precisions are polynomial in $b$. Indeed the auxiliary prime sizes are $D_b n^{O(1)}$, $\log_2 n\le b$, and the large powers have already been absorbed before lifting. Theorem~\ref{theorem:windows} now bounds the total time by
+\[
+ n^{O(1)}D_b Y^2 b^{(1/2+o(1))l},\qquad
+        \log_2 Y=(1/\alpha+o(1))\sqrt{b\log_2 b}.
+\]
+The exponent constant is $2/\alpha+\alpha/2$. Take $\alpha=2$. Sequential generation gives $S_b$ working bits.
+\end{proof}
+
+\head{Membership without a supplied annihilator}
+Use the three components in Section~\ref{sec:search}. The two primary problems have polynomial-time tests. In the remaining odd component test the trivial cases and $Q=\pm P$ directly. Use \eqref{eq:FU} at $S=Q$ and \eqref{eq:SU} at $u=0$ for the comparison in \eqref{eq:separate}. A nonzero point in the odd component cannot be two-torsion. The component orders are pairwise coprime, so separate membership is sufficient by CRT. Since $M\le4q$ and $b\le n+2$, this proves Theorem~\ref{theorem:decision}(i).

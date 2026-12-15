@@ -1,0 +1,92 @@
+\section{Finite interpolation and auxiliary integer sums}\label{sec:arithmetic}
+
+\subsection{Moving the large coefficients into the bases}
+
+Fix a branch of \eqref{eq:branch} and compose the series with $S(t)$. We work modulo $t^{K+1}$. Keep all signs, constraints and the explicit monomial $t^E$ from the theta expansions separate. All remaining factors are powers of units. They include powers of $\Lambda^{-1}$ in \eqref{eq:cone}. Gather the scalar digits $x$, the redundant digits and the top variables into a vector $z$. On the constrained set every $|z_i|$ is bounded by $\SM$.
+
+The exponents are integer-valued polynomials of degree at most two. This uses the fact that the indices in \eqref{eq:normal} are affine and that the Laurent index in \eqref{eq:cone} is affine. In particular their product is still quadratic. Use the integral basis
+\begin{equation}\label{eq:ibasis}
+          1,\quad z_i,\quad \binom{z_i}{2},\quad z_i z_j\quad(i<j).
+\end{equation}
+Differences at $0,e_i,2e_i,e_i+e_j$ give its coefficients. For each power $V^{aP(z)}$ with $P$ from \eqref{eq:ibasis}, form the truncations $U=[V^a]_K$ and $U'=[V^{-a}]_K$ as ordinary polynomials, using the inverse in the series ring. Replace the factor by
+\begin{equation}\label{eq:positives}
+                      U^{P(z)+J_0}(U')^{J_0},
+                   \qquad J_0> \max_z|P(z)|.
+\end{equation}
+Use a common upper bound for the two sides of a signed difference. The shift and the sum of all exponents in \eqref{eq:positives} are bounded by $\SM$. There are polynomially many bases and all large coefficients $a$ have polynomial bit length.
+
+For now take only the support of the signed differences before expansion. We have $0\le E\le Y^2\SM$ there, by the coordinate bounds in Section~\ref{sec:shells}. In the first part use $T_l$ alone. The resulting ordinary polynomial $\widehat H(t)$ has degree at most $K\SM$. It gives the branch sum through degree $K$. Interpolate it from distinct \emph{nonzero} nodes $\lambda\in k$. There are enough since $K\SM=2^{o(n)}$. A zero among the representatives in \eqref{eq:positives} makes the entire corresponding sum zero. Otherwise, at this node absorb the coefficients in $\lambda^E$ by \eqref{eq:ibasis} and apply \eqref{eq:positives} again in $k$. It is now legitimate to split the differences. Even a negative $E$ at a new point is meaningful, and the two sides cancel exactly. Interpolation precedes truncation. The use of the inverse truncated at zero in \eqref{eq:positives} does not assume that $U$ and $U'$ evaluate to inverses at the nodes.
+
+\subsection{Computing a scalar value exactly}
+
+Lift every nonzero field base to a polynomial of degree $<m$ in a new variable over $\Z$, using coefficients in $[0,p)$. Lift the weights of Lemma~\ref{lemma:shells} to the same interval. Keep multiplicative signs as integers. For the resulting signed sum $Z$ of products,
+\[
+       \deg Z\le\SM,\qquad \log_2(2+\|Z\|_1)\le\SM .
+\]
+Indeed, a base has coefficient norm at most $mp$, the sum of exponents is at most $\SM$, and the number of tuples is at most $(1+2\SM)^{O(\sqrt n)}$. These bounds are effective by using the actual digit and exponent bounds. Reduction modulo $(p,f)$ after reconstructing $Z$ gives the desired value.
+
+Use odd auxiliary primes $\ell$ larger than the degree bound plus the sum of the degrees of the bases plus two. Skip primes killing an entire base. The product of one nonzero coefficient per base has polynomial bit length, so it excludes only polynomially many primes. By the elementary lower bound $\pi(x)\gg x/\ln x$ on the prime-counting function, trial division through a fixed polynomial in the bounds suffices to make the product of usable primes exceed $2\|Z\|_1$. Exclude roots of the product of the bases at the interpolation nodes modulo each prime. All of this, including interpolation and signed CRT on coefficients, costs $\SM$ in time and space apart from the sums themselves.
+
+At an auxiliary node find a primitive root $\rho$ and a table of its powers by enumeration. This table is only of size $\ell\le\SM$. Write $f_j$ for the least nonnegative representative of $\rho^j\bmod\ell$. Taking logarithms of the nonzero bases in this table combines their exponents in one integer-valued quadratic $P$. Signs can use the exponent $(\ell-1)/2$. The integer to recover at this node is
+\begin{equation}\label{eq:integer}
+ \sum_{z\in\Z^s} f_{P(z)\bmod(\ell-1)}
+       \prod_{\nu}\ind_{I_\nu}(p_\nu(z))
+       \prod_{i=1}^{h} a_{i,J_i(z)}\ind_{J_i(z)\le m_i}.
+\end{equation}
+Here $s$ now counts all integer variables. The $p_\nu$ are integral affine and the $I_\nu$ are finite intervals. A weight outside its table is read as zero. Use a point mass for the scalar sphere, constant one on the top ball and the common weights reduced modulo $\ell$ on the low levels. Thus $0\le a_{i,j}<\ell$. Rounding an approximation within $1/4$ and then reducing modulo $\ell$ suffices.
+
+\subsection{Damped congruences for multiple constraints}
+
+We give the precision details in a slightly more general form to allow a second use in Section~\ref{sec:windows}. Suppose $J_i$ are nonnegative on real space and integer-valued on the integer lattice. They are quadratic or of lower degree. Allow rational weights of either sign with $|a_{i,j}|\le A_*$, $A_*\ge1$. Put
+\[
+              V=\sum_{i=1}^h J_i/(m_i+1).
+\]
+Allow an initial Gaussian $\exp(-\pi G_0)$ and a rational quadratic phase $\ee(Q)$. Suppose the quadratic part of $G_0+V/2$ is positive definite and
+\begin{equation}\label{eq:mass}
+             \sum_{z\in\Z^s}e^{-\pi(G_0(z)+V(z)/2)}\le B_* .
+\end{equation}
+For \eqref{eq:integer} take $G_0=0$. Positive definiteness follows from $2Q_0(v,w)\ge v^2+w^2$, the scalar sphere and top ball, and invertibility of the parity substitution over $\R$. If the real minimum in \eqref{eq:mass} is at least $-\delta$ for $\delta\ge0$, take
+\[
+ B_*=2^{5\lceil\delta\rceil}(1+\lceil\sqrt U\rceil)^s,
+\]
+where $U\ge1$ bounds the largest absolute row sum of the inverse quadratic matrix. Complete the square and bound a translated one-dimensional Gaussian sum by one plus the integral. Rational elimination and determinant bounds show that $\log_2 B_*$ is polynomial in $n$ in our applications. Zero-dimensional sums are direct.
+
+For now omit $f$ and let the target absolute error be $2^{-P_0}$. For $h>0$ set
+\[
+ P_f=P_0+\lceil\log_2 B_*\rceil+h\lceil\log_2 A_*\rceil+12,\qquad
+ L_i'=8h(m_i+1).
+\]
+Replace the $i$th table by
+\begin{equation}\label{eq:filter}
+ e^{-\pi P_f J_i/(m_i+1)}\sum_{j=0}^{m_i}
+ a_{i,j}e^{\pi P_f j/(m_i+1)}\ind_{J_i\equiv j\bmod L_i'} .
+\end{equation}
+Inside the constraints this is exact. Elsewhere a nonzero product requires $V\ge8h$. At most one entry per axis contributes, so the total extra absolute mass is bounded by
+\[
+ B_*A_*^h\exp(\pi P_f h-4\pi P_f h)<2^{-P_0-5}.
+\]
+For $h=0$ we omit this operation. This choice puts the precision in the damping and keeps the periods independent of it.
+
+Finite Fourier inversion replaces the congruences by quadratic phases $b_iJ_i/L_i'$ and outer factors
+\[
+        \frac{1}{L_i'}\sum_{j=0}^{m_i}
+        a_{i,j} e^{\pi P_f j/(m_i+1)}\ee(-b_i j/L_i').
+\]
+The sum of absolute values of the product weights is at most
+$W_f=\prod_i[(m_i+1)2^{5P_f}A_*]$. There are $N_f=\prod_i L_i'$ choices. When $f$ is present expand it first by finite Fourier inversion of period $\ell-1$, giving phases $bP/(\ell-1)$ and total absolute weight at most $\ell^2$. Take $P_0=8+2\lceil\log_2\ell\rceil$ for each such frequency. The new Gaussian has exponent $G=G_0+P_f V$ and total mass at most $B_*$. For instance, approximate each remaining sum, each combined coefficient and each multiplication to absolute error at most
+\[
+          \frac{2^{-P_0-8}}{N_f(1+B_*)(1+W_f)}
+\]
+before combining the outer transform of $f$. Give the latter coefficients and the final additions a further $O(1+\log\ell+\log B_*+\log W_f+\log N_f)$ guard bits. The triangle inequality then gives error below $1/4$ in \eqref{eq:integer}. All required precisions are polynomial. The outer factors can be computed afresh by scanning each table. Reduce phases modulo one and use rational approximations to $\pi$ and exponential series with argument reduction. The logarithms of the factor bounds and of the numbers of summands suffice as guard bits.
+
+\begin{proposition}\label{proposition:frequencies}
+For each scalar node the number of calls, including auxiliary primes and interpolation, is at most $\SM Y^4$. Each is a sum
+\begin{equation}\label{eq:window}
+ \sum_{z\in\Z^s} e^{-\pi G(z)}\ee(Q(z))
+      \prod_{i=1}^{d'}\ind_{[a_i,a_i+L_i)}(p_i(z))
+\end{equation}
+with $s=O(\sqrt n)$, $d'\le d$, $\log_2(2\max_i L_i)=O(X_n)$ for nonempty lists, and rational quadratic data of polynomial bit length. The quadratic part of $G$ is positive definite. The required absolute precision in bits, the negative part of the real minimum and the logarithm of a mass bound are polynomial in $n$.
+\end{proposition}
+\begin{proof}
+There are at most $2g$ low levels with $m_i+1\le B^2 n^{O(1)}$. The scalar and top constraints have $m_i+1\le\SM$. Thus $N_f\le\SM(B^2 n^{O(1)})^{2g}\le\SM Y^4$. All remaining loops and the work of forming the data of any one call cost $\SM$. The support and interval bounds follow from Lemma~\ref{lemma:finite}. Only the current frequency tuple is needed.
+\end{proof}

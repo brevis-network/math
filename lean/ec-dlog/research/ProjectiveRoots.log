@@ -1,0 +1,7 @@
+'ECIdentity.ProjectiveRoots.affine' depends on axioms: [propext, Quot.sound]
+'ECIdentity.ProjectiveRoots.on_legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ProjectiveRoots.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ProjectiveRoots.all_roots' depends on axioms: [propext, Quot.sound]
+'ECIdentity.ProjectiveRoots.parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ProjectiveRoots.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.ProjectiveRoots.swap' depends on axioms: [propext, Quot.sound]

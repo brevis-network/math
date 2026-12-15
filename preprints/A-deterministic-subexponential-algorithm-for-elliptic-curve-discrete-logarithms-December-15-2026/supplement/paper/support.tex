@@ -1,0 +1,146 @@
+\section{从带权零点判别到短下标的乘积}\label{sec:support}
+\subsection{专门化之前的约消}
+暂取秩一或二，基点为 $P$ 或 $P,Q$，$e=e_1$。设 $0<M\le\#E(\F_q)$ 为奇数，$p\nmid M$，
+且 $[M]$ 消去所有基点。令
+\[
+ 0=a_0<a_1<\cdots<a_t=M,\qquad b_j=a_{j+1}-a_j\quad(0\le j<t)
+\]
+并要求各 $b_j$ 为奇数。此处 $a_j$ 是整数端点，与曲线系数通过上下文区分。
+对 $V$ 属于原指标格，定义
+\begin{equation}
+ \Omega(V)=
+ \sum_{j=0}^{t-1} C_{b_j,V}\,
+ W_{(a_{j+1}+a_j)V+2e}
+ \prod_{\substack{0\le h\le t\\h\notin\{j,j+1\}}}
+ W_{a_h V+e}^2 .
+ \label{eq:weight}
+\end{equation}
+\begin{prop}[带权判别]\label{prop:gate}
+在通用环中有
+\begin{equation}
+ \Omega(V)=C_{M,V}\,W_{MV+2e}\prod_{h=1}^{t-1} W_{a_h V+e}^2 .
+ \label{eq:gate}
+\end{equation}
+特别地，专门化到上述有限域输入后，$\Omega(V)\ne0$ 当且仅当 $R_V=O$。
+\end{prop}
+\begin{proof}
+记 $p_j=W_{a_jV+e}^2$、$q_j=W_{a_jV+2e}W_{a_jV}$，故 $p_0=1,q_0=0$。
+式~\eqref{eq:ward} 取三个下标 $a_{j+1}V+e,a_jV+e,e$ 得
+\[
+ q_{j+1}p_j-q_jp_{j+1}
+ = W_{b_j V} W_{(a_{j+1}+a_j)V+2e}.
+\]
+两边乘 $\prod_{h\notin\{j,j+1\}}p_h$，其中 $0\le h\le t$。
+左边为 $q_{j+1}\prod_{h\ne j+1}p_h-q_j\prod_{h\ne j}p_h$。
+对 $j$ 求和只留下 $q_t\prod_{0\le h<t}p_h$。代入引理~\ref{lem:quotient}，
+两边都含有 $W_V$。若 $V\ne0$，先在通用整环中约去这个因子，得到式~\eqref{eq:gate}，
+然后才专门化。全程不除以 $p_j$。若 $V=0$，直接用 $\sum_j b_j=M$ 即可。
+
+因 $[M]R_V=O$，总有 $W_{MV}=0$。若 $R_V\ne O$，则 $W_V\ne0$，从而 $C_{M,V}=0$。
+若 $R_V=O$，引理~\ref{lem:quotient} 给出 $C_{M,V}=M X_V^{(M^2-1)/2}\ne0$。
+其余因子的点分别是 $[2]P$ 与 $P$，均不为 $O$。这证明了判别结论。
+\end{proof}
+命题不要求 $\Omega$ 在不同解上的值相等。只要区间至多含一个解，对 $\Omega$ 求和就不存在相消。
+第~\ref{sec:algorithm} 节说明如何始终满足这个要求。
+
+\begin{example}\label{ex:weights}
+在 $\F_{13}$ 上取 $y^2=x^3+x+1$，$P=(4,2)$ 的阶为九。
+以秩一网 $W_i=\psi_i(P)$ 为例，令 $M=9$，端点为 $0,1,4,9$。
+式~\eqref{eq:weight} 的三个被加数依次为
+\[
+ \begin{array}{c|rrr|r}
+ i & b_0=1 & b_1=3 & b_2=5 & \Omega(i)\\ \hline
+ 0&4&12&7&10\\
+ 1&12&9&5&0\\
+ 8&9&4&0&0\\
+ 9&12&10&8&4
+ \end{array}
+\]
+在 $i=8$ 时中间权 $p_1=W_9^2=0$，等式仍然成立。
+在 $i=0,9$ 时对应的点同为 $O$，两个非零权却分别是 $10,4$。
+因此直接将每次命中按同一常数计数会得到错误的前缀和。
+\end{example}
+
+\subsection{按奇数进制拆分}
+目标是对 $0\le i<U\le M+1$ 的 $V=i$ 或 $V=(i,-1)$ 求 $\Omega(V)$ 的和。
+取式~\eqref{eq:budget} 中的奇数 $B$，令 $i=\sum_{k<d} z_k B^k$，$0\le z_k<B$。
+前缀按与 $U$ 首次不同的最高位拆成至多 $d$ 个整数盒，其余区间可取两个前缀的差。
+把 $M$ 的每个非零基 $B$ 数字 $c$ 拆为一个或两个正奇数。若 $c$ 为偶数则拆为 $c-1$ 与 $1$。
+按低位到高位依次相加得到 $a_j$，故 $t\le 2d$，每个增量形如 $b_j=c_j B^{h_j}$，
+其中 $c_j$ 为小于 $B$ 的正奇数，$0\le h_j<d$。由引理~\ref{lem:quotient}，
+\begin{equation}
+ C_{cB^h,V}=C_{c,B^h V}\prod_{k=0}^{h-1} C_{B,B^k V}.
+ \label{eq:chain}
+\end{equation}
+式~\eqref{eq:weight} 的每一项因而含至多 $4d-1$ 个普通网值及至多 $d$ 个小倍乘商。
+即使 $p$ 整除某个 $c$ 或 $B$，复合恒等式也不受影响。
+
+\subsection{保持整数下标的换基}
+大整数下标不能仅按点的阶约化，因为这会丢失网值的尺度。
+在秩二情形列出以下整数向量，秩一情形只用第一组
+\begin{equation}
+ B^k e_1\quad(0\le k\le2d-2),\qquad
+ B^k e_2\quad(0\le k\le d-1).
+ \label{eq:columns}
+\end{equation}
+把 $a_j$ 按数字展开，再与 $i$ 的数字相乘。
+对 $a_j V+e$、$(a_{j+1}+a_j)V+2e$ 和 $B^h V$，
+这些列的系数都是 $z$ 的整仿射函数。这里保留卷积系数，无须进位。
+每个系数的绝对值至多 $2dB^2+2$。
+
+须保证列所给的点各自非零且没有相同或互逆的两点。
+若 $\ord(P)\le 12d+6$，直接按顺序枚举这些倍数即可判定，故可假设 $\ord(P)>12d+6$。
+保留首列 $e_1$。对其余每个原列 $u$，依次试 $u+h e_1$，$0\le h\le 6d+2$。
+这些候选点互异且都被奇数 $M$ 消去。已有的 $l$ 列至多排除 $2l+1$ 个候选，
+包括 $O$ 以及各点及其相反数。这里 $l\le3d-2$，故选择一定成功。
+把所有偏移乘以相应列系数后从首列系数中扣除。
+这样实际下标的\emph{整数向量}完全不变。得到列数 $s\le3d-1$ 的矩阵 $T_0$，
+每个所需下标为 $T_0 v(z)$，其中
+\begin{equation}
+ \|v(z)\|_1\le H=100(d+1)^3 B^2 .
+ \label{eq:H}
+\end{equation}
+
+记 $t_j$ 为 $T_0$ 的列，$\widetilde W$ 为基点组 $R_{t_j}$ 上的新网。
+式~\eqref{eq:sigma} 中消去重复的 $\sigma$ 因子给出变基公式~\cite[命题 4.3]{stange}
+\begin{equation}
+ W_{T_0v}=J(v)\widetilde W_v,\qquad
+ J(v)=\prod_j W_{t_j}^{A_j(v)}
+            \prod_{k<j} W_{t_k+t_j}^{v_kv_j}.
+ \label{eq:pullback}
+\end{equation}
+所有固定底数都非零，可由第~\ref{sec:precompute} 节以 $n^{O(1)}$ 位时间求出。
+为严格说明特化，在逆转 $\Delta D$ 的通用光滑族上，整数线性组合是到椭圆曲线的态射。
+限制在各 $R_{t_j}$ 仿射、非二扭且横坐标互异的开集，式~\eqref{eq:pullback} 两边均正则。
+该开集为整概形，特征零的一般位置恒等式遂在整个开集成立，包括所需的正特征点。
+由于 $t_1=e_1$，$J(e_1)=1$，故 $J(v+e_1)J(v-e_1)=J(v)^2$，
+此处括号内的 $e_1$ 在新指标格中。式~\eqref{eq:regular} 给出
+\begin{equation}
+ X_{T_0v}=J(v)^2\widetilde X_v,\qquad
+ C_{b,T_0v}=J(v)^{b^2-1}\widetilde C_{b,v}.
+ \label{eq:pullbackC}
+\end{equation}
+这也证明了 $T_0v=0$ 或 $W_{T_0v}=0$ 时的公式。
+
+\begin{cor}\label{cor:apply}
+每个前缀和都归约为 $O(d^2)$ 个如下的和
+\begin{equation}
+ \SL=\sum_{z\in\calB}
+ \prod_{\alpha=1}^{h_0} W_{v_\alpha(z)}
+ \prod_{\beta=1}^{h_1} C_{b_\beta,w_\beta(z)}
+ \prod_{\rho=1}^{a} c_\rho^{Q_\rho(z)} .
+ \label{eq:sum}
+\end{equation}
+这里重新用 $W,C$ 指新网及其倍乘商。$\calB$ 是 $d$ 维整数盒，
+$s\le3d-1$，$h_0\le4d-1$，$h_1\le d$，$1\le b_\beta\le B$ 是固定奇数。
+所有网下标为满足式~\eqref{eq:H} 的整仿射函数。$c_\rho\in\F_q^\times$，
+$Q_\rho$ 是整数值的二次或更低次多项式。可取 $a=O(d^2)$，
+$|Q_\rho|\le J_\rho$ 且 $J=\sum_\rho J_\rho=O(d B^2 H^2)$。
+\end{cor}
+\begin{proof}
+把式~\eqref{eq:chain}、\eqref{eq:pullback}、\eqref{eq:pullbackC}
+代入式~\eqref{eq:weight} 即得。最后一个界来自
+$\sum_j|A_j(v)|+\sum_{i<j}|v_i v_j|\le4H^2$。
+为给每个底数选择固定上界，可直接把各分量的区间绝对值上界代入。
+由列系数和偏移的估计，这些分量上界之和仍不超过 $H$。
+\end{proof}

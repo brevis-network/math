@@ -1,0 +1,32 @@
+\pdfbookmark[0]{适用范围和主要结果}{opening}
+\noindent{\small\sffamily\bfseries\color{pine}椭圆曲线离散对数\qquad 主常数研究系列}
+\hfill {\small\sffamily\color{slate}2026 年 12 月 15 日}\par
+\vspace{15pt}
+\noindent{\fontsize{22pt}{28pt}\selectfont\bfseries\sffamily\color{navy}
+按消去数求和与小嵌入度配对}\par
+\vspace{5pt}
+\noindent{\large\sffamily\color{pine}乘法群、辅助域和椭圆曲线上的确定性时间界}\par
+\vspace{7pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\medskip
+设 $q=p^m$，$n=3+\lceil\log_2 q\rceil$，$X=\sqrt{n\log_2 n}$。给定显式域、光滑长 Weierstrass 曲线和任意两点 $P,Q$，求 $[i]P=Q$ 的最小非负解或判定无解。以下结果不需要点阶、群阶分解、子群承诺或 GRH。时间常数 $c$ 按 $\log_2 T\le(c+o(1))X$ 计算，椭圆曲线算法使用 $2^{O(\sqrt n)}$ 工作位。
+
+\section*{配对值的阶决定费用}
+若配对取值在 $\mathbb F_{q^d}$，而所用消去数不超过曲线群阶，第一部分给出的乘法群候选算法只按该消去数的位长选择主要参数。即使 $d$ 增长，处理系数的代价仍为 $d$ 的固定次多项式。第二部分用素域中的一个大乘法子群来构造辅助域，兼顾大特征与小空间。
+
+\section*{哪些椭圆曲线输入可以取 $c\le 2$}
+第三部分先提取短整数块，再处理嵌入度 $d=o(X)$ 的分量。记 $N=\#E(\mathbb F_q)$，$t=q+1-N$。若 $4q\ne t^2$，对每一个固定的基点，至多 $q^{1/2+o(1)}$ 个目标点可能需要一般回退。下表的两类曲线可覆盖整个群阶。计数按每条曲线分别进行。
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+迹 & 群阶 & 大素因子的嵌入度 & 可能例外的基点数上界\\
+\midrule
+$0$ & $q+1$ & $2$ & $q^{1/2+o(1)}$\\
+$2$ & $q-1$ & $1$ & $q^{2/3+o(1)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+对其余基点，任意目标都适用。若 $p\ge5$、$t=0$ 且 $N$ 有素因子大于 $N/2^{\lceil 2\sqrt{n\lceil\log_2 n\rceil}\rceil}$，第三部分第 7 节还给出全基点的确定性保证。
+
+\medskip
+\noindent{\small\color{slate}本稿由 OpenAI Codex 辅助撰写，采用此前研究稿中的解析求和、模形式和椭圆网引理。各部分独立编号。末页说明核验范围。手写证明尚待独立审读。对未通过检验的输入和剩余的大嵌入度块，一般候选时间常数仍为 $\sqrt{12}$。}

@@ -1,0 +1,20 @@
+\medskip
+\noindent{\bfseries\sffamily\color{pine}三种排列中的求和范围}\par
+\smallskip
+\noindent 这里的下标算术模 \(D\)。第三行先按三次共轭取轨道，再在它和前两次共轭的像上求和。每块点数只与轨道长度有关。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+原域内的根数 & 返回次数 \(J\) & 下标斜率 & 式 (6) 的项数\\
+\midrule
+三个 & 1 & \(q\)  & \(h\)\\
+一个 & 1 & \(-q\) & \(h\)\\
+零个 & 3 & \(q^3\) & \(3h\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent 取一个只说明排列的小例子。令 \(q=5^3,\ r=4,\ D=626,\ h=8\)。
+则 \(q^4\equiv-1\bmod D\)，三种斜率的四次幂也都同余于 \(-1\)。
+给定平移 \(c'\)，第四次迭代形如 \(i\mapsto-i+c''\)，
+所以至多两个下标能落在短轨道上。三种排列分别用 \(8,8,24\) 个点求和。
+这个例子检验共轭与符号，不使用渐近的 \(D\ge n^3\) 选参。

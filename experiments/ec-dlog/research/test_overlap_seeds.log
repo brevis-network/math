@@ -1,0 +1,8 @@
+Toeplitz 2x3: seeds=64 pair laws=28, miss frequencies=9/64,1/16,1/64,0
+Toeplitz 3x3: seeds=256 pair laws=28, miss frequencies=73/256,9/64,21/256,1/16,5/256,1/64,1/256,0
+Toeplitz 4x3: seeds=1024 pair laws=28, miss frequencies=585/1024,73/256,181/1024,9/64,89/1024,21/256,69/1024,1/16,21/1024,5/256,17/1024,1/64,5/1024,1/256,1/1024,0
+Toeplitz 1x6: seeds=128 pair laws=2016, miss frequencies=1/128,0
+Group 11 x 1, D=6: compared 124 two-sample probabilities, negative real parts=596
+Group 12 x 3, D=2: compared 124 two-sample probabilities, negative real parts=1564
+Group 15 x 5, D=6: compared 124 two-sample probabilities, negative real parts=4276
+Group 10 x 10, D=3: compared 124 two-sample probabilities, negative real parts=4640

@@ -1,0 +1,51 @@
+% Standalone supplement. Shared typography is read from paper/main.tex by build_supplement.py.
+\newcommand{\sectionmarktext}[1]{{\small\sffamily\bfseries\color{pine}#1}}
+\sectionmarktext{椭圆曲线离散对数\quad / \quad 研究补充稿}
+\hfill{\small\sffamily\color{slate}2026 年 12 月 14 日}\par
+\vspace{11pt}
+\begin{flushleft}
+{\fontsize{21pt}{29pt}\selectfont\sffamily\bfseries\color{navy}用短区间递归降低椭圆曲线\\[2pt]离散对数的时间常数}\par
+\vspace{8pt}
+{\large\color{pine}\sffamily 半整数频率、公共壳权与特征三的有理提升}
+\end{flushleft}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\medskip
+\noindent\textbf{结果与范围}\quad
+给定幂基表示的有限域 $\mathbb F_q$、其上任意光滑长 Weierstrass 曲线和有理点 $P,Q$，
+求 $[i]P=Q$ 的最小非负解，无解时报告无解。取 $n=3+\lceil\log_2 q\rceil$。
+本稿在原研究稿《有限域椭圆曲线离散对数的确定性次指数算法》的基础上，
+给出下表的确定性经典最坏位时间上界。表中不假设 GRH，也不要求输入点阶或因数分解。
+\begin{center}
+\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{输入范围}&\textbf{位时间}&\textbf{工作位数}&\textbf{证明位置}\\\midrule
+一般有限域 & $L_q[1/2,\sqrt{12}]$ & $2^{O(\sqrt n)}$ & 第一部分第 7 节\\
+特征三 & $L_q[1/2,\sqrt 6]$ & $2^{O(\sqrt n)}$ & 第二部分第 8 节\\
+特征二 & $L_q[1/2,\sqrt 6]$ & $2^{O(\sqrt n)}$ & 第三部分第 1 节\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+这里 $L_q[1/2,c]=\exp((c+o(1))\sqrt{\ln q\,\ln\ln q})$。
+一般情形的常数从 $3\sqrt2\approx4.243$ 降至 $\sqrt{12}\approx3.464$。
+这一估计没有预测实际运行时间。
+
+\subsection*{为什么能省去一部分求积成本}
+长区间按尺度分解。固定一组尺度后，先对高斯导数使用半整数频率网格，
+再用一次共同的插值把所有倒数组合成短几何和。由此产生的整数变量仍只出现在二次相位中。
+利用按平方和赋权的冗余表示，可以递归缩短这些区间，直到只需枚举一个小整数球。
+新变量和原格点合在一次完整格和中处理。在原稿的分块参数下，
+每个尺度组合的这部分开销降到 $2^{O(\sqrt n)}$。
+
+\subsection*{如何核查}
+第一部分依赖原稿附录 C 中的正定格高斯求值和附录 E 的公共壳权引理。
+其余输入规约、插值和中国剩余重构仍沿用原稿。
+第二部分说明特征三如何另行实现同时提升，包含端点出现极点的情况。
+第三部分说明与所给两篇参考稿的关系、验证覆盖和下一阶段的障碍。
+各部分的公式和节号分别从一开始。
+
+\medskip
+\noindent\textbf{研究状态}\quad
+本稿由 OpenAI Codex 辅助撰写，尚待外部独立复核。
+形式化只覆盖部分数学引理。文中没有给出一般曲线的 $L_q[1/3,O(1)]$ 算法。

@@ -1,0 +1,9 @@
+monomials k=5 h=5 trace=30 degree=10 line_degree=9
+monomials k=7 h=6 trace=62 degree=12 line_degree=12
+monomials k=11 h=7 trace=126 degree=14 line_degree=14
+k=5 h=5 J=1 roots=4 rank=9 nonzero_traces=[4, 6]
+k=7 h=6 J=1 roots=4 rank=11 nonzero_traces=[8, 6]
+k=11 h=5 J=1 roots=4 rank=9 nonzero_traces=[10, 12]
+k=5 h=10 J=2 roots=4 rank=19 nonzero_traces=[4, 4]
+k=7 h=10 J=2 roots=4 rank=19 nonzero_traces=[8, 8]
+PASS

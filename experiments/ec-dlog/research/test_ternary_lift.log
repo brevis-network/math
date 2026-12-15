@@ -1,0 +1,10 @@
+Controls passed for the nodal collision, zero mu and two exceptional abscissas
+ordinary s=2 shift=u scale orders=((0,),) L=1 N=1 leaf pole=0 degrees(d,C_num)=(21, 127)
+ordinary s=3 shift=u scale orders=((0, 0), (0,)) L=1 N=1 leaf pole=0 degrees(d,C_num)=(387, 1360)
+ordinary s=4 shift=u scale orders=((0, 0, 0), (0, 0), (0,)) L=1 N=1 leaf pole=0 degrees(d,C_num)=(6021, 18667)
+ordinary early collision s=3 shift=1 scale orders=((9, 9), (-6,)) L=31 N=40 leaf pole=3 degrees(d,C_num)=(225, 1606)
+ordinary late collision s=4 shift=u scale orders=((0, 0, 0), (0, 0), (3,)) L=7 N=10 leaf pole=3 degrees(d,C_num)=(5967, 18751)
+supersingular s=2 shift=u scale orders=((6,),) L=13 N=19 leaf pole=6 degrees(d,C_num)=(6, 166)
+supersingular s=3 shift=u scale orders=((18, 18), (-12,)) L=61 N=79 leaf pole=6 degrees(d,C_num)=(252, 2497)
+supersingular s=4 shift=u scale orders=((54, 54, 27), (-36, -36), (-12,)) L=193 N=247 leaf pole=6 degrees(d,C_num)=(5400, 32116)
+PASS  8 common rational lifts, 25 points, both endpoints and polynomial identities

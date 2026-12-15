@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>从一组零点到一个整数 | 椭圆曲线离散对数图解</title>
+<style>
+:root{--text:#18334a;--dim:#516878;--teal:#00695d;--bg:#f5f8f7;--line:#ccdadc;--wash:#e9f5f1;--blue:#365d99;--warm:#924816;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;color:var(--text);background:var(--bg)}
+main,header>div,footer{max-width:1000px;margin:auto;padding:0 26px}
+header{background:var(--white);border-top:5px solid var(--teal);border-bottom:1px solid var(--line);padding:32px 0}
+.cap,.chips,.row,.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cap,.row{justify-content:space-between}
+.cap,small,.dim,.note{font-size:.87rem;color:var(--dim)}
+.cap{font-weight:600;letter-spacing:.045em}
+h1,h2,h3{line-height:1.34;margin:0}
+h1{font-size:clamp(1.95rem,5vw,2.8rem);letter-spacing:-.02em;margin:18px 0 9px}
+h2{font-size:1.42rem;letter-spacing:-.015em}
+h3{font-size:1.07rem;margin:20px 0 9px}
+p{margin:12px 0}
+a{color:var(--teal);text-underline-offset:.2em}
+nav{margin-top:17px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.93rem}
+section{margin:24px 0;padding:28px 30px 25px;border:1px solid var(--line);background:white;border-radius:10px}
+.num{font-size:.86rem;font-weight:650;letter-spacing:.04em;color:var(--teal);margin-bottom:5px}
+section>p:first-of-type{margin-top:15px}
+.math{font:1.08em Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums}
+.formula{display:block;color:var(--teal);font-size:1.35rem;padding:8px 0;line-height:1.5}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.focus{padding:16px 19px;border-left:3px solid var(--teal);background:var(--wash);margin:16px 0}
+.focus p{margin:0}
+.note{margin:16px 0 0}
+strong{font-weight:680}
+button{appearance:none;border:1px solid #b6caca;background:white;color:var(--text);border-radius:6px;cursor:pointer;font:inherit;font-size:.94rem;line-height:1.45;padding:8px 14px}
+button[aria-pressed="true"]{color:#fff;background:var(--teal);border-color:var(--teal)}
+button:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #c67722;outline-offset:3px}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.95rem;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:middle}
+thead,th{background:var(--bg);font-size:.86rem;color:var(--dim);font-weight:600}
+td.numcell{text-align:center}
+.strong{color:var(--teal);font-weight:670}
+tbody tr[data-hit="1"]{background:var(--wash);color:var(--teal);font-weight:660}
+.strike td{text-decoration:line-through;color:#647686;background:#f6f8f8;font-weight:400}
+.stat{font:600 1.53rem/1.4 Georgia,serif;color:var(--teal);font-variant-numeric:lining-nums}
+.out{padding:16px 18px;background:var(--bg);border-radius:7px;border:1px solid var(--line);margin:14px 0 0}
+.out p{margin:6px 0 0}
+#pick{margin:14px 0}
+#pick button{font-weight:560;padding:11px 18px}
+#pick button[aria-pressed=true]::before{content:"✓ ";font-size:.85em}
+#digits{margin:18px 0 0}
+#digits button{min-width:116px}
+#digits .extra{margin-left:auto}
+#model{margin:16px 0}
+#model button{font-size:.9rem}
+#graph{display:block;width:100%;height:auto;max-height:363px;margin:6px auto 0}
+#graph text{font:14px system-ui,sans-serif;fill:var(--dim)}
+#graph .optimal{font-weight:bold;fill:var(--text)}
+.slider{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:15px;margin:15px 0 6px}
+input[type=range]{width:100%;min-width:0;accent-color:var(--teal);cursor:pointer}
+#alpha{font-variant-numeric:tabular-nums;min-width:4.7em;display:inline-block;text-align:right}
+#numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:15px 0;padding:15px 0;border-block:1px solid var(--line)}
+#numbers>div{padding:0 15px}
+#numbers>div+div{border-left:1px solid var(--line)}
+#numbers small{display:block;color:var(--dim)}
+#numbers span{display:block;margin-top:3px}
+.blue{color:var(--blue)}
+#modeltext{margin:0;min-height:3em}
+#modeltext strong{color:var(--warm)}
+#leg{font-size:.91rem;font-weight:650}
+.key{display:inline-block;height:0;width:24px;border-top:3px solid var(--teal);vertical-align:middle;margin-right:6px}
+.key.b{border-top:3px dashed var(--blue)}
+.key.c{border-top:2px dotted #b2672c}
+footer{padding-bottom:32px;font-size:.88rem;color:var(--dim)}
+ul{padding-left:1.3em}
+li{margin:7px 0}
+@media(max-width:650px){
+main,header>div,footer{padding-inline:14px}header{padding-block:19px}
+section{padding:19px 14px;margin:16px 0}.cols{grid-template-columns:1fr;gap:3px}
+h2{font-size:1.27rem}
+body{font-size:15.3px}
+td,th{padding:9px 5px;font-size:.82rem}
+#pick button,button,#model button{font-size:.84rem;padding:9px 10px}
+#digits button{min-width:0}
+#digits .extra{margin-left:0}
+#numbers>div{padding:0 8px}#numbers .stat{font-size:1.24rem}#numbers small{font-size:.76rem}
+.slider{gap:8px}.slider button{grid-column:1/-1}
+#graph text{font-size:13px}
+#leg{gap:6px 13px;font-size:.78rem}
+.formula{font-size:1.17rem} .cap{gap:6px}
+}
+@media print{body{background:white}section{break-inside:avoid}.slider,nav{display:none}button[aria-pressed=true]{color:var(--teal);font-weight:bold}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="cap"><span>研究解读　/　椭圆曲线离散对数</span><span>Kaiyi Zhang　·　Tsinghua University</span></div>
+<h1>从一组零点到一个整数</h1>
+<p>为什么正确答案会被加成零？怎样找回它？为什么一般求解与成员判定的时间常数不同？</p>
+<div class="focus"><p>当前稿件提出一般求解的候选主常数为 <strong>√12 ≈ 3.464</strong>。特征至少五时，常数 <strong>2</strong> 对应另外三项任务。全文以 AI 生成为主，完整论证仍待独立审阅。</p></div>
+<nav><a href="#cancel">权重与抵消</a><a href="#recover">逐位恢复</a><a href="#cost">主常数计算</a><a href="#decision">判定和求解</a></nav>
+</div></header>
+<main>
+<section id="cancel">
+<div class="num">01　/　英文稿第 2 节</div>
+<h2>三个正确下标，加起来也是零</h2>
+<p>固定曲线 <span class="math">y² = x³ + x + 1</span>，所有坐标按 13 取余。点 <span class="math">P = (4, 2)</span> 的阶为 9。先问哪些整数 <i>i</i> 让 <span class="math">[i]P = O</span>，其中 <i>O</i> 是群的单位元。</p>
+<p>论文构造一个域元素 Ω(i)。在这个例子里，只有 9 的倍数才有非零权重。下表的三项来自同一条端点链 0、1、4、9，取相邻端点之差 1、3、5。权重取三项之和对 13 的余数。</p>
+<div class="table"><table>
+<thead><tr><th>下标 i</th><th>第 1 项</th><th>第 2 项</th><th>第 3 项</th><th>Ω(i)</th></tr></thead>
+<tbody>
+<tr data-hit="1"><td>0</td><td>4</td><td>12</td><td>7</td><td>10</td></tr>
+<tr><td>1</td><td>12</td><td>9</td><td>5</td><td>0</td></tr>
+<tr><td>8</td><td>9</td><td>4</td><td>0</td><td>0</td></tr>
+<tr data-hit="1"><td>9</td><td>12</td><td>10</td><td>8</td><td>4</td></tr>
+<tr data-hit="1"><td>18</td><td>10</td><td>4</td><td>11</td><td>12</td></tr>
+</tbody></table></div>
+<h3>点击下标，选择参加求和的正确项</h3>
+<div id="pick" class="chips" role="group" aria-label="参加求和的下标">
+<button data-w="10" aria-pressed="true">i = 0</button><button data-w="4" aria-pressed="true">i = 9</button><button data-w="12" aria-pressed="true">i = 18</button>
+</div>
+<div class="out" aria-live="polite"><div id="expr" class="stat">10 + 4 + 12 ≡ 0 (mod 13)</div><p id="comment">三个正确项恰好抵消。仅凭这一次求和就报告无解，会得出错误结论。</p></div>
+<p class="note">表格前四行取自英文稿例 2.3，末行按同一公式补算。在下标 8，计算中有一个中间因子为零，正则化避免了除以这个因子。</p>
+</section>
+<section id="recover">
+<div class="num">02　/　英文稿第 3 节</div>
+<h2>只让一个解留在一次求和里</h2>
+<p>现在改求 <span class="math">[i]P = Q</span>，固定 <span class="math">Q = (11, 2)</span>。用两个有符号数位表示 <span class="math">i = x₀ + 5x₁</span>。选择平方和 <span class="math">x₀² + x₁² = 2</span>，恰好留下四组数位。这里采用两点椭圆网，权重记作 Ω(i, −1)。</p>
+<div class="table"><table id="digitsTable">
+<thead><tr><th>低位 x₀</th><th>高位 x₁</th><th>下标 i</th><th>三个加数</th><th>权重</th></tr></thead>
+<tbody>
+<tr data-lo="-1" data-hi="-1" data-w="0"><td>−1</td><td>−1</td><td>−6</td><td>6 + 7 + 0</td><td>0</td></tr>
+<tr data-lo="-1" data-hi="1" data-w="8" data-hit="1"><td>−1</td><td>1</td><td>4</td><td>11 + 7 + 3</td><td>8</td></tr>
+<tr data-lo="1" data-hi="-1" data-w="0"><td>1</td><td>−1</td><td>−4</td><td>11 + 5 + 10</td><td>0</td></tr>
+<tr data-lo="1" data-hi="1" data-w="0"><td>1</td><td>1</td><td>6</td><td>0 + 2 + 11</td><td>0</td></tr>
+</tbody></table></div>
+<div id="digits" class="toolbar" role="group" aria-label="分组选取高位和低位">
+<button data-choice="all" aria-pressed="true">全部</button><button data-choice="negative" aria-pressed="false">高位 −1</button><button data-choice="positive" aria-pressed="false">高位 +1</button><button data-choice="keep" aria-pressed="false" class="extra">再选低位 −1</button>
+</div>
+<div class="out" aria-live="polite"><div id="sum" class="stat"></div><p id="step"></p></div>
+<p class="note">这是示意数位恢复的固定小例。论文对小阶输入实际会直接枚举。一般证明要安排一组中心与平方长度，使得有解时至少一次查询恰有一个非零项。这里手工挑选的平方长度只演示其中一次查询。</p>
+</section>
+<section id="cost">
+<div class="num">03　/　英文稿第 7 至 9 节</div>
+<h2>为什么把常数降到 √12？</h2>
+<p>记 <span class="math">X = √(n log₂ n)</span>。分块数约为 <span class="math">d = t√(n / log₂ n)</span>，块的规模满足 <span class="math">log₂ Y ≈ X / t</span>。把每项耗时取二进对数再除以 X 后，比较以下两个主项。</p>
+<div class="cols"><div><h3>联合求和</h3><span class="formula math">Y<sup>A</sup> n<sup>vd</sup>　→　A/t + vt</span>一般求解中 A = 2 + 4。原域插值占 2 个幂次，低层频率组合占 4 个幂次。</div><div><h3>预处理与重算</h3><span class="formula math">Y<sup>R</sup>　→　R/t</span>为节省工作空间，部分长表的内容按需重算。这笔费用单独相加，取主指数时比较较大值。</div></div>
+<h3>选择一种费用模型</h3>
+<div class="chips" id="model" role="group" aria-label="费用模型">
+<button data-model="old" aria-pressed="false">原稿 3√2</button><button data-model="now" aria-pressed="true">整合稿 √12</button><button data-model="r" aria-pressed="false">只减重算</button><button data-model="five" aria-pressed="false">只把 A 降到 5</button><button data-model="ten" aria-pressed="false">目标 √10</button><button data-model="target" aria-pressed="false">目标 3</button><button data-model="decision" aria-pressed="false">判定 2</button>
+</div>
+<p id="modeltext"></p>
+<div class="chips" id="leg"><span><i class="key"></i>联合求和</span><span><i class="key b"></i>独立重算</span><span><i class="key c"></i>当前 t</span></div>
+<svg id="graph" viewBox="0 0 720 300" role="img" aria-label="两项主常数随分块参数变化的折线图"></svg>
+<div class="slider"><label for="t">分块参数 <i>t</i> <b id="alpha"></b></label><input id="t" type="range" min="1.6" max="5.2" step="0.0001"><button id="best">取最优参数</button></div>
+<div id="numbers" aria-live="polite"><div><small>联合求和</small><span id="value1" class="stat"></span></div><div><small>独立重算</small><span id="value2" class="stat blue"></span></div><div><small>两者较大值 c</small><span id="value" class="stat"></span></div></div>
+<div id="reading" class="note"></div>
+<p class="note">图示只比较渐近上界中的主常数，省略低阶项。横轴改变分块参数，不代表实际运行时间。标有假设的模型供推演使用。</p>
+</section>
+<section id="decision">
+<div class="num">04　/　英文稿第 10 至 13 节</div>
+<h2>为什么 2 还不能替代 √12？</h2>
+<p>设 H 是 P 生成的循环子群。若 Q 属于 H，那么对任意整数 j，Q − [j]P 仍在 H 中。逐个改变 j 询问这条成员关系，每次都会得到同一答案。</p>
+<table><thead><tr><th>问题</th><th>上述小例的答案</th></tr></thead><tbody>
+<tr><td>Q 是 P 的某个倍点吗？</td><td>是</td></tr>
+<tr><td>9 恰好是 P 的阶吗？</td><td>是</td></tr>
+<tr><td>Q 经过商映射后是什么？</td><td>商曲线的原点</td></tr>
+<tr data-hit="1"><td>最小非负的倍数是多少？</td><td>4</td></tr>
+</tbody></table>
+<p>前两项判定和第三项求值属于英文稿定理 1.2。它们的候选常数 2 适用于特征至少五，第三项还要求给出真实点阶。最后一项才是定理 1.1 的一般搜索任务。这里没有证明任何复杂度下界。</p>
+<h3>核验范围</h3>
+<p>两轮审计共有 104 个不同的 Lean 模块，另有 117 组固定样例。完整算法和位复杂度尚未全部形式化。按作者声明，本版尚无任何部分同时经人类核查并理解。</p>
+</section>
+</main>
+<footer>本页可以离线运行。示例数值以合流行列式和除法多项式核对。费用式取自英文稿第 9 节和项目中的主常数路线图。页面不读取外部数据。</footer>
+<script>
+"use strict";
+const id=x=>document.getElementById(x);
+const active=x=>x.getAttribute("aria-pressed")==="true";
+function choose(parent,target){
+ for(const b of id(parent).querySelectorAll("button")) b.setAttribute("aria-pressed",String(b===target));
+}
+for(const b of id("pick").querySelectorAll("button")){
+ b.onclick=()=>{
+  b.setAttribute("aria-pressed",String(!active(b)));
+  const weights=[...id("pick").querySelectorAll("button")].filter(active).map(x=>Number(x.dataset.w));
+  const s=weights.reduce((a,b)=>a+b,0)%13;
+  id("expr").textContent=weights.length?weights.join(" + ")+" ≡ "+s+" (mod 13)":"空集的和为 0";
+  id("comment").textContent=!weights.length?"当前没有选中任何正确项，结果也是零。":s===0?"三个正确项恰好抵消。仅凭这一次求和就报告无解，会得出错误结论。":"和非零，能确定选中的下标里至少有一个解。";
+ };
+}
+const stages={
+ all:"总和非零，至少有一个解。先按高位的两个可能值分组。",
+ negative:"这个分组的和为零。另一组必定非零，选择高位 +1 继续。",
+ positive:"高位 +1 这个分组的和为 8，再把两个低位分别求和。",
+ keep:"留下的低位是 −1，高位是 +1。于是 i = −1 + 5 × 1 = 4，直接验算 [4]P = (11, 2) = Q。点阶为 9，故 4 是最小非负解。"
+};
+function selectStage(b){
+ const name=b.dataset.choice;choose("digits",b);
+ const w=[];
+ for(const r of id("digitsTable").querySelectorAll("tbody tr")){
+  const x=r.dataset;
+  const ok=name==="all"||(name==="negative"&&x.hi==="-1")||(name==="positive"&&x.hi==="1")||(name==="keep"&&x.hi==="1"&&x.lo==="-1");
+  r.classList.toggle("strike",!ok); if(ok)w.push(+x.w);
+ }
+ id("sum").textContent=w.join(" + ")+" ≡ "+w.reduce((a,b)=>a+b,0)%13+" (mod 13)";
+ id("step").textContent=stages[name];
+}
+for(const b of id("digits").querySelectorAll("button")) b.onclick=()=>selectStage(b);
+selectStage(id("digits").querySelector("button"));
+const models={
+ old:[6,.75,12,"早期中文稿的候选估计。成对处理窗口，v = 3/4。"],
+ now:[6,.5,12,"当前一般求解的候选估计。窗口联合求和把 v 降到 1/2。"],
+ r:[6,.5,8,"假设｜把 R 从 12 降到 8，其余不变，联合求和的最小值仍然是 √12。"],
+ five:[5,.5,12,"假设｜只把 A 降到 5，保留 R = 12，仍略高于近期目标 √10。"],
+ ten:[5,.5,10,"假设｜若把 A 降到 5，同时让 R 不超过 10，就能达到近期目标 √10。"],
+ target:[4,.5,12,"假设｜若能把 A 降到 4 并维持其余开销，t = 4 时达到主目标 3。"],
+ decision:[2,.5,0,"不同任务｜特征至少五的判定及已知阶求值。剩余独立费用在此尺度上的主常数为 0。"]
+};
+let cfg=models.now;
+const fixed=x=>x.toFixed(4);
+const best=()=>Math.sqrt(Math.max(cfg[0],cfg[2]-cfg[0])/cfg[1]);
+const f=t=>cfg[0]/t+cfg[1]*t,g=t=>cfg[2]/t;
+function show(t){
+ const a=f(t),b=g(t),opt=best();
+ id("alpha").textContent=fixed(t);
+ id("value1").textContent=fixed(a);id("value2").textContent=fixed(b);id("value").textContent=fixed(Math.max(a,b));
+ id("reading").textContent="本模型在 t ≈ "+fixed(opt)+" 时得到最小上界 "+fixed(Math.max(f(opt),g(opt)))+"。"+(Math.abs(a-b)<.0001?"当前两项相等。":a>b?"当前由联合求和决定。":"当前由独立重算决定。");
+ const compact=id("graph").clientWidth<530, width=compact?380:720;
+ id("graph").setAttribute("viewBox","0 0 "+width+" 300");
+ const x=t=>44+(t-1.6)/3.6*(width-74),y=c=>260-c/8*229;
+ let lines="";
+ for(let i=0;i<=8;i+=2){
+  lines+='<path d="M44 '+y(i)+'H'+(width-30)+'" stroke="#cedbdd"/><text x="33" y="'+(y(i)+5)+'" text-anchor="end">'+i+'</text>';
+ }
+ for(const z of (compact?[1.6,2,2.5,3,3.5,4,4.5,5]:[1.6,2,2.5,3,3.5,4,4.5,5,5.2]))lines+='<text x="'+x(z)+'" y="281" text-anchor="middle">'+z+"</text>";
+ lines+='<text x="27" y="19" font-style="italic">c</text><text x="'+(width-10)+'" y="282" font-style="italic">t</text>';
+ function curve(fun,color,dash){
+  let d="";for(let i=0;i<=360;i++){let z=1.6+i/100;d+=(i?"L":"M")+x(z)+","+y(fun(z))}
+  return '<path d="'+d+'" stroke="'+color+'" stroke-width="3" fill="none" stroke-dasharray="'+dash+'"/>';
+ }
+ lines+=curve(g,"#365d99","8 6")+curve(f,"#00695d","none");
+ lines+='<path d="M'+x(t)+' 23V260" stroke-dasharray="3 4" stroke="#b2672c" stroke-width="2"/>';
+ for (const [v,c] of [[b,"#365d99"],[a,"#00695d"]]) lines+='<circle cx="'+x(t)+'" cy="'+y(v)+'" r="5.5" fill="'+c+'" stroke="white" stroke-width="2"/>';
+ const xpos=x(opt),ypos=y(Math.max(f(opt),g(opt)));
+ lines+='<circle cx="'+xpos+'" cy="'+ypos+'" r="8" fill="none" stroke="#19374a" stroke-width="1.5"/><text class="optimal" x="'+(xpos+13)+'" y="'+(ypos-11)+'">最优 '+fixed(Math.max(f(opt),g(opt)))+"</text>";
+ id("graph").innerHTML=lines;
+}
+function reset(){
+ id("t").value=best();show(best());
+}
+function setModel(btn){
+ choose("model",btn);cfg=models[btn.dataset.model];
+ id("modeltext").textContent=cfg[3]+"   (A, v, R) = ("+cfg.slice(0,3).join(", ")+")";reset();
+}
+for(const btn of id("model").querySelectorAll("button"))btn.onclick=()=>setModel(btn);
+id("t").oninput=e=>show(+e.target.value);
+id("best").onclick=reset;
+window.addEventListener("resize",()=>show(+id("t").value));
+setModel(id("model").querySelector('[data-model="now"]'));
+</script>
+</body>
+</html>
+

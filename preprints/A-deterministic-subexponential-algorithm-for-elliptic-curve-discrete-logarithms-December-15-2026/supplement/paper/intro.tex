@@ -1,0 +1,118 @@
+\noindent{\small\sffamily\bfseries\color{pine} 研究稿\hspace{1em} / \hspace{1em}待独立复核}
+\hfill{\small\sffamily\color{slate}\revdate}\par
+\vspace{5pt}
+{\centering\bfseries\sffamily\color{navy}
+\fontsize{19.5pt}{29pt}\selectfont
+有限域椭圆曲线离散对数的确定性次指数算法\par}
+\vspace{3pt}
+{\centering\color{slate}\large 椭圆网的零点判别、Tate 曲线与格高斯和\par}
+\vspace{8pt}
+\noindent\textcolor{rulecol}{\rule{\linewidth}{0.8pt}}
+\begin{list}{}{\leftmargin=0.9em\rightmargin=0.9em\topsep=4pt\parsep=2pt}
+\item\small
+\textbf{\textcolor{pine}{摘要}}\enspace
+对显式有限域 $\F_q$ 上的椭圆曲线，本文研究用确定性经典算法求解 $[i]P=Q$。
+主证明给出 $L_q[1/2,O(1)]$ 最坏情形位时间和多项式工作空间。
+核心是构造只在解处非零的椭圆网权重。在至多含一个解的区间上，域中的权重和即可判定是否有解。
+将标量分块后，在同一条结点三次曲线附近展开全部网函数，
+每个倍乘商只增加三个整数变量，所有幂指数仍至多二次。
+再用辅助素数、插值和格高斯和恢复精确值。证明不依赖 GRH、整数光滑性或张量收缩猜想。
+
+进一步的推导给出两组界。以 $2^{O(\sqrt{\log q})}$ 工作位可得时间主常数 $3\sqrt2$。
+以 $(\log q)^{O(1)}$ 工作位可得主常数 $\sqrt{24}+\sqrt{80}$。两者均为渐近估计。
+\end{list}
+\noindent\textcolor{rulecol}{\rule{\linewidth}{0.45pt}}
+\section{问题与结论}\label{sec:intro}
+设 $p$ 是素数，$f\in\F_p[T]$ 为 $m$ 次首一不可约多项式，$q=p^m$。
+使用 $\F_q=\F_p[T]/(f)$ 的幂基，所有整数用二进制给出。考虑光滑长 Weierstrass 方程
+\begin{equation}
+ E:\quad y^2+(a_1x+a_3)y=x^3+a_2x^2+a_4x+a_6.
+ \label{eq:curve}
+\end{equation}
+记无穷远点为 $O$。对正实数 $c$ 采用记号
+\[
+ L_q[1/2,c]=\exp\big((c+o(1))\sqrt{\ln q\,\ln\ln q}\big).
+\]
+界中的位时间包括预计算、数值近似、舍入和重构。
+\begin{theorem}\label{thm:main}
+给定上述域、曲线及 $P,Q\in E(\F_q)$，可确定性地返回满足 $[i]P=Q$ 的最小非负整数
+$i$，若无解则返回 $\bot$。令 $n=3+\lceil\log_2 q\rceil$，则在多带图灵机上
+\[
+ \log_2(\text{位时间})=O(\sqrt{n\log_2 n}),\qquad
+ \text{工作位数}=n^{O(1)}.
+\]
+不要求给出 $P$ 的阶、群阶的分解或 $Q\in\langle P\rangle$ 的承诺。
+\end{theorem}
+\noindent
+\textbf{证明状态。}\enspace 本文为待独立同行复核的研究稿。
+主定理的证明只需第~\ref{sec:net} 至~\ref{sec:algorithm} 节和附录~\ref{sec:quadratic}。
+若已知基点阶 $r$，推论~\ref{cor:subgroup}、\ref{cor:annihilator} 将次指数部分的参数降到 $\log r$。
+附录~\ref{sec:checks} 列出已用 Lean 验证的环节和固定样例的范围。
+
+\subsection{证明思路和参数}
+先看一个能判定单个下标的表达式。设 $M$ 是奇数，$p\nmid M$，
+且 $[M]P=[M]Q=O$，$P,Q$ 为横坐标互异的非零点。若 $V=(i,-1)$，
+对应的椭圆网值 $W_V$ 恰在 $[i]P=Q$ 时为零。
+在通用曲线上先看 $W_{MV}/W_V$，并把这个商延拓到 $W_V=0$。
+专门化后，商只在目标位置非零。直接写出这一商需要处理下标 $M$，以及形式次数约为 $M^2$ 的除法多项式。
+
+式~\eqref{eq:gate} 将下标 $M$ 拆为若干增量，每个增量的商可分成低倍乘商的乘积。
+式~\eqref{eq:four} 将这些商用同一个形式参数展开，因而可以联合求和。
+
+取分块数与进制为
+\begin{equation}
+ d=\left\lceil\sqrt{n/\lceil\log_2 n\rceil}\right\rceil,\qquad
+ B=2^{\lceil n/d\rceil}+1 .
+ \label{eq:budget}
+\end{equation}
+则 $B$ 为奇数，$B^d>2^n>\#E(\F_q)+1$，最后一个不等式由 Hasse 界给出。
+所有代价归入以下两类。
+\begin{center}
+\begin{tabular}{@{}p{.32\linewidth}p{.39\linewidth}l@{}}
+\toprule
+\textbf{计算环节} & \textbf{关键参数} & \textbf{代价上界}\\
+\midrule
+消去大下标与分支重构 & 插值次数、高度位数、辅助素数均为 $(nB)^{O(1)}$ & $2^{O(d)}(nB)^{O(1)}$\\
+每次辅助域求和的解析部分 & $O(d)$ 个变量，边长的对数和精度位数均为 $n^{O(1)}$ & $n^{O(d)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+要点是避免对 $d$ 个指数或 $d$ 次插值各枚举 $B$ 种选择。
+第~\ref{sec:net}、\ref{sec:support} 节建立代数判据，第~\ref{sec:tate}、\ref{sec:arithmetic} 节证明联合求和界，
+第~\ref{sec:algorithm} 节给出一般输入的规约并合计成本。附录~\ref{sec:quadratic} 单独证明解析部分。
+
+\subsection{时间与空间的不同取舍}
+下表各行同时满足所列时间和空间上界，主常数指 $L_q[1/2,c]$ 中的 $c$。
+令 $X=\sqrt{n\log_2 n}$。附录~\ref{sec:poly} 的证明沿用逐点插值与连续积分，
+不需要附录~\ref{sec:residue} 的模形式引理。
+\begin{center}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+\textbf{定理} & \textbf{关键步骤} & \textbf{主常数} & \textbf{工作位数}\\
+\midrule
+\ref{thm:dense} & 连续中心积分与平方公式 & $8\sqrt6$ & $2^{O(X)}$\\
+\ref{thm:balls} & 最短表示、带符号的锥和 & $6$ & $2^{O(X)}$\\
+\ref{thm:direct} & 原域插值与短乘子 & $\sqrt{30}$ & $2^{O(X)}$\\
+\ref{thm:residue} & 剩余类的公共壳权 & $3\sqrt2$ & $2^{O(X)}$\\
+\ref{thm:lessspace} & 逐点重算与格表 & $3\sqrt2$ & $2^{O(\sqrt n)}$\\
+\ref{thm:lessspace} & 逐点重算与整数盒 & $18$ & $n^{O(1)}$\\
+\ref{thm:poly} & 进位分离与分圆多项式 & $\sqrt{24}+\sqrt{80}$ & $n^{O(1)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{与相关工作的关系}
+Zhang 的有限域乘法群参考稿~\cite{zhang} 用几何级数统计前缀解数，提出数字基提升、辅助素数下的傅里叶反演和格高斯和算法。
+在椭圆曲线上，若在两个数字向量的双线性组合上取网值，网的二次尺度会产生四次幂指数。
+本稿的加权判据只对一个标量分块。新增的 theta 求和变量与原变量的乘积仍是二次项。
+附录~\ref{sec:quadratic} 采用参考稿的部分 Poisson 求和思路，并给出一般二次型所需的扩展。
+
+为说明量级，记 $b=\lceil\log_2 p\rceil$。Akshima 等~\cite{akshima} 的推论 2
+在其收缩结果的前提下，对 $p>3$、已知 $\ord(P)$ 且保证 $Q\in\langle P\rangle$
+的素域输入给出期望 $2^{O(b/(\log b)^{1/4})}$ 时间。
+Liu、Zhang 与 Ren~\cite{lzr} 的定理 1.1 在相应构造假设下给出素数阶曲线的确定性
+$2^{O(b/\sqrt{\log\log b})}$ 上界。Saroha~\cite[定理 6.1]{saroha}
+在同一假设下将此结论扩展到一般素域曲线及成员判定，并讨论参数阈值。
+从这些界还不能推出指数为 $O(\sqrt{b\log b})$ 的上界。
+本文不调用这些算法。Diem~\cite{diem} 对扩域的算法和配对转移有各自的参数条件。
+下文没有限制嵌入度，亦无须实际构造包含所有 $M$ 次单位根的域。

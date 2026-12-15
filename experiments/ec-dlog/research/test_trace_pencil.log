@@ -1,0 +1,11 @@
+k=5 h=3 fixed=2 branches=18 rank=5 traces=[6, 4]
+k=5 h=3 fixed=2 branches=18 rank=5 traces=[6, 4]
+k=7 h=3 fixed=2 branches=18 rank=5 traces=[7, 7]
+k=7 h=3 fixed=2 branches=18 rank=5 traces=[7, 7]
+k=5 h=4 fixed=2 branches=24 rank=7 traces=[6, 4]
+k=5 h=4 fixed=2 branches=24 rank=7 traces=[4, 6]
+k=5 h=5 fixed=2 branches=30 rank=9 traces=[4, 6]
+k=5 h=5 fixed=2 branches=30 rank=9 traces=[6, 4]
+k=7 h=5 fixed=2 branches=30 rank=9 traces=[7, 7]
+k=7 h=5 fixed=2 branches=30 rank=9 traces=[7, 7]
+PASS

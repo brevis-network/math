@@ -1,0 +1,9 @@
+M= 6 s=12 d=1 rank=1 genus=1 twist=0 samples=1 order=64 * 1 * 1
+M=12 s=16 d=3 rank=3 genus=4 twist=1 samples=2 order=2 * 2045 * 1
+M=24 s=16 d=3 rank=3 genus=4 twist=0 samples=2 order=4 * 4195569 * 1
+M=14 s=14 d=2 rank=2 genus=3 twist=0 samples=1 order=8 * 2059 * 1
+M=21 s=14 d=3 rank=2 genus=3 twist=1 samples=3 order=2 * 149597 * 7
+M=25 s=20 d=5 rank=4 genus=15 twist=0 samples=1 order=4 * 8389711 * 1
+M=54 s=18 d=6 rank=4 genus=15 twist=1 samples=2 order=2 * 9007199149062277 * 1
+M=28 s=24 d=7 rank=6 genus=49 twist=0 samples=2 order=16 * 578579 * 29
+PASS

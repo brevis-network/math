@@ -1,0 +1,9 @@
+Digit degree bounds: 53090
+q=  64 p= 2 K= 7 P= 8 roots=6 signed_powers=84 branch_weights=24 output=9
+q=  81 p= 3 K= 6 P= 9 roots=6 signed_powers=84 branch_weights=24 output=8
+q= 125 p= 5 K= 5 P=25 roots=6 signed_powers=84 branch_weights=24 output=7
+q= 343 p= 7 K= 5 P= 7 roots=6 signed_powers=84 branch_weights=24 output=7
+q= 121 p=11 K= 5 P=11 roots=6 signed_powers=84 branch_weights=24 output=7
+q= 169 p=13 K= 5 P=13 roots=6 signed_powers=84 branch_weights=24 output=7
+q= 289 p=17 K= 5 P=17 roots=6 signed_powers=84 branch_weights=24 output=7
+PASS

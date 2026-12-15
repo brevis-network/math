@@ -1,0 +1,16 @@
+p 113 r 5 M 5 a (1, 2) rows 16 accept 2 reject 6
+p 113 r 5 M 15 a (1, 1, 2, 3) rows 256 accept 2 reject 6
+p 19 r 9 M 9 a (1, 2, 2) rows 64 accept 6 reject 6
+p 19 r 9 M 27 a (1, 1, 5) rows 64 accept 6 reject 6
+p 31 r 15 M 15 a (1, 1, 2, 3) rows 256 accept 12 reject 6
+p 31 r 15 M 45 a (1, 2, 2, 6) rows 256 accept 12 reject 6
+p 5 r 7 M 7 a (1, 1, 1, 2) rows 256 accept 4 reject 6
+p 5 r 7 M 21 a (1, 2, 4) rows 64 accept 4 reject 6
+p 41 r 21 M 21 a (1, 2, 4) rows 64 accept 18 reject 6
+p 41 r 21 M 63 a (1, 1, 5, 6) rows 256 accept 18 reject 6
+p 101 r 25 M 25 a (1, 2, 2, 4) rows 256 accept 22 reject 6
+p 101 r 25 M 75 a (1, 5, 7) rows 64 accept 22 reject 6
+total (128, 72, 32768)
+off subgroup 47 r 53 M 901 nonzero 4
+off subgroup 59 r 53 M 901 nonzero 4
+PASS

@@ -1,0 +1,69 @@
+\pdfbookmark[0]{三种保证与适用域}{opening}
+\noindent{\small\bfseries\sffamily\color{pine}有限域与椭圆曲线\qquad 主常数研究续稿}
+\hfill {\small\sffamily\color{slate}2026 年 12 月 15 日}\par
+\vspace{14pt}
+\begin{flushleft}
+{\fontsize{21pt}{27pt}\selectfont\bfseries\sffamily\color{navy}
+从有限域点表到短整数关系}\par
+\vspace{5pt}
+{\large\sffamily\color{pine}同构类计数、子域与共用平方根的点表}\par
+\end{flushleft}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\smallskip
+给定显式有限域 $\mathbb F_q$、光滑长 Weierstrass 曲线和原域两点 $P,Q$，求 $[i]P=Q$ 的最小非负解或判定无解。本文设 $q=p^m$，$p\ge5$，定义
+\[
+      n=3+\lceil\log_2 q\rceil,\quad s=\lceil\sqrt n\rceil,\quad
+      X=\sqrt{n\log_2 n}.
+\]
+沿用前稿《椭圆曲线离散对数的时间主常数》的网值计数和关系格恢复。甲、乙给出经典确定性位时间 $2^{(\sqrt6+o(1))X}$，工作位 $2^{O(\sqrt n)}$。无需事先给出点阶、群阶分解或子群承诺，未用 GRH。
+
+\section*{先看域，再看曲线}
+\begin{description}[leftmargin=0pt,labelwidth=0pt,labelsep=0pt,style=nextline,itemsep=6pt]
+\item[\color{pine}甲\quad 在每个可用域中计算例外数]
+若 $\log_2p=O(\sqrt n)$，可以在所述预算内检查曲线。每个这样的域上至多 $O(q2^{-40\sqrt n})$ 个同构类可能不通过。通过后，同一条曲线上所有点对都适用。第一至四部分建立这项结论。
+\item[\color{pine}乙\quad 有合适子域时去掉全部例外]
+若存在子域 $\mathbb F_k$ 满足 $4s\le\log_2 k\le C s$，其中 $C$ 为固定常数，则给出每条曲线的候选界。第五至九部分证明这一加强。它没有额外的群阶或二扭点条件。
+\item[\color{pine}丙\quad 小特征下每条曲线的随机选点]
+若 $\log_2p=O(\sqrt n)$，用 $2n$ 个随机位，失败概率至多 $2^{-2s}$。失败时重试，期望时间与甲同阶。第十至十三部分说明非一致及依赖电路下界假设的确定性推论。
+\end{description}
+
+\section*{两种域的例子}
+固定 $p\ge5$。若 $m=b^2$ 且 $5\mid b$，可用 $k=p^{5b}$，故乙适用。若 $m$ 取趋于无穷的素数，则子域大小只有 $p,q$ 两种选择，甲、丙仍然适用。大素域不满足上述域条件。
+\par\medskip
+\noindent{\small\color{slate}
+这是手写候选证明。一般曲线的手写基准仍为 $\sqrt{12}$，降低到 $3$ 仍是主要目标。
+文中各部分独立编号。最后一页列出可复核的代数引理、测试内容和证明边界。
+本稿由 OpenAI Codex 辅助撰写，待独立复核。}
+
+\clearpage
+\pdfbookmark[0]{两项前提与阅读顺序}{interface}
+\noindent{\Large\sffamily\bfseries\color{navy}两项前提与阅读顺序}\par
+\vspace{5pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\smallskip
+记 $D_*=2^{O(\sqrt n)}$，不同位置的常数可以不同。给一列原域点 $R_1,\ldots,R_s$，用
+$A(z)=\sum_j[z_j]R_j$ 表示群中的整数线性组合。全文反复使用以下两项前稿结论。
+
+\section*{前稿第二部分的关系格接口}
+取有常数上界的正整数 $c_0$。所需检查为
+\[
+     0\ne z\in\mathbb Z^s,\quad A(z)=O
+     \quad\Longrightarrow\quad
+     \|z\|>\sqrt s\,2^{\lceil n/s\rceil-c_0}.
+\]
+点表不需要由用户基点生成。计数子程序按模 $p$ 给出下列整数系统的解数。
+\[
+ \|w\|^2=J,\qquad A(z)=T,\qquad C_0(w)\equiv e\pmod M,
+                 \qquad C_i(w)\in I_i\quad (1\le i\le 2).
+\]
+$w$ 除 $z$ 外可有 $O(\sqrt n)$ 个辅助整数，$J,M\le D_*$，各 $C_i$ 为整仿射式，区间和输入数据位长为多项式。最小非空球壳上的点在关系格模二倍关系格的每个类中至多一个，用短线性同余隔离其代表。检查通过则可恢复所有整数关系，并在小商群上完成最小解的恢复。全部调用次数至多 $D_*$。
+
+\section*{前稿第五部分的网值计数}
+取 $d_0\sim\sqrt6\sqrt{n/\log_2 n}$，$Y_0=2^{n/d_0}$。将 $q-1$ 次幂按 Frobenius 分成 $d_0$ 块，要求每块点表都能从共同参数 $S=1$ 连到 $S=0$ 的分裂结点。整组辅助根的秩乘积、各有理式次数及零极阶均需在 $D_*$ 内。主求和用 $Y_0$ 量级的插值轴和 $Y_0^2$ 量级的壳频率，另以五轴顺序留数重算固定幂底。位时间为
+\[
+                Y_0^{3+o(1)}n^{(1/2+o(1))d_0}+Y_0^{6+o(1)} .
+\]
+各部分分别核对这一接口的几何条件。取 $\log_2$ 后两项的主常数都为 $\sqrt6$。
+
+\section*{三条证明怎样衔接}
+第一、二部分提供点表及连接公式。第三、四部分从不同平移的几何覆盖和高度估计推出甲。第五部分将短关系检查用于逐列搜索。第六、七部分处理有非零有理二扭点的曲线。第八部分的超平面束搜点独立成立，第九部分将它与第四、五、七部分的公式合用，完成乙的最后一种根排列。第十部分另用一条次数六的映射，同时控制整张表的字符均值及提升次数。第十一部分核算选表代价。第十二、十三部分减少随机参数，证明大多数选择都能直接使用。

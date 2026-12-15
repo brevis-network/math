@@ -1,0 +1,73 @@
+p 113 r 5 M 5 a (1, 2) at zero 0 at steps 0 large 1 rows 8
+p 113 r 5 M 15 a (1, 1, 2, 3) at zero 1 at steps 111 large 1 rows 4
+p 113 r 5 M 25 a (1, 2, 2, 4) at zero 1 at steps 111 large 1 rows 4
+p 113 r 5 M 35 a (1, 3, 5) at zero 1 at steps 11 large 0 rows 19
+p 31 r 37 M 37 a (1, 6) at zero 0 at steps 0 large 1 rows 8
+p 31 r 37 M 111 a (1, 1, 3, 10) at zero 1 at steps 111 large 1 rows 4
+p 31 r 37 M 185 a (1, 2, 6, 12) at zero 1 at steps 111 large 1 rows 10
+p 31 r 37 M 259 a (1, 1, 1, 16) at zero 1 at steps 111 large 0 rows 52
+p 19 r 9 M 9 a (1, 2, 2) at zero 0 at steps 00 large 1 rows 48
+p 19 r 9 M 27 a (1, 1, 5) at zero 1 at steps 11 large 1 rows 11
+p 19 r 9 M 45 a (1, 2, 2, 6) at zero 1 at steps 111 large 0 rows 4
+p 19 r 9 M 63 a (1, 1, 5, 6) at zero 1 at steps 111 large 0 rows 4
+p 31 r 15 M 15 a (1, 1, 2, 3) at zero 0 at steps 000 large 1 rows 256
+p 31 r 15 M 45 a (1, 2, 2, 6) at zero 1 at steps 111 large 1 rows 4
+p 31 r 15 M 75 a (1, 5, 7) at zero 1 at steps 11 large 1 rows 9
+p 31 r 15 M 105 a (1, 2, 10) at zero 1 at steps 11 large 0 rows 7
+p 37 r 27 M 27 a (1, 1, 5) at zero 0 at steps 00 large 1 rows 48
+p 37 r 27 M 81 a (1, 4, 8) at zero 1 at steps 11 large 1 rows 4
+p 37 r 27 M 135 a (1, 2, 3, 11) at zero 1 at steps 111 large 0 rows 4
+p 37 r 27 M 189 a (1, 1, 3, 3, 13) at zero 1 at steps 1111 large 0 rows 12
+p 7 r 9 M 9 a (1, 2, 2) at zero 0 at steps 00 large 1 rows 48
+p 7 r 9 M 27 a (1, 1, 5) at zero 1 at steps 11 large 1 rows 11
+p 7 r 9 M 45 a (1, 2, 2, 6) at zero 1 at steps 111 large 0 rows 4
+p 5 r 7 M 7 a (1, 1, 1, 2) at zero 0 at steps 000 large 1 rows 256
+p 5 r 7 M 21 a (1, 2, 4) at zero 1 at steps 11 large 1 rows 5
+p 5 r 7 M 49 a (1, 4, 4, 4) at zero 1 at steps 111 large 1 rows 13
+p 59 r 61 M 61 a (1, 1, 1, 3, 7) at zero 0 at steps 0000 large 1 rows 1280
+p 59 r 61 M 183 a (1, 1, 9, 10) at zero 1 at steps 111 large 1 rows 4
+p 59 r 61 M 305 a (1, 4, 12, 12) at zero 1 at steps 111 large 1 rows 4
+p 59 r 61 M 427 a (1, 1, 5, 20) at zero 1 at steps 111 large 0 rows 4
+p 101 r 25 M 25 a (1, 2, 2, 4) at zero 0 at steps 000 large 1 rows 256
+p 101 r 25 M 75 a (1, 5, 7) at zero 1 at steps 11 large 1 rows 9
+p 101 r 25 M 125 a (1, 1, 1, 1, 11) at zero 1 at steps 1111 large 0 rows 15
+p 101 r 25 M 175 a (1, 1, 2, 13) at zero 1 at steps 111 large 0 rows 8
+p 43 r 19 M 19 a (1, 3, 3) at zero 0 at steps 00 large 1 rows 48
+p 43 r 19 M 57 a (1, 2, 4, 6) at zero 1 at steps 111 large 1 rows 9
+p 43 r 19 M 95 a (1, 2, 3, 9) at zero 1 at steps 111 large 0 rows 5
+p 43 r 19 M 133 a (1, 2, 8, 8) at zero 1 at steps 111 large 1 rows 4
+p 41 r 21 M 21 a (1, 2, 4) at zero 0 at steps 00 large 1 rows 48
+p 41 r 21 M 63 a (1, 1, 5, 6) at zero 1 at steps 111 large 1 rows 4
+p 41 r 21 M 105 a (1, 2, 10) at zero 1 at steps 11 large 0 rows 6
+p 41 r 21 M 147 a (1, 5, 11) at zero 1 at steps 11 large 0 rows 17
+p 113 r 5 M 5 a (1, 2) at zero 0 at steps 0 large 1 rows 8
+p 113 r 5 M 15 a (1, 2, 1, 1, 2, 2) at zero 1 at steps 11111 large 1 rows 11
+p 113 r 5 M 25 a (1, 2, 4, 2) at zero 1 at steps 111 large 1 rows 4
+p 31 r 37 M 37 a (1, 2, 4, 4) at zero 0 at steps 000 large 1 rows 256
+p 19 r 9 M 9 a (1, 2, 2) at zero 0 at steps 00 large 1 rows 48
+p 19 r 9 M 27 a (1, 2, 4, 1, 1, 2) at zero 1 at steps 11111 large 1 rows 7
+p 19 r 9 M 45 a (1, 2, 4, 2, 2, 4) at zero 1 at steps 11111 large 1 rows 6
+p 31 r 15 M 45 a (1, 2, 4, 2, 2, 4) at zero 1 at steps 11111 large 1 rows 6
+p 7 r 9 M 9 a (1, 2, 2) at zero 0 at steps 00 large 1 rows 48
+p 7 r 9 M 27 a (1, 2, 4, 1, 1, 2) at zero 1 at steps 11111 large 1 rows 7
+p 7 r 9 M 45 a (1, 2, 4, 2, 2, 4) at zero 1 at steps 11111 large 1 rows 6
+p 5 r 7 M 7 a (1, 2, 1, 1) at zero 0 at steps 000 large 1 rows 256
+p 5 r 7 M 21 a (1, 2, 4) at zero 1 at steps 11 large 1 rows 4
+p 101 r 25 M 25 a (1, 2, 4, 2) at zero 0 at steps 000 large 1 rows 256
+p 43 r 19 M 57 a (1, 2, 4, 2, 4, 4) at zero 1 at steps 11111 large 1 rows 9
+p 41 r 21 M 21 a (1, 2, 4) at zero 0 at steps 00 large 1 rows 48
+p 41 r 21 M 105 a (1, 2, 4, 8, 2, 4) at zero 1 at steps 11111 large 1 rows 9
+p 47 r 53 M 901 a (1, 30) at zero 0 at steps 0 large 0 rows 8
+p 59 r 53 M 901 a (1, 30) at zero 0 at steps 0 large 0 rows 8
+p 47 r 53 M 159 a (1, 3, 9, 1, 2, 3, 3, 3, 6) at zero 1 at steps 11111111 large 1 rows 86
+p 47 r 53 M 265 a (1, 3, 9, 1, 1, 1, 3, 9, 9) at zero 1 at steps 11111111 large 1 rows 9
+p 67 r 65 M 195 a (1, 3, 9, 1, 2, 3, 3, 9) at zero 1 at steps 1111111 large 1 rows 15
+p 67 r 65 M 325 a (1, 3, 9, 6, 6, 9, 9) at zero 1 at steps 111111 large 1 rows 7
+p 103 r 101 M 303 a (1, 3, 9, 1, 2, 3, 6, 9, 9) at zero 1 at steps 11111111 large 1 rows 114
+p 103 r 101 M 505 a (1, 3, 9, 3, 9, 18) at zero 1 at steps 11111 large 1 rows 6
+p 131 r 137 M 411 a (1, 3, 9, 1, 2, 6, 6, 9, 9, 9) at zero 1 at steps 111111111 large 1 rows 26
+p 131 r 137 M 685 a (1, 3, 9, 3, 3, 3, 9, 9, 9, 18) at zero 1 at steps 111111111 large 1 rows 14
+p 227 r 229 M 687 a (1, 3, 9, 1, 1, 3, 3, 3, 9, 9, 9, 18) at zero 1 at steps 11111111111 large 1 rows 23
+p 227 r 229 M 1145 a (1, 3, 9, 27, 1, 18) at zero 1 at steps 11111 large 1 rows 7
+checks 71 totals (3890, 18, 51, 0, 37)
+PASS

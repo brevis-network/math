@@ -1,0 +1,64 @@
+\pdfbookmark[0]{结果与适用范围}{opening}
+\noindent{\small\sffamily\bfseries\color{pine}椭圆曲线离散对数\qquad 主常数研究系列}
+\hfill {\small\sffamily\color{slate}2026 年 12 月 15 日}\par
+\vspace{15pt}
+\noindent{\fontsize{22pt}{28pt}\selectfont\bfseries\sffamily\color{navy}
+群阶分拆与短区间内的曲线数}\par
+\vspace{5pt}
+\noindent{\large\sffamily\color{pine}任意素数幂上的确定性检查及通过后的位时间}\par
+\vspace{7pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\medskip
+给定一个显式有限域 $\mathbb F_q$、一条光滑长 Weierstrass 曲线 $E$ 和原域上的任意两点 $P,Q$。求 $[i]P=Q$ 的最小非负整数 $i$，或判定无解。无需事先给出点阶、群阶分解或子群承诺。记
+\[
+ n=3+\lceil\log_2 q\rceil,\qquad X=\sqrt{n\log_2 n},\qquad
+ L_q[\alpha,c]=\exp\big((c+o(1))(\log q)^\alpha(\log\log q)^{1-\alpha}\big).
+\]
+本文只在检查通过的输入上降低时间界。先计算群阶，再由群阶的低位或曲线的 $j$ 不变量构造一组固定试验。若最后每个整数块都足够短，原研究稿的消去数算法即可完成求解。证明每组试验能覆盖多少群阶时才用到分布估计。
+
+\section*{每个充分大的域}
+包括任意大素域。本文给出以下两个候选下界，均按普通曲线的 $\mathbb F_q$ 同构类计数。对同一条曲线上的所有输入点，检查的结果相同。
+\begin{description}[leftmargin=0pt,labelwidth=0pt,labelsep=0pt,style=nextline,itemsep=5pt]
+\item[\color{pine}不用 RH]
+至少 $q\exp(-O((\log q)^{1/8}(\log\log q)^{7/8}))$ 个同构类通过。按最大块排序的这批同构类可取 $c\le\sqrt3$，工作位 $2^{O(\sqrt n)}$。单条曲线可按任意固定 $c>\sqrt3$ 检查。
+\item[\color{pine}另用 zeta 函数固定宽度的无零带]
+用群阶低位试验可对任意固定 $c>\sqrt3$ 取得固定正比例。用 $j$ 不变量和显式随机性提取器，$c<1.35$ 即可取得固定正比例。两种方法都按确定性最坏位时间计费。
+\end{description}
+
+\section*{允许少量例外域}
+对素域和素数平方域分别计数。第九部分把第四部分的 $L_q[2/5,O(1)]$ 改进到 $L_q[16/49,O(1)]$，在几乎所有这样的域上有 $q^{1-o(1)}$ 个普通同构类可用多项式工作位处理。第五部分在附加的无零带条件下给出多项式时间子族。这些结论仍然要单独检查群阶。时间和空间的核算本身均不用零点假设。
+
+\medskip
+\noindent{\small\color{slate}本文由 OpenAI Codex 辅助撰写，属于待独立复核的手写候选证明。任意曲线的最坏情形仍沿用 $\sqrt{12}$。若群阶为大素数，本文的分拆没有缩短它。各部分独立编号，文末列出验证边界。}
+
+\clearpage
+\pdfbookmark[0]{分块前提与一个例子}{overview}
+\noindent{\Large\sffamily\bfseries\color{navy}分块前提与一个例子}\par
+\vspace{5pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\smallskip
+先用 Schoof 算法取得 $N=\#E(\mathbb F_q)$。本系列前稿给出的单块算法使用一个消去给定点的正整数 $D$，以 $b=3+\lceil\log_2 D\rceil$、$X_b=\sqrt{b\log_2 b}$ 计费。本文依赖下列两份界。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+来源 & 位时间 & 工作位\\
+\midrule
+联合窗口与短区间递归 & $n^{O(1)}2^{(\sqrt{12}+o(1))X_b}$ & $n^{O(1)}2^{O(\sqrt b)}$\\
+原稿的消去数推论 & $n^{O(1)}2^{O(X_b)}$ & $n^{O(1)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+第一行把按原域进行的插值、各个壳的频率数、窗口求和、数值精度与小空间重算都计入。第二行保留较大的时间常数。两行都允许先拆出二的幂和原特征的幂。本文不再证明这些前提。
+
+\section*{块不互素时的恢复}
+若 $D=AB$，先在 $[B]P,[B]Q$ 上以 $A$ 为消去数求首解 $x$ 与新基点阶 $r$。若无解即可结束。所有候选为 $x+rj$，$j\ge0$。再以 $B$ 为消去数在 $[r]P,Q-[x]P$ 上求首解 $j_0$ 和阶 $s$。若无解则原问题无解，否则首解为 $x+rj_0$，阶为 $rs$。逐次代入并在最后核对点等式。块数至多为 $O(n)$，每次只保留一个单块的工作带。
+
+\section*{为什么只要逐对分离}
+例如 $N=5^2\cdot7\cdot11\cdot13=25025$，取 $M=5\cdot7\cdot11$。分成 $65,35,11$ 并不满足要求，第二块同时被 $5$ 和 $7$ 整除。把它再分成 $5,7$ 后，虽然第一块与第二块不互素，各块都只含至多一个来自 $M$ 的不同素因子。于是每块都至多为
+\[
+                 (N/M)\max_{r\mid M,\ r\ {\rm prime}}r=65\cdot11=715 .
+\]
+这个界故意宽于实际最大块 $65$。算法验收使用实际位长，不会尝试寻找证明中用的 $M$。例子只说明这条整数推论。
+
+\section*{阅读顺序}
+第一部分估计辅助素数上的可用曲线群阶。第二部分把该估计用于原整数的低位。第三部分在每个 Hasse 区间内寻找有足够多这类素因子的整数。第四、五部分允许少量例外域。第六部分以三重指数和改进第三部分，第七部分以曲线的同构不变量扩充试验。第八部分在小于一的界中保留了必要的余量，第九部分将所得估计用在两个不同的尺度上。

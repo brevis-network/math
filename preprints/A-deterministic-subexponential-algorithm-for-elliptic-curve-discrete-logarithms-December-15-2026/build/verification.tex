@@ -1,0 +1,27 @@
+\section{Scope of verification and materials}\label{sec:verification}
+
+\head{What to check}
+For search we invite scrutiny of the degree estimates in Section~\ref{sec:nets}, integral specialization in Section~\ref{sec:tate}, change of cusp in Lemma~\ref{lemma:shells}, precision and dimension estimates in Sections~\ref{sec:arithmetic}--\ref{sec:windows} and Appendix~\ref{app:gaussian}, and recomputation in Section~\ref{sec:storage}. For the independent decision results, key steps are compatibility of the translation lifts with reduction and the use of quadrics in Section~\ref{sec:order}.
+
+\head{Machine-checked parts}
+The \href{https://github.com/kzoacn/math/tree/main/lean/ec-dlog}{Lean developments} check selected algebraic identities, reductions with explicit hypotheses, analytic steps and cost comparisons. They use Lean 4.30.0-rc2 with a pinned mathlib revision. The two audits report the following counts. Generated declarations and private lemmas are included.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Audit & Modules & Constants & Theorem entries & Named reports\\
+\midrule
+Original & 64 & 7,479 & 5,634 & 2,202\\
+Supplementary & 41 & 1,930 & 1,679 & 961\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both audits include the module \texttt{Rate}, so there are $104$ distinct audited modules. The audit examines the axiom dependencies of all their compiled declarations, permitting only propositional extensionality, classical choice and quotient soundness. It also rejects project axioms. This relies on the Lean kernel, its environment and the audit procedure. For instance, \texttt{ShortWindow} proves the support correction used for the short boxes, and \texttt{WindowCost} derives constants under supplied cost bounds. \texttt{KernelTrace} and \texttt{GluedQuotient} check particular algebraic steps in the evaluation and decision arguments. There is no formal proof of either full theorem.
+
+\head{Finite checks}
+The \href{https://github.com/kzoacn/math/tree/main/experiments/ec-dlog/checks}{original set} contains 22 fixed-sample programs. The \href{https://github.com/kzoacn/math/tree/main/experiments/ec-dlog/research}{supplement} contains 95 more, including tests of alternative approaches and special families. They use Python, SageMath and multiprecision arithmetic. The membership tests compare 128 acceptances and 72 rejections with direct computations. Of 71 proposed-order cases two demonstrate the need for the small-order precaution. A separate \href{https://github.com/kzoacn/math/blob/main/experiments/ec-dlog/paper_examples.py}{standard-library script} reproduces Examples~\ref{example:thirteen}, \ref{example:weights} and \ref{example:smallorder}. None of these counts measures the performance of the asymptotic algorithm.
+
+\head{Provenance}
+Kaiyi Zhang set the research objective. OpenAI Codex contributed substantially to algorithm design, derivations, Lean proofs, tests, verification and drafting. This preprint is primarily AI-generated. As of this version, no part of the work has been both checked and understood by a human.
+
+\head{Reproducibility}
+The computations used SageMath 10.7, Python 3.12.12 and mpmath 1.3.0. The Lean checks used mathlib revision \texttt{5450b53e5ddc75d46418fabb605edbf36bd0beb6}. See \href{https://github.com/kzoacn/math/tree/main/scripts/ec-dlog}{github.com/kzoacn/math}, project \texttt{ec-dlog}, for the build and replay instructions.

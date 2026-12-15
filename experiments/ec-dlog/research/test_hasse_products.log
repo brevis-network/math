@@ -1,0 +1,5 @@
+Even product convolution: 10816 tuples, 891 integers, maximum multiplicity 84
+Ratio pairs over 49 boxes: equal 5462, unequal 554042
+Shifted Poisson identities: 36, including 25 nonempty sums, absolute error below 1e-10.
+Complete periods for the local terms of the second moment: 294
+Exact endpoint checks for the three exponent inequalities: 2700

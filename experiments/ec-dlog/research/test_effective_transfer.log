@@ -1,0 +1,6 @@
+Quintic q= 64 P*= 32 sections=35->10 principal=12 nonprincipal=12
+Quintic q= 81 P*= 27 sections=35->10 principal=12 nonprincipal=12
+Quintic q=125 P*= 25 sections=35->10 principal=12 nonprincipal=12
+Quintic q= 49 P*= 49 sections=35->10 principal=12 nonprincipal=12
+Quotient q=103 points=104 distinct=52 generated=53 homomorphisms=53 maps=4 (degrees 2 and 8, both signs)
+PASS

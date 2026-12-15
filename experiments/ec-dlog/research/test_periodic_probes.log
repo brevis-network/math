@@ -1,0 +1,47 @@
+curve 101 1 0 r 5 M 25 ord(xi) 5 precision 92
+  values mod p at divisors [(1, 0), (5, 0), (25, 25)] detectable proper divisors []
+  values mod p at divisors [(1, 96), (5, 76), (25, 76)] detectable proper divisors [5]
+curve 19 1 6 r 3 M 9 ord(xi) 3 precision 75
+  values mod p at divisors [(1, 0), (3, 0), (9, 9)] detectable proper divisors []
+  values mod p at divisors [(1, 16), (3, 10), (9, 10)] detectable proper divisors [3]
+curve 19 1 6 r 9 M 9 residual order of multiplier 9
+curve 59 0 1 r 5 M 15 ord(xi) 1 precision 91
+  values mod p at divisors [(1, 0), (3, 0), (5, 30), (15, 30)] detectable proper divisors [5]
+  values mod p at divisors [(1, 11), (3, 11), (5, 58), (15, 58)] detectable proper divisors [5]
+curve 59 0 1 r 15 M 15 ord(xi) 1 precision 91
+  values mod p at divisors [(1, 0), (3, 11), (5, 5), (15, 13)] detectable proper divisors [3, 5]
+  values mod p at divisors [(1, 55), (3, 20), (5, 14), (15, 32)] detectable proper divisors [3, 5]
+curve 23 1 12 r 15 M 15 ord(xi) 1 precision 91
+  values mod p at divisors [(1, 0), (3, 20), (5, 11), (15, 16)] detectable proper divisors [3, 5]
+  values mod p at divisors [(1, 14), (3, 21), (5, 15), (15, 9)] detectable proper divisors [3, 5]
+curve 41 0 1 r 21 M 21 ord(xi) 1 precision 113
+  values mod p at divisors [(1, 0), (3, 14), (7, 8), (21, 2)] detectable proper divisors [3, 7]
+  values mod p at divisors [(1, 17), (3, 15), (7, 38), (21, 33)] detectable proper divisors [3, 7]
+curve 61 1 11 r 5 M 15 residual order of multiplier 5
+curve 113 3 6 r 5 M 5 ord(xi) 1 precision 46
+  values mod p at divisors [(1, 0), (5, 45)] detectable proper divisors []
+  values mod p at divisors [(1, 93), (5, 47)] detectable proper divisors []
+curve 41 0 1 r 7 M 7 ord(xi) 1 precision 46
+  values mod p at divisors [(1, 0), (7, 16)] detectable proper divisors []
+  values mod p at divisors [(1, 39), (7, 22)] detectable proper divisors []
+curve 163 1 17 r 9 M 81 ord(xi) 9 precision 182
+  values mod p at divisors [(1, 0), (3, 0), (9, 0), (27, 0), (81, 82)] detectable proper divisors []
+  values mod p at divisors [(1, 154), (3, 136), (9, 82), (27, 82), (81, 82)] detectable proper divisors [3, 9]
+curve 31 2 25 r 37 M 37 ord(xi) 1 precision 86
+  values mod p at divisors [(1, 0), (37, 21)] detectable proper divisors []
+  values mod p at divisors [(1, 24), (37, 4)] detectable proper divisors []
+curve 43 1 9 r 19 M 19 ord(xi) 1 precision 72
+  values mod p at divisors [(1, 0), (19, 22)] detectable proper divisors []
+  values mod p at divisors [(1, 30), (19, 13)] detectable proper divisors []
+curve 53 1 1 r 29 M 29 ord(xi) 1 precision 72
+  values mod p at divisors [(1, 0), (29, 3)] detectable proper divisors []
+  values mod p at divisors [(1, 36), (29, 7)] detectable proper divisors []
+curve 59 2 25 r 61 M 61 ord(xi) 1 precision 85
+  values mod p at divisors [(1, 0), (61, 5)] detectable proper divisors []
+  values mod p at divisors [(1, 38), (61, 17)] detectable proper divisors []
+curve 67 1 25 r 41 M 41 ord(xi) 1 precision 85
+  values mod p at divisors [(1, 0), (41, 53)] detectable proper divisors []
+  values mod p at divisors [(1, 14), (41, 23)] detectable proper divisors []
+prefix checks 8047 requiring second sum 3 normalized lifts 14
+synthetic sequences 50 requiring second sum 26
+PASS

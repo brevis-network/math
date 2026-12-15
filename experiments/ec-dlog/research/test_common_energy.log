@@ -1,0 +1,14 @@
+b (2, 2, 2, 2) K 9 {'alternate lifts': 21088, 'nonzero': 10544, 'outside cone': 5972, 'some negative degree': 4367, 'wrong mass': 9879}
+b (2, 3, 4, 5) K 6 {'alternate lifts': 105200, 'nonzero': 52600, 'outside cone': 48492, 'some negative degree': 45496, 'wrong mass': 51956}
+b (3, 3, 3, 3) K 8 {'alternate lifts': 164946, 'nonzero': 82473, 'outside cone': 67121, 'some negative degree': 53317, 'wrong mass': 80520}
+b (2, 2, 3, 3, 4) K 5 {'alternate lifts': 130368, 'nonzero': 65184, 'outside cone': 65184, 'some negative degree': 58123, 'wrong mass': 65184}
+all {'alternate lifts': 421602, 'nonzero': 210801, 'outside cone': 186769, 'some negative degree': 161303, 'wrong mass': 207539}
+b 64 h 2 frozen cases 9 min long k 152 canonical negative degree 6
+b 65 h 2 frozen cases 9 min long k 155 canonical negative degree 6
+b 127 h 3 frozen cases 9 min long k 429 canonical negative degree 9
+b 128 h 3 frozen cases 9 min long k 432 canonical negative degree 9
+b 257 h 5 frozen cases 9 min long k 1382 canonical negative degree 6
+b 512 h 7 frozen cases 9 min long k 3776 canonical negative degree 9
+b 1024 h 10 frozen cases 9 min long k 10624 canonical negative degree 9
+Hadamard check 0..4096
+PASS

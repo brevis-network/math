@@ -1,0 +1,11 @@
+p 5 D 4 h 2 sign 1 N 32 factor norms [4, 8] yes 27 no 17
+p 5 D 4 h 3 sign 1 N 148 factor norms [4, 37] yes 25 no 19
+p 5 D 4 h 4 sign 1 N 640 factor norms [2, 4, 8, 10] yes 25 no 15
+p 7 D 3 h 2 sign 1 N 48 factor norms [4, 12] yes 25 no 19
+p 7 D 3 h 3 sign 1 N 324 factor norms [3, 9, 12] yes 24 no 20
+p 13 D 3 h 3 sign 1 N 2268 factor norms [9, 12, 21] yes 25 no 19
+p 5 D 4 h 2 sign -1 N 20 factor norms [2, 10] yes 25 no 15
+p 5 D 4 h 4 sign -1 N 612 factor norms [18, 34] yes 26 no 18
+p 7 D 3 h 3 sign -1 N 364 factor norms [4, 7, 13] yes 31 no 13
+logarithms 233 nonmembers 155
+PASS

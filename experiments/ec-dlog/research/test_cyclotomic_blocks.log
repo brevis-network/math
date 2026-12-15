@@ -1,0 +1,12 @@
+Exact square-root and character checks: 186
+Hasse interval triples: 7452 split blocks: 3290 shared divisors: 4168 repeated blocks: 780
+q0=11 trace=4 degree=7 total=19478488 last=2434811 pieces=[[8], [743, 3277]]
+q0=11 trace=4 degree=14 total=379749797145728 last=1218491 pieces=[[8], [16], [743, 3277], [1849, 659]]
+q0=13 trace=6 degree=4 total=28800 last=180 pieces=[[8], [20], [10, 18]]
+q0=13 trace=-5 degree=9 total=10604617744 last=4983373 pieces=[[19], [7, 16], [2179, 2287]]
+q0=17 trace=6 degree=8 total=6975595008 last=82948 pieces=[[12], [24], [292], [178, 466]]
+q0=11 trace=0 degree=6 total=1774224 last=111 pieces=[[12], [12], [111], [111]]
+q0=5 trace=1 degree=6 total=15680 last=16 pieces=[[5], [7], [28], [16]]
+Extension point counts: 34
+Cubic and quartic character cases: 990 1108
+PASS

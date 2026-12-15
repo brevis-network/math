@@ -1,0 +1,36 @@
+\pdfbookmark[0]{条件结论与未解步骤}{opening}
+\noindent{\small\sffamily\bfseries\color{pine}椭圆曲线离散对数\qquad 主常数研究系列}
+\hfill {\small\sffamily\color{slate}2026 年 12 月 15 日}\par
+\vspace{15pt}
+\noindent{\fontsize{22pt}{28pt}\selectfont\bfseries\sffamily\color{navy}
+周期和、未知点阶与平移投影}\par
+\vspace{5pt}
+\noindent{\large\sffamily\color{pine}一般椭圆曲线上降低主常数的两条路线}\par
+\vspace{7pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\medskip
+给定显式有限域 $\mathbb F_q$、光滑长 Weierstrass 曲线及任意两点 $P,Q$，求 $[i]P=Q$ 的最小非负解或判定无解。设 $n=3+\lceil\log_2 q\rceil$，$X=\sqrt{n\log_2 n}$。经典确定性最坏位时间按 $\log_2 T\le(c+o(1))X$ 计。现有一般曲线手写候选界为 $c=\sqrt{12}$，工作位为 $2^{O(\sqrt n)}$。
+
+\section*{点阶未知时的两个和}
+如果一个周期序列 $a_z$ 是奇函数，周期 $M$ 为素数，且 $a_1$ 非零，那么
+\[
+        \sum_{j=0}^{M-1} a_{ij+1}=M a_1\,1_{M\mid i}.
+\]
+当 $M$ 是合数，左边可能在许多位置非零。第一部分说明如何从一个短截断恢复带有显著权的约数。第二部分将它用于普通椭圆网构成的两个和。若未找到真因子，就能证明基点的阶等于消去数，并在需要时恢复上面的指示式。不要求输入群阶分解或成员承诺。
+
+\section*{对单次求和的要求}
+第三部分先使用两组区间。第四部分利用最小异常约数附近的稀疏性，只保留 $d\sim t\sqrt{n/\log_2 n}$ 个区间和一个卷积三次项。如果一次求和的位时间为 $2^{O(\sqrt n)}n^{(v+o(1))d}$，工作位为 $2^{O(\sqrt n)}$，则下表列出相应的候选结论。
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+总时间中的 $v$ & $5/4$ & $9/8$ & $1$ & $3/4$\\
+\midrule
+够用的时间常数 $c$ & $\sqrt{10}$ & $3$ & $2\sqrt2$ & $\sqrt6$\\
+额外频率开销指数 $\alpha$ & $3/4$ & $5/8$ & $1/2$ & $1/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{已知阶时的一条平移公式}
+第五至七部分用平方和及二扭点平移，把乘积下标改成线性下标。在指定的互素条件下，选择非零投影的时间常数为 $2$。投影在整个子群上都是一重零点，需要除掉原点的一重零点。文中单列了这个尚未解决的求和问题。
+
+\noindent{\small\color{slate}第四部分只需一组窗口。原有二次相位算法的指数为 $1/2$，余下的 $\alpha=v-1/2$ 可用于处理三次项。尚不清楚这些额外费用是否足够。表格给出充分条件，尚未得到这些常数的一般时间界。本稿由 OpenAI Codex 辅助撰写，七部分独立编号，末页列出核验范围。}

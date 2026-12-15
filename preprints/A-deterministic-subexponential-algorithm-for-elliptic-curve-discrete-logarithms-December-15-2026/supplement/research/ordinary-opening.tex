@@ -1,0 +1,54 @@
+\pdfbookmark[0]{问题与主要结果}{overview}
+\noindent{\small\sffamily\bfseries\color{pine}有限域与椭圆曲线\qquad 研究稿}
+\hfill{\small\sffamily\color{slate}2026 年 12 月 14 日}\par
+\vspace{15pt}
+\begin{flushleft}
+{\fontsize{20.5pt}{28pt}\selectfont\sffamily\bfseries\color{navy}
+普通椭圆曲线的配对点与生成表}\par
+\vspace{6pt}
+{\large\color{pine}\sffamily 自配对、平移覆盖与二元域的联合轨道维数}\par
+\end{flushleft}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\smallskip
+给定显式域 \(k=\mathbb F_q\)、一条光滑长 Weierstrass 曲线及两个有理点
+\(P,Q\)，求满足 \([i]P=Q\) 的最小非负整数，或证明无解。
+不预设点阶、群阶分解、生成元或子群成员承诺。
+本稿研究何时可以在小扩域上找到足以恢复这一整数的 Tate 配对点。
+
+\section*{两类计算保证}
+设 \(q=p^m\)，\(n=3+\lceil\log_2 q\rceil\)，试除界为 \(Y\)。
+对每个可用分量，最终结果都须按实际点阶合并并在原曲线上核验。
+\begin{description}[leftmargin=0pt,labelwidth=0pt,labelsep=0pt,style=nextline,itemsep=4pt]
+\item[\color{pine}第一、二部分\quad 对每条曲线数例外基点]
+奇特征迹为二时，以基点本身作第二参数。至多
+\(2\log_2(q-1)/Y\) 比例的基点需要回退。
+任意普通曲线上可改用平移得到的辅助点，覆盖一批小嵌入度分量。
+对通过检查的基点，目标 \(Q\) 完全任意。
+\item[\color{pine}第三、四部分\quad 对通过检查的分量处理全部基点]
+普通二元曲线上用两个简单极点构造扩域点群的生成表。
+一对系数的 Frobenius 共轭张成的二元维数决定了足够的枚举域大小。
+第四部分用一个范数方程搜索维数上限内的全部参数。
+\end{description}
+
+\section*{怎样对应第二阶段}
+令 \(X=n^{1/3}(\log_2 n)^{2/3}\)。要求完整输入的确定性最坏位时间为
+\(2^{O(X)}\)。若 \(\log p,\log Y=O(X)\)，第一、二部分的可用分量和基点达到这一预算。
+第三部分式 (11) 给出生成表路线的条件。
+未通过的分量需要另行处理。尚未对任意普通曲线上的每个输入证明这个界。
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+阅读目的 & 核查位置 & 关键读数\\
+\midrule
+确认候选指数是否完整 & 第一部分式 (6) & 点阶比较\\
+核对不同方向的例外比例 & 第二部分式 (10) & 子群指数与亏格\\
+构造不依赖基点的配对点 & 第三部分式 (2) & 轨道长度与维数\\
+判定是否还有其他系数对 & 第四部分式 (8) & 范数方程的根数\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small\color{slate}生成性、计数与配对归约分别证明。
+离散对数时间界使用另一份研究稿中的有限域乘法群候选算法。
+各部分独立编号，附录汇集所用引理及检验范围。
+本稿由 OpenAI Codex 辅助撰写，待独立复核，未使用 GRH。}

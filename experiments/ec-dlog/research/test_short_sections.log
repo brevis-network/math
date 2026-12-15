@@ -1,0 +1,5 @@
+p 163 order 166 tested weights by factor count [1, 5, 11, 12, 5] candidate shifts 766 comparisons 198135 at O 1785
+p 113 order 135 tested weights by factor count [1, 5, 10, 10, 4] candidate shifts 581 comparisons 126015 at O 1395
+p 179 order 201 tested weights by factor count [1, 5, 11, 12, 5] candidate shifts 766 comparisons 239785 at O 1785
+total 563935 at O 4965 weights with five factors 14
+PASS

@@ -1,0 +1,8 @@
+s=10 d= 3 rank=2 genus= 4 points=3 pairing lcm=32769
+s=14 d= 5 rank=4 genus=16 points=2 pairing lcm=34359738369
+s=12 d= 7 rank=3 genus= 8 points=4 pairing lcm=4398046511103
+s=18 d= 9 rank=6 genus=64 points=4 pairing lcm=2417851639229258349412353
+s=14 d=15 rank=4 genus=16 points=2 pairing lcm=40564819207303340847894502572033
+s=14 d= 4 rank=3 genus= 8 points=4 pairing lcm=268435455
+s=14 d= 6 rank=4 genus=16 points=2 pairing lcm=4398046511103
+PASS

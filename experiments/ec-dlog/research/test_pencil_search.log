@@ -1,0 +1,8 @@
+p=7 degree=3 subsets=6 obstruction_hits=6 bad_planes=1
+p=11 degree=4 subsets=14 obstruction_hits=16 bad_planes=2
+p=7 degree=5 subsets=30 obstruction_hits=30 bad_planes=1
+p=13 degree=6 subsets=62 obstruction_hits=62 bad_planes=1
+trace k=5 h=5 degree=20 smooth_points=7 absolutely_irreducible=True
+trace k=7 h=5 degree=20 smooth_points=5 absolutely_irreducible=True
+trace k=11 h=6 degree=24 smooth_points=5 absolutely_irreducible=True
+PASS

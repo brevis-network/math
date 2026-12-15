@@ -1,0 +1,36 @@
+\clearpage
+\pdfbookmark[0]{核验记录和依赖}{verification}
+\noindent{\small\bfseries\sffamily\color{pine}证据与边界}\par
+\vspace{5pt}
+\noindent{\Large\sffamily\bfseries\color{navy}有限检查、形式证明和外部输入}\par
+\vspace{5pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\smallskip
+\section*{有限域和整数上的独立对照}
+在模七下复核两层带进位的 625 个向量，另作 27 次完整的单层字符求和。在含三个分量的二层代数中，用整数多项式提升并代回，七次查询中三次得到非零幂等元。另对 160 个小子群检查 1,179,706 次平移，真因子检测直接分开 44,197 对值，其余 217,543 对由幂分开。
+
+把不可约次数不同的因子放在同一多项式中，验证 54 个分量值、12 个真分解和两个空输出。扩域合并在八个域中核对，包括总次数 $12$。这些计算用已知分量作对照，正式的分裂算法只使用多项式商代数。
+
+在三份整数的分拆中核对 800 组估值。在小素数上的 10,176 组群指数和双线性型中，有 24 组需要单列标量退化。另核验 27 个偶矩、1,520 个子集比例和 32,161 次差集判定。对迹零曲线，核对 164 次两候选恒等式、160 个 Weil 配对值和两种四次扭曲情形。其中 $q=49$ 用作重因子情形的局部检查。小域例子不用于推断渐近曲线数。
+
+\section*{Lean 的核验范围}
+\begin{center}
+\begin{tabular}{@{}lrp{7.0cm}@{}}
+\toprule
+模块 & 命名项 & 核验的步骤\\
+\midrule
+\texttt{ShortCharacters} & 17 & 环上的幂等元、域中判零、有理分式的单射性、坏平移数、进位和最优参数\\
+\texttt{LargePairings} & 17 & 判别式、两候选公式、四次扭曲、正交方向和若干局部概率界\\
+\bottomrule
+\end{tabular}
+\end{center}
+上述引理没有形式化完整的解析算法、配对实现、几何覆盖或渐近复杂度。程序仅对固定小模型作有限检查。
+
+\section*{依赖的结论}
+第一部分采用原研究稿的平衡数位、公共壳权和多壳提取，以及补充稿的联合窗口定理。乘法群的几何级数与外层整数球沿用先前的乘法群研究稿。
+第三部分使用
+\href{https://math.mit.edu/classes/18.783/2021/LectureNotes8.pdf}{Schoof 点数和 Frobenius 特征方程}、
+\href{https://pub.math.leidenuniv.nl/~bruinpj/tate-pairing.pdf}{Bruin 的 Tate 配对完美性}、
+\href{https://www.math.canterbury.ac.nz/~f.voloch/Pdfs/jac3.pdf}{Jacobian 上的未分歧覆盖方法}
+及前稿的平移表计数。第 7 节的两候选式采用
+\href{https://www.rfc-editor.org/rfc/rfc9380\#section-6.6.2}{RFC 9380 第 6.6.2 节}的非异常公式。

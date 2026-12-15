@@ -1,0 +1,84 @@
+\section{Problem and results}\label{sec:introduction}
+
+Let $p$ be a prime and $f$ a monic irreducible polynomial of degree $m$ over $\F_p$.
+The field $k=\F_p[t_0]/(f)$ of size $q=p^m$ is given in its power basis. We allow every nonsingular long Weierstrass equation
+\begin{equation}\label{eq:curve}
+ E:\quad y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6
+\end{equation}
+over $k$. Write $O$ for its identity. Integers are in binary. Throughout,
+\[
+ n=3+\lceil\log_2 q\rceil,\qquad X_n=\sqrt{n\log_2 n},\qquad
+ L_q[1/2,c]=\exp\big((c+o(1))\sqrt{\ln q\ln\ln q}\big).
+\]
+Equivalently, the last expression is $2^{(c+o(1))X_n}$.
+
+\begin{theorem}[Search]\label{theorem:search}
+Given the field, equation \eqref{eq:curve} and $P,Q\in E(k)$, a deterministic classical multitape algorithm returns the least nonnegative solution of $[i]P=Q$ or reports that there is none. Its worst-case bit time and working space satisfy
+\[
+ \log_2 T\le(\sqrt{12}+o(1))X_n,\qquad S\le 2^{O(\sqrt n)}\ \text{bits}.
+\]
+No point order, factorization, advice or randomness is supplied.
+\end{theorem}
+
+\noindent\textbf{Status.} This primarily AI-generated preprint awaits independent review. Section~\ref{sec:verification} identifies the parts checked in Lean and the finite computations. The full bit bound rests on the mathematical argument below. No practical crossover is inferred.
+
+\clearpage
+\subsection{What changes for decision problems}
+
+\begin{theorem}[Decision and evaluation]\label{theorem:decision}
+In characteristic $p\ge5$ the following tasks each admit deterministic bit time $L_q[1/2,2]$ and $2^{O(\sqrt n)}$ working bits.
+\begin{enumerate}
+\item Decide if $Q\in\langle P\rangle$.
+\item Given $1\le M\le4q$, decide if $\ord(P)=M$.
+\item Given the true order $M$ of $P$, construct the normalized short Weierstrass quotient by $\langle P\rangle$ and evaluate its quotient map at a specified rational point. One may also evaluate
+\[
+ D_{\langle P\rangle}(C)=\prod_{R\in\langle P\rangle\setminus\{O\}}(C-x(R))
+\]
+at a specified field element $C$, with any fixed number of local coefficients. The output consists of the requested values and the two coefficients of the quotient curve. Listing all coefficients of the map can take time linear in $M$.
+\end{enumerate}
+\end{theorem}
+
+The map in (iii) takes every point of the kernel to the same point. A positive answer in (i) or a negative answer in (ii) does not, by itself, supply a witness. The proof of Theorem~\ref{theorem:search} is independent of Theorem~\ref{theorem:decision}. We include the decision problems because they separate the cost of a full cyclic sum from that of locating its individual terms.
+
+\head{Organisation}
+Sections~\ref{sec:nets}--\ref{sec:search} reduce search to weighted sums. Sections~\ref{sec:tate}--\ref{sec:arithmetic} express each sum by finite Fourier inversion. Section~\ref{sec:windows} evaluates the interval restrictions using Appendix~\ref{app:gaussian}. Sections~\ref{sec:storage}--\ref{sec:cost} account for storage, recomputation and the leading constant. Sections~\ref{sec:membership}--\ref{sec:order} give the independent decision and evaluation arguments.
+
+\subsection{The two large costs}
+
+Take $a=\lceil\sqrt n\rceil$, $d\sim\alpha\sqrt{n/\log_2 n}$ and $g=\lceil a/d\rceil$ for fixed $\alpha>0$. Choose an odd $B$ with $\log_2 B=n/a+O(1)$ and $B^a>2^n$. Put $Y=B^g$. Write $\SM$ for an upper bound of the form $2^{O(\sqrt n)}$, with independent absolute constants in different occurrences. Fixed powers of $B$ and $n$ are absorbed in $\SM$, whereas
+\[
+ \log_2 Y=(1/\alpha+o(1))X_n .
+\]
+The two contributions to search have the following origin.
+\begin{center}\small
+\begin{tabular}{@{}p{.53\linewidth}ll@{}}
+\toprule
+Operation & Cost, up to $\SM$ & Where proved\\
+\midrule
+Field interpolation and angular frequencies & $Y^2Y^4$ calls & \S\S\ref{sec:shells}--\ref{sec:arithmetic}\\
+At most $d$ intervals per call & $(1+\log_2 Y)^d$ & \S\ref{sec:windows}\\
+Recomputation independent of the calls & $Y^{12}$ in total & \S\ref{sec:storage}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The leading exponent is $\max(6/\alpha+\alpha/2,12/\alpha)$. At $\alpha=\sqrt{12}$ the two terms agree. The decision argument only needs one family of $g$ digit levels, with short field interpolation. It gives $2/\alpha+\alpha/2$, minimized at $\alpha=2$.
+
+\subsection{Related work and the model}
+
+Discrete logarithms over extension fields admit algorithms using relations among points with constrained coordinates, for example Diem~\cite{diem}. Recent work over prime fields uses tensor contraction. Akshima et al.~\cite{akshima} give an expected-time result. Liu, Zhang and Ren~\cite{lzr} propose a deterministic construction for prime-order elliptic curves under a contraction hypothesis. Saroha~\cite{saroha} identifies a problem with their parameter choice and gives a correction and an extension to arbitrary prime-field curves. The argument below does not invoke a tensor contraction algorithm, GRH or a smoothness estimate.
+
+The starting point for the arithmetic and Gaussian parts is the finite-field multiplicative algorithm of Zhang~\cite{zhang}. A geometric series in that setting tests equality by a complete character sum. On an elliptic curve a direct substitution of a bilinear scalar into a net can produce exponents of degree four. Instead, we regularize the quotient of two nets in the coordinate ring of a universal curve, then replace one long quotient by a sum of short products. Stange's net functions~\cite{stange} and the Tate parametrization~\cite{tate} make the exponent degree explicit. The normalized Gaussian recursion and continuous smoothing also draw on an earlier, unpublished Chinese draft of the finite-field project. All estimates used from that approach are proved below.
+
+The algorithm uses the coordinates of the given curve and field, including their defining equations. A bound for this input model makes no assertion about groups presented by opaque labels. Large constants in the proof occur in the lattice routines, interpolation and certification of absolute errors.
+
+\subsection{What one search query computes}
+
+For an integer interval of interest, choose a center $C$ and write the candidate integer as $C+\sum_j B^j x_j$. One query fixes the squared length $J$ of the digit vector, allowing integers of either sign in every position. With all parameters fixed, its output is one element of the original field. The following is a guide to the order of operations.
+\begin{enumerate}
+\item Form a weight on a point $[C+\sum_j B^j x_j]P-Q$. Use the same construction without $Q$ to find the order first. The weight vanishes precisely off the identity.
+\item Rewrite the weighted sum over $\sum_j x_j^2=J$ using a short list of points. Deform the curve and the abscissas together. Interpolate in the ordinates using their two formal branches.
+\item For each branch, use ordinary theta series and a signed expansion of a quotient. Represent the angular indices with redundant digits. At a nonzero interpolation node the remaining exponents have degree at most two in all the digits together.
+\item Lift the scalar sum to integers via a polynomial representative. At small auxiliary primes, each remaining sum is recovered by rounding a complex approximation. Undo the auxiliary interpolation, then recover the original field element by the linear functional in \eqref{eq:transpose}.
+\item A nonzero answer permits a digit to be fixed while retaining a nonzero subsum. A zero answer can reflect cancellation. The choice of centers and squared lengths in Section~\ref{sec:search} ensures that at least one query isolates a solution whenever a solution exists.
+\end{enumerate}
+The only numerical approximations enter in step (iv), after passing to a sum with a specified integer answer. The zero tests on the curve, the comparisons in the input field and the recovery of the least representative are exact.

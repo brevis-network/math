@@ -1,0 +1,18 @@
+A 2 B 5 cusps, infinity branch, degree (36, 20, 1)
+A 4 B 17 cusps, infinity branch, degree (432, 68, 16)
+A 6 B 37 cusps, infinity branch, degree (2052, 148, 81)
+A 8 B 65 cusps, infinity branch, degree (6048, 260, 240)
+A 10 B 101 cusps, infinity branch, degree (15300, 404, 625)
+A 12 B 145 cusps, infinity branch, degree (30240, 580, 1232)
+A 14 B 197 cusps, infinity branch, degree (58212, 788, 2401)
+A 16 B 257 cusps, infinity branch, degree (99072, 1028, 4096)
+A 18 B 325 cusps, infinity branch, degree (151200, 1300, 6216)
+A 20 B 401 cusps, infinity branch, degree (241200, 1604, 10000)
+A 22 B 485 cusps, infinity branch, degree (338688, 1940, 14016)
+A 24 B 577 cusps, infinity branch, degree (499392, 2308, 20736)
+A 26 B 677 cusps, infinity branch, degree (687492, 2708, 28561)
+A 28 B 785 cusps, infinity branch, degree (887328, 3140, 36816)
+A 30 B 901 cusps, infinity branch, degree (1213056, 3604, 50336)
+A 32 B 1025 cusps, infinity branch, degree (1512000, 4100, 62720)
+all cusps 5741748
+PASS

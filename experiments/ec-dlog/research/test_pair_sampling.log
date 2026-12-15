@@ -1,0 +1,10 @@
+m=2 r=2 seeds=32 paired_columns=6 target_sets=15
+m=3 r=3 seeds=256 paired_columns=28 target_sets=255
+m=4 r=3 seeds=1024 paired_columns=28 target_sets=69
+m=5 r=4 seeds=8192 paired_columns=120 target_sets=69
+F_5: rootless=8 marked_even=42 odd=40
+F_7: rootless=16 marked_even=90 odd=112
+F_11: rootless=40 marked_even=300 odd=440
+F_13: rootless=56 marked_even=564 odd=728
+Different identity profiles in all 377280 paired triples from six field pairs.
+Divisor and block-size checks with prime powers: 6075

@@ -1,0 +1,4 @@
+Trace-two models=19, noncyclic=8, full nonprime definition field=7.
+Self pairings=790, density bounds=57, failed base checks=4, target comparisons=7661, rejections after final group check=626.
+Other traces=13, completed bases=315, with repeated steps=302, containing a trivial read=102, fallback bases=124, target comparisons=10156.
+PASS

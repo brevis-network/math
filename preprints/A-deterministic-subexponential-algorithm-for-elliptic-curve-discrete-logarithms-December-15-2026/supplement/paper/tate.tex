@@ -1,0 +1,304 @@
+\section{把多个网因子同时展开为二次幂指数}\label{sec:tate}
+
+本节处理式~\eqref{eq:sum} 的所有因子。若对每个网值分别作离散傅里叶展开，
+每个因子可能引入 $B^{O(1)}$ 种频率，直接相乘就会失去目标界。
+这里采用一个共同的形式参数，每个因子只增加常数个求和变量。
+
+\subsection{以同一变量表示退化参数和域生成元}
+选 $\alpha\in\F_q^\times$ 使 $\F_p[\alpha]=\F_q$。
+当 $m>1$ 时直接取 $T\bmod f$，当 $m=1$ 时取 $1$。
+对 $x\in\F_q$，以 $\widehat x(S)$ 表示次数小于 $m$、系数在 $[0,p)$ 的整数多项式，
+使 $\widehat x(\alpha)=x$。用 $S$ 同时编码原域的幂基和下面的退化。
+令 $\lambda_i$ 为第 $i$ 个素数，置
+\[
+ u_i=(\lambda_i-1)/\lambda_i,\qquad \xi_i=\lambda_i(\lambda_i-1),\qquad
+ \eta_i=\lambda_i(\lambda_i-1)^2 .
+\]
+各 $u_i$ 乘性独立。事实上若有非平凡关系，取非零指数中的最大下标 $j$，
+考察 $\lambda_j$ 处的赋值即得矛盾。$\lambda_s$ 为 $(s+1)^{O(1)}$。
+对整数 $c$ 定义
+\[
+ B_c(x;S)=c+S\widehat{(x-c)/\alpha}(S).
+\]
+这给出常数项 $c$ 和在 $\alpha$ 处的目标值 $x$。取
+\begin{equation}
+ \begin{aligned}
+ a_1(S)&=B_1(a_1;S),&
+ a_j(S)&=B_0(a_j;S)\quad(j=2,3,4),\\
+ a_6(S)&=S+S^2\widehat{(a_6-\alpha)/\alpha^2}(S),&
+ x_i(S)&=B_{\xi_i}(x_i;S).
+ \end{aligned}
+ \label{eq:family}
+\end{equation}
+用 $E_S$ 表示这一族。在 $S=0$，曲线为 $y^2+xy=x^3$，横坐标 $\xi_i$ 上有根
+$\eta_i$ 与 $-\xi_i-\eta_i$，差为 $\xi_i(2\lambda_i-1)$。两根均唯一提升至
+$\Q[[S]]$ 中，记为 $Y_i^\pm$。标准不变量满足
+\[
+ c_4(E_S)=1+O(S),\quad c_6(E_S)=-1+O(S),\quad \Delta(E_S)=-S+O(S^2).
+\]
+例如 $b_8=a_1^2a_6+4a_2a_6-a_1a_3a_4+a_2a_3^2-a_4^2=S+O(S^2)$，
+$\Delta=-b_2^2 b_8-8b_4^3-27b_6^2+9b_2 b_4 b_6$。
+
+取 $h=h_0+h_1$ 和
+\[
+ e_0=h_0 H^2+(H+2)^2\sum_{\beta=1}^{h_1}b_\beta^2 .
+\]
+在通用环中对式~\eqref{eq:sum} 乘 $D^{e_0}$，并将外部幂替换成
+$B_1(c_\rho;S)^{Q_\rho(z)+J_\rho}$。代入式~\eqref{eq:family}，
+在 $Y_I$ 自由基上约化后记结果为
+\begin{equation}
+ F=\sum_I F_I(S)Y_I,\qquad
+ G(S)=\sum_I F_I(S)\prod_{i\in I}\widehat y_i(S).
+ \label{eq:linearform}
+\end{equation}
+这里 $F_I,G$ 都在 $\Z[S]$ 中。第二个运算是对多线性代表施加线性映射。
+一般的 $\widehat y_i(S)$ 不满足辅助曲线方程，因而只能在约化到自由基后代入。
+最后模 $p$ 并代入 $S=\alpha$ 时，原域各坐标满足同一条曲线方程，
+因此这一线性映射的结果与原域上的环同态一致。于是
+\begin{equation}
+ \SL=\frac{G(\alpha)}{D_{\rm input}^{e_0}\prod_\rho c_\rho^{J_\rho}}.
+ \label{eq:recover}
+\end{equation}
+分母取原输入点组的值，不为零。
+
+\begin{lemma}\label{lem:height}
+可给出 $K,A_*$ 为 $(nB)^{O(1)}$ 的整数上界，使
+$\deg_S G\le K,\ \|G\|_1<2^{A_*}$。
+$K$ 同时控制每个 $F_I$ 关于 $S$ 的次数。构造这些界不必列出 $F$ 的系数。
+\end{lemma}
+\begin{proof}
+由引理~\ref{lem:det}、\ref{lem:quotient}，清分母后单个被加数的网部分在通用自由基上的总次数和
+对数范数均为 $O(s^2(e_0+1))$。给二者取上界 $L,A$。
+例如取 $L=25s^2e_0$、$A=123s^2e_0$ 足够。
+这里次数用加权次数的上界，范数用上一节中以八为底的对数上界乘三。
+式~\eqref{eq:family} 中的替换多项式关于 $S$ 的次数至多 $m+1$，
+系数范数至多 $C_0=4+mp+2\lambda_s^2$。可取
+\[
+ \begin{aligned}
+ K&=(m+1)(1+L+2J+s),\\
+ A_*&=A+\lceil\log_2(1+|\calB|)\rceil+s+
+ (L+2J+s)\lceil\log_2 C_0\rceil+2.
+ \end{aligned}
+\]
+绝对值之和取在整数中，包括组合全部纵坐标分支产生的系数。
+\end{proof}
+
+\subsection{形式 Tate 参数和网值}
+令 $t$ 为 Tate 参数，记 $S_k(t)=\sum_{a\ge1}a^k t^a/(1-t^a)$。
+使用标准 Tate 公式~\cite[附录 A.3，定理 A.8]{tate}
+\begin{align}
+ E^{\rm T}_t:\quad Y^2+XY&=X^3-5S_3(t)X-(5S_3(t)+7S_5(t))/12,\notag\\
+ X(U,t)&=\frac{U}{(1-U)^2}+\sum_{a,k\ge1} k t^{ak}(U^k+U^{-k}-2),
+ \qquad 2Y+X=U\partial_U X. \label{eq:TateX}
+\end{align}
+第二行是将双向求和中的正负下标配对后的形式。
+$\Delta(E^{\rm T}_t)/c_4(E^{\rm T}_t)^3=t+O(t^2)$，因此可唯一选取
+\begin{equation}
+ \frac{\Delta(E^{\rm T}_{t(S)})}{c_4(E^{\rm T}_{t(S)})^3}=\frac{\Delta(E_S)}{c_4(E_S)^3},
+ \qquad
+ \gamma^4=\frac{c_4(E_S)}{c_4(E^{\rm T}_{t(S)})},\quad
+ t(S)=-S+O(S^2),\quad \gamma(0)=1.
+ \label{eq:tategamma}
+\end{equation}
+由 $c_4^3-c_6^2=1728\Delta$ 且两边 $c_6$ 的常数项均为 $-1$，
+有 $c_6(E_S)=\gamma^6 c_6(E^{\rm T}_{t(S)})$。因而完成平方并平移横坐标后，同构为
+\begin{equation}
+ x+b_2(E_S)/12=\gamma^2(X+1/12),\qquad
+ 2y+a_1x+a_3=\gamma^3(2Y+X).
+ \label{eq:isomorphism}
+\end{equation}
+对每组 $\epsilon_i=\pm1$，把 $x=x_i(S)$ 代入第一式，解出常数项
+$U_i(0)=u_i^{\epsilon_i}$ 的级数 $U_i(S)$。
+因为 $\partial_U X(U,0)=(1+U)/(1-U)^3$ 在两处均非零，解唯一。
+第二式所给的纵坐标即为 $Y_i^{\epsilon_i}$。这里先在特征零中推导。
+
+定义
+\[
+ \Theta(Z,t)=\sum_{k\in\Z}(-1)^k t^{\binom{k}{2}}Z^k,\quad
+ \Lambda(t)=\prod_{a\ge1}(1-t^a)^3,
+\qquad \calH_b(Z,t)=\frac{\Theta(Z^b,t)}{\Theta(Z,t)} ,
+\]
+\[
+ Z_v^*=\prod_i U_i^{v_i},\quad
+ G_v^*=\prod_i\Theta(U_i,t)^{A_i(v)}
+        \prod_{i<j}\Theta(U_iU_j,t)^{B_{ij}(v)} .
+\]
+各 $G_v^*$ 是单位。对负整数也取 $\binom{k}{2}=k(k-1)/2$。
+\begin{lemma}\label{lem:theta}
+每个分支上有
+\begin{align}
+ W_v&=(\gamma\Lambda)^{D_v-1}\prod_i U_i^{\binom{v_i}{2}}
+             (G_v^*)^{-1}\Theta(Z_v^*,t), \label{eq:theta}\\
+ C_{b,v}&=(\gamma\Lambda)^{(b^2-1)D_v}
+ \prod_i U_i^{\binom{bv_i}{2}-\binom{v_i}{2}}
+ (G_v^*)^{1-b^2}\,\calH_b(Z_v^*,t).
+ \label{eq:Ctheta}
+\end{align}
+$\calH_b$ 是 $\Z[Z,Z^{-1}][[t]]$ 中的级数，且 $\calH_b(1,t)=b$。
+\end{lemma}
+\begin{proof}
+在复数上取 $0<|t|<1$、$U=\exp(-z)$，周期格
+$\mathcal L=2\pi\ii\Z+(\log t)\Z$。
+式~\eqref{eq:TateX} 给出 $X+1/12=\wp_{\mathcal L}(z)$、
+$2Y+X=-\wp_{\mathcal L}'(z)$，也可由极部和常数项直接比较。
+Jacobi 三重积~\cite{jacobi} 给出
+\begin{equation}
+ \Theta(Z,t)=(1-Z)\prod_{a\ge1}(1-t^a)(1-t^a Z)(1-t^a/Z).
+ \label{eq:jacobi}
+\end{equation}
+于是 $F_0(z)=\exp(z/2)\Theta(\exp(-z),t)/\Lambda(t)$ 是奇整函数，
+在格点处有单零点且没有其他零点，$F_0'(0)=1$。
+由 $\Theta(tZ,t)=-Z^{-1}\Theta(Z,t)$ 可知 $F_0/\sigma_{\mathcal L}$
+的对数二阶导数是整椭圆函数，故为常数。奇性及归一化给出
+$F_0(z)=\exp(cz^2)\sigma_{\mathcal L}(z)$，$c$ 只依赖于 $t$。
+在式~\eqref{eq:sigma} 中，这些二次指数由恒等式
+\[
+ \left(\sum_i v_i z_i\right)^2
+ =\sum_i A_i(v)z_i^2+\sum_{i<j}B_{ij}(v)(z_i+z_j)^2
+\]
+消去。式~\eqref{eq:isomorphism} 将格缩放为 $\gamma^{-1}\mathcal L$，
+而 $\sigma_{\gamma^{-1}\mathcal L}(\gamma^{-1}z)=\gamma^{-1}\sigma_{\mathcal L}(z)$。
+合并 $U_i$ 的幂得到 $\binom{v_i}{2}$，这证明式~\eqref{eq:theta}。
+在 $S=0$ 附近各隐式解由隐函数定理收敛。递推中各初值和除数的常数项为有理数，
+比较系数就得到 $\Q[[S]]$ 中的形式恒等式。
+
+当 $v\ne0$ 时，由 $u_i$ 的乘性独立，特征零中 $Z_v^*(0)\ne1$，相除得式~\eqref{eq:Ctheta}。
+式~\eqref{eq:jacobi} 中 $1-Z^b$ 可被 $1-Z$ 整除，其余分母都是 $t$ 进单位，
+故 $\calH_b$ 的系数为整数 Laurent 多项式，在 $Z=1$ 处的值为 $b$。
+这也涵盖 $v=0$ 的情形。
+\end{proof}
+
+\subsection{用结点行列式核对所有符号}\label{sec:nodalcheck}
+这里给出式~\eqref{eq:theta} 的另一种核对方法。
+只检查极化公式和 $e_i,2e_i,e_i+e_j$ 的值仍有歧义。
+例如在秩至少为三、特征不为二时，将 $W_v$ 乘以 $(-1)^{v_1v_2v_3}$
+会保持这些条件，因为 $u+v$ 与 $u-v$ 各分量奇偶相同。
+本小节用结点处所有零一向量的值排除这种歧义。
+
+令 $W'_v$ 为式~\eqref{eq:theta} 右边。在 $\Q[[S]]$ 中，$v\ne0$ 时
+$W'_v$ 是单位。设 $X$ 为式~\eqref{eq:TateX} 的函数，有
+\begin{equation}
+ \begin{aligned}
+ \Lambda^2 y\Theta(xy)\Theta(x/y)
+   &=(X(y)-X(x))\Theta(x)^2\Theta(y)^2,\\
+ \Lambda^3 x\Theta(x^2)&=(x\partial_x X(x))\,\Theta(x)^4.
+ \end{aligned}
+ \label{eq:tatepolar}
+\end{equation}
+此处各函数省略第二变量 $t$。
+为直接验证，置 $F(x,y)=y\Theta(xy)\Theta(x/y)$。按两个 theta 下标之和的奇偶分组，得
+\[
+ F(x,y)=G(x)H(y)-H(x)G(y),\quad
+ G(x)=\sum_m t^{m(m-1)}x^{2m},\quad H(x)=\sum_m t^{m^2}x^{2m+1}.
+\]
+所以
+$F(x,y)F(1,v)=F(x,1)F(y,v)-F(x,v)F(y,1)$。
+在式~\eqref{eq:jacobi} 中置 $v=1+\delta$。
+$v\Theta(xv)\Theta(x/v)$ 的常数项和一次项系数均为 $\Theta(x)^2$，
+二次项系数是
+\[
+ -\Theta(x)^2\left(
+ \frac{x}{(1-x)^2}
+ +\sum_{a\ge1}\left(\frac{t^ax}{(1-t^ax)^2}
+          +\frac{t^a/x}{(1-t^a/x)^2}\right)\right)
+ =-\Theta(x)^2\big(X(x)+2S_1(t)\big).
+\]
+这是逐因子使用 $(1-uv)(1-u/v)=(1-u)^2-u\delta^2/(1+\delta)$ 得到的。
+而 $F(1,v)=-\Lambda^2\delta^2+O(\delta^3)$。
+代回得式~\eqref{eq:tatepolar} 第一行。再取 $y=x(1+\delta)$ 比较一次项得第二行。
+以上运算也可先截断 $t$ 再做。
+
+Tate 参数的群律是乘法~\cite{tate}。故在本节的特征零分支上，
+$R_v$ 的参数为 $Z_v^*$，由 $u_i$ 乘性独立，所有非零下标对应非零点。
+将式~\eqref{eq:tatepolar} 与尺度合并可知 $W'$ 满足式~\eqref{eq:polar}，
+且 $W'_{2e_i}=Z_i$。它也满足奇性及 $W'_{e_i}=W'_{e_i+e_j}=1$。
+对非零 $v$ 取 $h(v)=W_v/W'_v$，补 $h(0)=1$。在分式域中 $h$ 处处非零。
+对 $u,v,u+v,u-v$ 均非零时，
+\[
+ h(u+v)h(u-v)=h(u)^2 h(v)^2 .
+\]
+特别地每条坐标线上 $h$ 都是几何数列，涉及零下标的例外用奇性和二倍初值补齐。
+任意两坐标张成的过原点平面上，由四个零一初值知 $h$ 恒为一。
+所以沿 $e_i+e_j$ 的方向也有几何数列关系，包括过原点的直线。
+在一个单位方格上，按两个坐标分别延拓再应用对角线关系，得
+\[
+ \left(\frac{h(u+e_i+e_j)h(u)}{h(u+e_i)h(u+e_j)}\right)^2=1 .
+\]
+因此 $h^2$ 沿每个正坐标方向的比值与起点无关，取起点零即知 $h^2=1$。
+
+只须在 $S=0$ 比较零一初值。取非零的零一向量，记其支撑大小为 $k\ge1$，
+记该组结点参数为 $u_i'=u_i^{\epsilon_i}$，置 $z_i=u_i'/(1-u_i')$。
+此时 $x_i=z_i(1+z_i),\ y_i=z_i x_i$。行列式的极阶 $j\ge2$ 之列可按幺三角变换
+改为 $x_i z_i^{j-2}$，因为原列是 $x_i$ 乘一个 $j-2$ 次首一多项式。
+故
+\[
+ \det(1,x,y,x^2,xy,\ldots)
+ =\left(\prod_i(1+z_i)-\prod_i z_i\right)\prod_{i<j}(z_j-z_i).
+\]
+确实，把首列的一写成 $(1+z_i)-z_i$，按此分成两个行列式。
+第一项逐行提出 $1+z_i$，第二项逐行提出 $z_i$。
+所得两组各次首一多项式的取值行列式均为 Vandermonde 行列式，无须除以 $x_i$。
+除以 $\prod_{i<j}(x_j-x_i)$，得到
+\[
+ \frac{(1-\prod_i u_i')\prod_i(1-u_i')^{k-2}}{\prod_{i<j}(1-u_i'u_j')},
+\]
+正是 $W'$ 在结点处的值。由 $h^2=1$ 和特征零，全部零一下标处 $h=1$。
+再逐坐标延拓得 $h\equiv1$。这给出独立于单个 $\sigma$ 函数比较式的归一化检验。
+
+\subsection{把一个商写成四个整数盒}
+仅知道 $\calH_b$ 是正则商还不足以快速求和。必须控制它的展开形式。
+\begin{lemma}\label{lem:fourboxes}
+在 $\Z[Z,Z^{-1}][[t]]$ 中有
+\begin{equation}
+ \begin{aligned}
+ \Lambda(t)\calH_b(Z,t)
+ ={}&\sum_{j\ge0}\sum_{-j\le u\le j}\sum_{r=0}^{b-1}
+       (-1)^j t^{\binom{j+1}{2}} Z^{bu+r}\\
+ &+\Theta(Z^b,t)\sum_{\nu\ge1,\ k\ge0}
+       (-1)^\nu t^{\binom{\nu+1}{2}+\nu k}
+       (Z^k-Z^{-k-1}).
+ \end{aligned}
+ \label{eq:four}
+\end{equation}
+\end{lemma}
+\begin{proof}
+取 $0<|t|<1$，在 $\C^\times$ 上考虑亚纯函数
+\[
+ H_t(Z)=\sum_{\nu\in\Z}
+  \frac{(-1)^\nu t^{\binom{\nu+1}{2}}}{1-t^\nu Z}.
+\]
+离开极点后级数局部正规收敛。平移下标并使用 $\Theta(1,t)=0$，
+得 $H_t(tZ)=-Z H_t(Z)$。因此 $H_t(Z)\Theta(Z,t)$ 在紧复环面
+$\C^\times/t^{\Z}$ 上全纯，必为常数。在 $Z\to1$ 时由式~\eqref{eq:jacobi} 得该常数为 $\Lambda(t)$。
+将 $H_t$ 的 $\nu$ 与 $-\nu$ 项配对，在 $|t|<|Z|<|t|^{-1}$ 且 $Z\ne1$ 时展开几何级数，
+得到式~\eqref{eq:four} 第二行的级数和额外的 $1/(1-Z)$。
+在 $\Theta(Z^b,t)$ 中配对下标 $-j,j+1$，用
+\[
+ (Z^{-bj}-Z^{b(j+1)})/(1-Z)=\sum_{u=-j}^j\sum_{r=0}^{b-1}Z^{bu+r}
+\]
+消去这一项的分母，即得第一行。每一阶 $t$ 系数只涉及有限项，故是所述整系数恒等式。
+\end{proof}
+
+因为 $t(S)$ 的阶为一，求到 $S^K$ 只需以下范围。
+\begin{itemize}
+\item 普通 $\Theta$ 展开取 $-K\le l\le K+1$，引入一个变量。
+\item 式~\eqref{eq:four} 第一行写 $j=a+c+\delta,\ u=a-c$。
+给定 $-j\le u\le j$，$\delta\in\{0,1\}$ 是 $j+u$ 与 $j-u$ 的共同奇偶性，
+$a,c$ 唯一确定且非负。取 $0\le a,c\le K$、$0\le r<b$，得到两个三维盒。
+额外保留的高阶项不影响截断。
+\item 第二行取 $-K\le l\le K+1$ 展开 $\Theta$，另取 $1\le\nu\le K$、$0\le k\le K$。
+括号的两项对应两个三维盒。
+\end{itemize}
+每个商另乘固定单位 $\Lambda^{-1}$。新指数例如 $v_i(z)(bu+r)$、
+$v_i(z)(bl-k-1)$、$\binom{\nu+1}{2}+\nu k$，对\emph{全部}变量的总次数至多二。
+$b$ 是固定整数。没有对 $Z_v^*(0)=1$ 作分支，约化到辅助特征后这一点尤为重要。
+
+每个纵坐标分支和每个商的四种选择固定后，式~\eqref{eq:sum} 归入
+\begin{equation}
+ \sum_{z'\in\calB'}\prod_\rho U_\rho(S)^{P_\rho(z')},
+ \qquad \dim\calB'\le d+h_0+3h_1\le 8d-1 .
+ \label{eq:quadtemplate}
+\end{equation}
+这里 $U_\rho$ 泛指固定幂底，包括式~\eqref{eq:theta}、\eqref{eq:Ctheta} 的单位、
+符号 $-1$、外部权和 $t(S)$。$P_\rho$ 是整数值的有理二次或更低次多项式。
+外部权的固定底数常数项为一。只有 $t(S)$ 不是 $\Q[[S]]$ 中的单位，它仅取非负指数。

@@ -1,0 +1,221 @@
+\section{原域插值及短乘子重构}\label{sec:direct}
+
+\begin{theorem}\label{thm:direct}
+在定理~\ref{thm:main} 的输入条件下，另有确定性经典算法满足
+\[
+ \log_2 T\le(\sqrt{30}+o(1))\sqrt{n\log_2 n},\qquad
+ \log_2 S_{\rm work}=O(\sqrt{n\log_2 n}).
+\]
+这个 $L_q[1/2,\sqrt{30}]$ 界包括特征二和三。
+\end{theorem}
+
+本附录仅改变重构的顺序。先在 $\F_q$ 内展开和插值。
+在每个插值点，固定幂底已是原域的标量。
+只提升这些标量，并采用参考稿~\cite[第 3 节]{zhang} 的短乘子法。
+由此可把辅助素数的数值从 $Y^{4+o(1)}$ 降为 $Y^{2+o(1)}$。
+由于 $q=2^{n+O(1)}$，对充分大的 $n$，原域能提供所需的全部插值点。
+凡是点数不足的小输入均可直接处理。
+
+\subsection{不在原域除以二或三}
+沿用附录~\ref{sec:balls} 的数字、链、换基和壳。
+对 $s$ 个新基点，在 $\F_q^\times$ 中依次取 $u_i$，排除 $\pm1$ 和已选元素及它们的逆。
+按幂基字典序扫描前 $2s+4$ 个域元素即可。设
+\[
+ \xi_i=u_i/(1-u_i)^2,\qquad \eta_i=u_i^2/(1-u_i)^3 .
+\]
+则 $\xi_i-\xi_j=(u_i-u_j)(1-u_iu_j)/((1-u_i)^2(1-u_j)^2)$ 为非零元。
+此时采用的族是
+\begin{equation}
+ \begin{aligned}
+ a_1(S)&=1+(a_1-1)S,& a_j(S)&=a_j S\quad(j=2,3,4),\\
+ a_6(S)&=S+(a_6-1)S^2,& x_i(S)&=\xi_i+(x_i-\xi_i)S .
+ \end{aligned}
+ \label{eq:directfamily}
+\end{equation}
+在 $S=1$ 处得到目标曲线和横坐标。在 $S=0$ 处，两个纵坐标的差是
+$2\eta_i+\xi_i=u_i(1+u_i)/(1-u_i)^3$，故非零。仍有 $\Delta(S)=-S+O(S^2)$，
+且 $D(0)D(1)\ne0$。
+
+写 $A_4(t)=-5S_3(t)$、$A_6(t)=-(5S_3(t)+7S_5(t))/12$。
+在整数中先作除法，因为 $12\mid a^3(5+7a^2)$，分别模三和模四即可看出。
+故在所有特征下有 $A_4=-5t+O(t^2)$、$A_6=-t+O(t^2)$。
+取整数 Tate 坐标~\cite{tate}，横坐标如式~\eqref{eq:TateX}，纵坐标为
+\begin{equation}
+ Y(U,t)=\frac{U^2}{(1-U)^3}
+ +\sum_{a,k\ge1} t^{ak}
+ \left(\binom{k}{2}U^k-\binom{k+1}{2}U^{-k}+k\right).
+ \label{eq:integralY}
+\end{equation}
+在特征零用 $2Y+X=U\partial_U X$ 可逐项验证，
+全部系数在 $\Z[U,U^{-1},(1-U)^{-1}]$，故 Tate 方程本身可直接专门化。
+
+令 $x=\gamma^2 X+r,\ y=\gamma^3Y+w\gamma^2 X+z$。
+比较长方程系数，所需条件为
+\begin{equation}
+ \begin{aligned}
+ a_1+2w-\gamma&=0,\\
+ a_2-wa_1+3r-w^2&=0,\\
+ a_3+ra_1+2z&=0,\\
+ a_4-wa_3+2ra_2-(z+rw)a_1+3r^2-2wz-\gamma^4 A_4(t)&=0,\\
+ a_6+ra_4+r^2a_2+r^3-za_3-rza_1-z^2-\gamma^6 A_6(t)&=0.
+ \end{aligned}
+ \label{eq:longchange}
+\end{equation}
+这里 $a_j$ 指式~\eqref{eq:directfamily} 的多项式。初值
+$(\gamma,w,r,z,t)=(1,0,0,0,0)$ 处，Jacobi 矩阵是
+\[
+ \begin{pmatrix}
+ -1&2&0&0&0\\0&-1&3&0&0\\0&0&1&2&0\\0&0&0&-1&5\\0&0&0&0&1
+ \end{pmatrix}.
+\]
+行列式为 $-1$。故每阶只需一次三角回代，最后一行给 $t(S)=-S+O(S^2)$。
+再用 $\gamma^2X(U_i,t)+r=x_i(S)$ 及初值 $u_i^{\pm1}$ 解出 $U_i$。
+关于 $U_i$ 的初始导数为 $(1+U_i(0))/(1-U_i(0))^3\ne0$。
+式~\eqref{eq:integralY} 和变量变换给出的纵坐标即为两个分支 $Y_i^\pm$。
+
+\begin{lemma}
+式~\eqref{eq:theta} 和式~\eqref{eq:Ctheta} 按以上解释在 $\F_q[[S]]$ 中成立。
+不要求 $u_i$ 乘性独立。
+\end{lemma}
+\begin{proof}
+先使 $u_i$ 和输入的横坐标、曲线系数均为独立不定元。
+在相应的整系数多项式环中逆转
+\[
+ \prod_i u_i(1-u_i)(1+u_i)\prod_{i<j}(u_i-u_j)(1-u_i u_j)
+\]
+得到整环 $R_0$。以上逐阶构造只逆转 $R_0$ 中的单位。
+在特征零分式域里，式~\eqref{eq:longchange} 给出
+$12r=\gamma^2-b_2(E_S)$ 及 $2y+a_1x+a_3=\gamma^3(2Y+X)$，
+恰好是式~\eqref{eq:isomorphism}。
+可先在一般复数参数上用引理~\ref{lem:theta}，再逐阶比较有理函数。
+对非零 $v$，此时 $Z_v^*(0)\ne1$，故可作商。
+用式~\eqref{eq:four} 后，两个恒等式的全部项都在 $R_0[[S]]$ 中。
+左端由合流公式和式~\eqref{eq:regular} 保证，右端的固定分母在 $S=0$ 处为单位。
+故等式在该环中成立，进而对给定的 $u_i$ 在任意特征中成立。
+这允许 $Z_v^*(0)=1$，包括模 $p$ 后 $p\mid b$ 的情形。
+\end{proof}
+
+\subsection{先插值的次数}
+外部幂底 $c_\rho$ 直接取为 $\F_q$ 中常数。乘 $D^{e_0}$ 后，在自由基上展开并代入
+式~\eqref{eq:directfamily}。定义
+\[
+ G(S)=\sum_I F_I(S)\prod_{i\in I}y_i\in\F_q[S] ,
+\]
+其中 $y_i$ 是原点组的纵坐标。清分母后次数上界由引理~\ref{lem:height} 的证明给出，
+这里的替换多项式次数最多二，可取
+$K\ge\max(4Y^2,128s^2(e_0+1))$ 为其上最近的完全平方。
+仍有 $K\le Y^{2+o(1)}$，且 $\deg G\le K$。
+每个分支使用附录~\ref{sec:balls} 的 $U\le2$、$0\le E\le K$、$\|x\|^2=H$。
+对需提升为标量的全部底数统一移位，使指数非负，记其总和上界 $J'\le Y^{2+o(1)}$。
+包括外部常数幂的负指数，也可用同一办法补乘常数的逆幂。
+普通代表的次数至多 $K$，故需 $KJ'+1$ 个好点。
+至多 $K n^{O(1)}$ 个点使某一代表为零。逐点扫描就能满足要求。
+
+从标量值插值后取模 $S^{K+1}$，乘入 $D^{e_0}$ 并按式~\eqref{eq:branches} 合并分支，
+其中 $\widehat y_i(S)$ 换为 $y_i$。这就恢复了整个 $G(S)$。
+最后在原域中取 $G(1)/D(1)^{e_0}$。
+
+\subsection{一次辅助求和恢复全部幂基坐标}
+固定一个好点。设在此处取值的各非零底数为 $B_i\in\F_q^\times$。
+把 $B_i$ 提升为次数小于 $m$、系数在 $[0,p)$ 内的整数多项式 $b_i(T)$。
+以相同的幂和整数符号形成 $Z(T)$。若项数上界为 $V$，则
+\[
+ \log_2 V=O(n),\qquad
+ \deg Z\le (m-1)J',\qquad \|Z\|_1\le V(mp)^{J'}.
+\]
+这是对原有限截断和的定义。辅助域中相位的延拓在确定这一截断和之后进行。
+特别地，反射对的所有幂指数都相同，移位、逐个提升幂底后仍然如此。
+
+令 $F$ 为 $f$ 的首一整数提升，常数至 $m-1$ 次的系数在 $[0,p)$ 中。
+设 $R=(J'+1)(n+1)^{C_0}$，$C_0$ 为充分大的绝对常数。
+对 $0\le\mu<R$ 取 $F_\mu=F-\mu p$，令
+\[
+ A_0=\max(2,\|F-T^m\|_1+Rp),\qquad
+ H_0=1+\lceil\log_2 V\rceil+J'\lceil\log_2(mp)\rceil+
+ (m-1)J'\lceil\log_2 A_0\rceil .
+\]
+由首一关系归纳有 $\|T^j\bmod F_\mu\|_1\le A_0^j$，从而 $z=Z\bmod F_\mu$
+满足 $\|z\|_1<2^{H_0}$。对次数小于 $m$ 的 $U,V'$ 还得到
+\begin{equation}
+ \|UV'\bmod F_\mu\|_1\le A_0^{2m-2}\|U\|_1\|V'\|_1.
+ \label{eq:shortgrowth}
+\end{equation}
+
+对素数 $\ell\le R$，排除 $2,p$、不超过 $2(m-1)\#\{b_i\}$ 者和使某个 $b_i$ 成为零多项式者。
+最后一类从每个多项式取一个非零系数，所含不同素因子数至多为 $n^{O(1)}$。
+每个剩余素数至少有 $\ell/2$ 个 $t\in\F_\ell$ 避开全部底数的零点。
+将 $t$ 映到 $F(t)/p\bmod\ell$，每条纤维至多有 $m$ 个点。
+故至少 $\ell/(2m)$ 个剩余类的 $\mu$ 使 $F_\mu$ 有一个这样的好根 $t_\ell$。
+每类在 $[0,R)$ 中至少出现 $R/(2\ell)$ 次。
+平均后有某个 $\mu$ 可用的素数至少有 $\gg R/(m\log R)$ 个。
+试除并扫描 $\mu$、各素数和候选根可确定性找到所需的块。
+
+令
+\[
+ \begin{aligned}
+ D_0&=m+\lceil\log_2(m+1)\rceil+(2m-2)\lceil\log_2 A_0\rceil,\\
+ h_0'&=2mD_0,\qquad L_0=2m(H_0+3).
+ \end{aligned}
+\]
+取上面的 $C_0$ 充分大，因 $H_0=(J'+1)n^{O(1)}$，$h_0'=n^{O(1)}$，
+可用素数数目至少为 $L_0+h_0'$。
+选择 $\lceil L_0/h_0'\rceil$ 块，每块 $h_0'$ 个素数，互不重复。
+记每块乘积为 $W$，总乘积为 $P_*$。
+$W$ 只有 $n^{O(1)}$ 位且 $P_*\ge2^{L_0}$。
+
+把每块的根由 CRT 合成 $T_W\bmod W$，取首项为一的整系数代表
+\[
+ C_W(T)=\frac{F_\mu(T)-F_\mu(T_W)}{T-T_W}\pmod W .
+\]
+按参考稿~\cite[引理 3.3]{zhang}，
+在次数小于 $m$ 的系数空间中对格基 $W,WT,\ldots,WT^{m-2},C_W$ 作 LLL，
+取约化基的首向量 $U_W$。$m=1$ 时格基只取 $C_W=1$。
+格行列式为 $W^{m-1}$，与 $p$ 互素，故 $U_W$ 至少有一个系数非零模 $p$。
+由 $f$ 不可约，$U_W$ 在 $\F_q$ 中非零。
+对每个 $\ell\mid W$，格中所有向量均被 $T-t_\ell$ 在模 $(F_\mu,\ell)$ 下消去。
+由 LLL 相邻正交长度比下界和 $W\ge2^{h_0'}$ 得
+\[
+ \|U_W\|_1\le\sqrt m\,2^{(m-1)/4} W^{1-1/m},\qquad
+ A_0^{2m-2}\|U_W\|_1\le W^{1-1/(2m)} .
+\]
+
+置 $A=\prod_W U_W\bmod F_\mu$、$L=Az\bmod F_\mu$。
+由式~\eqref{eq:shortgrowth}，
+$\|L\|_1<2^{H_0}P_*^{1-1/(2m)}\le P_*/8$。
+因 $Z(T)-Z(t_\ell)$ 可被 $T-t_\ell$ 整除，每个所选素数均给出
+\begin{equation}
+ [T^j]L\equiv [T^j]A\cdot Z(t_\ell)\pmod\ell,\qquad 0\le j<m.
+ \label{eq:allcoeff}
+\end{equation}
+这里只比较两个次数小于 $m$ 的首一模多项式余式。
+即使 $t_\ell$ 是重根，结论也成立。
+用带符号 CRT 恢复 $L$ 的全部整数系数。
+将 $L,A$ 映回 $\F_q$，因 $A$ 在原域非零，取 $L/A$ 即为所求标量值。
+无须假设输出属于素域。
+
+\begin{proof}[定理~\ref{thm:direct} 的证明]
+每个原域好点需要至多 $Y^{2+o(1)}$ 个辅助素数，素数数值不超过 $Y^{2+o(1)}$。
+每个素数仅需在一个 $t_\ell$ 处计算 $Z(t_\ell)$。
+其幂底全非零且所有指数仍是整数值二次式，保留式~\eqref{eq:signedscalar} 的整数符号。
+调用命题~\ref{prop:window}，解析代价为
+\[
+ \underbrace{Y^{4+o(1)}}_{\text{原域好点}}
+ \underbrace{Y^{2+o(1)}}_{\text{每点素数}}
+ \underbrace{Y^{2+o(1)}}_{\text{每素数频率}}
+ \underbrace{Y^{2+o(1)} n^{(3/4+o(1))d}}_{\text{单频率代价}} .
+\]
+截断级数、普通插值仍可按附录~\ref{sec:constant} 分别用
+$K^5 n^{O(1)}$ 和 $(KJ'+1)^4 n^{O(1)}$ 位时间处理每组。
+对每个好点，选素数及根、重算块内 LLL、模各素数计算 $A$、
+逐个合并 CRT，均不超过 $R^4 n^{O(1)}$。
+例如每次 CRT 的整数位长至多 $Rn^{O(1)}$，
+乘法和顺扫表用平方位长的界足够。
+每个辅助素数的其余工作即便按 $\ell^4 n^{O(1)}$ 计，
+合计也是 $Y^{4+2+8+o(1)}$。因此额外成本至多 $Y^{16+o(1)}$。
+取 $c=\sqrt{40/3}$，有
+\[
+ \log_2 T\le\big(\max\{10/c+3c/4,\ 16/c\}+o(1)\big)X
+          =(\sqrt{30}+o(1))X .
+\]
+所有表都能逐组生成并复用工作带，空间以总时间为上界。
+\end{proof}

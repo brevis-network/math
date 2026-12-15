@@ -1,0 +1,11 @@
+dimension=2 index=12 outside=24
+dimension=3 index=10 outside=112
+dimension=4 index=168 outside=620
+dimension=5 index=120 outside=3094
+mod=4 dimension=2 slices=16 max_minimizers=1 parity_failures=0 even_counts=0
+mod=8 dimension=3 slices=32 max_minimizers=2 parity_failures=2 even_counts=6
+mod=24 dimension=3 slices=96 max_minimizers=2 parity_failures=3 even_counts=11
+mod=36 dimension=4 slices=144 max_minimizers=4 parity_failures=4 even_counts=13
+mod=37 dimension=4 slices=148 max_minimizers=3 parity_failures=0 even_counts=32
+Cofactor decompositions and target checks: 1080
+PASS

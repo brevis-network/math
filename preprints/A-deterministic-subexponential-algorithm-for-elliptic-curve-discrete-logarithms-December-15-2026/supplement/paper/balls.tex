@@ -1,0 +1,535 @@
+\section{最短表示、带符号的锥和与更小的主常数}\label{sec:balls}
+
+本附录给出另一种求和方法。它允许使用次指数空间，
+只沿用附录~\ref{sec:constant} 中消去数的奇数数字算法和稠密表的基本算术成本。
+平衡进位、椭圆网的带符号展开及其截断是这里的代数步骤。
+归一化 theta 倍增、整数球和成对求积受到文稿~\cite[第 25--28 节]{early} 的启发。
+
+\begin{theorem}\label{thm:balls}
+在定理~\ref{thm:main} 的输入条件下，有确定性经典算法，其位时间满足
+\[
+ \log_2 T\le(6+o(1))X,\qquad X=\sqrt{n\log_2 n}.
+\]
+即位时间为 $L_q[1/2,6]$，工作位数至多 $2^{O(X)}$。
+\end{theorem}
+
+\subsection{平衡数字与唯一的最小平方范数}
+令 $a=\lceil\sqrt n\rceil$、$\beta=2^{\lceil n/a\rceil}+1$、$N=a(\beta-1)^2/4$。
+对 $1\le k\le a$，考虑
+\[
+ i=C+\operatorname{val}(x),\quad
+ \operatorname{val}(x)=\sum_{j=0}^{k-1}\beta^j x_j,\qquad
+ x\in\Z^k,\quad \|x\|^2=H,\quad 0\le H\le N .
+\]
+这里 $C$ 是整数中心。固定平方范数的整数向量集合称为壳。
+对全部这些壳，$|\operatorname{val}(x)|\le\sqrt a(\beta^k-1)/2<a\beta^k$。
+暂时假设可在任一壳上计算式~\eqref{eq:weight} 的和。
+同一个整数可以有多种表示，小特征下它们的贡献可能相消。下列引理排除最小壳上的相消。
+
+\begin{lemma}\label{lem:balanced}
+若 $|i-C|\le(\beta^k-1)/2$，则 $i-C$ 在所有整数向量表示中有唯一的最小平方范数表示，
+即各位在 $[-(\beta-1)/2,(\beta-1)/2]$ 内的平衡表示。其平方范数至多 $N$，
+任何其他表示的平方范数至少增加二。
+\end{lemma}
+\begin{proof}
+平衡表示 $x$ 的存在唯一性由给每位加 $(\beta-1)/2$ 后的普通进制表示得到。
+若 $y$ 是另一表示，置 $u=y-x$。由 $\operatorname{val}(u)=0$ 逐位模 $\beta$，
+可写 $u_j=\beta t_{j+1}-t_j$，其中 $t_0=t_k=0$，$t_j$ 全为整数。
+记 $\Delta t_j=t_{j+1}-t_j$，展开平方并用两端为零得
+\[
+ \sum_j u_j^2=(\beta-1)^2\sum_jt_{j+1}^2+\beta\sum_j(\Delta t_j)^2,\quad
+ \sum_j|u_j|\le(\beta-1)\sum_j|t_{j+1}|+\sum_j|\Delta t_j|.
+\]
+故 $\|y\|^2-\|x\|^2\ge\sum_j(u_j^2-(\beta-1)|u_j|)\ge\sum_j|\Delta t_j|$。
+非零整数进位序列从零出发再回到零，最后一和至少为二。
+\end{proof}
+
+若壳和非零，则可取最后一位的所有可能值 $u$，逐个查询维数减一、
+中心为 $C+\beta^{k-1}u$、平方范数为 $H-u^2$ 的和。
+至少一个子和非零。沿一支重复到零维，得到一个真正的命中整数。
+每次至多作 $a(2\lfloor\sqrt N\rfloor+1)$ 次附加查询。
+
+\begin{example}
+$\beta=3,k=3$ 时，偏移 $-5$ 的最小表示为 $(1,1,-1)$。
+平方范数为五的壳上，$(-2,-1,0)$ 与 $(1,-2,0)$ 是它的全部表示。
+在特征二下，这两项即使各自非零也会相消。
+\end{example}
+
+\subsection{未知点阶的处理}
+保留第~\ref{sec:algorithm} 节的分量规约，只改奇数消去数 $M$ 的部分。
+若 $r=\ord(P)\le8a\beta$，直接顺序比较。
+对其余情况，使用下列壳和查询。
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 用秩一网，在 $1\le k\le a$、$4a\le A\le8a\beta+1$、$C=A\beta^k$ 的各个中心，
+查询所有 $0\le H\le N$ 的壳。所有取出的命中整数都是 $r$ 的正倍数。
+取其中最小者即可得到 $r$。事实上，存在最大的 $k$ 使 $8a\beta^k\le r$，且 $1\le k<a$。
+取距 $r/\beta^k$ 最近的整数 $A$，必在上述范围内。
+因 $\beta$ 为奇数，$|r-C|\le(\beta^k-1)/2$。
+该中心的全部壳都落在 $(0,2r)$ 内，故唯一可能的命中整数是 $r$。
+引理~\ref{lem:balanced} 保证至少一个壳恰有一项非零。
+\item 对 $Q=O,\pm P$ 仍直接处理。其余使用秩二网。
+固定上一步由 $r$ 确定的最大 $k$，取 $0\le A\le\lceil r/\beta^k\rceil$、$C=A\beta^k$。
+对任何 $i\in[0,r)$，最近的这种中心使得 $i-C$ 有平衡表示。
+一个中心的全部壳覆盖范围的长度小于 $r$，故若有解，必能在某壳上得到非零和。
+提取任一命中整数后模 $r$ 取非负代表即可。若全为零则无解。
+\end{enumerate}
+这些步骤及逐轴取值一共只需 $2^{O(\sqrt n)}$ 次查询。
+负下标允许出现，网值按真实的整数下标计算。
+
+\subsection{两种进制和增长率}
+取 $d\sim c\sqrt{n/\log_2 n}$，令 $g=\lceil a/d\rceil$、$Y=\beta^g$。
+则 $Y^d>2^n$，$\log_2 Y=(1/c+o(1))X$，$2^{O(\sqrt n)}=Y^{o(1)}$。
+按附录~\ref{sec:constant} 的奇数数字规则用进制 $Y$ 分解 $M$，
+至多 $d+1$ 个增量，每个为 $bY^j$，其中 $b<2Y$ 为正奇数，$j<d$。
+式~\eqref{eq:chain} 以 $Y$ 代 $B$。每个被加数有 $h_0\le2d+1$ 个普通网值
+及 $h_1\le d$ 个倍乘商。平方直接写成两个普通网值即可。
+
+包括逐轴取值后的中心在内，$|C|\le(10a\beta+2)\beta^a$，用带符号的 $\beta$ 进制表示。
+由于 $gd\le a+d$，换基只需 $O(a)$ 列 $\beta^j e_1, Y^j e_2$。
+第一类列的最大指数不超过 $a+O(\log_\beta(a+1)+1)+gd$。
+照第~\ref{sec:support} 节试 $O(a)$ 个偏移，因 $r>8a\beta$，对充分大的 $n$ 一定成功。
+在坐标上取 $|x_j|\le\sqrt N$，普通网下标由数字卷积得
+$H_W\le Y\beta^{O(1)}n^{O(1)}$。商下标只用 $Y^j V$，
+故 $H_C\le\beta^{O(1)}n^{O(1)}$。引理~\ref{lem:height} 中按两种下标分别计费，
+以 $(1+2\lfloor\sqrt N\rfloor)^a$ 代替盒大小上界。令 $K$ 为至少 $4Y^2$ 的完全平方，可取
+\begin{equation}
+ H_W\le Y^{1+o(1)},\quad H_C\le Y^{o(1)},\qquad
+ e_0,\ J,\ K,\ A_*\le Y^{2+o(1)} .
+ \label{eq:ballheight}
+\end{equation}
+所有 $Y^{o(1)}$ 因子在这里都能用 $\beta,n$ 的固定次多项式控制。
+纵坐标分支数为 $2^{O(a)}$。
+
+
+\subsection{每个商只保留一个区间约束}
+令 $T_l=l(l-1)/2$。展开普通 $\Theta$ 用下标 $l\in\Z$。
+对每个商引入 $l,\nu,k\in\Z$，其中 $k$ 在本小节是几何级数下标。记
+\[
+ w=bl+k,\qquad \chi(\nu,k)=1_{\nu\ge0}-1_{k<0}.
+\]
+考虑符号求和式
+\begin{equation}
+ \Lambda(t)\calH_b(Z,t)
+ =\sum_{l,\nu,k}\chi(\nu,k)(-1)^{l+\nu}
+    t^{T_l+T_{\nu+1}+\nu k}Z^{w}.
+ \label{eq:cone}
+\end{equation}
+这里要指定右边的求和方式。特别是 $\nu=0$ 时不能把几何级数当作绝对收敛级数。
+我们将给出精确的有限截断。
+
+对一个乘积记 $h=h_0+h_1$，各 $l$ 对应一个普通网值或一个商。
+用下标 $C$ 标识只对商求和。令
+\begin{equation}
+ \begin{aligned}
+ E&=\sum_l T_l+\sum_C (T_{\nu+1}+\nu k),\\
+ R&=K\left(\sum_l T_l+\sum_C \nu^2\right)+\sum_C w^2,\qquad
+ U=\frac{\|x\|^2}{N+1}+\frac{R}{32(h+1)K^2}.
+ \end{aligned}
+ \label{eq:radii}
+\end{equation}
+$\sum_l$ 表示对上述 $h$ 个位置求和。$E$ 是所有显式 $t$ 的总幂次。
+$U$ 是实二次部分正定的有理二次多项式，在整数点上非负。
+其在实空间的最小值不低于 $-1/(256K)$，因为每个 $T_l\ge-1/8$。
+
+\begin{lemma}\label{lem:cone}
+在指定的 $x$ 壳上，联合计算到 $t^K$ 时，可以把式~\eqref{eq:cone} 与普通 theta 因子一起使用，
+仅保留 $0\le E\le K$ 且 $U\le2$ 的项。将 $U\le2$ 放宽到 $U\le L$，
+对任意有限 $L\ge2$ 结果相同。
+\end{lemma}
+\begin{proof}
+$\chi$ 只在两数均非负或均为负时非零，故非零项中各因子的 $t$ 次数非负。
+对于 $\nu\ne0$，第一象限和第三象限分别给出式~\eqref{eq:four} 第二行的两项。
+负象限中用 $(-\nu,-k-1)$ 作为新下标即可。
+若 $\nu=0$，只取 $k\ge0$。在 $k'=k+b(2l-1)\ge0$ 的部分，
+\[
+ (l,k)\longleftrightarrow (1-l,k')
+\]
+是无不动点的对合，保持 $w,T_l,E,R$，反转 $(-1)^l$。
+故配对项精确抵消。剩余为 $l=-j$、$j\ge0$ 和 $0\le k<b(2j+1)$，
+恰给出式~\eqref{eq:four} 第一行。
+取多商时可在第一个能配对的位置作同一对合。
+
+对未被抵消的项，$0\le E\le K$ 蕴含 $|l|\le\sqrt{2K}+1$。
+当 $\nu\ne0$ 时有 $\nu^2\le2K,\ |k|\le K$，故 $|w|\le4K$，此处用 $b\le\sqrt K$。
+当 $\nu=0$ 时，余下的 $w$ 在 $[-bj,b(j+1)-1]$ 内，亦满足 $|w|\le4K$。
+所以 $R\le19hK^2$，此时 $U<2$。在外圈只可能留下相消的对。
+这也给出了式~\eqref{eq:cone} 逐阶取值的定义。
+\end{proof}
+
+式~\eqref{eq:theta}、\eqref{eq:Ctheta} 中的其余幂底沿用正文，
+商的 $\Lambda^{-1}$ 为固定单位。在 $U\le2$ 上，
+$|l|,|\nu|\le Y^{1+o(1)}$、$|w|,|k|\le Y^{2+o(1)}$。
+故 $U_i$ 上的交叉项分别以 $O(H_W|l|)$ 和 $O(H_C|w|)$ 控制，
+所有带符号的指数绝对值上界之和至多 $Y^{2+o(1)}$。
+固定这些统一上界，作第~\ref{sec:arithmetic} 节的移位及单位逆元替换。
+$t(S)$ 的总幂次为 $E\in[0,K]$，这里直接用 $S$ 插值。
+每个底数的普通代表次数至多 $K$，故
+\begin{equation}
+ \deg \widehat H\le Y^{4+o(1)} .
+ \label{eq:ballordinary}
+\end{equation}
+后面只在\emph{所有底数均非零}的辅助域好点扩大求和范围。
+此时可把取值后的幂延拓到任意整数指数。
+对同一反射对，移位前后的每个幂指数都相同，只有 $(-1)^l$ 反号。
+这给出了好点上的同一有限域等式。若 $U>2$ 时某些移位后的指数变负，
+这项延拓也不改变要插值的普通多项式。
+
+\subsection{从整数壳到正定高斯和}
+下面的两个引理说明所需数值运算的代价。为便于复核，先写出所需的接口，
+再分别证明。对有理正定矩阵 $A$，记 $A[z]=z^\top A z$。
+\begin{lemma}\label{lem:gaussfast}
+对有理数据 $A>0$、$b$ 和总次数至多二的有理多项式 $Q$，
+可将
+\[
+ \sum_{z\in\Z^s}\exp(-\pi A[z-b])\,\e(Q(z))
+\]
+计算到复绝对误差 $2^{-P}$。若输入总位长为 $L$，确定性位时间和工作位数均为
+$2^{O(s)}(P+L)^{O(1)}$。
+\end{lemma}
+\begin{lemma}\label{lem:pair}
+设 $s=O(\sqrt n)$，$d=\Theta(\sqrt{n/\log n})$，
+$G$ 是正定二次多项式的高斯权 $\exp(-\pi(A[z-b]+\delta))$，
+其中 $\delta\ge-O(n)$，给定非负整数 $b_0=O(n)$ 使它在 $\Z^s$ 上的总质量至多 $2^{b_0}$。
+令 $u_i,v_i$ 为 $z$ 的有理仿射函数，$1\le i\le h_1\le d$。
+沿用附录~\ref{sec:quadratic} 的 $\Phi$，定义
+\begin{equation}
+ W(u,v)=\exp(-2\pi uv)\big(\Phi(u-v)-\Phi(u/2-2v)\big).
+ \label{eq:hyper}
+\end{equation}
+本小节的 $W(u,v)$ 是实函数，与椭圆网 $W_v$ 区别使用。
+设输入有理数据的位长为 $n^{O(1)}$，$Q$ 为有理二次或更低次多项式。
+要把 $\sum_z G(z)\e(Q(z))\prod_i W(u_i,v_i)$ 算到 $2^{-M}$，$M=O(n)$，
+可用 $2^{O(\sqrt n)}n^{(1/4+o(1))d}$ 位时间和 $2^{O(\sqrt n)}$ 工作位。
+\end{lemma}
+
+\begin{prop}\label{prop:window}
+在式~\eqref{eq:ballordinary} 的辅助好点，式~\eqref{eq:dft} 的带符号内层相位和可用
+$Y^{2+o(1)} n^{(3/4+o(1))d}$ 位时间算到 $2^{-M}$，其中 $M=O(n)$。
+\end{prop}
+
+\begin{proof}
+写 $z=(x,(l),(\nu,k))$，$Q_0(z)$ 是由所有取值后的幂底和当前频率形成的有理二次相位。
+对每个商要先合并同一底数的幂为 $w=bl+k$ 再作移位。
+把 $\sigma(z)=(-1)^{\sum_l l+\sum_C\nu}$ 当作\emph{整数符号}，
+即在复相位中另加 $(\sum_l l+\sum_C\nu)/2$。
+于是要求的一个频率值为
+\begin{equation}
+ \sum_{\substack{\|x\|^2=H,\ 0\le E\le K\\ U\le2}}
+ \sigma(z)\e(Q_0(z))\prod_C\chi(\nu,k).
+ \label{eq:signedscalar}
+\end{equation}
+式~\eqref{eq:dft} 的左边相应地使用带符号的整数和。
+这样反射对在每个复频率上都相消，包括偶频率。
+若将负号并入有限域底数，对应的两个正整数代表之和可能为 $\ell$，
+乘上非整数权重后将不能直接抵消。
+区域内点数至多 $2^{O(n)}$，因为有至多 $a$ 个大小为 $2^{O(\sqrt n)}$ 的标量数字
+及 $O(d)$ 个大小为 $2^{O(X)}$ 的新变量。
+由式~\eqref{eq:dft} 的误差论证，总精度 $O(n)$ 足够。
+
+\notehead{支撑上的阻尼}
+设
+\[
+ F_m(U)=1-(1-\exp(-\pi U/32))^m
+       =\sum_{j=1}^m(-1)^{j+1}\binom mj \exp(-\pi jU/32).
+\]
+对 $0\le U\le2$ 有 $|1-F_m(U)|\le2^{-2m}$。
+对 $U\ge0$ 有 $0\le F_m(U)\le m\exp(-\pi U/32)$。
+在全格上
+\begin{equation}
+ \sum_z \exp(-\pi U/128)\le B_*,\qquad \log_2 B_*=O(n).
+ \label{eq:mass}
+\end{equation}
+事实上 $k\mapsto w=bl+k$ 在每个 $l$ 上是整数平移，
+$T_l=(l-1/2)^2/2-1/8$，一维高斯和界允许取
+\[
+ B_*=2(1+\sqrt{128(N+1)})^a
+ (1+\sqrt{8192(h+1)K})^{h+h_1}
+ (1+K\sqrt{4096(h+1)})^{h_1}.
+\]
+可将每个根号向上取整。
+取 $m=M+\lceil\log_2 B_*\rceil+32$。
+将 $1_{U\le2}$ 换成 $F_m(U)$，误差不超过 $2B_*4^{-m}$，
+因为式~\eqref{eq:mass} 保证绝对收敛，$U>2$ 的项由引理~\ref{lem:cone} 的反射成对抵消。
+
+
+令 $J_0=(h+1)^2 K$、$D_0=\sqrt{J_0}$、$L=J_0(m+1)$、
+$L_x=64(N+1)(m+1)$。用模 $L_x$ 的同余代替 $\|x\|^2=H$，并将 $1_{0\le E\le K}$ 换成
+\begin{equation}
+ \exp(-2\pi E/J_0)\sum_{j=0}^K\exp(2\pi j/J_0)\,1_{E\equiv j\bmod L}.
+ \label{eq:radial}
+\end{equation}
+在 $\prod_C\chi\ne0$ 的支撑上 $E\ge0$。式~\eqref{eq:radial} 对 $0\le E\le K$ 恰为一，
+在其他支撑点上至多为 $\exp(-2\pi L/J_0)$。壳同余的额外项满足 $\|x\|^2\ge L_x$。
+由式~\eqref{eq:mass}，这两次替换的总误差至多
+\[
+ mB_*\left(\exp(-2\pi L/J_0)+\exp(-\pi L_x/(64(N+1)))\right)<2^{-M-6}.
+\]
+对两个同余条件用有限 Fourier 反演。壳和总次数所需的频率数分别为 $L_x=Y^{o(1)}$
+和 $L=Y^{2+o(1)}$。式~\eqref{eq:radial} 在频率 $v$ 处的权重是
+$L^{-1}\sum_{j=0}^K(\exp(2\pi/J_0)\e(-v/L))^j$。
+用等比公式一次算出，分母模长至少 $2\pi/J_0$，多留 $O(\log(KJ_0+2))$ 位足够。
+所有权重绝对值之和，连同二项系数，至多 $2^m(K+1)\exp(2\pi)$。
+因此只需按 $O(n)$ 位精度计算
+\begin{equation}
+ \sum_z \exp\big(-\pi(jU/32+2E/J_0)\big)\e(Q(z))\prod_C\chi(\nu,k),
+ \qquad 1\le j\le m ,
+ \label{eq:coneanalytic}
+\end{equation}
+其中 $Q$ 含上述符号、同余选择器和原二次相位。
+
+\notehead{用伸缩消除不定实二次项}
+式~\eqref{eq:coneanalytic} 不能直接将 $\chi$ 拆成两项再分别对全格求和，
+因为锥外的 $\nu k$ 可为很大的负数。
+令 $E_0=E-\sum_C\nu k$，对每个商置
+$\xi=\nu+1/2,\ \eta=k+1/2$。取
+\[
+ G(z)=\exp\left(-\pi\left(\frac{jU}{32}+\frac{2E_0}{J_0}
+                    -\frac{\sum_C(\nu+k+1/2)}{J_0}\right)\right).
+\]
+则式~\eqref{eq:coneanalytic} 的实权是 $G(z)$ 乘各
+$\chi(\nu,k)\exp(-2\pi\xi\eta/J_0)$ 的积。
+写 $U_+=U+h/(256(h+1)K)$，即把每个 $T_l$ 换成 $(l-1/2)^2/2$。
+因 $\nu+k+1/2=\nu+w-b(l-1/2)+(1-b)/2$，常数项非正。
+用 $1\le b\le\sqrt K$ 和 Cauchy--Schwarz，
+\[
+ \frac{\sum_C(\nu+k+1/2)}{J_0}
+ \le\frac{\sqrt{4hK}\sqrt{32(h+1)K U_+}}{J_0}
+ \le12\sqrt{U_+}\le U_+/64+2304.
+\]
+又 $E_0\ge-(h+h_1)/8$，故 $G(z)\le\exp(2306\pi)\exp(-\pi U/64)$，
+可取 $b_0=11530+\lceil\log_2 B_*\rceil$。
+在实空间中 $j(U_+-U)/32\le m/(8192K)=o(1)$，所以实指数内的二次多项式
+具有正定的二次部分且最小值有常数下界。
+
+对 $t>0$ 置 $u=t\xi/D_0,\ v=\eta/(tD_0)$。按 $t=2^r$ 伸缩相减，得到
+\begin{equation}
+ \chi(\nu,k)\exp(-2\pi\xi\eta/J_0)
+   =\sum_{r\in\Z} W(2^r\xi/D_0,\,2^{-r}\eta/D_0).
+ \label{eq:stretch}
+\end{equation}
+事实上 $\Phi(t\xi/D_0-\eta/(tD_0))$ 在无穷与零两端分别趋于
+$1_{\nu\ge0}$、$1_{k<0}$。乘上与 $t$ 无关的 $\exp(-2\pi uv)$，
+单项的积分公式为
+\begin{equation}
+ W(u,v)=\int_{1/2}^1 (su+v/s)
+           \exp(-\pi(s^2u^2+v^2/s^2))\,\frac{\mathrm ds}s .
+ \label{eq:stretchintegral}
+\end{equation}
+故式~\eqref{eq:stretch} 的绝对和至多一，分别积 $|u|$ 与 $|v|$ 的一维半高斯即可。
+只保留使各尺度区间 $[2^{r-1},2^r]$ 与
+$[1/(4D_0 P),4D_0 P]$ 相交的 $r$，其中 $P\ge1$。
+被删去的两端分别满足 $|u|\ge2P$ 或 $|v|\ge2P$，
+因为 $|\xi|,|\eta|\ge1/2$。分出一半高斯作尾界，合计误差小于 $4\exp(-2\pi P^2)$。
+取 $P=O(n)$ 足够大，乘 $h_1\exp(2306\pi)B_*$ 后满足所需精度。
+
+每个商只有 $O(\log D_0+\log P)=O(X)$ 个尺度，组数至多 $n^{(1/2+o(1))d}$。
+对每组应用引理~\ref{lem:pair}，再乘 $L_x L$ 及 $m$，即得命题所称时间。
+各加权和涉及的绝对权重和、项数及各项模长均为 $2^{O(n)}$，
+故逐层各多留 $O(n)$ 位保护精度足够。
+\end{proof}
+
+
+\subsection{归一化 theta 倍增}
+\begin{proof}[引理~\ref{lem:gaussfast} 的证明]
+按附录~\ref{sec:quadratic} 构造 Gram 元素，奇偶递归每层只调用一个子和。
+矩阵 $A$ 每层乘四，精度从 $p$ 增加到 $p+s+6$。
+若 $A\succeq \mu I$，且 $\mu\ge64(s+p+1)^2$，只保留逐坐标距 $b$ 最近的一个整数点。
+其余每个点至少有一坐标距相应中心不小于 $1/2$。其总质量不超过
+$\exp(-\pi\mu/8)(1+\sqrt{2/\mu})^s<2^{-p-6}$。
+从 $1/\max(1,\|A^{-1}\|_\infty)$ 起每层乘四取得下界，其中矩阵无穷范数为最大绝对行和，
+初值由有理矩阵子式界至少为 $2^{-L^{O(1)}}$。
+因此深度及所有有理数据位长为 $(L+P)^{O(1)}$，底层没有 $P^{O(s)}$ 枚举。
+大于所需位数的负实指数可直接用零近似，其他初等函数如附录~\ref{sec:quadratic} 计算。
+
+在式~\eqref{eq:bilinear} 中设高斯指数是 $-\pi(B[u-a]+B[v-b'])$，
+$B=2A$，双线性项记为 $u^\top Dv$。
+对 $v$ 作第一次 Poisson 求和，令 $\nu=k-D^\top u-g$。
+新平方范数是 $B[u-a]+B^{-1}[\nu]$，线性相位为 $f^\top u-(b')^\top\nu+c$，
+另乘 $(\det B)^{-1/2}$。这给出秩 $r=2s$ 的格
+\[
+ F=\begin{pmatrix}I&0\\-D^\top&I\end{pmatrix},\quad
+ G=\operatorname{diag}(B,B^{-1}),\quad
+ h=(-a,-g),\quad \xi=(f,-b'),\qquad \Lambda=F\Z^r .
+\]
+省去外因子 $\e(c+f^\top a)(\det B)^{-1/2}$ 后只需求
+$\sum_{x\in\Lambda+h}\exp(-\pi G[x])\e(\xi^\top x)$。
+外因子大小和所需精度都可由行列式及下列格和界控制，额外位数为输入的多项式。
+
+\notehead{最近点和距离}
+对 $v\in\{0,h\}$、$a\in\{0,1\}^r$，置
+$S_{v,a}=\Lambda+v+Fa/2$，$\delta_{v,a}=\min_{x\in S_{v,a}}G[x]$。
+所有这些集合的最近点可用 $2^{O(r)}$ 乘输入位长的固定次多项式的位时间求出，
+包括全部并列者。
+这里使用确定性精确最近向量算法~\cite{mv}。
+有理正定度量也可以直接按如下方式处理，详见 \texttt{normalized-theta.md}。
+
+清分母后用整数格基和整数正定内积。对格 $L_0$ 的每个非零模 $2L_0$ 类，
+存一个最短代表及其负向量。由这张表即可确定闭 Voronoi 胞
+$V=\{x:2\la x,w\ra\le\|w\|^2\ (w\in L_0)\}$。
+事实上对未入表的非零 $w$ 和同类代表 $v$（零类取零），
+$(w+v)/2,(w-v)/2$ 非零，平方范数和不大于 $\|w\|^2$，
+相加它们的约束并归纳即可。
+给定 $x$，在表中最大化 $\rho=2\la x,v\ra/\|v\|^2$。若 $\rho>1$ 则减去 $v$，
+范数严格下降，且 $x/\rho$ 与 $x/\rho-v$ 都在 $V$，故 $(x-v)/\rho\in V$。
+从 $2V$ 开始只需 $3^{\operatorname{rank}L_0}$ 步，
+因同一陪集在 $2V$ 中两点不可能相差非零的 $3w$，对这两点分别用 $w,-w$ 的约束即知。
+任意目标可从足够大的 $2^j L_0$ 逐级减半处理，$j$ 只需多项式大小。
+
+对原基作 LLL 后按前缀递增建表。长 $i$ 前缀的正交长度为 $g_j$。
+按指定奇偶逆序就近选系数，所得残差平方至多 $\sum_{j\le i}g_j^2\le(2^i-1)g_i^2$。
+故枚举绝对值至多 $2^{i/2}$ 的末系数，并用上一个前缀格的两倍表求最近点即可。
+每次构表和扫描仍在单指数时间内。LLL 的 Gram 行列式势与附录~\ref{sec:quadratic} 相同，
+$\|G^{-1}\|_\infty$ 和基的左逆给出各坐标的多项式位长。
+在每个 $S_{v,a}$ 中再按模 $2\Lambda$ 分组，
+同组若有两个不同的全局最近点，则中点严格更近。每组找一个最近点，筛到全局最小即已找全。
+
+\notehead{倍增和误差}
+对 $\tau\ge1$ 令
+\[
+ Z_\tau(v,a)=\sum_{x\in S_{v,a}}\exp(-\pi\tau(G[x]-\delta_{v,a}))\e(\xi^\top x),
+\]
+去掉相位所得记为 $M_\tau$。则 $1\le M_\tau$，$|Z_\tau|\le M_\tau$。
+取 $x,y\in S_{v,a}$，令 $u=(x+y)/2,\ w=(x-y)/2$。
+按整数坐标奇偶划分，这给出原集合的平方与各 $S_{v,a\oplus b}\times S_{0,b}$ 的不交并之间的双射，
+其中 $\oplus$ 是逐位模二和，$b\in\{0,1\}^r$。
+记 $\lambda_b=\exp(-2\pi\tau(\delta_{v,a\oplus b}+\delta_{0,b}-\delta_{v,a}))$。
+由逆变换和平行四边形恒等式，$0<\lambda_b\le1$。分别不给相位或只给 $x$ 相位，得
+\begin{align}
+ M_\tau(v,a)^2&=\sum_b\lambda_b M_{2\tau}(v,a\oplus b)M_{2\tau}(0,b),\notag\\
+ M_\tau(v,a)Z_\tau(v,a)&=\sum_b\lambda_b Z_{2\tau}(v,a\oplus b)Z_{2\tau}(0,b).
+ \label{eq:doubler}
+\end{align}
+先取正平方根，再除以 $M_\tau$，分母始终至少为一。
+
+若 $b_1$ 清 $F/2,h$ 的分母、$b_2$ 清 $G$ 的分母，
+取 $q_0=b_2b_1^2$ 即可清原格和各平移格的平方范数分母，且其位长为输入的多项式。
+在 $G[x]=\delta+j/q_0$ 层，将各点的整数格坐标按 $m_j=2(j+1)$ 取模。
+同类两点的中点仍在原平移格，故它们的距离平方至多 $4j/q_0$。
+若两点不同，差是非零格向量的 $m_j$ 倍，距离平方至少为 $m_j^2/q_0>4j/q_0$，矛盾。
+因此各层点数至多 $2^r(1+j)^r$。
+取 $U_0=2^u>2^r r!(1+q_0)^{r+1}$ 的最小二次幂，
+用 $(1+j)^r\le r!\binom{j+r}r$ 求和得 $M_\tau<U_0$。
+在 $\tau=2^J$ 层只取最近点，误差至多 $U_0\exp(-\pi(2^J-1)/q_0)$。
+
+为达到 $2^{-t}$ 误差，置 $v_0=r+3u+12$、$p_0=t+(J+5)v_0$，
+取满足 $2^J\ge 1+q_0(p_0+u+4)$ 的最小非负 $J$。
+因右边关于 $J$ 线性，$J=O(\log q_0+\log(t+u+r+2))$。
+以 $\eta=2^{-p_0}$ 为精度单位，最近点相位多留 $r+4$ 位后求和，
+起始误差不超过 $\eta$。权重算到误差 $\eta$ 并限于 $[0,1]$。
+若子表误差为 $E\in[\eta,1]$，两右端的乘加精确执行，误差至多 $4\cdot 2^r U_0^2 E$。
+平方根真值至少为一，舍入到误差 $\eta$ 后再限制在 $[1,U_0]$。
+用 $|Z_\tau|\le U_0$，相除再舍入后的总误差至多 $10\cdot2^r U_0^3 E\le2^{v_0}E$。
+于是最后一层误差至多 $2^{-t-5v_0}$，乘回 $\exp(-\pi\delta_{h,0})$ 仍有充足余量。
+
+外因子模长若至多为 $2^v$，其中 $v\ge0$，目标误差为 $2^{-p}$，
+则格和与外因子各算到误差 $2^{-p-u-v-4}$ 后相乘已足够。
+各轮只扫描 $2^{O(r)}$ 个表项，每项位长为输入和精度的固定次多项式。
+结合 Gram 过程每层只递归一次，得所述位代价。
+\end{proof}
+
+
+\subsection{成对求积的代价}
+\begin{proof}[引理~\ref{lem:pair} 的证明]
+记 $D_i=u_i^2+v_i^2$，设 $b_0=O(n)$ 满足 $\sum G\le2^{b_0}$。
+由式~\eqref{eq:stretchintegral} 分出一半高斯，并对另一半逐项积分，得
+$|W(u_i,v_i)|\le2\exp(-\pi D_i/8)$。使用一个公共阻尼参数，置
+\[
+ H(\epsilon)=\sum_z G(z)\e(Q(z))\exp\left(-\pi\epsilon\sum_i D_i\right)
+                  \prod_i W(u_i,v_i).
+\]
+在 $\Re\epsilon>-1/8$ 内它解析且模不超过 $2^{b_0+d}$。
+该估计要求先取 $\Phi$ 的差，再作外推。令
+$\lambda=M+b_0+d+32$、$l_0=4096\lambda$、$C_0=64l_0$。
+在 $\epsilon_j=4+j/(64l_0)$、$0\le j\le l_0$ 做插值，外推到零。
+以四为圆心、$4+1/16$ 为半径用 Cauchy 插值余项，误差至多
+\[
+ 65\cdot2^{b_0+d}(257/259)^{l_0+1}<2^{-10\lambda}.
+\]
+这里 $257/259$ 来自目标点到节点的最大距离与节点到圆周的最小距离之比。
+在零处的插值权重绝对值之和至多 $(514l_0)^{l_0}/l_0!<2^{11l_0}$。
+故各 $H(\epsilon_j)$ 取绝对误差 $2^{-C_0/4}$ 足够，所有外部精度均为 $O(n)$。
+
+\notehead{每对窗口的一维积分}
+记 $F=\Phi-1/2$。采用文稿~\cite[第 28.3 节]{early} 的 Plackett 型公式。写
+$A=2t/(1+t^2)$、$B=(1-t^2)/(1+t^2)$，则
+\begin{equation}
+ F(u)F(w)=\int_0^1
+ \exp(-\pi A^2(u^2+w^2))\frac{\sin(2\pi ABuw)}{2\pi t}\,\mathrm dt .
+ \label{eq:plackett}
+\end{equation}
+令 $E=\exp(-\pi A^2(u^2+w^2)+2\pi\ii ABuw)$。
+用 $tA'=AB,\ tB'=-A^2$ 直接微分可得
+$\partial_u\partial_w E=2\pi\ii t\,\partial_t(AE)$。
+取虚部除以 $2\pi t$ 再积分得式~\eqref{eq:plackett}，
+因两轴上初值为零，$t=0$ 的被积函数取可去值 $2uw$。
+
+若 $h_1$ 为奇数，补一个常数窗口 $W(1,0)=\int_{1/2}^1\exp(-\pi s^2)\,\mathrm ds>1/64$，
+求出相应乘积后再除以它。此常数由一维 Taylor 展开用多项式代价计算。
+这个补充在构造 $H$ 前进行，把 $d$ 增加一即可。若没有窗口，直接调用引理~\ref{lem:gaussfast}。
+其余情形令 $h'$ 为窗口对数。
+
+对一对窗口，四组端点值共用同一积分变量，各自从
+$u_i-v_i,\ u_i/2-2v_i$ 中取一个，另一窗口同样选择。
+令 $D=D_i+D_j$，把实权 $\exp(-\pi(\epsilon D+2u_i v_i+2u_j v_j))$ 乘入。
+因 $\epsilon\ge4$，此权不大于 $\exp(-3\pi D)$。
+在距 $[0,1]$ 不超过 $2^{-12}$ 的复邻域中，
+$|A|,|B|,|A/t|\le3$、$|A'|,|B'|\le6$，
+故 $\Re(A^2)\ge-1/64$、$|\Im(AB)|\le1/64$。
+由 $|\sin z|\le |z|\exp(|\Im z|)$ 和 $u^2+w^2\le5D$，
+四项合计模长至多 $2^{12}\exp(-\pi D)$。
+
+\notehead{按总节点数分配精度}
+将 $[0,1]$ 等分为 $2^{14}$ 段，每段取 $m$ 个等距小格的中点，
+精确积分其 Lagrange 插值。Cauchy 导数界和实插值余项给出
+$2^{12-2m}\exp(-\pi D)$ 的误差，求积权重绝对值之和小于 $2^{3m}$。
+取 $m_j=64\cdot2^j$，用第零级求积及相邻两级求积的差构成增量。
+置 $c_0=0,c_j=m_j$（$j>0$），第 $j$ 个增量的模至多
+$2^{13-c_j}\exp(-\pi D)$。只保留 $\sum_{\alpha=1}^{h'} c_{j_\alpha}\le C_0$ 的增量积。
+由 $\sum_j 2^{-c_j/2}\le2$，结合 $G$ 的总质量界，
+删去的绝对误差至多 $2^{b_0+14h'-C_0/2}<2^{-C_0/4-2}$。
+
+对保留项，在每个非零有理节点把正弦拆为两个相位 $\e(\pm ABuw)$。
+它们仍为有理二次相位。实高斯只增加非负有理二次式，
+配方后的最小值仍至少为 $-O(n)$。
+调用引理~\ref{lem:gaussfast}，乘回配方常数即可。
+新增实权前后的高斯质量都至多 $2^{b_0}$。令 $V=\max(1,\|A_0^{-1}\|_\infty)$，
+$A_0$ 是 $G$ 的原二次矩阵。各新矩阵均满足 $A\succeq A_0\succeq V^{-1}I$，
+因为 $\epsilon(u^2+v^2)+2uv=(\epsilon-1)(u^2+v^2)+(u+v)^2$。
+配方后单独的中心高斯总质量至多 $(1+\sqrt V)^s$，其对数由子式界为 $n^{O(1)}$，
+故内部精度也只需 $n^{O(1)}$。
+每对每节点最多展开八项，$1/t=O(2^{14}m_j)$。
+由求积权重和及 $\sum m_{j_\alpha}\le C_0+64h'$，
+全体外部权重和的对数为 $O(n)$，可逐项保留足够保护位使舍入误差也小于 $2^{-C_0/4-2}$。
+
+等级向量数至多 $(O(\log n))^{h'}$。由算术几何平均不等式，
+每个向量的总节点数至多 $(O(n/h'))^{h'}$。合并 $l_0+1$ 个外推点和格求和，
+总位时间至多
+\[
+ 2^{O(\sqrt n)}\big(O(n\log n/h')\big)^{h'}
+ \le 2^{O(\sqrt n)} n^{(1/4+o(1))d}.
+\]
+最后一步用 $h'\le(d+1)/2$ 及 $t\log(n\log n/t)$ 在该区间单调增加。
+节点和增量可逐个生成并按统一二进精度累加。最大存储来自格表。
+\end{proof}
+
+
+\subsection{主常数的合计}
+\begin{proof}[定理~\ref{thm:balls} 的证明]
+由式~\eqref{eq:ballheight}、\eqref{eq:ballordinary}，
+辅助好素数取 $Y^{2+o(1)}$ 个足够，数值可取 $Y^{4+o(1)}$。
+每个素数有 $Y^{4+o(1)}$ 个插值点，每点在式~\eqref{eq:dft} 中有 $Y^{4+o(1)}$ 个频率。
+乘入命题~\ref{prop:window} 的代价，所有解析工作耗时至多
+\[
+ Y^{2+4+4+2+o(1)} n^{(3/4+o(1))d}.
+\]
+其余位运算如附录~\ref{sec:constant} 每个素数至多
+$(\ell^4+K^5)n^{O(1)}$，表中 CRT 的合并模数位长为 $Y^{2+o(1)}$，
+即使每个系数都重新顺扫也在总计 $Y^{18+o(1)}$ 时间内。
+符号、纵坐标分支、壳与中心的数量和格算法中的 $2^{O(\sqrt n)}$ 都已计入 $Y^{o(1)}$。
+于是
+\[
+ \log_2 T\le \big(\max\{12/c+3c/4,\ 18/c\}+o(1)\big)X.
+\]
+取 $c=4$，得 $12/c+3c/4=6>18/c$。
+工作位数以总时间为上界即可。此版本和主定理的空间保证分别成立。
+\end{proof}

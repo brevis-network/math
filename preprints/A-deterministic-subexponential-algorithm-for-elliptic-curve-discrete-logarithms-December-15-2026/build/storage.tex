@@ -1,0 +1,108 @@
+\section{Recomputing the series in small space}\label{sec:storage}
+
+The degree bound $K\le Y^2\SM$ is too large for storing all coefficients. In this section every long polynomial calculation is a sequence of scalar evaluations. We give the costs because an extra factor $K$ per inner node would change the constant.
+
+\subsection{Streaming geometric interpolation weights}
+
+Let $D_1$ bound the maximum number of candidate nodes on an axis, including candidates used to avoid exceptional points. Below $D_1\le K^2\SM$. Find $\xi\in k^\times$ of order greater than $D_1$ by testing the first $D_1$ powers of each candidate. At most $\sum_{i=1}^{D_1} i$ elements fail, and $q>D_1^2+D_1+2$ for all sufficiently large $n$. Enumerating distinct field elements in the power basis takes total time $D_1^3 n^{O(1)}$ including the tests. This choice can be shared across all calls.
+
+For degree $<N\le D_1$ use $x_j=\xi^{-j}$ for $0\le j<N$. Set
+\[
+ P(Z)=\prod_{i<N}(1-\xi^i Z),\quad p_i=[Z^i]P,\quad
+ d_j=\prod_{\substack{0\le i<N\\i\ne j}}(1-\xi^{i-j}).
+\]
+Then $L_j(Z)=P(Z)/((1-\xi^j Z)d_j)$ is the $j$th Lagrange basis polynomial. From $(1-Z)P(\xi Z)=(1-\xi^N Z)P(Z)$ and the products one obtains
+\[
+ p_0=1,\qquad (1-\xi^i)p_i=(\xi^N-\xi^{i-1})p_{i-1},\qquad
+ d_{j+1}/d_j=(1-\xi^{-j-1})/(1-\xi^{N-1-j}).
+\]
+For $m<N$ and $P_m$ truncated at $m$,
+\begin{align*}
+ [Z^m]L_j&=\xi^{jm}P_m(x_j)/d_j,\\
+ (1-Z)P_m(\xi Z)&=(1-\xi^N Z)P_m(Z)+(\xi^N-\xi^m)p_m Z^{m+1}.
+\end{align*}
+The second line gives $P_m(1)$ and then each successive $P_m(x_j)$ using the previous one. All denominators are nonzero. After computing $p_m,d_0$, the complete list of coefficient weights costs $O(N)$ field operations and powers in total, with polynomial working bits. Scaling all nodes by $v\ne0$ adds the factor $v^{-m}$. To evaluate just the first $m+1$ terms of $L_j$ at a point, generate the coefficients $r_i/d_j$ by $r_{-1}=0$, $r_i=p_i+\xi^j r_{i-1}$. With $d_j$ given this costs $O(m+1)$ operations and powers per node.
+
+\subsection{A finite residue formula}
+
+Let $f(V)$ have a simple zero at the origin in the absence of parameters, with $c=f_V(0)\ne0$, and let $v$ be its formal root of zero constant term. For a regular series $A$ define
+\[
+ \cR_m(f,V)=\frac{f_V}{c}\sum_{i=0}^m V^{m-i}(V-f/c)^i .
+\]
+If truncation is by total degree in the parameters, then for $m\ge2K$
+\begin{equation}\label{eq:residue}
+       [A(v)]_{\le K}=\big[[V^m] A(V)\cR_m(f,V)\big]_{\le K}.
+\end{equation}
+Indeed $f=(V-v)C$ with $C$ a unit. In the parameter expansion the constant term in $V$ of $A(V)V f_V/f$ is $A(v)$, since $VC_V/C$ has strictly positive powers. Give $V$ weight one and parameters weight two. In the expansion
+$(f_V/c)\sum_{i\ge0}((V-f/c)/V)^i$ the $i$th term has weight at least $i$. Terms beyond $2K$ cannot contribute. At scalar nodes the finite sum can be evaluated by repeated doubling of powers and geometric sums, including when the bases coincide.
+
+For a unit $U$ of constant term $u$ use
+\begin{equation}\label{eq:binom}
+ \mathcal B_{a,L}(U)=u^a\sum_{j=0}^L\binom{a}{j}(U/u-1)^j .
+\end{equation}
+For $u=1$ also allow rational $a$ of denominator prime to $p$, choosing the root with constant term one. In the coefficients only, replace $a$ by its residue $a_0$ in $[0,p^e)$ with $p^e>L$. This follows from $(1+Z)^{p^e}=1+Z^{p^e}$, raising to the denominator power in the rational case. In the recurrence for $\binom{a_0}j$, strip powers of $p$ from $a_0-j+1$ and $j$, maintaining the valuation and the unit separately. When the valuation is positive output zero but retain the unit for the next step. Stop after $a_0$. Thus a scalar value needs $(L+1)n^{O(1)}$ bit time and polynomial working bits.
+
+\subsection{Evaluating one truncated base}
+
+\begin{lemma}\label{lemma:pernode}
+With the preceding nodes the degree-$K$ representative of any integer power of
+\[
+    U_i,\quad \Th(U_i,t),\quad \Th(U_iU_j,t)\ (i\ne j),\quad
+    \gamma,\quad\Lambda(t)
+\]
+can be evaluated at any specified scalar in $K^5 n^{O(1)}$ bit time and $n^{O(1)}$ working bits. The powers have polynomial bit length.
+\end{lemma}
+\begin{proof}
+Write $E,T$ for the two equations of Section~\ref{sec:tate}. The equality of their invariants gives
+\[
+ f(S,t)=\Delta_E(S)c_{4,T}(t)^3-\Delta_T(t)c_{4,E}(S)^3=0.
+\]
+Both first derivatives at zero are $-1$. Thus $S(t)$ and $t(S)$ are simple implicit roots. The coordinate change also gives, on the desired branch,
+\[
+\begin{array}{c|cc}
+ &\gamma^2&r\\ \hline
+ p=2 & a_1^2 & a_3/a_1\\
+ p=3 & b_{2,E} & (2b_{2,E}^2 A_4(t)-b_{4,E})/b_{2,E}\\
+ p>3 & c_{6,E} c_{4,T}/(c_{4,E} c_{6,T}) & (\gamma^2-b_{2,E})/12 .
+\end{array}
+\]
+Here $b_2=a_1^2+4a_2$ and $b_4=2a_4+a_1a_3$. The second row uses $\gamma^2=b_{2,E}+12r$ and $2\gamma^4 A_4=b_{4,E}+b_{2,E}r+6r^2$. All denominators are units at zero.
+
+Put $U=w+V$ for $w=u_i^{\epsilon_i}$. Substitute the indicated expressions into $x_i(S)=\gamma^2 X(U,t)+r$, clearing the fixed denominators and $(1-U)^2$. Keep Laurent powers of $U$. Call this equation $f_i(S,t,V)=0$. Its $S$-degree is bounded by an absolute constant. For independent $S,t$ it has a simple branch $V_i(S,t)$ at zero. Substituting $S(t)$ recovers $U_i-w$ by uniqueness.
+
+For the two-point power form $A=\mathcal B_{a,K}(\Th(U_iU_j,t))$ with the constant term at the specified nodal points. By \eqref{eq:residue} the required series is
+\begin{equation}\label{eq:three}
+ \left[[S^{2K}V_i^{6K}V_j^{6K}]
+      A\,\cR_{2K}(f,S)\cR_{6K}(f_i,V_i)\cR_{6K}(f_j,V_j)\right]_{\le K}
+\end{equation}
+where the last truncation is in $t$. To cover $S$-degree $2K$ and $t$-degree $K$ the inner operations need total parameter degree $3K$, explaining $6K$. The two roots depend only on $S,t$, so the two coefficient extractions commute. For one point omit the other extraction.
+
+Truncate the basic series in $t$ at $K$ before forming these products. In the $t^l$ coefficient of $(1-U)^2X$ or of $\Th$, the absolute Laurent exponents in each $U$ are at most $l+2$. A derivative in $U$ costs at most one more. There are only $O(K)$ basic factors in a term of \eqref{eq:three}, and their $t$-indices add. Thus for terms of $t$-degree at most $K$, all Laurent exponents have absolute value at most some $R_0=O(K)$. For each variable multiply by $U^{R_0}$ and compensate by the Taylor polynomial of $(w+V)^{-R_0}$ through degree $6K$ in $V$. The desired coefficients are unchanged. The low $t$-part is now polynomial of individual degrees $O(K)$ in $S,V_i,V_j$. At fixed nonzero $U_i,U_j$ the full $t$-degree is $O(K^2)$.
+
+Use the full product grid, with $O(K^2)$ nodes on the $t$-axis and $O(K)$ on each remaining axis. On a $V$-axis needing $N$ nodes, among $3N+3$ consecutive candidates at most two give $w+V=0,1$. A consecutive block of $N$ good nodes remains. Mathematically project to low $t$-degree first and evaluate the truncated series at the requested scalar. Only then do the other degree bounds apply. Computationally these are four linear operations on a finite product grid and the summation order is free.
+
+Loop in order $t,V_i,V_j,S$, with $S$ innermost. For each outer triple evaluate the Tate invariants, $X,X_U,\Th$, the binomial expressions and the projection weights in $K n^{O(1)}$ time. Indeed \eqref{eq:tatex} has $O(K\log(2K))$ pairs $ak\le K$. These values are independent of $S$. Evaluating the three residue factors at each $S$ costs $n^{O(1)}$, and all $S$ weights take linear time in their number up to a polynomial in $n$. Multiplication by the $O(K^4)$ outer triples gives the asserted bound. The recurrence for the weights can be restarted when entering a new inner loop.
+
+For $\gamma^a$ in odd characteristic use $c_{4,E}^{a/4}c_{4,T}^{-a/4}$, and for $p=2$ use $a_1^a$. Only the $t,S$ grid is needed, even allowing $K n^{O(1)}$ work per point. Finally $\Lambda=-\partial_Z\Th(1,t)$ by the triple product. None of the computations stores a long coefficient list.
+\end{proof}
+
+\subsection{One outer node at a time}
+
+The contribution of one interpolation node $\lambda$ for $\widehat H$ to the final numerator is
+\begin{equation}\label{eq:transpose}
+ \widehat H(\lambda)\,[S^K]\,W_\epsilon(S)(1+S+\cdots+S^K)L_\lambda(t(S)).
+\end{equation}
+This expresses truncation, change of parameter, projection and summation of coefficients as one linear functional. Only the combined $G$ of Section~\ref{sec:tate} has to have degree at most $K$.
+
+Each branch factor in \eqref{eq:branch} has a representative computable at a given $S$ node in $K^2n^{O(1)}$ time. For odd $p$ write it as
+\[
+ \frac12+\frac{2y_i+L(x_i(S))}{2(Y_i^{\epsilon_i}-Y_i^{-\epsilon_i})}.
+\]
+The reciprocal difference is the specified simple root of $E_i V^2=1$. In characteristic two use the original numerator with its simple ordinate root and denominator $L(x_i(S))$. Apply \eqref{eq:residue} after translating the root by its initial value. Both the parameter and the root axes here have degree $O(K)$, with no long Tate series. Multiply these representatives by $D^{e_0}$ to obtain $\widehat W$ of degree $K n^{O(1)}$.
+
+The coefficient in \eqref{eq:transpose} is therefore
+\[
+ [S^K t^{2K}]\,\widehat W(S)(1+S+\cdots+S^K)
+                  [L_\lambda(t)]_{\le K}\cR_{2K}(f,t).
+\]
+Truncate the Tate invariants through $2K+1$ before forming $f,f_t$. The ordinary degrees in $S,t$ are at most $K n^{O(1)}, K^2 n^{O(1)}$, respectively. Use $S$ as the outer axis and evaluate $\widehat W$ only once there. For each $t$ node the truncated basis polynomial with the given $d_j$, invariants and weights take $K n^{O(1)}$ time. The total per coefficient is at most $K^4 n^{O(1)}$. This operation uses no further calls to \eqref{eq:integer}.

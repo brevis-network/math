@@ -1,0 +1,13 @@
+b 8 H 10 rows, coefficients, regular w, integer solutions, reduction steps (46, 1984, 8, 40, 164)
+b 11 H 15 rows, coefficients, regular w, integer solutions, reduction steps (106, 8380, 58, 290, 1179)
+b 16 H 18 rows, coefficients, regular w, integer solutions, reduction steps (154, 17746, 170, 850, 3485)
+b 17 H 15 rows, coefficients, regular w, integer solutions, reduction steps (106, 10880, 116, 580, 2363)
+b 23 H 12 rows, coefficients, regular w, integer solutions, reduction steps (67, 6635, 98, 490, 1999)
+b 37 H 18 rows, coefficients, regular w, integer solutions, reduction steps (154, 27546, 523, 2615, 10699)
+totals [633, 73171, 973, 4865, 19889]
+H 32 central positions 128 excluded 40 certified 88
+H 64 central positions 512 excluded 100 certified 412
+H 128 central positions 2048 excluded 238 certified 1810
+H 256 central positions 8192 excluded 668 certified 7524
+H 512 central positions 32768 excluded 1604 certified 31164
+PASS

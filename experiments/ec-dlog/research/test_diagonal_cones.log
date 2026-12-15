@@ -1,0 +1,8 @@
+p 2 d 4 nonzero diagonals 12 differs from diagonal mod p^2 4
+p 5 d 5 nonzero diagonals 12 differs from diagonal mod p^2 11
+p 7 d 7 nonzero diagonals 12 differs from diagonal mod p^2 12
+p 2 d 8 nonzero diagonals 12 differs from diagonal mod p^2 4
+p 3 d 9 nonzero diagonals 12 differs from diagonal mod p^2 9
+p 5 d 25 nonzero diagonals 12 differs from diagonal mod p^2 11
+total 72 nonzero, updates 222366751
+PASS

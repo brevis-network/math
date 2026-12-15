@@ -1,0 +1,11 @@
+p=5 m=3 tables=4 roots=24 twists=[(-1, 2), (1, 2)]
+p=11 m=3 tables=4 roots=48 twists=[(-1, 5), (1, 5)]
+p=5 m=5 tables=4 roots=24 twists=[(-1, 2), (1, 2)]
+p=17 m=3 tables=4 roots=72 twists=[(-1, 8), (1, 8)]
+q=125 maps=6 mass=732 covered=101 second=6352
+q=3125 maps=6 mass=18732 covered=2556 second=168464
+q=1331 maps=6 mass=7960 covered=631 second=115400
+cusp p=5 node_order=1 discriminant_order=2 charts=2
+cusp p=7 node_order=1 discriminant_order=2 charts=2
+cusp p=11 node_order=1 discriminant_order=2 charts=2
+PASS

@@ -1,0 +1,5 @@
+Cauchy probe tests=9, Frobenius powers=3, non-even counterexamples=3.
+Fixed original choices=120, expanded non-discarded terms=1680.
+Confluence models=36, nonzero outputs=35, inputs with negative exponents=36.
+Direct coefficients=336, slot choices=163792, vanishing repeated patterns=448.
+PASS

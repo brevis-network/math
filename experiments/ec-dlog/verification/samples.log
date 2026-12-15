@@ -1,0 +1,160 @@
+Python 3.12.12
+mpmath 1.3.0
+SageMath version 10.7, Release Date: 2025-08-09
+=== net_identities ===
+F_8  ord(P)=9  nonzero relation vectors=3  OK
+F_9  ord(P)=9  nonzero relation vectors=3  OK
+F_27  ord(P)=13  nonzero relation vectors=1  OK
+F_13  ord(P)=9  nonzero relation vectors=3  OK
+F_19  ord(P)=21  nonzero relation vectors=1  OK
+F_25  ord(P)=9  nonzero relation vectors=4  OK
+F_7  ord(P)=3  nonzero relation vectors=2  OK
+C_affine=2655 C_at_zero=194 C_product=1260 T_C=2755 T_C_distinct_at_zero=30 T_C_relation=145 T_W=580 T_X=580 T_points=580 T_relation=17 T_zero_image=12 X_affine=1245 X_at_zero=149 X_slot=2144 determinant=384 independent=2 nonzero_bases=20 oddness=1394 order_three=2 printed_example=12 sage_single=133 sage_three=750 sample_order=7 telescope=100 telescope_relation=28 terminal_characteristic=28 terminal_nonzero=23 terminal_zero=5 zero_divisor=1394 zero_interior_weight=31
+PASS
+=== components ===
+PASS: {'additions': 1568, 'contained': 6, 'curves': 8, 'identity': 92, 'jets': 92, 'outside': 24, 'prefix_differences': 8, 'rank2_terms': 234, 'secant': 1282, 'tangent': 410, 'vertical': 184}
+=== tate_identities ===
+Lambert: 5 Laurent-polynomial identities through degree 18, including Z = 1
+Tate: 6 primes x 4 branches x 6 identities through degree 26
+Multilinear evaluation: integral polynomial degree 21, norm 49139521215485505, final value -7
+Tate: 6 primes x 4 branches x 6 identities through degree 70
+Multilinear evaluation: integral polynomial degree 55, norm 4464013165398970, final value a + 1
+=== rank_four ===
+GF(53) {'branches': 16, 'nets': 368, 'quotients': 320, 'higher': 2, 'quotient_at_zero': 4, 'sign_controls': 16}
+GF(59) {'branches': 16, 'nets': 368, 'quotients': 320, 'higher': 2, 'quotient_at_zero': 4, 'sign_controls': 16}
+GF(16) {'branches': 16, 'nets': 368, 'quotients': 320, 'zero_jet': 12, 'quotient_at_zero': 40, 'higher': 12}
+GF(25) {'branches': 16, 'nets': 368, 'quotients': 320, 'zero_jet': 12, 'quotient_at_zero': 28, 'higher': 6, 'sign_controls': 8}
+GF(27) {'branches': 16, 'nets': 368, 'quotients': 320, 'zero_jet': 12, 'quotient_at_zero': 28, 'higher': 6, 'sign_controls': 8}
+PASS: rank four, through degree 12 {'branches': 80, 'nets': 1840, 'quotients': 1600, 'higher': 28, 'quotient_at_zero': 104, 'sign_controls': 48, 'zero_jet': 36}
+=== joint_identity ===
+Four boxes and duplication: 110592 terms, 17403 nonzero exponent tuples
+Branch (0, 0): 590 nodes, degree 589, jet [2806, 3341, 129, 3046]
+Branch (0, 1): 590 nodes, degree 589, jet [657, 2056, 1948, 3057]
+=== witness_product ===
+degree=298  primes=18  CRT bits=1034  checked coefficients=3612
+GF(43)  i=0  terms=(0, 25, 18)  Omega=0
+GF(43)  i=1  terms=(18, 25, 0)  Omega=0
+GF(43)  i=2  terms=(17, 17, 8)  Omega=42
+degree=514  primes=18  CRT bits=1034  checked coefficients=6204
+GF(49)  i=0  terms=(0, 1, 6)  Omega=0
+GF(49)  i=1  terms=(6*a + 2, a + 5, 0)  Omega=0
+GF(49)  i=2  terms=(5, 5, 1)  Omega=4
+PASS  2 fixed products, 3 terms at each of 3 indices, 4 branches, 4096-node checks, 24 scalar Fourier enclosures
+=== certified_scalar ===
+Analytic checks {'dual prefix': 2256, 'empty prefix': 48, 'pivot 0': 316, 'pivot 1': 68, 'retained lattice points': 175892, 'visited levels': 576}
+Before alias bound [19.00000052884222008464 +/- 4.96e-21] + [+/- 4.86e-21]*I
+After alias bound [19.0 +/- 0.0845] + [+/- 0.0845]*I
+PASS: certified integer 19, residue mod 7 = 5
+PASS: small-diagonal return checked by an independent enclosure
+=== moment_identities ===
+Cube moments: 5 polynomials x 7 moments, faces [image, kernel, vertex] = [61, 34, 40], bits [257, 243, 154, 164, 160]
+Moving-center phase: 343 exact rational checks
+=== integral_tate ===
+GF(8): integral change, four branches, 2 nodal zeros, degree 21, value u0 + 1
+GF(9): integral change, four branches, 2 nodal zeros, degree 18, value u0
+GF(16): integral change, four branches, 2 nodal zeros, degree 21, value u0^2 + u0 + 1
+GF(25): integral change, four branches, 2 nodal zeros, degree 21, value 0
+GF(27): integral change, four branches, 2 nodal zeros, degree 21, value 2*u0 + 1
+GF(49): integral change, four branches, 2 nodal zeros, degree 21, value 6*u0 + 1
+PASS: 6 small-characteristic families, 24 branches, 12 removable nodal zeros
+=== short_multiplier ===
+p=7 m=1 blocks=14 primes=16 double=None output=(2,)
+p=2 m=2 blocks=4 primes=72 double=(13, 6) output=(1, 1)
+p=5 m=3 blocks=4 primes=274 double=(109, 6) output=(4, 4, 2)
+p=2 m=4 blocks=4 primes=404 double=(283, 190) output=(1, 1, 1, 1)
+PASS  scalar evaluations=766  coordinate congruences=2598
+=== series_arithmetic ===
+Interpolation: 61 good nodes, 3 rejected, jet [6, 1, 80, 14, 94]
+Implicit coefficient extraction: 27 identities
+Signed CRT: 36 tests, including both signs near the rounding budget
+=== gaussian_identities ===
+interval average (4): n = 3, max |error| = 7.14367e-102
+scale difference (4): n = 3, max |error| = 3.51603e-102
+center derivative: n = 6, max |error| = 1.20023e-50
+parity split (5): n = 1, max |error| = 1.1162e-103
+Gram and parity characters: n = 4, max |error| = 1.40076e-90
+Gram column reconstruction: n = 1, max |error| = 1.28418e-90
+bilinear Poisson (6)-(7): n = 1, max |error| = 3.28324e-89
+oblique lattice (6)-(7): n = 1, max |error| = 7.13521e-89
+partial Poisson (7)-(8): n = 1, max |error| = 6.58614e-101
+change of representative: n = 1, max |error| = 6.58614e-101
+PASS: 22 equalities and 2 negative controls
+=== balanced_identities ===
+Balanced radix checks {'alternatives': 7568, 'axis paths': 28649, 'balls': 28, 'cancellations': 1643, 'minima': 2776, 'moduli': 3285, 'residues': 3783181, 'vectors': 14614, 'witnesses': 2}
+Nonminimal cancellations at base 3: 2 rows for (-5, 5), 3 rows for (-14, 6) as (offset, squared norm)
+=== ball_identities ===
+skew: 16 levels x 8 shifts, target multiplicity 1
+triple tie: 14 levels x 8 shifts, target multiplicity 3
+four-way tie: 8 levels x 8 shifts, target multiplicity 4
+Period 64, H = 0..18. Period-4 alias magnitude = 7.3543025e-6
+normalized M: n = 304, max |error| = 7.745184e-121
+normalized Z: n = 304, max |error| = 9.298208e-120
+undo normalization: n = 3, max |error| = 2.615421e-120
+exact cancellation: n = 1, max |error| = 0.0
+radial shell: n = 19, max |error| = 2.259758e-87
+integer ball: n = 19, max |error| = 2.589884e-87
+short-period alias formula: n = 1, max |error| = 8.687739e-121
+PASS: 651 comparisons and 3 negative controls
+=== cone_identities ===
+Single cone: 15 cases, 4,662,406 points, 1,005,451 negative-degree terms in the first half-space
+Joint ball: 2 quotients and 1 theta, 3,596 Laurent coefficients through order 9, tight-cutoff control passed
+Ordinary interpolation mod 503: degree bound 233, minimum signed exponent -60, 238 good nodes including 4 held out, 2 root(s) skipped
+Jacobi coefficients through order 4 [2, -5, -5, 11, 28]
+=== damped_identities ===
+Half shifts: 121 pairs, maximum error 7.14367e-102 with Gaussian and phase 7.36353e-101 maximum absolute sum 0.957305002604
+Stretch integral: 5 identities, maximum error 3.57184e-102
+Radial Fourier: 16 degrees including aliases, maximum error 1.45242e-101
+Reflection: 33 nonzero frequencies, 15 even-frequency negative controls
+Damped Plackett: 3 eight-term integrals, maximum error 3.92414e-105
+Extrapolation: exact integer weights at orders 2, 8 and 16
+=== residue_shell ===
+B=5 p=3 h=2 layers=7 paths=25131 top vectors=5 total=139540
+B=5 p=3 mixed paths=1413 reflected=372 above top ball=82
+B=5 row ranks for h=1..4 {2: [2, 3, 4, 5], 3: [2, 3, 4, 5], 7: [2, 3, 4, 5]}
+B=7 p=2 mixed paths=4577 reflected=1556 above top ball=402
+B=7 row ranks for h=1..4 {2: [2, 3, 4, 5], 3: [2, 3, 4, 5], 5: [2, 3, 4, 5]}
+B=13 p=2 h=2 layers=7 paths=20503 top vectors=5 total=20503
+B=13 row ranks for h=1..4 {2: [3, 6, 10, 14], 3: [3, 6, 10, 14], 5: [3, 6, 10, 14], 7: [3, 6, 10, 14]}
+B=17 row ranks for h=1..4 {2: [5, 15, 30, 42], 3: [5, 15, 34, 50], 5: [5, 15, 34, 50], 7: [5, 15, 34, 50]}
+Excluded control B=10 p=2 w=5 inconsistent for h=1..4
+Excluded control B=21 p=3 w=7 inconsistent for h=1..4
+Level coprime to p systems=40 equations=366200 three-layer vectors=3300
+Of those, choice (1) systems=28 equations=301520
+Additional consistent systems with p|D=16 equations=123260
+PASS  paired reflection checks=224 with U>2 48 boundary=784
+=== sector_identity ===
+Sector boundaries 5635, noninitial combinations 133812, reflected terms 6774 (4430 beyond the core)
+Nonzero-weight terms by sector [8295, 23415, 13363], 45073 expanded, 14833 distinct nonzero exponent tuples
+F_65537: maximum t exponent 223, ordinary degree bound 988, nodes 1024, shifts [15, 11, 2], coset offset 1
+PASS: Jacobi product and recovered coefficients to degree 9: [3, 65531, 65532, 65518, 65502, 80, 75, 230, 617, 349]
+=== stream_projection ===
+Geometric interpolation: 248 rows, 11216 exact moments
+Integer exponents: 6666 binomial coefficients including small characteristics
+Triple residue: 3,464,643 scalar grid values, t jet [86, 210, 176]
+Negative control: 11 S nodes lead to aliasing, t jet [96, 143, 58]
+PASS: streamed coefficient selection and three implicit branches
+=== window_identity ===
+b=1, K=36: 9 coefficients, max |w| before cancellation: four boxes 36, oriented cone 8
+b=3, K=36: 514 coefficients, max |w| before cancellation: four boxes 41, oriented cone 26
+b=5, K=36: 1002 coefficients, max |w| before cancellation: four boxes 50, oriented cone 44
+b=7, K=100: 5094 coefficients, max |w| before cancellation: four boxes 127, oriented cone 101
+b=9, K=100: 6208 coefficients, max |w| before cancellation: four boxes 144, oriented cone 129
+b=1, K=324: 25 coefficients, max |w| before cancellation: four boxes 324, oriented cone 24
+b=3, K=324: 9894 coefficients, max |w| before cancellation: four boxes 329, oriented cone 76
+a=3, k=1, beta=3: L_H=1, theta=0, 3 values, max multiplicity 1
+a=4, k=4, beta=3: L_H=327689, theta=2, 83 values, max multiplicity 2
+a=5, k=3, beta=5: L_H=6291469, theta=3, 205 values, max multiplicity 4
+a=6, k=5, beta=5: L_H=117440551, theta=3, 5081 values, max multiplicity 8
+a=6, k=6, beta=3: L_H=117440551, theta=3, 831 values, max multiplicity 4
+PASS: active=84685, changed=16788, coefficients=22746, digits=17487, negative off support=604712, negative tie=45, positive tie=45, power reduction=7, same integer pairs=23350, scanned=2366269, short carries=856, unsafe theta=2022
+=== cyclotomic ===
+Scaled unit products {'cases': 32, 'factors': 6448, 'r=2': 131, 'r=4': 124, 'r=6': 147}
+Manuscript step formula {'cases': 3, 'factors': 187, 'r=2': 1, 'r=4': 4, 'r=6': 5}
+Signed blocks {'even digits split': 5917, 'factors': 123432, 'negative fixtures': 600, 'negative tails': 603, 'r=2': 5010, 'r=4': 4821, 'r=6': 4983, 'two-digit block fixtures': 4, 'whole powers of Y': 2, 'zero blocks': 4, 'zero tails': 1}
+Additional signed telescope cases 27 sign controls 3
+=== harmonic_products ===
+N=8, total orbit size=20, coefficient=-20, valuation=0, precision=256, corrected blocks=14
+N=16, total orbit size=1104, coefficient=-139154028000, valuation=1, precision=1024, corrected blocks=30
+N=20, total orbit size=5848, coefficient=-6026574528000, valuation=3, precision=1600, corrected blocks=38
+PASS: integer harmonic moments, factor sizes and complete ternary lifts
+PASS: 22 fixed-sample checks

@@ -1,0 +1,9 @@
+Polynomial checks: 14754 triples, 10572 nondegenerate
+Schedules: 2530 distinct vs independent: 70191 339020
+5^5 2-roots=0 s=3 d=2 radicals=5/6 parameters=193 points=3248 lift_checks=144 pair_zeros=[29632, 6538, 6792]
+7^4 2-roots=1 s=2 d=2 radicals=2/4 parameters=395 points=2476 lift_checks=96 pair_zeros=[7304, 8042, 4982]
+11^3 2-roots=3 s=2 d=1 radicals=2/2 parameters=202 points=1236 lift_checks=48 pair_zeros=[3352, 2294, 2600]
+11^4 2-roots=0 s=3 d=2 radicals=4/6 parameters=880 points=13880 lift_checks=144 pair_zeros=[124896, 27840, 26686]
+13^3 2-roots=1 s=2 d=2 radicals=3/4 parameters=354 points=2252 lift_checks=96 pair_zeros=[6808, 4702, 4680]
+7^5 2-roots=3 s=4 d=2 radicals=5/8 parameters=392 points=13920 lift_checks=192 pair_zeros=[314880, 30652, 26326]
+5^6 2-roots=1 s=4 d=3 radicals=6/12 parameters=391 points=17152 lift_checks=288 pair_zeros=[554752, 36920, 36060]

@@ -1,0 +1,105 @@
+\section{Evaluation with a known kernel order}\label{sec:kernel}
+
+Suppose first that $r=M$ is odd. We allow $p\mid M$. Write $E_0=E/H$, $A_0=A_1/i(H)$ and
+\[
+ d_0=(M-1)/2,\qquad
+ G(X)=\prod_{j=1}^{d_0}(X-x([j]P)),\qquad D_H=G^2 .
+\]
+In this section $G$ is a polynomial with one factor per pair of opposite points. We recover its values and a fixed number of local coefficients in the cost of \eqref{eq:decost}.
+
+\subsection{The product decomposition and the choice of labels}
+
+Write $U\in E[2]^m$ uniquely as $U=aV+U'$ with $V=a^tU\in E[2]$ and $U'\in A_1[2]$, using $M$ odd. We record the effect of this decomposition on the basis in Section~\ref{sec:membership}.
+
+\begin{lemma}\label{lemma:product}
+Under $\cT_4$ each product indexed by $U$ is a nonzero pure tensor on $E_0\times A_0$. Up to a scalar it is obtained by translating the product of the two principal sections by the images of $(V,U')$ and then pulling back by $[2]$. Its parity under inversion of $E_0$ is odd exactly when $V=O$.
+\end{lemma}
+\begin{proof}
+Let $s$ be the product of the origin sections on $X$. By Lemma~\ref{lemma:trace}, $\cT_1s$ is a nonzero product of the two principal sections, since both spaces have dimension one. Up to a scalar, the product of \eqref{eq:four} indexed by $U$ is $[2]^*t_U^*s$. Under $F$ the same operations are translation by $(V,U')$ followed by pullback under $[2]$. The resulting bundle is isomorphic to $\cB^4$ by symmetry and trivialization of the degree-zero two-torsion twist under $[2]^*$.
+
+For clarity, the lifted $H$-actions in this identification agree. On $[2]^*t_{(V,U')}^*\cB$ use the action pulled back from translation by $2R$, and on $\cB^4$ take the fourth power of the action by $R$. After identification they differ by a character since automorphisms over the identity are scalars. Both lifts are compatible with inversion. Indeed the quotient actions and the graph action are compatible, inversion fixes $(V,U')$, and the two symmetry isomorphisms of the identified bundles differ by only a scalar. Thus this character takes the same value at $R$ and $-R$, and is trivial by oddness. The same argument applies to the second quotient factor. As $2R$ permutes $H$, the trace commutes with the two operations. Descent gives the claimed tensor. On $E_0$ the first factor has the parity in \eqref{eq:four}, since $E[2]\to E_0[2]$ is an isomorphism.
+\end{proof}
+
+In particular some $U'$ gives a nonzero value of the second factor at the origin. Otherwise every product coordinate would vanish along $E_0\times0$, contradicting \eqref{eq:separate}. For that $U'$ we can independently take $V=O$. This proves nonvanishing in the original characteristic.
+
+\begin{proposition}\label{proposition:calibrate}
+For $a^tU=O$ there is a constant $c_U$ such that
+\begin{equation}\label{eq:kernelidentity}
+            F_U(S)=c_U(2y(S))^M G(x([2]S)).
+\end{equation}
+At least one such constant is nonzero. For $M\ge5$ it can be calculated by
+\begin{equation}\label{eq:derivative}
+ c_U=\frac{\psi_2(P)^{4M}\gamma_*^{-16}}{2}
+                \partial F_U([2]P),\qquad
+                 \partial x=-2y,\quad \partial y=-f'(x).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the periodic frame in Lemma~\ref{lemma:rows} the first factor for $V=O$ is $h_M(2s)$, where $h_M(z)=g(z)^M G(x(z))$. The comparison of frames is by a constant, as both represent sections of the same bundle under its fixed translation lift. Explicitly the frame of the fourth power in the first variable is $g(s)^{4M}$, and $h_M(2s)/g(s)^{4M}=(2y(S))^M G(x([2]S))$. This gives \eqref{eq:kernelidentity} in characteristic zero. At $s=2z_0$, periodicity gives $h_M(4z_0)=0$ and $h'_M(4z_0)=1$. Differentiate the quotient there and use $g(2z_0)^{4M}=\psi_2(P)^{4M}\gamma_*^{-16}$. This proves \eqref{eq:derivative}.
+
+In the lift of Lemma~\ref{lemma:rows}, \eqref{eq:derivative} defines an integral constant since $[2]P\ne O,\pm P$ and $\psi_2(P)\gamma_*$ is a unit. Clearing the displayed denominators permits reduction of the rational function identity. Explicitly, with $m(X)=f'(X)^2-8Xf(X)$ the right hand side divided formally by $c_U$ is the polynomial expression
+\begin{equation}\label{eq:regularG}
+        (2y)\prod_{j=1}^{d_0}\big(m(x)-4f(x)x([j]P)\big).
+\end{equation}
+The reduced identities apply on every admissible local algebra. Nonvanishing follows from Lemma~\ref{lemma:product} and the projective comparison in Lemma~\ref{lemma:rows} at a general point of $E\times0$. In particular the differential calibration has not used division by $M$.
+\end{proof}
+
+Evaluate \eqref{eq:derivative} by substitution in the dual numbers. Test all labels with zero weighted sum in the rank-six splitting algebra. A nonzero $c_U$ there need not be a unit. Choose a $k$-coordinate functional $\lambda$ with $\lambda(c_U)\ne0$. Apply it to \eqref{eq:kernelidentity} on the splitting-algebra factor alone. The other variables and $G$ are independent of that factor.
+
+\subsection{Finite arguments and the leading coefficients}
+
+For a fixed $t\ge0$ work over $k[\epsilon]/(\epsilon^{t+1})$. To compute $G(C+\epsilon)$ adjoin roots in a monic tower
+\begin{equation}\label{eq:quartic}
+               m(x)-4(C+\epsilon) f(x)=0,\qquad y^2=f(x).
+\end{equation}
+The first polynomial is monic quartic. The element $f(x)$ is a unit since at a root of $f$ one has $m=f'^2\ne0$. If $C\ne x([2]P)$, no component has $x=x(P)$. Otherwise the quartic modulo $\epsilon$ has a simple root $x(P)$, because doubling is separable and $x$ is a parameter both at $P$ and $[2]P$. Lift that root by coefficient recursion and remove its monic linear factor. All roots of the remaining cubic avoid $x(P)$. In this algebra
+\[
+             G(C+\epsilon)=\frac{\lambda(F_U(S))}
+                             {\lambda(c_U)(2y)^M},\qquad S=(x,y).
+\]
+Read the constant basis coordinate in the added variables. This uses no separability of the other roots.
+
+For the leading coefficients write $G(X)=\sum_{i=0}^{d_0} c_i X^{d_0-i}$, $c_0=1$, extending by zero. Adjoin a root $e$ of $f$ and solve $f(x)=y^2$ at $x(0)=e$ with parameter $y$. Put $Z=2y$, $L_*=m(x)$. Then $L_*(0)=f'(e)^2$ is a unit. By \eqref{eq:regularG},
+\begin{equation}\label{eq:top}
+       \frac{\lambda(F_U(S))}{\lambda(c_U)L_*^{d_0}}
+                =Z\sum_{i=0}^{d_0}c_i(Z^2/L_*)^i.
+\end{equation}
+Use \eqref{eq:twochange} to compute on this neighborhood. After subtracting earlier terms, the coefficient of $y^{2i+1}$ is $2^{2i+1}L_*(0)^{-i}c_i$. Thus any fixed number of leading coefficients requires only fixed precision. In particular reduction modulo $y^8$ suffices for $c_1,c_2,c_3$.
+
+\subsection{V\'elu's formula and even orders}
+
+Let $x_j=x([j]P)$ and $s_i=\sum_{j=1}^{d_0}x_j^i$. Newton's identities give
+\[
+ s_1=-c_1,\qquad s_2=-c_1s_1-2c_2,\qquad s_3=-c_1s_2-c_2s_1-3c_3 .
+\]
+For the normalized quotient, V\'elu's formulas~\cite{velu,sutherland} give
+\begin{align}
+ A'&=A-10(3s_2+d_0 A),&
+ B_E'&=B_E-14(5s_3+3As_1+2d_0B_E),\notag\\
+ R&=G'/G,& V(X)&=MX-2s_1-2f'(X)R(X)-4f(X)R'(X).\label{eq:velu}
+\end{align}
+For the abscissa, a pair of opposite points contributes
+\[
+ \frac{2f'(x_j)}{X-x_j}+\frac{4f(x_j)}{(X-x_j)^2}
+   =2(X-x_j)-\frac{2f'(X)}{X-x_j}+\frac{4f(X)}{(X-x_j)^2}.
+\]
+Sum and add $X$. The normalized differential gives the ordinate $yV'(x)$. A point at infinity or a zero of $G(x)$ maps to $O$. Elsewhere $G(x+\epsilon)\bmod\epsilon^4$ suffices for both $V(x)$ and $V'(x)$ by formal differentiation in the indicated order.
+
+For a current even order $M'$ take $[M'/2]P'=(e,0)$ as the next kernel generator. With $t_*=3e^2+A$ the degree-two formula is
+\[
+ V(X)=X+\frac{t_*}{X-e},\qquad
+ A'=A-5t_*,\qquad B_E'=B_E-7(5e^3+3Ae+2B_E).
+\]
+Update the generator and requested point on the quotient. The new order is exactly $M'/2$. These polynomially many steps leave only an odd order. Orders one and three are direct.
+
+To include $D_H$ even at poles, let $K_0$ be the subgroup removed by the two-power steps, $J_0=H/K_0$ and $m_0=|J_0|$. Write $V_{K_0}=U_{K_0}/D_{K_0}$ in monic coprime form. These degrees are $|K_0|,|K_0|-1$. Indeed each nonzero pair of opposite kernel points gives a double pole in the abscissa and each nonzero two-torsion point a simple pole. The same description holds for the second map. Composition gives
+\begin{equation}\label{eq:composeD}
+  D_H=D_{K_0}^{m_0}D_{J_0}(U_{K_0}/D_{K_0}),\qquad
+  U_H=D_{K_0}^{m_0}U_{J_0}(U_{K_0}/D_{K_0}).
+\end{equation}
+The expressions are polynomial, have the required leading terms and cannot cancel. At a zero of $D_{K_0}$ the numerator becomes $U_{K_0}^{m_0}$. Compute the two-power pair by homogeneous degree-two substitutions, avoiding divisions. If $D_{K_0}(C)=0$, use
+\[
+ D_H=D_{K_0}U_{K_0}^{m_0-1}\widehat D_{J_0}(D_{K_0}/U_{K_0}),\qquad
+ \widehat D_{J_0}(z)=z^{m_0-1}D_{J_0}(1/z).
+\]
+Only a fixed number of leading coefficients of $D_{J_0}$ is needed. At infinity reverse the two polynomials of the first map and use $z\widehat D_{K_0}/\widehat U_{K_0}$ as argument. This also avoids loss of precision. All large powers of units use binary exponentiation. Proposition~\ref{proposition:ordinary} then gives \eqref{eq:decost} for the full calculation, proving Theorem~\ref{theorem:decision}(iii).

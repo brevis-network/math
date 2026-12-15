@@ -1,0 +1,15 @@
+M 9 p 5 divisors 3 distinct squares modulo p 2
+M 15 p 7 divisors 4 distinct squares modulo p 3
+M 25 p 3 divisors 3 distinct squares modulo p 1
+M 35 p 3 divisors 4 distinct squares modulo p 1
+M 45 p 7 divisors 6 distinct squares modulo p 3
+M 63 p 5 divisors 6 distinct squares modulo p 2
+M 77 p 3 divisors 4 distinct squares modulo p 1
+M 105 p 11 divisors 8 distinct squares modulo p 5
+M 143 p 3 divisors 4 distinct squares modulo p 1
+M 225 p 7 divisors 9 distinct squares modulo p 3
+M 343 p 3 divisors 4 distinct squares modulo p 1
+M 361 p 5 divisors 3 distinct squares modulo p 1
+M 385 p 3 divisors 8 distinct squares modulo p 1
+cases 65 required divisors 186 full collisions 7
+PASS

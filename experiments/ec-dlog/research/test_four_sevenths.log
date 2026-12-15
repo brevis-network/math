@@ -1,0 +1,7 @@
+Ford lemma: 20005 rational parameters, including floor/ceiling boundaries
+Power sums: 6 Fourier identities, 530 shifts, 42 two-step Holder checks
+Lower endpoint x*eta>1: 2001 comparisons across P=4096
+Product weights: 15028 tuples, 1475 distinct outputs, 2452 centre bounds
+Gram bound: 195 powered inner products, 36 packing and norm checks
+Scaling: 842 rational exponents, 1143 Gram length inequalities, 16/49 < 1/3
+PASS

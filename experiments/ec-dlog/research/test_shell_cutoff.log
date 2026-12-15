@@ -1,0 +1,17 @@
+A= 2 layers=1 modulus=  5 height=1 tuples=  2 cutoff=  1 dual_support=  1
+A= 2 layers=1 modulus=  5 height=2 tuples=  3 cutoff=  2 dual_support=  1
+A= 2 layers=1 modulus=  5 height=3 tuples=  4 cutoff=  3 dual_support=  1
+A= 4 layers=1 modulus= 17 height=1 tuples=  5 cutoff=  5 dual_support=  1
+A= 4 layers=1 modulus= 17 height=2 tuples= 15 cutoff= 10 dual_support=  3
+A= 4 layers=1 modulus= 17 height=3 tuples= 35 cutoff= 31 dual_support= 30
+A= 6 layers=1 modulus= 37 height=1 tuples= 10 cutoff= 13 dual_support=  1
+A= 6 layers=1 modulus= 37 height=2 tuples= 55 cutoff= 40 dual_support= 34
+A= 6 layers=1 modulus= 37 height=3 tuples=220 cutoff=163 dual_support=162
+A= 8 layers=1 modulus= 65 height=1 tuples= 17 cutoff= 29 dual_support=  3
+A= 8 layers=1 modulus= 65 height=2 tuples=153 cutoff= 98 dual_support= 91
+A= 8 layers=1 modulus= 65 height=3 tuples=969 cutoff=477 dual_support=476
+A= 2 layers=2 modulus= 25 height=1 tuples= 13 cutoff=  3 dual_support=  3
+A= 2 layers=2 modulus= 25 height=2 tuples= 91 cutoff= 77 dual_support= 77
+A= 2 layers=2 modulus= 25 height=3 tuples=455 cutoff=361 dual_support=361
+Both directions verified over F_6569 for 15 systems.
+PASS

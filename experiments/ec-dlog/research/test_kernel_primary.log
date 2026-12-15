@@ -1,0 +1,28 @@
+p 5 M 5 p-part 5 checks 4 25 2 3 20
+p 5 M 10 p-part 5 checks 4 25 2 3 20
+p 5 M 15 p-part 5 checks 4 25 2 1 30
+p 5 M 20 p-part 5 checks 4 25 2 1 20
+p 5 M 25 p-part 25 checks 4 25 12 0 25
+p 5 M 30 p-part 5 checks 4 25 2 1 30
+p 5 M 35 p-part 5 checks 4 25 2 0 35
+p 7 M 7 p-part 7 checks 6 49 3 0 63
+p 7 M 21 p-part 7 checks 6 49 3 0 63
+p 7 M 28 p-part 7 checks 6 49 3 3 56
+p 7 M 42 p-part 7 checks 6 49 3 1 42
+p 7 M 49 p-part 49 checks 6 49 24 0 49
+p 7 M 56 p-part 7 checks 6 49 3 1 56
+p 7 M 63 p-part 7 checks 6 49 3 0 63
+p 11 M 11 p-part 11 checks 10 121 5 0 143
+p 11 M 110 p-part 11 checks 10 121 5 1 110
+p 11 M 121 p-part 121 checks 10 121 60 0 121
+p 11 M 132 p-part 11 checks 10 121 5 1 132
+p 13 M 13 p-part 13 checks 12 169 6 0 169
+p 13 M 169 p-part 169 checks 12 169 84 0 169
+p 17 M 17 p-part 17 checks 16 289 8 0 323
+p 19 M 19 p-part 19 checks 18 361 9 0 399
+p 23 M 23 p-part 23 checks 22 529 11 1 506
+p 29 M 29 p-part 29 checks 28 841 14 0 899
+p 31 M 31 p-part 31 checks 30 961 15 0 1023
+p 37 M 37 p-part 37 checks 36 1369 18 0 1443
+additive, G, kernel, 2-torsion, map (284, 5690, 306, 17, 6009)
+PASS

@@ -1,0 +1,9 @@
+F_13, i and the three terms followed by the total
+0 4 12 7 10
+1 12 9 5 0
+8 9 4 0 0
+9 12 10 8 4
+F_47, shift (0, 0), O and the three polynomial coefficients 0 0 0 0
+F_47, shift (30, -1), O and the three polynomial coefficients 0 0 0 0
+T=5, 25 residue pairs with total weight 1
+PASS

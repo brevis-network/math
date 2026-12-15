@@ -1,0 +1,7 @@
+'ECIdentity.RelationOracle.lattice_midpoint' depends on axioms: [propext]
+'ECIdentity.RelationOracle.interval_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.RelationOracle.square_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.RelationOracle.ball_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.RelationOracle.linear_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECIdentity.RelationOracle.first_solution' does not depend on any axioms
+'ECIdentity.RelationOracle.residual_interval' depends on axioms: [propext]

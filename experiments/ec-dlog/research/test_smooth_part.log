@@ -1,0 +1,28 @@
+J=1 q=2^34 length=65536 pairs=3420 distinct=2654 max_hits=10 passed=11684 upper=107148
+J=2 q=2^34 length=65536 pairs=2499 distinct=2038 max_hits=6 passed=10655 upper=92968
+J=3 q=2^34 length=65536 pairs=3434 distinct=2836 max_hits=10 passed=14198 upper=91941
+J=1 q=3^22 length=88573 pairs=6169 distinct=4799 max_hits=10 passed=18596 upper=144522
+J=2 q=3^22 length=88573 pairs=4505 distinct=3652 max_hits=10 passed=16787 upper=125379
+J=3 q=3^22 length=88573 pairs=6188 distinct=5124 max_hits=10 passed=21532 upper=124205
+J=1 q=65537^2 length=32768 pairs=3423 distinct=2651 max_hits=15 passed=9312 upper=53995
+J=2 q=65537^2 length=32768 pairs=2497 distinct=2027 max_hits=10 passed=8342 upper=46841
+J=3 q=65537^2 length=32768 pairs=3433 distinct=2844 max_hits=6 passed=10595 upper=46027
+J=1 q=11^10 length=80525 pairs=5023 distinct=4122 max_hits=10 passed=21016 upper=131462
+J=2 q=11^10 length=80525 pairs=3389 distinct=2902 max_hits=10 passed=18881 upper=114036
+J=3 q=11^10 length=80525 pairs=7673 distinct=6357 max_hits=6 passed=23688 upper=112929
+q=5 ordinary_traces=8 classes=10
+q=7 ordinary_traces=10 classes=16
+q=11 ordinary_traces=12 classes=18
+q=13 ordinary_traces=14 classes=30
+q=17 ordinary_traces=16 classes=32
+q=19 ordinary_traces=16 classes=38
+q=23 ordinary_traces=18 classes=40
+q=25 ordinary_traces=16 classes=50
+q=29 ordinary_traces=20 classes=54
+q=31 ordinary_traces=22 classes=60
+q=37 ordinary_traces=24 classes=78
+q=41 ordinary_traces=24 classes=76
+q=43 ordinary_traces=26 classes=86
+q=49 ordinary_traces=24 classes=100
+Positive ordinary traces with fundamental discriminant below -4: 17888
+PASS

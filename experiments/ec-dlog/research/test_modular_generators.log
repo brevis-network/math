@@ -1,0 +1,8 @@
+Checked the discriminant norm and jets, 5 poles of order 11 and 5 simple poles.
+s= 4 ell= 5 m=2 images=12 orbit-length-m= 8 A=15 pairing-lcm=15 leftover=1
+s= 8 ell= 5 m=2 images=12 orbit-length-m= 8 A=255 pairing-lcm=255 leftover=1
+s=12 ell= 7 m=3 images=16 orbit-length-m=12 A=262145 pairing-lcm=262145 leftover=1
+s=12 ell=13 m=3 images=28 orbit-length-m=24 A=262145 pairing-lcm=262145 leftover=1
+s=12 ell=17 m=4 images=36 orbit-length-m=32 A=16777215 pairing-lcm=16777215 leftover=1
+s=12 ell=13 m=6 images=28 orbit-length-m=24 A=68719476735 pairing-lcm=68719476735 leftover=1
+PASS

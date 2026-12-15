@@ -1,0 +1,6 @@
+Sample log and manuscript: 22 modules
+Markdown: 30 files, 254 local links
+TeX: 16 included sources, 141 labels, 18 bibliography entries
+PDF: 59 pages, 399 internal links, 22 external links
+Lean log: 64 modules, 7479 constants, 5634 theorem entries, 2202 named reports
+PASS: bundle consistency

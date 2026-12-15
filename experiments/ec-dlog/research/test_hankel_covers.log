@@ -1,0 +1,3 @@
+Covers=35, nonzero sums=32, interpolated slots=210, direct Vandermonde checks=28, terminal products=1985.
+Carry identities=40000, forced half-block swaps=60.
+PASS

@@ -1,0 +1,41 @@
+\pdfbookmark[0]{结果和使用条件}{opening}
+\noindent{\small\sffamily\bfseries\color{pine}椭圆曲线离散对数\qquad 主常数研究系列}
+\hfill {\small\sffamily\color{slate}2026 年 12 月 15 日}\par
+\vspace{15pt}
+\noindent{\fontsize{21pt}{27pt}\selectfont\bfseries\sffamily\color{navy}
+循环核多项式、商同源与子群判定}\par
+\vspace{5pt}
+\noindent{\large\sffamily\color{pine}普通网的平移求和与未知阶的处理范围}\par
+\vspace{7pt}
+\noindent{\color{rulecol}\rule{\linewidth}{0.6pt}}\par
+\medskip
+在显式有限域 $k=\mathbb F_q$ 上取光滑短曲线 $E:y^2=x^3+Ax+B$，特征 $p\ge5$。给定点 $P$，记 $H=\langle P\rangle$。前五部分用真实阶 $M$，后三部分只用消去数 $M$。取 $n=3+\lceil\log_2 q\rceil$，$b=3+\lceil\log_2 M\rceil$。在已有的普通网、Tate 展开、公共壳权与联合窗口引理下，本文给出下列经典确定性最坏位成本的候选界，不使用 GRH。
+\[
+       T_b=n^{O(1)}2^{(2+o(1))\sqrt{b\log_2 b}},\qquad
+       S_b=n^{O(1)}2^{O(\sqrt b)} .
+\]
+\section*{在这个预算内得到什么}
+已知真实阶时，可以求规范商曲线 $E/H$ 的短方程及商同源在指定点的像，还能求
+\[
+                   D_H(C)=\prod_{R\in H\setminus\{O\}}(C-x(R))
+\]
+和指定输入处固定阶的局部展开。在无穷远读取首部固定个系数。若 $M$ 为奇数，对每对相反点只保留一个因子所得的首一多项式 $G$ 也有同一结论。计算不需要展开随 $M$ 增长的全体系数。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+输入条件 & 方法 & 位置 \\
+\midrule
+奇数阶且 $p\nmid M$ & 平移求和与核点校准 & 第一、二部分 \\
+任意真实阶 & 群概形的字符及二次同源合成 & 第三部分 \\
+特征幂阶 & 斜率和、倍乘与逆 Frobenius & 第四部分 \\
+奇数阶且 $p\nmid M$ & 乘积空间上的导数秩 & 第五部分 \\
+奇消去数，$p\nmid M$ & 成员判定与真实阶检验 & 第六、七部分 \\
+固定个线性方程 & 同一组整数是否能同时满足 & 第八部分 \\
+\bottomrule
+\end{tabular}
+\end{center}
+第四部分的多项式时间只覆盖商曲线、映射和核多项式的单点值。若只求这些量，可先剥去二和特征的全部幂次，再按剩余的阶计算指数。
+\section*{离散对数还差哪一步}
+只给曲线和两点，也可按 $q$ 的时间常数二检验 $Q\in H$。给定奇消去数并排除特征因子后，还能检验它是否恰为点阶。若消去数偏大，尚需确定真实阶。若确有解，还需找到最小非负解。一般求解仍按 $\sqrt{12}$ 的手写候选常数计。\par
+\smallskip
+\noindent{\small\color{slate}本文由 OpenAI Codex 辅助撰写。公式在各部分内独立编号，末页说明有限检验及形式化的覆盖范围。}

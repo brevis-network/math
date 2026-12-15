@@ -1,0 +1,67 @@
+
+check_net.py
+F13 [[4, 12, 7, 10], [12, 9, 5, 0], [9, 4, 0, 0], [12, 10, 8, 4]]
+F 2 cases 90 hits 14
+F 3 cases 270 hits 44
+F 5 cases 270 hits 48
+F 7 cases 270 hits 34
+F 11 cases 270 hits 28
+F 13 cases 270 hits 23
+F 17 cases 270 hits 24
+F 19 cases 270 hits 17
+F 23 cases 270 hits 8
+F 31 cases 270 hits 12
+
+check_spheres.py
+PASS  Integer sphere families 6
+      Balanced integers 586
+      Target residue checks 1758
+
+check_tate.py
+8 through t^ 7 quotients 150 identical Z=1 12 proper Z(0)=1 6
+9 through t^ 7 quotients 150 identical Z=1 12 proper Z(0)=1 6
+25 through t^ 7 quotients 150 identical Z=1 12 proper Z(0)=1 6
+7 through t^ 7 quotients 150 identical Z=1 12 proper Z(0)=1 18
+11 through t^ 7 quotients 150 identical Z=1 12 proper Z(0)=1 6
+13 through t^ 7 quotients 150 identical Z=1 12 proper Z(0)=1 6
+
+check_cones.py
+slopes B=5 g=1 K=100 active probes=1629
+slopes B=5 g=1 K=101 active probes=1642
+slopes B=5 g=2 K=2500 active probes=31739
+slopes B=5 g=2 K=2513 active probes=31915
+slopes B=13 g=1 K=676 active probes=7719
+slopes B=17 g=1 K=1156 active probes=13791
+slopes B=3 g=3 K=2916 active probes=37469
+extra signed ties passed
+first-slice reflections 849909
+odd-L substitutions 17531
+integer Laurent equality B=5 g=1 K=100 through t^100, b=(0, 1, 2, 3, 4, 5, 9)
+integer Laurent equality B=13 g=1 K=676 through t^676, b=(9,)
+integer Laurent equality B=5 g=2 K=2500 through t^100, b=(0, 1, 6, 15, 21, 25)
+PASS
+
+check_lift.py
+Verified shell counts at all 25 labels and irreducibility of u^5-u-1.
+levels=1 D=3 modulus=9 rows=245 nodes=126 plus one held out
+  recovered=[(0, 1, 1, 2, 0), (0, 2, 0, 1, 0), (0, 0, 0, 1, 1)]
+  V(1)=(3, 3, 3, 3, 3) is a nonzero nonunit
+  125 indivisible node values, e.g. lambda=(2, 0, 0, 0, 0), H=(1, 3, 3, 6, 4)
+  inconsistent lift gives [(2, 1, 0, 0, 0), (0, 2, 0, 1, 0), (0, 0, 0, 1, 1)]
+levels=2 D=9 modulus=27 rows=11669 nodes=218 plus one held out
+  recovered=[(0, 1, 1, 2, 0), (0, 2, 0, 1, 0), (0, 0, 0, 1, 1)]
+  V(1)=(3, 3, 3, 3, 3) is a nonzero nonunit
+  217 indivisible node values, e.g. lambda=(2, 0, 0, 0, 0), H=(26, 23, 13, 11, 15)
+  inconsistent lift gives [(2, 1, 0, 0, 0), (0, 2, 0, 1, 0), (0, 0, 0, 1, 1)]
+PASS. Both exact comparisons and both negative controls succeeded.
+
+check_locality.py
+PASS  144 independent node calls with identical packets for k=2 and k=218
+      2 zero and 16 nonzero nonunit values of U
+      124 wrong results when replacing Uprime by the inverse of U
+
+check_gaussian.py
+PASS  24 half-translate pairs, with a tie and a vanishing complex sum
+PASS  Four Gram entries and reconstruction from a single column
+PASS  64 odd-frequency reciprocal identities of both signs
+PASS  Two simultaneous damped filters, 20 aliases, rounded result 75

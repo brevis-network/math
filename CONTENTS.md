@@ -54,6 +54,20 @@ The manuscript gives a deterministic polynomial-time algorithm for the order and
 
 ## Family 003
 
+### [Elliptic Curve Discrete Logarithms in L[1/2] Time](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/)
+
+`ec-dlog-sqrt12` · 16 December 2026 · [Version 1](https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1) · [PDF](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf) · [TeX](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/build/) · [Proof guide](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/proof-guide.md) · [中文导读](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/GUIDE.zh.md) · [Citation](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/CITATION.cff)
+
+Theorem 1.1 cites the independent machine-checked existence proof. Theorem 1.2 derives the explicit constant $\sqrt{12}$ for a sphere search with a single tape head. The new Lean checks are conditional. See the [verification scope](lean/ec-dlog-sqrt12/) and [reproduction instructions](scripts/ec-dlog-sqrt12/).
+
+| Paper | Argument | Checks |
+| --- | --- | --- |
+| [§§1–2](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/build/formal.tex) | Quantifiers, input, answer and clock | [Specification comparison](lean/ec-dlog-sqrt12/AgainstV1.lean) |
+| [§§3–4](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/build/search.tex) | Weights that vanish off the solution set and isolation on a sphere | [Nets](experiments/ec-dlog-sqrt12/check_net.py) · [Spheres](experiments/ec-dlog-sqrt12/check_spheres.py) |
+| [§§5–7](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/build/lifting.tex) | Tate deformation, signed cones and the order of interpolation and division | [Tate](experiments/ec-dlog-sqrt12/check_tate.py) · [Cones](experiments/ec-dlog-sqrt12/check_cones.py) · [Lifts](experiments/ec-dlog-sqrt12/check_lift.py) |
+| [§§8–9](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/build/windows.tex) and [Appendix A](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/build/gaussian.tex) | Recovery of exact integers, interval sums and Gaussian recursion | [Numerical comparisons](experiments/ec-dlog-sqrt12/check_gaussian.py) |
+| [§10](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/build/cost.tex) | Local evaluation at a node, tape movement and the leading constant | [Node tests](experiments/ec-dlog-sqrt12/check_locality.py) · [Tape lemma](lean/ec-dlog-sqrt12/LocalTape.lean) · [Clock](lean/ec-dlog-sqrt12/RateSqrtTwelve.lean) |
+
 ### [A machine-checked subexponential algorithm for elliptic curve discrete logarithms](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/)
 
 `ec-dlog-lean` · 16 December 2026 · [Version 1](https://github.com/kzoacn/math/releases/tag/ec-dlog-lean-v1) · [PDF](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/paper.pdf) · [TeX](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/build/) · [中文导读](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/GUIDE.zh.md) · [Citation](preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/CITATION.cff)

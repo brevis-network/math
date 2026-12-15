@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>单带时间常数的两步改进 · 定理 1.2</title>
+<style>
+:root{color-scheme:light dark;--ink:#16314a;--muted:#486174;--paper:#fff;--accent:#006559;--old:#975925;--grid:#d7e1e3;--pale:#eff7f5;--soft:#f6f8f8}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#e0edf5;--muted:#b0c0cf;--paper:#131e27;--accent:#6bddc7;--old:#f4b981;--grid:#364e5d;--pale:#173832;--soft:#1b2a36}
+}
+*{box-sizing:border-box}
+body{margin:0;border-top:5px solid var(--accent);background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:26px 36px 34px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.22em}
+header,nav,.controls,.alpha,.key,footer{display:flex;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between;gap:10px 26px}
+nav{gap:7px 20px;font-size:.9rem}
+.folio{letter-spacing:.06em;color:var(--accent);font-size:.84rem;font-weight:680}
+h1{font-size:clamp(1.72rem,4vw,2.65rem);line-height:1.3;margin:23px 0 12px;font-weight:660;letter-spacing:-.035em}
+h1 span{font-family:Georgia,serif;white-space:nowrap}
+p{margin:0}
+.intro{max-width:49em;color:var(--muted)}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:1.1em}
+figure{margin:26px 0 0;border-top:1px solid var(--grid);padding:16px 0 0}
+.controls{justify-content:space-between;gap:8px 24px}
+.alpha{gap:10px;font-size:.94rem;flex:1 1 310px;max-width:475px}
+.alpha label{white-space:nowrap}
+output{display:inline-block;color:var(--accent);font-weight:700;min-width:4.4em}
+input{accent-color:var(--accent);flex:1;min-width:54px;height:40px;margin:0}
+.presets{display:flex;gap:7px;align-items:center}
+button{color:var(--ink);border:1px solid var(--grid);background:var(--paper);border-radius:5px;font:inherit;font-size:.9rem;min-height:42px;padding:4px 13px;white-space:nowrap}
+button[aria-pressed=true]{font-weight:700;border-color:var(--accent);color:var(--accent);background:var(--pale)}
+button:hover{background:var(--soft)}
+#curve{width:100%;height:302px;display:block;overflow:visible;margin:12px 0 4px}
+svg text{font:13px system-ui,"Noto Sans CJK SC",sans-serif;fill:var(--muted)}
+.key{gap:5px 21px;font-size:.91rem;margin:0 0 12px}
+.key span{display:flex;align-items:center;gap:7px}
+.key i{display:inline-block;width:26px;border-top:3px solid var(--accent)}
+.key .old i{border-top:2px dashed var(--old)}
+.key .outer i{border-top:2px dotted var(--muted)}
+.old{color:var(--old)}
+.new{color:var(--accent)}
+.outer,.note{color:var(--muted)}
+.reading{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;padding:15px 0;border-block:1px solid var(--grid)}
+.reading div{padding-inline:12px}
+.reading div+div{border-left:1px solid var(--grid)}
+.reading div:first-child{padding-left:0}
+.reading span{display:block;font-size:.87rem}
+.reading b{display:block;font:normal clamp(1.25rem,4vw,1.95rem)/1.42 Georgia,serif}
+.reading small{font-size:.89rem}
+#reading{margin:13px 0 0;min-height:3.3em;line-height:1.65}
+details{padding:12px 16px;background:var(--soft);border-radius:4px;margin:16px 0}
+summary{color:var(--accent);font-weight:620}
+details p{margin:8px 0}
+.note,footer{font-size:.86rem}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--grid);color:var(--muted)}
+@media(max-width:620px){
+ main{padding:17px 18px 25px}
+ h1{margin-top:17px}
+ .alpha{flex-wrap:nowrap}
+ .controls{gap:4px}
+ .presets{width:100%;justify-content:space-between}
+ button{flex:1;padding:4px 5px;min-height:44px;font-size:.86rem}
+ #curve{height:253px}
+ .key,.reading span,footer{font-size:.8rem}
+ .reading div{padding-inline:6px}
+ .reading{gap:2px}
+ .reading small{font-size:.82rem}
+ .key{gap:5px 12px}
+ .key i{width:18px}
+ .key span{gap:4px}
+ .intro,#reading,details{font-size:.94rem}
+ #reading{min-height:4.8em}
+}
+@media print{button,input,nav{display:none}body{border:0}main{padding:5px}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="folio">定理 1.2　/　单带位时间</div>
+  <nav aria-label="配套材料"><a href="https://github.com/kzoacn/math/releases/download/ec-dlog-sqrt12-v1/ec-dlog-sqrt12.pdf#page=26">下载英文稿</a><a href="https://github.com/kzoacn/math/blob/ec-dlog-sqrt12-v1/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/GUIDE.zh.md">中文导读</a><a href="https://github.com/kzoacn/math/blob/ec-dlog-sqrt12-v1/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/README.md">论文说明</a></nav>
+</header>
+<h1>从 <span>4</span> 到 <span>√12</span>，两步各省了多少</h1>
+<p class="intro">固定分组系数 <span class="math">α = 4</span>，让数值循环只访问局部数据，时间上界的主常数从 <b>4</b> 降至 <b>3.5</b>。再把分组系数调整为 <span class="math">√12</span>，上界降至 <b>3.4641</b> 左右。</p>
+<figure aria-label="分组系数与单带时间上界的关系">
+  <div class="controls">
+    <div class="alpha"><label for="coefficient">分组系数 α　<output id="alpha" for="coefficient">3.4641</output></label><input id="coefficient" type="range" min="2" max="6" step="0.001" value="3.464"></div>
+    <div class="presets" aria-label="选取分组系数">
+      <button type="button" id="prior" aria-pressed="false">原参数 4</button>
+      <button type="button" id="cross" aria-pressed="false">交点 √8</button>
+      <button type="button" id="best" aria-pressed="true">最优 √12</button>
+    </div>
+  </div>
+  <svg id="curve" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全带扫描与局部扫描的时间上界。局部扫描曲线的最低点在根号十二。"></svg>
+  <figcaption>
+    <div class="key"><span class="new"><i></i>局部扫描</span><span class="old"><i></i>全带扫描</span><span class="outer"><i></i>外层计算</span></div>
+    <div class="reading">
+      <div class="new"><span>当前上界</span><b id="total">3.4641</b><small>两项取大</small></div>
+      <div><span>外层计算</span><b id="global">2.8868</b><small class="math">10 / α</small></div>
+      <div><span>节点求和</span><b id="inner">3.4641</b><small class="math">6 / α + α / 2</small></div>
+    </div>
+    <p id="reading" aria-live="polite">此时节点求和项达到最小值，外层计算项更小。</p>
+  </figcaption>
+</figure>
+<details>
+  <summary>与式 (10.3) 至 (10.5) 对照</summary>
+  <p>取 <span class="math">d ∼ α√(n / log₂ n)</span>，则 <span class="math">log₂ Y ∼ √(n log₂ n) / α</span>。以下省略 <span class="math">2<sup>O(√n)</sup></span> 因子。两版的外层操作均需 <span class="math">Y<sup>10</sup></span> 步。</p>
+  <p>一共处理 <span class="math">Y²</span> 个节点，每个节点有 <span class="math">Y⁴</span> 组频率，每组至多花费 <span class="math">n<sup>d/2</sup></span>。若每次访问都按全带长度收费，还要再乘 <span class="math">Y²</span>。把所需数据完整地带入局部工作区，就可把这一次扫描放在循环之外。原有的节点求和项 <span class="math">8 / α + α / 2</span> 因而降为 <span class="math">6 / α + α / 2</span>。</p>
+  <p>把后一个表达式减去 <span class="math">√12</span>，得到 <span class="math">(α − √12)² / (2α)</span>。它只在 <span class="math">α = √12</span> 处为零。此时外层项为 <span class="math">10 / √12 &lt; √12</span>。两项相交的 <span class="math">√8</span> 因此并非最优选择。</p>
+</details>
+<p class="note">图中比较渐近上界，并未测量运行时间。长数组仍占用存储空间。局部访问与分步费用由手工论证给出。</p>
+<footer><span>Kaiyi Zhang　·　Tsinghua University</span><span>2026 年 12 月 16 日　·　离线导读</span></footer>
+<noscript>页面已列出默认参数处的数值。需要启用 JavaScript 才能改变参数。</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const plot=el("curve"), slider=el("coefficient");
+const root12=Math.sqrt(12), root8=Math.sqrt(8);
+const presets={prior:4,cross:root8,best:root12};
+const outer=x=>10/x;
+const inner=x=>6/x+x/2;
+const current=x=>Math.max(outer(x),inner(x));
+const previous=x=>Math.max(outer(x),8/x+x/2);
+const format=x=>x.toFixed(4);
+let chosen=root12;
+function mark(name,attributes,value) {
+  const n=document.createElementNS("http://www.w3.org/2000/svg",name);
+  for(const [a,v] of Object.entries(attributes)) n.setAttribute(a,v);
+  if(value!==undefined)n.textContent=value;
+  plot.appendChild(n);
+}
+function draw() {
+  const w=plot.clientWidth,h=plot.clientHeight;
+  if(w<100 || h<100) return;
+  plot.replaceChildren();
+  plot.setAttribute("viewBox","0 0 "+w+" "+h);
+  const start=30,end=w-17,top=25,bottom=h-36;
+  const x=t=>start+(t-2)*(end-start)/4;
+  const y=v=>bottom-(v-1.5)*(bottom-top)/3.7;
+  const label=(s,u,v,anchor="middle",color="var(--muted)")=>mark("text",{x:u,y:v,"text-anchor":anchor,style:"fill:"+color},s);
+  const line=(x1,y1,x2,y2,color,dash="")=>mark("line",{x1,y1,x2,y2,stroke:color,"stroke-dasharray":dash});
+  label("主常数 c",2,14,"start");
+  label("分组系数 α",end,14,"end");
+  for(const t of [2,3,4,5]){
+    line(start,y(t),end,y(t),"var(--grid)");
+    label(t,start-10,y(t)+4,"end");
+  }
+  line(start,bottom,end,bottom,"var(--grid)");
+  for(const t of [2,3,4,5,6])label(t,x(t),bottom+22);
+  const curve=(fn,color,width,dash="")=>{
+    const ts=Array.from({length:401},(_,i)=>2+i/100);
+    ts.push(root8,root12);ts.sort((a,b)=>a-b);
+    const points=ts.map(t=>x(t).toFixed(2)+","+y(fn(t)).toFixed(2)).join(" ");
+    mark("polyline",{points,fill:"none",stroke:color,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round","stroke-dasharray":dash});
+  };
+  curve(outer,"var(--muted)",1.7,"1 4");
+  curve(previous,"var(--old)",2.1,"7 5");
+  curve(current,"var(--accent)",3);
+  line(x(chosen),top,x(chosen),bottom,"var(--muted)","3 4");
+  mark("circle",{cx:x(root12),cy:y(root12),r:4,fill:"var(--paper)",stroke:"var(--accent)","stroke-width":1.6});
+  for(const [f,col,r] of [[outer,"--muted",3],[previous,"--old",4],[current,"--accent",5.3]]){
+    mark("circle",{cx:x(chosen),cy:y(f(chosen)),r,fill:"var("+col+")",stroke:"var(--paper)","stroke-width":1.5});
+  }
+}
+function select(a) {
+  chosen=a;
+  slider.value=String(a);
+  for(const [key,v] of Object.entries(presets))el(key).setAttribute("aria-pressed",String(a===v));
+  el("alpha").textContent=format(a);
+  slider.setAttribute("aria-valuetext",format(a));
+  for(const [name,fn] of [["total",current],["global",outer],["inner",inner]])el(name).textContent=format(fn(a));
+  const why=a===root12?"节点求和项在这里达到最小值，外层计算项更小。":
+    a===root8?"两项在这里相等。继续增大 α，节点求和项还会下降。":
+    a<root8?"外层计算决定当前上界。":
+    a===4?"只改变访问顺序，主常数就已降到 3.5。":
+    a<root12?"节点求和决定当前上界，增大 α 可以继续降低它。":
+    "此时节点求和项随 α 增大而上升。";
+  el("reading").textContent=why+"在相同的 α 下，全带扫描上界为 "+format(previous(a))+"，局部扫描上界为 "+format(current(a))+"。";
+  draw();
+}
+for(const [key,v] of Object.entries(presets))el(key).addEventListener("click",()=>select(v));
+slider.addEventListener("input",()=>select(slider.valueAsNumber));
+select(chosen);
+new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

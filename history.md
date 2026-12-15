@@ -2,6 +2,12 @@
 
 ## 16 December 2026
 
+### Elliptic Curve Discrete Logarithms in L[1/2] Time, version 1
+
+[Family 003](CONTENTS.md#family-003) · [Release](https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1) · [Paper](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf) · [Proof guide](preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/proof-guide.md) · [Checks](lean/ec-dlog-sqrt12/)
+
+This 37-page manuscript gives a mathematical proof of a worst-case $L_q[1/2,\sqrt{12}]$ time bound on a single tape. It uses sphere isolation, rational weights, interpolation before division and local evaluation of each node. It keeps the dense coefficient arrays. The earlier multitape proposal and the fully verified existence theorem remain separately available. This version includes seven finite checks, conditional Lean proofs of locality and the clock estimate, and a comparison with the public specification.
+
 ### Discrete logarithms in binary fields, version 1.3
 
 [Family 002](CONTENTS.md#family-002) · [Release](https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.3) · [Tagged source](https://github.com/kzoacn/math/tree/binary-dlog-v1.3)

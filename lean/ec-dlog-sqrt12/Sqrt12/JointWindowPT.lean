@@ -848,7 +848,7 @@ theorem jwBuildSpec_valid {inp : NodeInput} (haff : 0 < inp.affIntervals.length)
         · exact div_nonneg zero_le_one (sq_nonneg _)
         · exact le_rfl
       g1_nonneg := fun x => by
-        rw [jwBuildSpec_g1R_eq]
+        erw [jwBuildSpec_g1R_eq]
         exact Finset.sum_nonneg fun i _ =>
           div_nonneg (sq_nonneg _) (mul_nonneg (by norm_num) (sq_nonneg _))
       lo_le_hi := fun q => by
@@ -875,13 +875,17 @@ theorem jwBuildSpec_valid {inp : NodeInput} (haff : 0 < inp.affIntervals.length)
         selXCoeffQ (inp.affIntervals.getD i.val defaultAffInterval) (mDigits.getD i.val 0) c.val :=
     fun _ _ => rfl
   -- Prove `(spec.A₀.map Rat.cast).PosDef` = `A_base.map Rat.cast + ∑ i, ε * v_i v_iᵀ`!
-  change (spec.A₀.map (Rat.cast : ℚ → ℝ)).PosDef
+  change ((Matrix.of fun r c : Fin inp.dim => A_base r c + ∑ i : Fin inp.affIntervals.length,
+      offsetQ (jwL0 inp) j_out *
+        selXCoeffQ (inp.affIntervals.getD i.val defaultAffInterval) (mDigits.getD i.val 0) r.val *
+        selXCoeffQ (inp.affIntervals.getD i.val defaultAffInterval) (mDigits.getD i.val 0) c.val).map
+      (Rat.cast : ℚ → ℝ)).PosDef
   rw [Matrix.posDef_iff_dotProduct_mulVec] at hA_pd ⊢
   constructor
   · -- Hermitian / Symmetric
     rw [Matrix.IsHermitian]
     ext r c
-    simp only [Matrix.conjTranspose_apply, star_trivial, Matrix.map_apply, hA0_entry,
+    simp only [Matrix.conjTranspose_apply, star_trivial, Matrix.map_apply, Matrix.of_apply,
       Rat.cast_add, Rat.cast_sum, Rat.cast_mul]
     have hsym := congrFun (congrFun hA_pd.1 r) c
     simp only [Matrix.conjTranspose_apply, star_trivial, Matrix.map_apply] at hsym
@@ -891,7 +895,7 @@ theorem jwBuildSpec_valid {inp : NodeInput} (haff : 0 < inp.affIntervals.length)
   · -- Positivity on nonzero `x`
     intro (x : Fin inp.dim → ℝ) hx
     have hbase_pos := hA_pd.2 hx
-    simp only [Matrix.mulVec, dotProduct, star_trivial, Matrix.map_apply, hA0_entry,
+    simp only [Matrix.mulVec, dotProduct, star_trivial, Matrix.map_apply, Matrix.of_apply,
       Rat.cast_add, Rat.cast_sum, Rat.cast_mul, offsetQ_cast] at hbase_pos ⊢
     have hquad : (∑ r : Fin inp.dim, x r * ∑ c : Fin inp.dim,
         ((A_base r c : ℝ) + ∑ i : Fin inp.affIntervals.length,
@@ -1026,7 +1030,8 @@ theorem jwBuildSpec_phase_eq (inp : NodeInput)
       List.getD_eq_getElem _ _ i.isLt
     have h1 := end_eval_eq inp.dim (inp.affIntervals[i.val]) (jwLevels inp i) (mDigits.getD i.val 0) (hm i)
       (maskBit eMask i.val) z
-    simpa only [e0, ec, hiv] using h1
+    simp only [e0, ec, hiv]
+    exact h1
   -- Split `Fin (s + 2 * d')` sums into `[0, s)` and `[s, s + 2 * d')`
   have hsum_split : ∀ (f : Fin (s + 2 * d') → ℝ),
       (∑ p : Fin (s + 2 * d'), f p) =
@@ -1379,13 +1384,14 @@ theorem jwBuildSpec_exactSum (inp : NodeInput)
       have hm1 : (2 * i.val + 1) % 2 ≠ 0 := by omega
       simp only [spec, jwBuildSpec, hm1, ↓reduceIte, Finset.mem_Ico] at hmem
       exact hmem.1
-    rw [ECIdentity.HalfGrid.endpoint_formula]
+    erw [ECIdentity.HalfGrid.endpoint_formula]
     unfold ECIdentity.HalfGrid.packet ee
-    rw [jwBuildSpec_G0_eq, jwBuildSpec_g1R_eq, jwBuildSpec_phase_eq inp A_base β_base γ_base
-      C_base b_base c_base mDigits hm j_out i_in eMask z x hk_nn]
-    congr 1
-    congr 1
-    congr 1
+    erw [jwBuildSpec_G0_eq, jwBuildSpec_g1R_eq]
+    erw [jwBuildSpec_phase_eq inp A_base β_base γ_base C_base b_base c_base mDigits hm j_out i_in eMask
+      z x hk_nn]
+    with_reducible congr 1
+    with_reducible congr 1
+    with_reducible congr 1
     refine congrArg (fun t => -Real.pi * t) ?_
     have hpen : (∑ i : Fin d',
         ECIdentity.HalfGrid.penalty (ECIdentity.HalfGrid.offset (jwL0 inp) j_out)
@@ -2056,7 +2062,6 @@ private theorem sum_range_maskBit_bij (d' : ℕ) (f : (Fin d' → Bool) → ℂ)
       rw [hmask_eq, Nat.add_mul_div_left _ _ (Nat.two_pow_pos _), Nat.div_eq_of_lt hlo_lt, zero_add,
         Nat.add_mul_mod_self_left]
       cases b i <;> simp
-    dsimp only
     unfold maskBit
     rw [hbit]
     cases b i <;> simp
@@ -2200,8 +2205,9 @@ private theorem approxDoubleExt_accurate {inp : NodeInput}
   have hnorm1 : (∏ i : Fin d', ‖(ECIdentity.HalfGrid.choiceSign (m i) : ℂ)‖) = 1 :=
     Finset.prod_eq_one fun i _ => ECIdentity.HalfGrid.choice_norm (m i)
   rw [hnorm1, one_mul, ← hex]
-  exact herr.trans (one_div_le_one_div_of_le (pow_pos (by norm_num) _)
-    (pow_le_pow_right₀ (by norm_num) hGuard))
+  refine herr.trans (one_div_le_one_div_of_le ?_ ?_)
+  · positivity
+  · exact pow_le_pow_right₀ one_le_two hGuard
 
 private theorem doubleExt_raw_eq (d' l₀ l₁ A : ℕ) (hL0 : 0 < l₀) (hA : 0 < A)
     (J : Fin d' → ℕ) (m : ECIdentity.HalfGrid.Choices J)
@@ -2234,12 +2240,12 @@ private theorem doubleExt_raw_eq (d' l₀ l₁ A : ℕ) (hL0 : 0 < l₀) (hA : 0
   rw [toComplex_scalePairQ, hcs]
   unfold ECIdentity.HalfGrid.doubleExtrapolate ECIdentity.HalfGrid.outerExtrapolate
     ECIdentity.HalfGrid.extrapolate ECIdentity.HalfGrid.combineEndpoints
-  rw [toComplex_finset_sum, Finset.mul_sum]
+  rw [toComplex_finsetSum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun j_out hj_out => ?_
   have hj_le : j_out ≤ l₀ := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj_out)
   rw [toComplex_scalePairQ, outerWeightQ_cast hL0 hj_le, mul_left_comm]
   refine congrArg (fun t => ECIdentity.HalfGrid.outerWeight l₀ j_out * t) ?_
-  rw [toComplex_finset_sum, Finset.mul_sum]
+  rw [toComplex_finsetSum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i_in hi_in => ?_
   have hi_le : i_in ≤ l₁ := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_in)
   rw [toComplex_scalePairQ, omegaWeightQ_cast hA hi_le, mul_left_comm]
@@ -2248,7 +2254,7 @@ private theorem doubleExt_raw_eq (d' l₀ l₁ A : ℕ) (hL0 : 0 < l₀) (hA : 0
   have hcard : Fintype.card (Fin d') = d' := Fintype.card_fin d'
   rw [hcard]
   refine congrArg (fun t => (-(1 / (2 * ((A + i_in : ℕ) : ℂ)))) ^ d' * t) ?_
-  rw [toComplex_finset_sum, Finset.mul_sum]
+  rw [toComplex_finsetSum, Finset.mul_sum]
   have hsum_m := sum_range_maskBit_bij d' (fun b =>
     ECIdentity.HalfGrid.endpointSign b * Z j_out i_in b)
   rw [← hsum_m]
@@ -2262,7 +2268,7 @@ private theorem doubleExt_raw_eq (d' l₀ l₁ A : ℕ) (hL0 : 0 < l₀) (hA : 0
     · have hb := bToMask_maskBit d' (fun i : Fin d' => maskBit eMask i.val) ⟨k, hk⟩
       simp only [maskBit, decide_eq_decide] at hb
       rw [Nat.testBit_eq_decide_div_mod_eq, Nat.testBit_eq_decide_div_mod_eq]
-      exact decide_eq_decide.mpr hb
+      exact hb
     · have hpow : ∀ n, ∑ k ∈ Finset.range n, 2 ^ k < 2 ^ n := fun n => by
         induction n with
         | zero => simp
@@ -2534,18 +2540,24 @@ theorem P.approxDoubleExt {I : Type} {X : I → Tree}
         unfold NodeInput.maxGaussDim
         rw [if_neg (by have := haff i; omega)]
         dsimp only
-        have : 2 * (inp i).affIntervals.length ≤
-            2 * (inp i).affIntervals.length * (2 * (shortBoxSchedule (2 * (inp i).jwBoxBound)).length + 1) :=
+        generalize (shortBoxSchedule (2 * (inp i).jwBoxBound)).length = ℓ
+        have : 2 * (inp i).affIntervals.length ≤ 2 * (inp i).affIntervals.length * (2 * ℓ + 1) :=
           Nat.le_mul_of_pos_right _ (by omega)
         omega
       exact (Nat.pow_le_pow_right (by decide) hle).trans (hvalid i).pad_dom_gauss
+  -- Each local lemma is pinned to its folded statement with `id (α := _)`: a checker that
+  -- substitutes `have`s by value would otherwise see the unfolded `(c * z.1, c * z.2)` form at
+  -- every use and evaluate the big sums to compare their projections.
   have hfactP : ∀ {J : Type} {Y : J → Tree} {n : J → ℕ}, P Y n → Small Y n → P Y (fun t => factQ (n t)) :=
-    fun hn hsn => hn.qprodRange hsn fun {_ _ _} _ _ _ hk => (hk.nadd (P.const _ 1)).qnat
+    fun {_J Y n} hn hsn => id (α := P Y (fun t => factQ (n t)))
+      (hn.qprodRange hsn fun {_ _ _} _ _ _ hk => (hk.nadd (P.const _ 1)).qnat)
   have hsignP : ∀ {J : Type} {Y : J → Tree} {k : J → ℕ}, P Y k → P Y (fun t => signPowQ (k t)) :=
-    fun hk => ((hk.nmod (P.const _ 2)).eq (P.const _ 0)).ite (P.const _ (1 : ℚ)) (P.const _ (-1 : ℚ))
+    fun {_J Y k} hk => id (α := P Y (fun t => signPowQ (k t)))
+      (((hk.nmod (P.const _ 2)).eq (P.const _ 0)).ite (P.const _ (1 : ℚ)) (P.const _ (-1 : ℚ)))
   have hscalePair : ∀ {J : Type} {Y : J → Tree} {c : J → ℚ} {z : J → ℚ × ℚ},
       P Y c → P Y z → P Y (fun t => scalePairQ (c t) (z t)) :=
-    fun hc hz => (hc.qmul hz.fst).pair (hc.qmul hz.snd)
+    fun {_J Y c z} hc hz => id (α := P Y (fun t => scalePairQ (c t) (z t)))
+      ((hc.qmul hz.fst).pair (hc.qmul hz.snd))
   have hcsP : P X (fun i => choiceSignProdQ (mDigits i)) := by
     unfold choiceSignProdQ
     refine (hmD_P.map fun {_ _ _} _ _ _ hu => ?_).qprod
@@ -2625,11 +2637,12 @@ theorem P.approxDoubleExt {I : Type} {X : I → Tree}
     obtain ⟨hT_P, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := P.jwParams hinp hvalid
     exact ((hT_P.nsub (P.const X 32)).nsub (P.ni_affIntervals hinp).length).nsub
       (P.ni_massBoundB hinp).size |>.congr fun i => by unfold jwT NodeInput.massBits; omega
-  have hrp_P : P X (fun i => jwRoundPrec (inp i)) := (hwinM_P.nadd hjwLogNG).nadd (P.const X 4)
+  have hrp_P : P X (fun i => jwRoundPrec (inp i)) :=
+    id (α := P X (fun i => jwRoundPrec (inp i))) ((hwinM_P.nadd hjwLogNG).nadd (P.const X 4))
   have hsrp : Small X (fun i => jwRoundPrec (inp i)) := by
     have hsM : Small X (fun i => (inp i).windowPrecM) :=
       hsL0.mono fun i => by unfold jwL0 jwLambda; omega
-    exact (hsM.add hsLogNG).add (Small.const X 4)
+    exact id (α := Small X (fun i => jwRoundPrec (inp i))) ((hsM.add hsLogNG).add (Small.const X 4))
   exact P_dyadicRoundPair (hscalePair hcsP houter) hrp_P hsrp
 
 end DoubleExtrapolatePT

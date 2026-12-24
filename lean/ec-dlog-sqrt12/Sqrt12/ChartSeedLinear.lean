@@ -256,7 +256,329 @@ theorem sphereSeedsLinear_P {I : Type} {X : I → Tree} {B : I → Presentation}
 
 /-! ## Section 2: Exact Linear Coefficient of `(P.main h).t` -/
 
-set_option maxHeartbeats 2500000 in
+section CoeffOne
+
+variable {K : Type*} [Field K]
+
+/-- Degree-one coefficient of `error b j` at the constant triple `C ∘ origin u`. -/
+private theorem tco_error_origin {u : K} (hu : u ≠ 0) (b : K⟦X⟧) (j : ℕ) :
+    PowerSeries.coeff 1 (error b j (fun k => PowerSeries.C (origin u k))) =
+      -(PowerSeries.coeff 1 b * (1 - u) ^ (j ^ 2)) := by
+  unfold error
+  simp only [origin, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons, map_one, map_zero]
+  have hth_cut : ∀ k : ℕ, ECIdentity.Uniqueness.cut K 1
+      (thetaSeries (0 : K⟦X⟧) ((Chart.unit (PowerSeries.C u)) ^ k)) =
+      ECIdentity.Uniqueness.cut K 1 (PowerSeries.C (1 - u ^ k)) := by
+    intro k
+    have hku : ((Chart.unit (PowerSeries.C u)) ^ k).val = PowerSeries.C (u ^ k) := by
+      rw [Units.val_pow_eq_pow_val, unit_ok hu (constantCoeff_C u), map_pow]
+    rw [ECIdentity.TateAddition.cut_theta rfl _ 1]
+    unfold ECIdentity.TateAddition.th ECIdentity.Boxes.theta
+    have hsp : ECIdentity.Boxes.spanIdx 1 = {-1, 0, 1, 2} := by decide
+    rw [hsp]
+    simp only [ECIdentity.Boxes.B_quadratic, Nat.cast_one, one_mul, map_zero, ECIdentity.Boxes.zp]
+    norm_num
+    rw [show (1 : ECIdentity.Flatten.Jet K 1) = ECIdentity.Uniqueness.cut K 1 1 from (map_one _).symm,
+      sub_eq_add_neg, unit_ok hu (constantCoeff_C u)]
+  have hth_c : ∀ (k n : ℕ), n < 2 →
+      PowerSeries.coeff n (thetaSeries (0 : K⟦X⟧) ((Chart.unit (PowerSeries.C u)) ^ k)) =
+      PowerSeries.coeff n (PowerSeries.C (1 - u ^ k)) := fun k n hn =>
+    (ECIdentity.TateAddition.cut_eq_iff 1 _ _).mp (hth_cut k) n hn
+  have hth1_0 : PowerSeries.coeff 0 (thetaSeries (0 : K⟦X⟧) (Chart.unit (PowerSeries.C u))) = 1 - u := by
+    have := hth_c 1 0 (by decide); simpa using this
+  have hth1_1 : PowerSeries.coeff 1 (thetaSeries (0 : K⟦X⟧) (Chart.unit (PowerSeries.C u))) = 0 := by
+    have := hth_c 1 1 (by decide); simpa using this
+  have hthj_1 : PowerSeries.coeff 1 (thetaSeries (0 : K⟦X⟧) (Chart.unit (PowerSeries.C u) ^ j)) = 0 := by
+    have := hth_c j 1 (by decide)
+    rw [this, PowerSeries.coeff_C, if_neg (by decide)]
+  have hmul1_loc : ∀ f g : K⟦X⟧, PowerSeries.coeff 1 (f * g) =
+      PowerSeries.coeff 0 f * PowerSeries.coeff 1 g + PowerSeries.coeff 1 f * PowerSeries.coeff 0 g := by
+    intro f g
+    rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b => PowerSeries.coeff a f * PowerSeries.coeff b g),
+      Finset.sum_range_succ, Finset.sum_range_one]
+  have hpow_0 : ∀ (f : K⟦X⟧) (m : ℕ), PowerSeries.coeff 0 (f ^ m) = PowerSeries.coeff 0 f ^ m := by
+    intro f m; simp [PowerSeries.coeff_zero_eq_constantCoeff]
+  have hpow_1 : ∀ (f : K⟦X⟧) (m : ℕ), PowerSeries.coeff 1 f = 0 → PowerSeries.coeff 1 (f ^ m) = 0 := by
+    intro f m hf1
+    induction m with
+    | zero => simp
+    | succ m ih => rw [pow_succ, hmul1_loc, ih, hf1]; ring
+  rw [map_sub, one_pow, one_mul, ← map_pow, PowerSeries.coeff_C_mul, hthj_1, mul_zero, zero_sub,
+    hmul1_loc, hpow_0, hpow_1 _ _ hth1_1, hth1_0]
+  ring
+
+variable {ι : Type*} {z : ι → K} {o : ι}
+
+/-- `(P.main h)` solves the three prescribed equations, so each `error` vanishes. -/
+private theorem tco_error_main (P : Chart.Path z o) (h : Chart.Seeds z o) (i : Fin 3) :
+    error (Chart.entries P.a P.r P.s i) (i.val + 2)
+      ![(P.main h).U.val, (P.main h).g.val, (P.main h).t] = 0 := by
+  have hv := (P.main h).value i
+  unfold error
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons]
+  have hU_eq : Chart.unit (P.main h).U.val = (P.main h).U := by
+    apply Units.ext; exact unit_ok h.anchor.live (P.main h).hu
+  rw [hU_eq]
+  exact sub_eq_zero.mpr hv
+
+/-- The first-order jets of `(U, g, t)` of `P.main h` against the constant triple. -/
+private theorem tco_jet (P : Chart.Path z o) (h : Chart.Seeds z o) (j : Fin 3) :
+    Jet 1 (![(P.main h).U.val, (P.main h).g.val, (P.main h).t] j)
+      (PowerSeries.C (origin (z o) j)) (origin (z o) j)
+      (![PowerSeries.coeff 1 (P.main h).U.val, PowerSeries.coeff 1 (P.main h).g.val,
+        PowerSeries.coeff 1 (P.main h).t] j) := by
+  fin_cases j
+  · exact Jet.of_coeff (P.main h).hu (constantCoeff_C (z o))
+      (fun k hk => by
+        obtain rfl : k = 0 := by omega
+        change PowerSeries.coeff 0 (P.main h).U.val = PowerSeries.coeff 0 (PowerSeries.C (z o))
+        rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_zero_eq_constantCoeff_apply,
+          (P.main h).hu, constantCoeff_C])
+      (by simp)
+  · exact Jet.of_coeff (P.main h).hg (constantCoeff_C 1)
+      (fun k hk => by
+        obtain rfl : k = 0 := by omega
+        change PowerSeries.coeff 0 (P.main h).g.val = PowerSeries.coeff 0 (PowerSeries.C 1)
+        rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_zero_eq_constantCoeff_apply,
+          (P.main h).hg, constantCoeff_C])
+      (by simp)
+  · exact Jet.of_coeff (P.main h).ht (constantCoeff_C 0)
+      (fun k hk => by
+        obtain rfl : k = 0 := by omega
+        change PowerSeries.coeff 0 (P.main h).t = PowerSeries.coeff 0 (PowerSeries.C 0)
+        rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_zero_eq_constantCoeff_apply,
+          (P.main h).ht, constantCoeff_C])
+      (by simp)
+
+/-- Row `i` of the linearized system: `jac u` applied to the degree-one coefficients. -/
+private theorem tco_lin (P : Chart.Path z o) (h : Chart.Seeds z o) (i : Fin 3) :
+    (jac (z o) *ᵥ ![PowerSeries.coeff 1 (P.main h).U.val, PowerSeries.coeff 1 (P.main h).g.val,
+        PowerSeries.coeff 1 (P.main h).t]) i =
+      PowerSeries.coeff 1 (Chart.entries P.a P.r P.s i) * (1 - z o) ^ ((i.val + 2) ^ 2) := by
+  have hfv := first_variation h.anchor (tco_jet P h) (j := i.val + 2) (P.entries_start h.anchor i)
+  rw [jac_apply h.anchor.live h.anchor.unit _ i] at hfv
+  have htop := hfv.top
+  rw [tco_error_main P h i, map_zero, zero_sub, tco_error_origin h.anchor.live, neg_neg] at htop
+  exact htop.symm
+
+private theorem tco_coeff_one_mul (f g : K⟦X⟧) : PowerSeries.coeff 1 (f * g) =
+    PowerSeries.coeff 0 f * PowerSeries.coeff 1 g + PowerSeries.coeff 1 f * PowerSeries.coeff 0 g := by
+  rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+    (fun a b => PowerSeries.coeff a f * PowerSeries.coeff b g), Finset.sum_range_succ, Finset.sum_range_one]
+
+private theorem tco_pow2_0 (f : K⟦X⟧) : PowerSeries.coeff 0 (f ^ 2) = PowerSeries.coeff 0 f ^ 2 := by
+  simp [coeff_zero_eq_constantCoeff]
+
+private theorem tco_pow2_1 (f : K⟦X⟧) :
+    PowerSeries.coeff 1 (f ^ 2) = 2 * PowerSeries.coeff 0 f * PowerSeries.coeff 1 f := by
+  rw [sq, tco_coeff_one_mul]; ring
+
+private theorem tco_pow4_0 (f : K⟦X⟧) : PowerSeries.coeff 0 (f ^ 4) = PowerSeries.coeff 0 f ^ 4 := by
+  simp [coeff_zero_eq_constantCoeff]
+
+private theorem tco_pow4_1 (f : K⟦X⟧) :
+    PowerSeries.coeff 1 (f ^ 4) = 4 * PowerSeries.coeff 0 f ^ 3 * PowerSeries.coeff 1 f := by
+  rw [show f ^ 4 = (f ^ 2) ^ 2 by ring, tco_pow2_1, tco_pow2_0, tco_pow2_1]; ring
+
+private theorem tco_line_coeff_one (a b : K) : PowerSeries.coeff 1 (line a b) = b - a := by
+  unfold line; simp
+
+/-- `coeff 1` of the three prescribed entries on the linear path. -/
+private theorem tco_entries_zero (P : Chart.Path z o) (Fa : K) (ha_eq : P.a = line (a₀ (z o)) Fa) :
+    PowerSeries.coeff 1 (Chart.entries P.a P.r P.s 0) = Fa - a₀ (z o) := by
+  have hc1_a : PowerSeries.coeff 1 P.a = Fa - a₀ (z o) := by rw [ha_eq, tco_line_coeff_one]
+  simpa [Chart.entries] using hc1_a
+
+private theorem tco_entries_one (P : Chart.Path z o) (Fa Fs : K)
+    (ha_eq : P.a = line (a₀ (z o)) Fa) (hs_eq : P.s = line (s₀ (z o)) Fs) :
+    PowerSeries.coeff 1 (Chart.entries P.a P.r P.s 1) =
+      s₀ (z o) * (2 * a₀ (z o) * (Fa - a₀ (z o))) + (Fs - s₀ (z o)) * a₀ (z o) ^ 2 := by
+  have hc0_a : PowerSeries.coeff 0 P.a = a₀ (z o) := by
+    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, P.ha]
+  have hc0_s : PowerSeries.coeff 0 P.s = s₀ (z o) := by
+    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, P.hs]
+  have hc1_a : PowerSeries.coeff 1 P.a = Fa - a₀ (z o) := by rw [ha_eq, tco_line_coeff_one]
+  have hc1_s : PowerSeries.coeff 1 P.s = Fs - s₀ (z o) := by rw [hs_eq, tco_line_coeff_one]
+  change PowerSeries.coeff 1 (P.s * P.a ^ 2) = _
+  rw [tco_coeff_one_mul, tco_pow2_1, tco_pow2_0, hc0_s, hc1_s, hc0_a, hc1_a]
+
+private theorem tco_entries_two (P : Chart.Path z o) (Fa Fr Fs : K)
+    (ha_eq : P.a = line (a₀ (z o)) Fa) (hr_eq : P.r = line (r₀ (z o)) Fr)
+    (hs_eq : P.s = line (s₀ (z o)) Fs) :
+    PowerSeries.coeff 1 (Chart.entries P.a P.r P.s 2) =
+      a₀ (z o) ^ 4 * (r₀ (z o) * (Fs - s₀ (z o)) + (Fr - r₀ (z o)) * s₀ (z o) - (Fa - a₀ (z o))) +
+      4 * a₀ (z o) ^ 3 * (Fa - a₀ (z o)) * (r₀ (z o) * s₀ (z o) - a₀ (z o)) := by
+  have hc0_a : PowerSeries.coeff 0 P.a = a₀ (z o) := by
+    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, P.ha]
+  have hc0_r : PowerSeries.coeff 0 P.r = r₀ (z o) := by
+    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, P.hr]
+  have hc0_s : PowerSeries.coeff 0 P.s = s₀ (z o) := by
+    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, P.hs]
+  have hc1_a : PowerSeries.coeff 1 P.a = Fa - a₀ (z o) := by rw [ha_eq, tco_line_coeff_one]
+  have hc1_r : PowerSeries.coeff 1 P.r = Fr - r₀ (z o) := by rw [hr_eq, tco_line_coeff_one]
+  have hc1_s : PowerSeries.coeff 1 P.s = Fs - s₀ (z o) := by rw [hs_eq, tco_line_coeff_one]
+  change PowerSeries.coeff 1 (P.a ^ 4 * (P.r * P.s - P.a)) = _
+  rw [tco_coeff_one_mul, tco_pow4_0, tco_pow4_1, map_sub, map_sub, tco_coeff_one_mul,
+    show PowerSeries.coeff 0 (P.r * P.s) = r₀ (z o) * s₀ (z o) by
+      rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, map_mul, P.hr, P.hs],
+    hc0_a, hc1_a, hc0_r, hc1_r, hc0_s, hc1_s]
+
+/-- The three rows of `jac u *ᵥ ![d0, d1, d2]`, written out. -/
+private theorem tco_jac_zero (u d0 d1 d2 : K) :
+    (jac u *ᵥ ![d0, d1, d2]) 0 = (u ^ 2 + 4 * u + 1) * d0 + 3 * u * (u + 1) * (1 - u) * d1 +
+      (u + 1) * (u ^ 2 - 5 * u + 1) * (u ^ 2 + u + 1) * (u - 1) / u * d2 := by
+  simp only [mulVec, dotProduct, Fin.sum_univ_three, Chart.jac, Matrix.of_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons]
+
+private theorem tco_jac_one (u d0 d1 d2 : K) :
+    (jac u *ᵥ ![d0, d1, d2]) 1 = 3 * u ^ 2 * (u + 1) ^ 3 * d0 + 8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1) * d1 +
+      (u - 1) * (u ^ 2 + u + 1) * (u ^ 6 - 9 * u ^ 4 - 8 * u ^ 3 - 9 * u ^ 2 + 1) * d2 := by
+  simp only [mulVec, dotProduct, Fin.sum_univ_three, Chart.jac, Matrix.of_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons]
+
+private theorem tco_jac_two (u d0 d1 d2 : K) :
+    (jac u *ᵥ ![d0, d1, d2]) 2 = 2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3) * d0 +
+      15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u) * d1 +
+      u ^ 2 * (u + 1) * (u ^ 2 + 1) * (u ^ 2 + u + 1) * (u ^ 6 - u ^ 5 - 15 * u ^ 3 - u + 1) * (u - 1) * d2 := by
+  simp only [mulVec, dotProduct, Fin.sum_univ_three, Chart.jac, Matrix.of_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons]
+
+/-- Cramer's rule for the third unknown: multiply the rows by the cofactors of columns 0, 1. -/
+private theorem tco_cramer {u d0 d1 d2 e0 e1 e2 : K} (hu : u ≠ 0)
+    (h0 : (u ^ 2 + 4 * u + 1) * d0 + 3 * u * (u + 1) * (1 - u) * d1 +
+      (u + 1) * (u ^ 2 - 5 * u + 1) * (u ^ 2 + u + 1) * (u - 1) / u * d2 = e0)
+    (h1 : 3 * u ^ 2 * (u + 1) ^ 3 * d0 + 8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1) * d1 +
+      (u - 1) * (u ^ 2 + u + 1) * (u ^ 6 - 9 * u ^ 4 - 8 * u ^ 3 - 9 * u ^ 2 + 1) * d2 = e1)
+    (h2 : 2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3) * d0 +
+      15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u) * d1 +
+      u ^ 2 * (u + 1) * (u ^ 2 + 1) * (u ^ 2 + u + 1) * (u ^ 6 - u ^ 5 - 15 * u ^ 3 - u + 1) * (u - 1) * d2 = e2) :
+    (u ^ 5 * (u + 1) ^ 3 * (u ^ 2 + u + 1) * (1 - u) ^ 12) * d2 =
+      ((3 * u ^ 2 * (u + 1) ^ 3) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
+       (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))) * e0 -
+      ((u ^ 2 + 4 * u + 1) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
+       (3 * u * (u + 1) * (1 - u)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))) * e1 +
+      ((u ^ 2 + 4 * u + 1) * (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) -
+       (3 * u * (u + 1) * (1 - u)) * (3 * u ^ 2 * (u + 1) ^ 3)) * e2 := by
+  have hX : (u + 1) * (u ^ 2 - 5 * u + 1) * (u ^ 2 + u + 1) * (u - 1) / u * u =
+      (u + 1) * (u ^ 2 - 5 * u + 1) * (u ^ 2 + u + 1) * (u - 1) := div_mul_cancel₀ _ hu
+  have h0u : u * ((u ^ 2 + 4 * u + 1) * d0 + 3 * u * (u + 1) * (1 - u) * d1) +
+      (u + 1) * (u ^ 2 - 5 * u + 1) * (u ^ 2 + u + 1) * (u - 1) * d2 = u * e0 := by
+    linear_combination u * h0 - d2 * hX
+  apply mul_left_cancel₀ hu
+  linear_combination
+    ((3 * u ^ 2 * (u + 1) ^ 3) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
+     (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))) * h0u -
+    u * ((u ^ 2 + 4 * u + 1) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
+     (3 * u * (u + 1) * (1 - u)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))) * h1 +
+    u * ((u ^ 2 + 4 * u + 1) * (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) -
+     (3 * u * (u + 1) * (1 - u)) * (3 * u ^ 2 * (u + 1) ^ 3)) * h2
+
+/-- Closed forms of the anchor values `a₀ u`, `s₀ u`, `r₀ u`. -/
+private theorem tco_a₀ {u : K} (hu : u ≠ 0) (h1u : 1 - u ≠ 0) :
+    a₀ u = u * (1 + u) / (1 - u) ^ 3 := by
+  unfold a₀ Chart.initial Chart.choose; norm_num; field_simp; ring
+
+private theorem tco_s₀ {u : K} (hu : u ≠ 0) (h1u : 1 - u ≠ 0) (h1p : 1 + u ≠ 0)
+    (h1u2 : 1 - u ^ 2 ≠ 0) :
+    s₀ u = u * (u ^ 2 + u + 1) / ((1 - u) ^ 2 * (1 + u) ^ 2) := by
+  unfold s₀ a₀ Chart.initial Chart.choose; norm_num; field_simp; ring
+
+private theorem tco_r₀ {u : K} (hu : u ≠ 0) (h1u : 1 - u ≠ 0) (h1p : 1 + u ≠ 0)
+    (h1u2 : 1 - u ^ 2 ≠ 0) (h1u3 : 1 - u ^ 3 ≠ 0) :
+    r₀ u = (u ^ 2 + 4 * u + 1) / ((1 - u) * (1 + u)) := by
+  unfold r₀ a₀ Chart.initial Chart.choose; norm_num; field_simp; ring
+
+/-- The pieces of the closed form of the Cramer right-hand side. With
+`A = Fa (1-u)^3 - u (1+u)`, `S = Fs (1-u)^2 (1+u)^2 - u (u^2+u+1)`, `R = Fr (1-u)(1+u) - (u^2+4u+1)`
+each entry becomes a polynomial, and the cofactor of column 1 carries the factor `(u+1)(1-u) u^6`. -/
+private theorem tco_e0 {u Fa : K} (h1u : 1 - u ≠ 0) :
+    (Fa - u * (1 + u) / (1 - u) ^ 3) * (1 - u) ^ 4 =
+      (Fa * (1 - u) ^ 3 - u * (1 + u)) * (1 - u) := by
+  field_simp
+
+private theorem tco_e1 {u Fa Fs : K} (h1u : 1 - u ≠ 0) (h1p : 1 + u ≠ 0) :
+    ((u ^ 2 + 4 * u + 1) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
+       (3 * u * (u + 1) * (1 - u)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))) *
+      ((u * (u ^ 2 + u + 1) / ((1 - u) ^ 2 * (1 + u) ^ 2) *
+          (2 * (u * (1 + u) / (1 - u) ^ 3) * (Fa - u * (1 + u) / (1 - u) ^ 3)) +
+        (Fs - u * (u ^ 2 + u + 1) / ((1 - u) ^ 2 * (1 + u) ^ 2)) * (u * (1 + u) / (1 - u) ^ 3) ^ 2) *
+        (1 - u) ^ 9) =
+      (1 - u) ^ 2 * u ^ 8 *
+        (15 * (u ^ 2 + 4 * u + 1) * (u ^ 2 + 1) - 6 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3)) *
+        (2 * (u ^ 2 + u + 1) * (Fa * (1 - u) ^ 3 - u * (1 + u)) +
+          (1 + u) * (Fs * (1 - u) ^ 2 * (1 + u) ^ 2 - u * (u ^ 2 + u + 1))) := by
+  field_simp; ring
+
+private theorem tco_e2 {u Fa Fr Fs : K} (h1u : 1 - u ≠ 0) (h1p : 1 + u ≠ 0) :
+    ((u * (1 + u) / (1 - u) ^ 3) ^ 4 *
+        ((u ^ 2 + 4 * u + 1) / ((1 - u) * (1 + u)) * (Fs - u * (u ^ 2 + u + 1) / ((1 - u) ^ 2 * (1 + u) ^ 2)) +
+          (Fr - (u ^ 2 + 4 * u + 1) / ((1 - u) * (1 + u))) * (u * (u ^ 2 + u + 1) / ((1 - u) ^ 2 * (1 + u) ^ 2)) -
+          (Fa - u * (1 + u) / (1 - u) ^ 3)) +
+        4 * (u * (1 + u) / (1 - u) ^ 3) ^ 3 * (Fa - u * (1 + u) / (1 - u) ^ 3) *
+          ((u ^ 2 + 4 * u + 1) / ((1 - u) * (1 + u)) * (u * (u ^ 2 + u + 1) / ((1 - u) ^ 2 * (1 + u) ^ 2)) -
+            u * (1 + u) / (1 - u) ^ 3)) *
+      (1 - u) ^ 16 =
+      (1 - u) * u ^ 4 *
+        ((1 + u) * ((u ^ 2 + 4 * u + 1) * (Fs * (1 - u) ^ 2 * (1 + u) ^ 2 - u * (u ^ 2 + u + 1)) +
+            u * (u ^ 2 + u + 1) * (Fr * (1 - u) * (1 + u) - (u ^ 2 + 4 * u + 1)) -
+            (1 + u) ^ 3 * (Fa * (1 - u) ^ 3 - u * (1 + u))) +
+          4 * u * (u ^ 2 + 1) * (Fa * (1 - u) ^ 3 - u * (1 + u))) := by
+  field_simp; ring
+
+private theorem tco_lhs {u Fa Fr Fs : K} (hp1 : u + 1 ≠ 0) (hu1 : u - 1 ≠ 0) :
+    (u ^ 5 * (u + 1) ^ 3 * (u ^ 2 + u + 1) * (1 - u) ^ 12) *
+        (dtPoly Fa Fr Fs u * u ^ 2 / ((u + 1) ^ 2 * (u - 1) ^ 6)) =
+      u ^ 7 * (u + 1) * (u ^ 2 + u + 1) * (1 - u) ^ 6 * dtPoly Fa Fr Fs u := by
+  field_simp; ring
+
+/-- The polynomial identity behind the closed form, with no denominators left. -/
+private theorem tco_poly (u Fa Fr Fs : K) :
+    u ^ 7 * (u + 1) * (u ^ 2 + u + 1) * (1 - u) ^ 6 * dtPoly Fa Fr Fs u =
+      ((3 * u ^ 2 * (u + 1) ^ 3) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
+       (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))) *
+        ((Fa * (1 - u) ^ 3 - u * (1 + u)) * (1 - u)) -
+      (1 - u) ^ 2 * u ^ 8 *
+        (15 * (u ^ 2 + 4 * u + 1) * (u ^ 2 + 1) - 6 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3)) *
+        (2 * (u ^ 2 + u + 1) * (Fa * (1 - u) ^ 3 - u * (1 + u)) +
+          (1 + u) * (Fs * (1 - u) ^ 2 * (1 + u) ^ 2 - u * (u ^ 2 + u + 1))) +
+      ((u ^ 2 + 4 * u + 1) * (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) -
+       (3 * u * (u + 1) * (1 - u)) * (3 * u ^ 2 * (u + 1) ^ 3)) *
+        ((1 - u) * u ^ 4 *
+          ((1 + u) * ((u ^ 2 + 4 * u + 1) * (Fs * (1 - u) ^ 2 * (1 + u) ^ 2 - u * (u ^ 2 + u + 1)) +
+              u * (u ^ 2 + u + 1) * (Fr * (1 - u) * (1 + u) - (u ^ 2 + 4 * u + 1)) -
+              (1 + u) ^ 3 * (Fa * (1 - u) ^ 3 - u * (1 + u))) +
+            4 * u * (u ^ 2 + 1) * (Fa * (1 - u) ^ 3 - u * (1 + u)))) := by
+  unfold dtPoly; ring
+
+/-- The closed form of the Cramer right-hand side, with the anchor values substituted. -/
+private theorem tco_final {u Fa Fr Fs a0 s0 r0 : K} (h1u : 1 - u ≠ 0)
+    (hp1 : u + 1 ≠ 0) (h1p : 1 + u ≠ 0) (hu1 : u - 1 ≠ 0)
+    (ha0 : a0 = u * (1 + u) / (1 - u) ^ 3)
+    (hs0 : s0 = u * (u ^ 2 + u + 1) / ((1 - u) ^ 2 * (1 + u) ^ 2))
+    (hr0 : r0 = (u ^ 2 + 4 * u + 1) / ((1 - u) * (1 + u))) :
+    (u ^ 5 * (u + 1) ^ 3 * (u ^ 2 + u + 1) * (1 - u) ^ 12) *
+        (dtPoly Fa Fr Fs u * u ^ 2 / ((u + 1) ^ 2 * (u - 1) ^ 6)) =
+      ((3 * u ^ 2 * (u + 1) ^ 3) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
+       (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))) *
+        ((Fa - a0) * (1 - u) ^ 4) -
+      ((u ^ 2 + 4 * u + 1) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
+       (3 * u * (u + 1) * (1 - u)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))) *
+        ((s0 * (2 * a0 * (Fa - a0)) + (Fs - s0) * a0 ^ 2) * (1 - u) ^ 9) +
+      ((u ^ 2 + 4 * u + 1) * (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) -
+       (3 * u * (u + 1) * (1 - u)) * (3 * u ^ 2 * (u + 1) ^ 3)) *
+        ((a0 ^ 4 * (r0 * (Fs - s0) + (Fr - r0) * s0 - (Fa - a0)) +
+          4 * a0 ^ 3 * (Fa - a0) * (r0 * s0 - a0)) * (1 - u) ^ 16) := by
+  subst ha0 hs0 hr0
+  rw [tco_lhs hp1 hu1, tco_e0 h1u, tco_e1 h1u h1p, tco_e2 h1u h1p]
+  exact tco_poly u Fa Fr Fs
+
+end CoeffOne
+
 /-- Exact closed form of `PowerSeries.coeff 1 ((P.main h).t)` for any linear path
 `a = line (a₀ u) Fa`, `r = line (r₀ u) Fr`, `s = line (s₀ u) Fs` at anchor seed `u = z o`. -/
 theorem chart_t_coeff_one_eq {ι K : Type*} [Field K] {z : ι → K} {o : ι}
@@ -268,212 +590,29 @@ theorem chart_t_coeff_one_eq {ι K : Type*} [Field K] {z : ι → K} {o : ι}
     PowerSeries.coeff 1 ((P.main h).t) =
       dtPoly Fa Fr Fs u * u ^ 2 / ((u + 1) ^ 2 * (u - 1) ^ 6) := by
   intro u
-  set M := P.main h
-  set d : Fin 3 → K := ![PowerSeries.coeff 1 M.U.val, PowerSeries.coeff 1 M.g.val, PowerSeries.coeff 1 M.t]
   have hu : u ≠ 0 := h.anchor.live
   have h1u : 1 - u ≠ 0 := h.anchor.unit
   have hu1 : u - 1 ≠ 0 := by intro he; apply h1u; linear_combination -he
   have hp1 : u + 1 ≠ 0 := h.anchor.second
   have h3u : u ^ 2 + u + 1 ≠ 0 := h.anchor.third
-  -- Extract the linear equation `(jac u *ᵥ d) i = coeff 1 (entries P.a P.r P.s i) * (1 - u)^((i+2)^2)`
-  -- from `first_variation` applied to `p = ![M.U.val, M.g.val, M.t]` and `q = C ∘ origin u`!
-  have hlin : ∀ i : Fin 3,
-      (jac u *ᵥ d) i = PowerSeries.coeff 1 (Chart.entries P.a P.r P.s i) * (1 - u) ^ ((i.val + 2) ^ 2) := by
-    intro i
-    let p : Fin 3 → K⟦X⟧ := ![M.U.val, M.g.val, M.t]
-    let q : Fin 3 → K⟦X⟧ := fun j => PowerSeries.C (origin u j)
-    have hjet : ∀ j : Fin 3, Jet 1 (p j) (q j) (origin u j) (d j) := by
-      intro j
-      fin_cases j
-      · exact Jet.of_coeff M.hu (constantCoeff_C u)
-          (fun k hk => by
-            obtain rfl : k = 0 := by omega
-            change PowerSeries.coeff 0 M.U.val = PowerSeries.coeff 0 (PowerSeries.C u)
-            rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_zero_eq_constantCoeff_apply,
-              M.hu, constantCoeff_C])
-          (by simp [d, p, q])
-      · exact Jet.of_coeff M.hg (constantCoeff_C 1)
-          (fun k hk => by
-            obtain rfl : k = 0 := by omega
-            change PowerSeries.coeff 0 M.g.val = PowerSeries.coeff 0 (PowerSeries.C 1)
-            rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_zero_eq_constantCoeff_apply,
-              M.hg, constantCoeff_C])
-          (by simp [d, p, q])
-      · exact Jet.of_coeff M.ht (constantCoeff_C 0)
-          (fun k hk => by
-            obtain rfl : k = 0 := by omega
-            change PowerSeries.coeff 0 M.t = PowerSeries.coeff 0 (PowerSeries.C 0)
-            rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_zero_eq_constantCoeff_apply,
-              M.ht, constantCoeff_C])
-          (by simp [d, p, q])
-    have hfv := first_variation h.anchor hjet (j := i.val + 2) (P.entries_start h.anchor i)
-    rw [jac_apply hu h1u d i] at hfv
-    have htop := hfv.top
-    have hp0 : error (Chart.entries P.a P.r P.s i) (i.val + 2) p = 0 := by
-      have hv := M.value i
-      unfold error
-      simp only [p, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.head_cons, Matrix.tail_cons]
-      have hU_eq : Chart.unit M.U.val = M.U := by
-        apply Units.ext; exact unit_ok hu M.hu
-      rw [hU_eq]
-      exact sub_eq_zero.mpr hv
-    have hq_c1 : PowerSeries.coeff 1 (error (Chart.entries P.a P.r P.s i) (i.val + 2) q) =
-        -PowerSeries.coeff 1 (Chart.entries P.a P.r P.s i) * (1 - u) ^ ((i.val + 2) ^ 2) := by
-      unfold error
-      simp only [q, origin, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.head_cons, Matrix.tail_cons, map_one, map_zero]
-      have hth_cut : ∀ k : ℕ, ECIdentity.Uniqueness.cut K 1
-          (thetaSeries (0 : K⟦X⟧) ((Chart.unit (PowerSeries.C u)) ^ k)) =
-          ECIdentity.Uniqueness.cut K 1 (PowerSeries.C (1 - u ^ k)) := by
-        intro k
-        have hku : ((Chart.unit (PowerSeries.C u)) ^ k).val = PowerSeries.C (u ^ k) := by
-          rw [Units.val_pow_eq_pow_val, unit_ok hu (constantCoeff_C u), map_pow]
-        rw [ECIdentity.TateAddition.cut_theta rfl _ 1]
-        unfold ECIdentity.TateAddition.th ECIdentity.Boxes.theta
-        have hsp : ECIdentity.Boxes.spanIdx 1 = {-1, 0, 1, 2} := by decide
-        rw [hsp]
-        simp only [ECIdentity.Boxes.B_quadratic, Nat.cast_one, one_mul, map_zero, ECIdentity.Boxes.zp]
-        norm_num
-        rw [show (1 : ECIdentity.Flatten.Jet K 1) = ECIdentity.Uniqueness.cut K 1 1 from (map_one _).symm,
-          sub_eq_add_neg, unit_ok hu (constantCoeff_C u)]
-      have hth_c : ∀ (k n : ℕ), n < 2 →
-          PowerSeries.coeff n (thetaSeries (0 : K⟦X⟧) ((Chart.unit (PowerSeries.C u)) ^ k)) =
-          PowerSeries.coeff n (PowerSeries.C (1 - u ^ k)) := fun k n hn =>
-        (ECIdentity.TateAddition.cut_eq_iff 1 _ _).mp (hth_cut k) n hn
-      have hth1_0 : PowerSeries.coeff 0 (thetaSeries (0 : K⟦X⟧) (Chart.unit (PowerSeries.C u))) = 1 - u := by
-        have := hth_c 1 0 (by decide); simpa using this
-      have hth1_1 : PowerSeries.coeff 1 (thetaSeries (0 : K⟦X⟧) (Chart.unit (PowerSeries.C u))) = 0 := by
-        have := hth_c 1 1 (by decide); simpa using this
-      have hthj_1 : PowerSeries.coeff 1 (thetaSeries (0 : K⟦X⟧) (Chart.unit (PowerSeries.C u) ^ (i.val + 2))) = 0 := by
-        have := hth_c (i.val + 2) 1 (by decide)
-        rw [this, PowerSeries.coeff_C, if_neg (by decide)]
-      have hmul1_loc : ∀ f g : K⟦X⟧, PowerSeries.coeff 1 (f * g) =
-          PowerSeries.coeff 0 f * PowerSeries.coeff 1 g + PowerSeries.coeff 1 f * PowerSeries.coeff 0 g := by
-        intro f g
-        rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b => PowerSeries.coeff a f * PowerSeries.coeff b g),
-          Finset.sum_range_succ, Finset.sum_range_one]
-      have hpow_0 : ∀ (f : K⟦X⟧) (m : ℕ), PowerSeries.coeff 0 (f ^ m) = PowerSeries.coeff 0 f ^ m := by
-        intro f m; simp [PowerSeries.coeff_zero_eq_constantCoeff]
-      have hpow_1 : ∀ (f : K⟦X⟧) (m : ℕ), PowerSeries.coeff 1 f = 0 → PowerSeries.coeff 1 (f ^ m) = 0 := by
-        intro f m hf1
-        induction m with
-        | zero => simp
-        | succ m ih => rw [pow_succ, hmul1_loc, ih, hf1]; ring
-      rw [map_sub, one_pow, one_mul, ← map_pow, PowerSeries.coeff_C_mul, hthj_1, mul_zero, zero_sub,
-        hmul1_loc, hpow_0, hpow_1 _ _ hth1_1, hth1_0]
-      ring
-    rw [hp0, map_zero, zero_sub, hq_c1] at htop
-    have hneg : -(-PowerSeries.coeff 1 (Chart.entries P.a P.r P.s i) * (1 - u) ^ ((i.val + 2) ^ 2)) =
-        PowerSeries.coeff 1 (Chart.entries P.a P.r P.s i) * (1 - u) ^ ((i.val + 2) ^ 2) := by ring
-    rw [hneg] at htop
-    exact htop.symm
-  -- Compute `coeff 1 (Chart.entries P.a P.r P.s i)` explicitly for `i = 0, 1, 2`!
-  have hc0_a : PowerSeries.coeff 0 P.a = a₀ u := by rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, P.ha]
-  have hc0_r : PowerSeries.coeff 0 P.r = r₀ u := by rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, P.hr]
-  have hc0_s : PowerSeries.coeff 0 P.s = s₀ u := by rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, P.hs]
-  have hline1 : ∀ a b : K, PowerSeries.coeff 1 (line a b) = b - a := fun a b => by
-    unfold line; simp
-  have hc1_a : PowerSeries.coeff 1 P.a = Fa - a₀ u := by rw [ha_eq, hline1]
-  have hc1_r : PowerSeries.coeff 1 P.r = Fr - r₀ u := by rw [hr_eq, hline1]
-  have hc1_s : PowerSeries.coeff 1 P.s = Fs - s₀ u := by rw [hs_eq, hline1]
-  have hmul1 : ∀ f g : K⟦X⟧, PowerSeries.coeff 1 (f * g) =
-      PowerSeries.coeff 0 f * PowerSeries.coeff 1 g + PowerSeries.coeff 1 f * PowerSeries.coeff 0 g := by
-    intro f g
-    rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b => PowerSeries.coeff a f * PowerSeries.coeff b g),
-      Finset.sum_range_succ, Finset.sum_range_one]
-  have hpow2_0 : ∀ f : K⟦X⟧, PowerSeries.coeff 0 (f ^ 2) = PowerSeries.coeff 0 f ^ 2 := by
-    intro f; simp [coeff_zero_eq_constantCoeff]
-  have hpow2_1 : ∀ f : K⟦X⟧, PowerSeries.coeff 1 (f ^ 2) = 2 * PowerSeries.coeff 0 f * PowerSeries.coeff 1 f := by
-    intro f; rw [sq, hmul1]; ring
-  have hpow4_0 : ∀ f : K⟦X⟧, PowerSeries.coeff 0 (f ^ 4) = PowerSeries.coeff 0 f ^ 4 := by
-    intro f; simp [coeff_zero_eq_constantCoeff]
-  have hpow4_1 : ∀ f : K⟦X⟧, PowerSeries.coeff 1 (f ^ 4) = 4 * PowerSeries.coeff 0 f ^ 3 * PowerSeries.coeff 1 f := by
-    intro f; rw [show f ^ 4 = (f ^ 2) ^ 2 by ring, hpow2_1, hpow2_0, hpow2_1]; ring
-  have he0 : PowerSeries.coeff 1 (Chart.entries P.a P.r P.s 0) = Fa - a₀ u := by
-    simpa [Chart.entries] using hc1_a
-  have he1 : PowerSeries.coeff 1 (Chart.entries P.a P.r P.s 1) =
-      s₀ u * (2 * a₀ u * (Fa - a₀ u)) + (Fs - s₀ u) * a₀ u ^ 2 := by
-    change PowerSeries.coeff 1 (P.s * P.a ^ 2) = _
-    rw [hmul1, hpow2_1, hpow2_0, hc0_s, hc1_s, hc0_a, hc1_a]
-  have he2 : PowerSeries.coeff 1 (Chart.entries P.a P.r P.s 2) =
-      a₀ u ^ 4 * (r₀ u * (Fs - s₀ u) + (Fr - r₀ u) * s₀ u - (Fa - a₀ u)) +
-      4 * a₀ u ^ 3 * (Fa - a₀ u) * (r₀ u * s₀ u - a₀ u) := by
-    change PowerSeries.coeff 1 (P.a ^ 4 * (P.r * P.s - P.a)) = _
-    rw [hmul1, hpow4_0, hpow4_1, map_sub, map_sub, hmul1,
-      show PowerSeries.coeff 0 (P.r * P.s) = r₀ u * s₀ u by
-        rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, map_mul, P.hr, P.hs],
-      hc0_a, hc1_a, hc0_r, hc1_r, hc0_s, hc1_s]
-  -- Eliminate `d 0, d 1` using Cramer's rule (adjugate row 2 of `jac u`)!
-  have hl0 := hlin 0
-  have hl1 := hlin 1
-  have hl2 := hlin 2
-  rw [he0] at hl0; rw [he1] at hl1; rw [he2] at hl2
-  simp only [mulVec, dotProduct, Fin.sum_univ_three, Chart.jac, Matrix.of_apply,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-    Matrix.tail_cons, Fin.val_zero, Fin.val_one, Fin.val_two] at hl0 hl1 hl2
-  -- Multiply by the 2×2 cofactors of columns 0, 1!
-  have hdet_ne : u ^ 5 * (u + 1) ^ 3 * (u ^ 2 + u + 1) * (1 - u) ^ 12 ≠ 0 :=
-    mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero _ hu) (pow_ne_zero _ hp1)) h3u) (pow_ne_zero _ h1u)
-  have ha0_ne : a₀ u ≠ 0 := h.anchor.a_ne
-  have hi3_ne : Chart.initial u 3 ≠ 0 := h.anchor.initial_three
-  have hgoal_cramer :
-      (u ^ 5 * (u + 1) ^ 3 * (u ^ 2 + u + 1) * (1 - u) ^ 12) * d 2 =
-      ((3 * u ^ 2 * (u + 1) ^ 3) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
-       (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))) *
-        ((Fa - a₀ u) * (1 - u) ^ 4) -
-      ((u ^ 2 + 4 * u + 1) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
-       (3 * u * (u + 1) * (1 - u)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))) *
-        ((s₀ u * (2 * a₀ u * (Fa - a₀ u)) + (Fs - s₀ u) * a₀ u ^ 2) * (1 - u) ^ 9) +
-      ((u ^ 2 + 4 * u + 1) * (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) -
-       (3 * u * (u + 1) * (1 - u)) * (3 * u ^ 2 * (u + 1) ^ 3)) *
-        ((a₀ u ^ 4 * (r₀ u * (Fs - s₀ u) + (Fr - r₀ u) * s₀ u - (Fa - a₀ u)) +
-          4 * a₀ u ^ 3 * (Fa - a₀ u) * (r₀ u * s₀ u - a₀ u)) * (1 - u) ^ 16) := by
-    let c0 :=
-      (3 * u ^ 2 * (u + 1) ^ 3) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
-      (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))
-    let c1 :=
-      (u ^ 2 + 4 * u + 1) * (15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u)) -
-      (3 * u * (u + 1) * (1 - u)) * (2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3))
-    let c2 :=
-      (u ^ 2 + 4 * u + 1) * (8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1)) -
-      (3 * u * (u + 1) * (1 - u)) * (3 * u ^ 2 * (u + 1) ^ 3)
-    have hl0' : (u ^ 2 + 4 * u + 1) * d 0 + 3 * u * (u + 1) * (1 - u) * d 1 +
-        (u + 1) * (u ^ 2 - 5 * u + 1) * (u ^ 2 + u + 1) * (u - 1) / u * d 2 =
-        (Fa - a₀ u) * (1 - u) ^ 4 := by norm_num at hl0; exact hl0
-    have hl1' : 3 * u ^ 2 * (u + 1) ^ 3 * d 0 + 8 * u ^ 3 * (1 - u) * (u ^ 2 + u + 1) * d 1 +
-        (u - 1) * (u ^ 2 + u + 1) * (u ^ 6 - 9 * u ^ 4 - 8 * u ^ 3 - 9 * u ^ 2 + 1) * d 2 =
-        (s₀ u * (2 * a₀ u * (Fa - a₀ u)) + (Fs - s₀ u) * a₀ u ^ 2) * (1 - u) ^ 9 := by norm_num at hl1; exact hl1
-    have hl2' : 2 * u ^ 5 * (3 * u ^ 4 + 8 * u ^ 3 + 8 * u ^ 2 + 8 * u + 3) * d 0 +
-        15 * u ^ 6 * (u + 1) * (u ^ 2 + 1) * (1 - u) * d 1 +
-        u ^ 2 * (u + 1) * (u ^ 2 + 1) * (u ^ 2 + u + 1) * (u ^ 6 - u ^ 5 - 15 * u ^ 3 - u + 1) * (u - 1) * d 2 =
-        (a₀ u ^ 4 * (r₀ u * (Fs - s₀ u) + (Fr - r₀ u) * s₀ u - (Fa - a₀ u)) +
-          4 * a₀ u ^ 3 * (Fa - a₀ u) * (r₀ u * s₀ u - a₀ u)) * (1 - u) ^ 16 := by norm_num at hl2; exact hl2
-    have hl0_u : u * ((u ^ 2 + 4 * u + 1) * d 0 + 3 * u * (u + 1) * (1 - u) * d 1) +
-        (u + 1) * (u ^ 2 - 5 * u + 1) * (u ^ 2 + u + 1) * (u - 1) * d 2 =
-        u * ((Fa - a₀ u) * (1 - u) ^ 4) := by
-      have htmp := congrArg (u * ·) hl0'
-      field_simp at htmp
-      linear_combination htmp
-    apply mul_left_cancel₀ hu
-    linear_combination c0 * hl0_u - u * c1 * hl1' + u * c2 * hl2'
-  -- Now finish by clearing denominators on `a₀, s₀, r₀` explicitly (0 recursion depth)!
   have h1p : 1 + u ≠ 0 := by intro he; apply hp1; linear_combination he
-  have h1u2 : 1 - u ^ 2 ≠ 0 := by rw [show 1 - u ^ 2 = (1 - u) * (1 + u) by ring]; exact mul_ne_zero h1u h1p
-  have h1u3 : 1 - u ^ 3 ≠ 0 := by rw [show 1 - u ^ 3 = (1 - u) * (u ^ 2 + u + 1) by ring]; exact mul_ne_zero h1u h3u
-  have ha0_eq : a₀ u = u * (1 + u) / (1 - u) ^ 3 := by
-    unfold a₀ Chart.initial Chart.choose; norm_num; field_simp; ring
-  have hs0_eq : s₀ u = u * (u ^ 2 + u + 1) / ((1 - u) ^ 2 * (1 + u) ^ 2) := by
-    unfold s₀ a₀ Chart.initial Chart.choose; norm_num; field_simp; ring
-  have hr0_eq : r₀ u = (u ^ 2 + 4 * u + 1) / ((1 - u) * (1 + u)) := by
-    unfold r₀ a₀ Chart.initial Chart.choose; norm_num; field_simp; ring
-  change d 2 = dtPoly Fa Fr Fs u * u ^ 2 / ((u + 1) ^ 2 * (u - 1) ^ 6)
-  apply mul_left_cancel₀ hdet_ne
-  rw [hgoal_cramer]
-  rw [hr0_eq, hs0_eq, ha0_eq]
-  unfold dtPoly
-  field_simp
-  ring
+  have h1u2 : 1 - u ^ 2 ≠ 0 := by
+    rw [show 1 - u ^ 2 = (1 - u) * (1 + u) by ring]; exact mul_ne_zero h1u h1p
+  have h1u3 : 1 - u ^ 3 ≠ 0 := by
+    rw [show 1 - u ^ 3 = (1 - u) * (u ^ 2 + u + 1) by ring]; exact mul_ne_zero h1u h3u
+  have hdet_ne : u ^ 5 * (u + 1) ^ 3 * (u ^ 2 + u + 1) * (1 - u) ^ 12 ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero _ hu) (pow_ne_zero _ hp1)) h3u)
+      (pow_ne_zero _ h1u)
+  have hl0 := tco_lin P h 0
+  have hl1 := tco_lin P h 1
+  have hl2 := tco_lin P h 2
+  rw [tco_jac_zero, tco_entries_zero P Fa ha_eq] at hl0
+  rw [tco_jac_one, tco_entries_one P Fa Fs ha_eq hs_eq] at hl1
+  rw [tco_jac_two, tco_entries_two P Fa Fr Fs ha_eq hr_eq hs_eq] at hl2
+  have hc := tco_cramer hu hl0 hl1 hl2
+  have hf := tco_final (Fa := Fa) (Fr := Fr) (Fs := Fs) h1u hp1 h1p hu1
+    (tco_a₀ hu h1u) (tco_s₀ hu h1u h1p h1u2) (tco_r₀ hu h1u h1p h1u2 h1u3)
+  exact mul_left_cancel₀ hdet_ne (hc.trans hf.symm)
 
 theorem chart_t_coeff_one_ne_zero {ι K : Type*} [Field K] {z : ι → K} {o : ι}
     (P : Chart.Path z o) (h : Chart.Seeds z o) (Fa Fr Fs : K)
@@ -1157,16 +1296,16 @@ theorem thetaTrunc_eq {K : ℕ} {T : R⟦X⟧} (hT : PowerSeries.constantCoeff T
   rw [hpart, Finset.sum_union hdisj]
   congr 1
   · refine Finset.sum_bij (fun (l : ℕ) _ => (l : ℤ))
-      (fun l hl => Finset.mem_Icc.mpr ⟨by dsimp only; omega, by have := Finset.mem_range.mp hl; dsimp only; omega⟩)
+      (fun l hl => Finset.mem_Icc.mpr ⟨by omega, by have := Finset.mem_range.mp hl; omega⟩)
       (fun _ _ _ _ h => Int.ofNat.inj h)
       (fun l hl => ⟨l.toNat, Finset.mem_range.mpr (by have := Finset.mem_Icc.mp hl; omega),
-        by have := Finset.mem_Icc.mp hl; dsimp only; omega⟩)
+        by have := Finset.mem_Icc.mp hl; omega⟩)
       (fun _ _ => rfl)
   · refine Finset.sum_bij (fun (j' : ℕ) _ => -((j' + 1 : ℕ) : ℤ))
-      (fun j' hj' => Finset.mem_Icc.mpr ⟨by have := Finset.mem_range.mp hj'; dsimp only; omega, by dsimp only; omega⟩)
-      (fun _ _ _ _ h => by dsimp only at h; omega)
+      (fun j' hj' => Finset.mem_Icc.mpr ⟨by have := Finset.mem_range.mp hj'; omega, by omega⟩)
+      (fun _ _ _ _ h => by omega)
       (fun l hl => ⟨(-l - 1).toNat, Finset.mem_range.mpr (by have := Finset.mem_Icc.mp hl; omega),
-        by have := Finset.mem_Icc.mp hl; dsimp only; omega⟩)
+        by have := Finset.mem_Icc.mp hl; omega⟩)
       (fun _ _ => rfl)
 
 /-- Quadratic Hensel lift for `Y² + L * Y = N` modulo `X^(K+1)`, matching `ECIdentity.SplitFibre.rootCoeff`. -/
@@ -1240,19 +1379,19 @@ theorem quadHensel_eq {K : ℕ} {L N Y : R⟦X⟧} {r0 u0 : R}
             have hsplit1 : (∑ a ∈ Finset.range n, PowerSeries.coeff (a + 1) Y * PowerSeries.coeff (n + 1 - (a + 1)) Y) =
                 ∑ a ∈ Finset.Ico 1 (n + 1), PowerSeries.coeff a Y * PowerSeries.coeff (n + 1 - a) Y := by
               refine Finset.sum_bij (fun a _ => a + 1)
-                (fun a ha => Finset.mem_Ico.mpr ⟨by dsimp only; omega, by have := Finset.mem_range.mp ha; dsimp only; omega⟩)
-                (fun _ _ _ _ h => by dsimp only at h; omega)
+                (fun a ha => Finset.mem_Ico.mpr ⟨by omega, by have := Finset.mem_range.mp ha; omega⟩)
+                (fun _ _ _ _ h => by omega)
                 (fun a ha => ⟨a - 1, Finset.mem_range.mpr (by have := Finset.mem_Ico.mp ha; omega),
-                  by have := Finset.mem_Ico.mp ha; dsimp only; omega⟩)
+                  by have := Finset.mem_Ico.mp ha; omega⟩)
                 (fun _ _ => rfl)
             rw [Finset.sum_range_succ']
             have hsplit2 : (∑ a ∈ Finset.range (n + 1), PowerSeries.coeff (a + 1) L * PowerSeries.coeff (n + 1 - (a + 1)) Y) =
                 ∑ a ∈ Finset.Ico 1 (n + 2), PowerSeries.coeff a L * PowerSeries.coeff (n + 1 - a) Y := by
               refine Finset.sum_bij (fun a _ => a + 1)
-                (fun a ha => Finset.mem_Ico.mpr ⟨by dsimp only; omega, by have := Finset.mem_range.mp ha; dsimp only; omega⟩)
-                (fun _ _ _ _ h => by dsimp only at h; omega)
+                (fun a ha => Finset.mem_Ico.mpr ⟨by omega, by have := Finset.mem_range.mp ha; omega⟩)
+                (fun _ _ _ _ h => by omega)
                 (fun a ha => ⟨a - 1, Finset.mem_range.mpr (by have := Finset.mem_Ico.mp ha; omega),
-                  by have := Finset.mem_Ico.mp ha; dsimp only; omega⟩)
+                  by have := Finset.mem_Ico.mp ha; omega⟩)
                 (fun _ _ => rfl)
             rw [hsplit1, hsplit2, Nat.sub_self, Nat.sub_zero, hL0, hY0']
             ring
@@ -1266,10 +1405,10 @@ theorem quadHensel_eq {K : ℕ} {L N Y : R⟦X⟧} {r0 u0 : R}
               simp only [Nat.sub_self, Nat.sub_zero]
               rw [coeffOrZero_of_lt _ hlt, h0p, mul_zero, zero_mul, add_zero, add_zero]
               refine Finset.sum_bij (fun a _ => a + 1)
-                (fun a ha => Finset.mem_Ico.mpr ⟨by dsimp only; omega, by have := Finset.mem_range.mp ha; dsimp only; omega⟩)
-                (fun _ _ _ _ h => by dsimp only at h; omega)
+                (fun a ha => Finset.mem_Ico.mpr ⟨by omega, by have := Finset.mem_range.mp ha; omega⟩)
+                (fun _ _ _ _ h => by omega)
                 (fun a ha => ⟨a - 1, Finset.mem_range.mpr (by have := Finset.mem_Ico.mp ha; omega),
-                  by have := Finset.mem_Ico.mp ha; dsimp only; omega⟩)
+                  by have := Finset.mem_Ico.mp ha; omega⟩)
                 (fun a ha => by
                   have ha' := Finset.mem_range.mp ha
                   rw [coeffOrZero_of_lt _ (by omega), coeffOrZero_of_lt _ (by omega),
@@ -1281,10 +1420,10 @@ theorem quadHensel_eq {K : ℕ} {L N Y : R⟦X⟧} {r0 u0 : R}
               simp only [Nat.sub_zero]
               rw [coeffOrZero_of_lt _ hlt, h0p, mul_zero, add_zero]
               refine Finset.sum_bij (fun a _ => a + 1)
-                (fun a ha => Finset.mem_Ico.mpr ⟨by dsimp only; omega, by have := Finset.mem_range.mp ha; dsimp only; omega⟩)
-                (fun _ _ _ _ h => by dsimp only at h; omega)
+                (fun a ha => Finset.mem_Ico.mpr ⟨by omega, by have := Finset.mem_range.mp ha; omega⟩)
+                (fun _ _ _ _ h => by omega)
                 (fun a ha => ⟨a - 1, Finset.mem_range.mpr (by have := Finset.mem_Ico.mp ha; omega),
-                  by have := Finset.mem_Ico.mp ha; dsimp only; omega⟩)
+                  by have := Finset.mem_Ico.mp ha; omega⟩)
                 (fun a ha => by
                   have ha' := Finset.mem_range.mp ha
                   rw [coeffOrZero_of_lt _ (by omega), coeffOrZero_of_lt _ (by omega),
